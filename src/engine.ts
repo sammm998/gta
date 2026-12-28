@@ -1,5 +1,5 @@
 /** Motorn: renderare, himmel, skuggor, efterbehandling och strömmad värld. Delas av spelet och testverktygen. */
-import { PerspectiveCamera, Scene, Vector3, type WebGPURenderer } from 'three/webgpu';
+import { PerspectiveCamera, Scene, Vector2, Vector3, type WebGPURenderer } from 'three/webgpu';
 import { CSMShadowNode } from 'three/addons/csm/CSMShadowNode.js';
 import { QUALITY, type QName, type Quality } from './core/settings'; import { createPost, createRenderer, type Post } from './gfx/renderer'; import { initRoom } from './gfx/roommat'; import { loadLibrary } from './gfx/textures'; import { G } from './gfx/globals'; import { Probe, setupProbe } from './gfx/probe'; import { Sky } from './world/sky'; import { World } from './world/world';
 export interface Weather { cloud: number; rain: number; dust: number; wet: number }
@@ -17,7 +17,7 @@ export class Engine {
   }
   resize(): void { const w = innerWidth, h = innerHeight; this.camera.aspect = w / h; this.camera.updateProjectionMatrix(); this.r.setPixelRatio(Math.min(devicePixelRatio, 1.5) * this.q.scale); this.r.setSize(w, h, false); this.csm?.updateFrustums(); }
   render(dt: number): void {
-    const w = this.weather, c = this.camera.position; G.time.value += dt; G.rain.value = w.rain; G.wet.value = w.wet; this.sky.update(this.hour, c, w.cloud, w.dust, this.frames === 0);
+    const w = this.weather, c = this.camera.position; G.time.value += dt; (G.leaf.value as Vector2).set((this.frames % 8) * 5.588, this.q.taa ? 1 : 0); G.rain.value = w.rain; G.wet.value = w.wet; this.sky.update(this.hour, c, w.cloud, w.dust, this.frames === 0);
     const d = this.sky.sun.userData.dir as Vector3; this.sky.sun.target.position.copy(c); this.sky.sun.position.copy(c).addScaledVector(d, 600); this.sky.sun.target.updateMatrixWorld();
     const e = this.sky.exposure * this.expoBias; this.expo = this.expo ? this.expo + (e - this.expo) * Math.min(1, dt * 1.6) : e; if (this.frames < 3) this.expo = e; this.post.exposure.value = this.expo; G.inl.value = 1 / (this.expo * 1.75);
     this.post.haze.value = Math.max(0, Math.min(1, (this.sky.elevation - .35) * 1.6)) * (1 - w.rain) * (1 - this.indoor); this.post.warmth.value = this.warmth; if (this.probe) this.probe.update(this.focus.y < -9e3 ? c : this.focus); this.post.pipeline.render(); this.frames++;

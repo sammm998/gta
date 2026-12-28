@@ -4,6 +4,7 @@ import { LUT_H, LUT_W } from '../world/atmosphere';
 
 /** Uniformer som delas av alla material. */
 export const G = {
+  /** Bladens kanter: x = bildrutans förskjutning i brusmönstret, y = 1 när TRAA jämnar ut det. */ leaf: uniform(new Vector2(0, 0)),
   /** Markens reflekterade ljus (undersidan av miljökartan). */
   groundRad: uniform(new Color(0, 0, 0)),
   /** Inomhusljusets skala: 1 = vitt på skärmen vid aktuell exponering. winLum = ljuset som kommer in genom fönster. */

@@ -42,7 +42,7 @@ const wetMirror = (n: N, r: N, flat: N): N => { if (!PROBE.size) return vec3(0);
 /** Satellitens markfärg över hela kartan. Ger öknen och bergen rätt ton: brunt vid Hoover Dam, rött vid Red Rock. Bilden sätts av Terrain.load. */
 export const satMap = texture(new DataTexture(new Uint8Array([184, 160, 130, 255]), 1, 1)) as N, satBox = uniform(new Vector4(0, 0, 1, 1)) as N;
 /** Grova ytor (sand, grus, torr asfalt) har skrovliga korn som skuggar varandra: utan detta blänker öknen som en våt spegel i motljus. */
-export const matte = <T extends MeshStandardNodeMaterial>(m: T): T => { const o = m.setupSpecular.bind(m); (m as N).setupSpecular = () => { o(); const k = mix(float(1), float(.12), smoothstep(.5, .92, roughness)) as N; (specularF90 as N).assign(k); }; return m; };
+export const matte = <T extends MeshStandardNodeMaterial>(m: T, f90?: number): T => { const o = m.setupSpecular.bind(m); (m as N).setupSpecular = () => { o(); const k = f90 !== undefined ? float(f90) as N : mix(float(1), float(.12), smoothstep(.5, .92, roughness)) as N; (specularF90 as N).assign(k); }; return m; };
 export function groundMaterial(mirror = true): MeshStandardNodeMaterial {
   const m = matte(new MeshStandardNodeMaterial()); m.name = 'mark'; const at = attribute('at', 'vec4') as N, id = at.x, mi = int(id.add(.5));
   const ga = gA.element(mi) as N, gb = gB.element(mi) as N, layer = int(ga.w.add(.5)); const nw = normalize(normalWorldGeometry), wall = step(abs(nw.y), .6), q = positionWorld.xz;

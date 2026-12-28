@@ -148,7 +148,18 @@ def elevate(n, dem):
     main = [i for i, e in enumerate(n.edges) if W_[e['w']]['cid'] <= 13 and not W_[e['w']]['tunnel']]
     railL = [LineString(x) for _, t, x in n.rail if t.get('railway') in ('rail', 'light_rail') and t.get('tunnel') is None and t.get('bridge') is None]
     tr = STRtree([lines[i] for i in main] + railL)
-    ground = n.y.copy(); y = n.y
+    # noder mitt på en bro ligger i luften: rak linje mellan brofästena, inte markens höjd (annars dyker långa broar ner i dalen)
+    y = n.y; air = [k for k in range(len(y)) if n.adj[k] and len(n.adj[k]) > 1 and all(W_[n.edges[i]['w']]['bridge'] for i, _ in n.adj[k])]
+    nb = {k: [(n.edges[i]['b'] if d == 0 else n.edges[i]['a'], 1 / max(1., n.edges[i]['L'])) for i, d in n.adj[k]] for k in air}; g0 = y.copy()
+    for _ in range(400):
+        m = 0.
+        for k in air:
+            v = max(g0[k], sum(y[o] * w for o, w in nb[k]) / sum(w for _, w in nb[k])); m = max(m, abs(v - y[k])); y[k] = v
+        if m < .01: break
+    for k in air:
+        if y[k] - g0[k] < 9: y[k] = g0[k]        # vanliga broar över vägar lyfts av fri höjd här nedanför
+    n.air = [k for k in air if y[k] > g0[k]]
+    ground = n.y.copy()
     need = {}
     base = [None] * len(n.edges)
     for it in range(3):
