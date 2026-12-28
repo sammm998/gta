@@ -1,7 +1,7 @@
 /** Material för mark, vägmarkeringar och vatten. Allt räknas i världsmeter så att skalan alltid stämmer. */
 import { Color, MeshStandardNodeMaterial, Vector4 } from 'three/webgpu';
 import { abs, atan, attribute, cameraPosition, clamp, dot, exp, float, floor, fract, fwidth, int, length, max, min, mix, mod, mx_noise_float, normalize, normalWorldGeometry, positionWorld, pow, reflect, sin, smoothstep, sqrt, step, texture, transformNormalToView, uniformArray, uv, vec2, vec3, vec4 } from 'three/tsl';
-import { G, cityLight, cityDir } from './globals'; import { PROBE, envF, probeLight } from './probe';
+import { skyRadiance, G, cityLight, cityDir } from './globals'; import { PROBE, envF, probeLight, probeFull } from './probe';
 import { LIB, MEAN, TEX } from './textures';
 /* eslint-disable @typescript-eslint/no-explicit-any */
 export type N = any;
@@ -110,15 +110,17 @@ export function decalMaterial(): MeshStandardNodeMaterial {
 }
 
 /** Vattenyta: sjö, pool, fontän. at.x = M.WATER eller M.POOL. Poolen är genomskinlig, sjön djup och mörk. */
-export function waterMaterial(): MeshStandardNodeMaterial {
-  const m = new MeshStandardNodeMaterial(); m.name = 'vatten'; const at = attribute('at', 'vec4') as N, pool = within(at.x, 7.5, 8.5), q = positionWorld.xz, t = G.time as N;
-  const wv = (s: number, sp: number, a: number): N => { const p = q.mul(s).add(vec2(t.mul(sp), t.mul(sp * .63)).mul(a)); return vec2(noise(p), noise(p.add(47.3))); };
-  const n2 = wv(.35, .32, 1).mul(.05).add(wv(1.3, .6, -1).mul(.05)).add(wv(4.1, 1.1, 1).mul(.03)).add(wv(9, 7, 1).mul(.12).mul(G.rain)); const dist = length(positionWorld.sub(cameraPosition)); const damp = smoothstep(900, 30, dist).mul(.8).add(.2);
-  const nrm = normalize(vec3(n2.x.mul(damp), 1, n2.y.mul(damp)));
+export function waterMaterial(mirror = true): MeshStandardNodeMaterial {
+  const m = new MeshStandardNodeMaterial(); m.name = 'vatten'; const at = attribute('at', 'vec4') as N, pool = within(at.x, 7.5, 8.5), q = positionWorld.xz, t = G.time as N; const dist = length(positionWorld.sub(cameraPosition)), V = normalize(cameraPosition.sub(positionWorld)) as N, vy = max(V.y, .015) as N;
+  // Krusningar: riktade vågor med vandrande fas. Vågor mindre än en bildpunkt tonas bort och blir råhet i stället för brus.
+  const foot = dist.mul(.0011).div(vy.add(.05)), warp = noise(q.mul(.045).add(t.mul(.03))).mul(5), gust = noise(q.mul(.018).sub(t.mul(.02))).mul(.5).add(.75); let g: N = vec2(0), lost: N = float(0);
+  for (const [a, len, sl] of [[.3, 5.2, .012], [1.15, 3.1, .016], [-.5, 1.9, .02], [2.0, 1.15, .024], [.75, .68, .026], [-1.2, .41, .026], [1.7, .23, .022]] as const) { const d = [Math.cos(a), Math.sin(a)] as const, k = 6.283 / len, keep = smoothstep(len * .55, len * .12, foot); g = g.add(vec2(d[0], d[1]).mul(sin(q.x.mul(d[0]).add(q.y.mul(d[1])).mul(k).add(t.mul(Math.sqrt(9.8 * k) * .8)).add(warp.mul(1 + k * .09))).mul(sl).mul(keep))); lost = lost.add(keep.oneMinus().mul(sl)); }
+  g = g.mul(gust).add(vec2(noise(q.mul(9).add(t.mul(7))), noise(q.mul(9).add(41).sub(t.mul(7)))).mul(.12).mul(G.rain)); const nrm = normalize(vec3(g.x, 1, g.y).mul(vec3(clamp(vy.mul(3.2).add(.12), 0, 1), 1, clamp(vy.mul(3.2).add(.12), 0, 1)))) as N;
   const cz = abs(noise(q.mul(1.5).add(vec2(t.mul(.35), t.mul(.2)))).add(noise(q.mul(1.9).sub(t.mul(.3))))), ca = pow(smoothstep(.35, 0, cz), 3), sun = max(G.sunDir.y as N, 0);
-  const V = normalize(cameraPosition.sub(positionWorld)), through = pow(max(V.y, .02), .6); const tile = smoothstep(.46, .49, max(abs(fract(q.mul(3.3)).sub(.5)).x, abs(fract(q.mul(3.3)).sub(.5)).y)).mul(-.12).add(1);
-  const poolC = vec3(.10, .52, .60).mul(tile).mul(ca.mul(1.1).mul(sun).add(.75)), lakeC = mix(vec3(.018, .055, .055), vec3(.05, .13, .12), through.mul(.6)); const c = mix(lakeC, poolC, pool);
-  m.colorNode = c; m.roughnessNode = mix(float(.05), float(.18), smoothstep(100, 1200, dist)); m.metalnessNode = float(0); m.normalNode = transformNormalToView(nrm as never);
-  m.emissiveNode = cityE(c, float(1)).add(vec3(.02, .16, .20).mul(G.night).mul(pool).mul(ca.mul(.5).add(.6)).mul(.9)); return m;
+  const through = pow(vy, .6); const tile = smoothstep(.46, .49, max(abs(fract(q.mul(3.3)).sub(.5)).x, abs(fract(q.mul(3.3)).sub(.5)).y)).mul(-.12).add(1);
+  const poolC = vec3(.10, .52, .60).mul(tile).mul(ca.mul(1.1).mul(sun).add(.75)), lakeC = mix(vec3(.014, .046, .048), vec3(.04, .11, .105), through.mul(.6)); const c = mix(lakeC, poolC, pool), ro = clamp(lost.mul(1.1).add(.045), .045, .2) as N;
+  m.colorNode = c; m.roughnessNode = ro; m.metalnessNode = float(0); m.normalNode = transformNormalToView(nrm as never); let mir: N = vec3(0);
+  if (mirror && PROBE.size) { const R = reflect(V.negate(), nrm) as N; mir = probeFull(normalize(vec3(R.x, abs(R.y).add(.03), R.z)), max(ro, .12)).mul(envF(ro, clamp(dot(V, nrm), .02, 1))).add(c.mul(skyRadiance(vec3(0, 1, 0)))); m.envNode = vec3(0) as never; m.userData.probe = waterMaterial(false); }
+  m.emissiveNode = cityE(c, float(1)).add(vec3(.02, .16, .20).mul(G.night).mul(pool).mul(ca.mul(.5).add(.6)).mul(.9)).add(mir); return m;
 }
 void [atan];

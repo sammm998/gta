@@ -167,17 +167,18 @@ export function buildChunk(key: string, d: Packed, lod = 0, doors: number[][] = 
   }
 
   // ------------------------------------------------------------ byggnader
-  const D0 = doors.map(d => [d[0]! - cx * CHUNK, d[1]! - cz * CHUNK, d[2]!, d[3]!, d[4]!, d[5]!]).filter(d => d[0]! > -80 && d[0]! < CHUNK + 80 && d[1]! > -80 && d[1]! < CHUNK + 80);
+  const D0 = doors.map(d => [d[0]! - cx * CHUNK, d[1]! - cz * CHUNK, d[2]!, d[3]!, d[4]!, d[5]!, d[6] ?? NaN]).filter(d => d[0]! > -80 && d[0]! < CHUNK + 80 && d[1]! > -80 && d[1]! < CHUNK + 80);
   /** Ligger punkten framför en hotellentré? */
   const front = (x: number, z: number, g = 0): boolean => D0.some(d => { const X = (x - d[0]!) * d[3]! - (z - d[1]!) * d[2]!, Z = (x - d[0]!) * d[2]! + (z - d[1]!) * d[3]!; return Math.abs(X) < d[4]! + g && Z > -1 && Z < d[5]! + g; });
-  const blocks = (r: Pt[]): boolean => { if (!D0.length || Math.abs(area2(r)) / 2 > 2600) return false; if (r.some(p => front(p[0], p[1], -1))) return true; for (const d of D0) for (const a of [-.8, 0, .8]) for (const b of [1, 7, 14]) if (inRing(d[0]! + d[3]! * a * d[4]! + d[2]! * b, d[1]! - d[2]! * a * d[4]! + d[3]! * b, r)) return true; return false; };
+  const blocks = (r: Pt[]): boolean => { if (!D0.length || Math.abs(area2(r)) / 2 > 2600) return false; if (r.some(p => front(p[0], p[1], -1))) return true; for (const d of D0) for (const a of [-.8, 0, .8]) for (const b of d[5]! < 12 ? [1, 4, 7] : [1, 7, 14]) if (inRing(d[0]! + d[3]! * a * d[4]! + d[2]! * b, d[1]! - d[2]! * a * d[4]! + d[3]! * b, r)) return true; return false; };
+  const cuts = D0.filter(d => !Number.isNaN(d[6]!));
   const infos: BInfo[] = []; const bb = a.bb as Int32Array | undefined, bv = a.bv as Int16Array | undefined; let bo = 0;
   if (bb && bv) for (let i = 0; i < bb.length; i += 10) {
     const ty = bb[i]!, h = bb[i + 1]! / 10, mh = bb[i + 2]! / 10, seed = bb[i + 3]!, nr = bb[i + 4]!; const rings: Pt[][] = [];
     for (let k = 0; k < nr; k++) { const r: Pt[] = []; for (let j = 0; j < bb[i + 5 + k]!; j++, bo++) r.push([bv[bo * 2]! * S, bv[bo * 2 + 1]! * S]); if (r.length > 2) rings.push(r); }
     if (!rings.length || blocks(rings[0]!)) continue; let mn = 1e9, mx = -1e9; for (const p of rings[0]!) { const y = hAt(p[0], p[1]); mn = Math.min(mn, y); mx = Math.max(mx, y); }
-    const base = mx + CAP, y0 = mh > 0 ? base + mh : mn - .4, y1 = base + h; infos.push({ t: ty, h, y: base, r: rings[0]! }); if (!lod && ty !== 11) for (const r of rings) for (let j = 0; j < r.length; j++) { const A = r[j]!, E = r[(j + 1) % r.length]!; solids.push(A[0], A[1], E[0], E[1], mh > 0 ? y0 : y0 - 1, y1); }
-    building(B, rings, ty, seed, base, y0, y1, h, mh, lod);
+    const base = mx + CAP, y0 = mh > 0 ? base + mh : mn - .4, y1 = base + h; infos.push({ t: ty, h, y: base, r: rings[0]! }); if (!lod && ty !== 11) for (const r of rings) for (let j = 0; j < r.length; j++) { const A = r[j]!, E = r[(j + 1) % r.length]!, o = cuts.length ? cutAt(A, E, cuts) : null; if (o) { const at = (t: number): Pt => [A[0] + (E[0] - A[0]) * t, A[1] + (E[1] - A[1]) * t], p = at(o[0]), q = at(o[1]); solids.push(A[0], A[1], p[0], p[1], y0 - 1, y1, p[0], p[1], q[0], q[1], o[2] + DOORH, y1, q[0], q[1], E[0], E[1], y0 - 1, y1); } else solids.push(A[0], A[1], E[0], E[1], mh > 0 ? y0 : y0 - 1, y1); }
+    building(B, rings, ty, seed, base, y0, y1, h, mh, lod, cuts);
     if (ty === 2 || ty === 3) { const r = rings[0]!; let bl = 0, bj = 0; for (let j = 0; j < r.length; j++) { const A = r[j]!, E = r[(j + 1) % r.length]!, L = Math.hypot(E[0] - A[0], E[1] - A[1]); if (L > bl) { bl = L; bj = j; } } const A = r[bj]!, E = r[(bj + 1) % r.length]!, nx = (E[1] - A[1]) / bl, nz = -(E[0] - A[0]) / bl; for (let d = 6; d < bl; d += 14) lamp(A[0] + (E[0] - A[0]) * d / bl + nx * 4, A[1] + (E[1] - A[1]) * d / bl + nz * 4, 15, [.022, .019, .014], 0, 4); }
   }
 
@@ -192,13 +193,16 @@ export function buildChunk(key: string, d: Packed, lod = 0, doors: number[][] = 
   return { key, lo, hi, h: H, urban, strip, dt, ground: G.out(), decal: D.n && !lod ? D.out() : undefined, build: B.n ? B.out() : undefined, water: W.n ? W.out() : undefined, props: new Float32Array(props), trees, light, buildings: infos, solids: new Float32Array(solids), surf, decks: new Float32Array(decks), waters };
 }
 
+const DOORH = 3.7;
+/** Butiksdörr i väggen A-E: vilken del av väggen som öppnas (0 till 1) och golvets höjd. */
+function cutAt(A: Pt, E: Pt, cuts: number[][]): [number, number, number] | null { for (const d of cuts) { const X = (p: Pt) => (p[0] - d[0]!) * d[3]! - (p[1] - d[1]!) * d[2]!, Z = (p: Pt) => (p[0] - d[0]!) * d[2]! + (p[1] - d[1]!) * d[3]!, L = Math.hypot(E[0] - A[0], E[1] - A[1]), a = X(A), b = X(E); if (Math.abs(b - a) < L * .9 || Math.abs(Z(A)) > 1.2 && Math.abs(Z(E)) > 1.2) continue; const u = (-4.1 - a) / (b - a), v = (4.1 - a) / (b - a), s = Math.max(0, Math.min(u, v)), t = Math.min(1, Math.max(u, v)); if ((t - s) * L < .2 || Math.abs(Z([A[0] + (E[0] - A[0]) * (s + t) / 2, A[1] + (E[1] - A[1]) * (s + t) / 2])) > .8) continue; return [s, t, d[6]!]; } return null; }
 /** En byggnad: väggar, tak, taksargar och takutrustning. at = (stil, frö, höjd, del) del: 0 vägg 1 tak 2 sarg 3 utrustning. ex = (vägglängd, avstånd i omkrets, tak-lutning, okänd). */
-export function building(B: Geo, rings: Pt[][], ty: number, seed: number, base: number, y0: number, y1: number, h: number, mh: number, lod = 0): void {
+export function building(B: Geo, rings: Pt[][], ty: number, seed: number, base: number, y0: number, y1: number, h: number, mh: number, lod = 0, cuts: number[][] = []): void {
   const rnd = mulberry(seed * 7919 + Math.round(rings[0]![0]![0] * 97)); const house = ty === 0 || ty === 9 && h < 4 || ty === 1 && h < 9 && seed < 170; const roofOnly = ty === 11; const par = house || roofOnly ? 0 : ty === 3 || ty === 7 ? .9 : .65; let per = 0;
   if (!roofOnly) for (const r of rings) {
     const hole = area2(r) < 0; void hole;
-    for (let j = 0; j < r.length; j++) { const A = r[j]!, E = r[(j + 1) % r.length]!, dx = E[0] - A[0], dz = E[1] - A[1], L = Math.hypot(dx, dz); if (L < .05) continue; const nx = dz / L, nz = -dx / L, i = B.n;
-      for (const [p, y, u] of [[A, y0, L], [A, y1, L], [E, y1, 0], [E, y0, 0]] as const) { B.v(p[0], y, p[1], nx, 0, nz, u, y - base, ty, seed, h, 0); B.e(L, per, 0, 0); } B.q(i, i + 1, i + 2, i + 3); per += L;
+    for (let j = 0; j < r.length; j++) { const A = r[j]!, E = r[(j + 1) % r.length]!, dx = E[0] - A[0], dz = E[1] - A[1], L = Math.hypot(dx, dz); if (L < .05) continue; const nx = dz / L, nz = -dx / L;
+      const o = cuts.length ? cutAt(A, E, cuts) : null; for (const [s, t, lo] of o ? [[0, o[0], y0], [o[0], o[1], o[2] + DOORH], [o[1], 1, y0]] as const : [[0, 1, y0]] as const) { if ((t - s) * L < .02 || lo >= y1) continue; const i = B.n, P: Pt = [A[0] + dx * s, A[1] + dz * s], Q: Pt = [A[0] + dx * t, A[1] + dz * t]; for (const [p, y, u] of [[P, lo, L * (1 - s)], [P, y1, L * (1 - s)], [Q, y1, L * (1 - t)], [Q, lo, L * (1 - t)]] as const) { B.v(p[0], y, p[1], nx, 0, nz, u, y - base, ty, seed, h, 0); B.e(L, per, 0, 0); } B.q(i, i + 1, i + 2, i + 3); } per += L;
       if (par) { const k = B.n, t = .28; for (const [p, o, y, n] of [[A, 0, y1, 1], [E, 0, y1, 1], [E, t, y1, 1], [A, t, y1, 1], [A, t, y1 - par, 0], [E, t, y1 - par, 0], [E, t, y1, 0], [A, t, y1, 0]] as const) { B.v(p[0] - nx * o, y, p[1] - nz * o, n ? 0 : -nx, n, n ? 0 : -nz, p === A ? 0 : L, y - base, ty, seed, h, 2); B.e(L, per, 0, 0); } B.q(k + 3, k + 2, k + 1, k); B.q(k + 4, k + 5, k + 6, k + 7); }
     }
   }

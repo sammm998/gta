@@ -2,7 +2,7 @@ import { BackSide, Color, DirectionalLight, Mesh, MeshBasicNodeMaterial, PMREMGe
 import { Fn, clamp, dot, exp, float, floor, fract, fog, max, mix, mx_noise_float, normalize, positionLocal, pow, sin, smoothstep, step, uniform, vec2, vec3 } from 'three/tsl';
 import { sunPosition, sunVector } from '../core/geo';
 import { type Air, DRY, sampleLut, skyLut, sunLight } from './atmosphere';
-import { G, fogColor, fogFactor, lutData, lutTex, skyRadiance } from '../gfx/globals';
+import { G, fogColor, fogFactor, lutData, lutTex, envSky, skyRadiance } from '../gfx/globals';
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type N = any;
 
@@ -50,6 +50,8 @@ export class Sky {
           c.addAssign(vec3(.92, .95, 1).mul(mdisc).mul(night).mul(.35).mul(mx_noise_float(d.mul(420)).mul(.3).add(.8)).mul(cov.oneMinus()));
           c.addAssign(vec3(.6, .7, .9).mul(pow(max(md, 0), 1200)).mul(night).mul(.0025));
         } else {
+          // staden runt omkring kastar tillbaka varmt ljus lågt ner, och skuggor blir mindre blå
+          c.assign(envSky(c, d.y, this.ground as N));
           c.assign(mix(c, vec3(this.ground as N), smoothstep(.0, -.06, d.y)));
         }
         return c;
@@ -85,7 +87,7 @@ export class Sky {
     // natthimmel: svag blå grundnivå
     for (let i = 0; i < lutData.length; i += 4) { lutData[i]! += .00010 * night; lutData[i + 1]! += .00016 * night; lutData[i + 2]! += .00030 * night; }
     lutTex.needsUpdate = true;
-    const sl = sunLight(this.elevation, this.air).map(c => c * dim * (1 - over * .9)) as [number, number, number];
+    const low = 1 - .62 * Math.exp(-Math.max(0, this.elevation) / .07); /* dis och damm närmast marken */ const sl = sunLight(this.elevation, this.air).map(c => c * dim * low * (1 - over * .9)) as [number, number, number];
     (G.sunCol.value as Color).setRGB(...sl);
     const m = Math.max(...sl);
     if (this.elevation > -.012 && m > 1e-4) { this.sun.color.setRGB(sl[0] / m, sl[1] / m, sl[2] / m); this.sun.intensity = m; }
@@ -101,7 +103,7 @@ export class Sky {
     const lux = .2126 * (sl[0] * sy + E[0]!) + .7152 * (sl[1] * sy + E[1]!) + .0722 * (sl[2] * sy + E[2]!); this.skyLux = lux;
     // automatisk exponering: väger mellan ett gråkort på marken och himlen vid horisonten, natten hålls medvetet mörkare
     const hz = [0.3, 1.2, 2.4].reduce((q, a) => q + sampleLut(lutData, a, .12)[1] / 3, 0);
-    const card = .18 * (lux + .011 + .010 * night) / Math.PI, key = Math.sqrt(card * Math.max(hz * .3, card * .45));
+    const wall = (.2126 * sl[0] + .7152 * sl[1] + .0722 * sl[2]) * Math.cos(this.elevation) * .55; /* solbelysta fasader när solen står lågt */ const card = .18 * (Math.max(lux, lux * .45 + wall) + .011 + .010 * night) / Math.PI, key = Math.sqrt(card * Math.max(hz * .3, card * .45));
     this.exposure = .115 / Math.max(key, .00140) * (1 - .25 * night); G.lamp.value = Math.min(.12, 1 / (this.exposure * 1.75));
     const old = this.rt; this.rt = this.pmrem.fromScene(this.envScene, 0, .1, 100) as RenderTarget; this.scene.environment = this.rt.texture; old?.dispose();
   }

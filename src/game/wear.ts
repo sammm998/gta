@@ -1,0 +1,18 @@
+/** Maras kläder, hår och saker hon bär. */
+import type { Game } from './game'; import { Gear } from '../gfx/gear'; import { HAIR, OUTFIT, good } from './goods';
+/** Var på kroppen: två saker på samma ställe går inte att ha samtidigt. */
+const SPOT: Record<string, string> = { stetson: 'huvud', keps: 'huvud', lurar: 'öron', solglas: 'ögon', ryggsack: 'rygg', klocka: 'arm' };
+export class Wear {
+  readonly gear: Gear; hand = ''; outfit = 'mara'; private extra: string[] = []; constructor(readonly g: Game) { this.gear = new Gear(g.figs); g.eng.scene.add(this.gear.group); }
+  get on(): string[] { return this.g.store.d.wear; }
+  /** Klär på en klädsel. save = false när man bara provar. */
+  async dress(id: string, save = true): Promise<void> { const o = OUTFIT[id] ?? OUTFIT.mara!, hair = HAIR.find(h => h.id === this.g.store.d.hair)?.tint; await this.g.player.wear(o.kind, { ...(o.top ? { top: o.top } : {}), ...(o.bottom ? { bottom: o.bottom } : {}), ...(hair ? { hair } : {}) }); this.outfit = id; if (save) this.g.store.d.outfit = id; this.put(); }
+  /** Uppdaterar det som syns på kroppen. */
+  put(): void { const l = [...this.on, ...this.extra, ...(this.hand ? [this.hand] : [])]; this.gear.set(this.g.player.fig, l); }
+  hold(id: string): void { if (this.hand !== id) { this.hand = id; this.put(); } }
+  special(l: string[]): void { this.extra = l; this.put(); }
+  toggle(id: string): boolean { const d = this.g.store.d, i = d.wear.indexOf(id); if (i >= 0) d.wear.splice(i, 1); else { d.wear = d.wear.filter(w => SPOT[w] !== SPOT[id]); d.wear.push(id); } this.put(); this.g.store.onChange?.(); return i < 0; }
+  wears(id: string): boolean { return this.on.includes(id); } canWear(id: string): boolean { return id in SPOT; }
+  hair(id: string): void { this.g.store.d.hair = id; const f = this.g.player.fig, t = HAIR.find(h => h.id === id)?.tint, l = { ...f.look }; if (t) l.hair = t; else delete l.hair; this.g.figs.setLook(f, l); }
+  name(id: string): string { return OUTFIT[id]?.name ?? good(id)?.name ?? id; }
+}

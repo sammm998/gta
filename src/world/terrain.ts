@@ -13,6 +13,7 @@ export class Terrain {
     const L = new TextureLoader(); const low = await L.loadAsync('/world/sat/low.webp'); low.colorSpace = SRGBColorSpace;
     for (let j = 0; j < 5; j++) for (let i = 0; i < 8; i++) this.tiles.push({ i, j, cx: this.x0 + (i + .5) * this.W / 8, cz: this.z0 + (j + .5) * this.D / 5, lod: -1, low, mat: this.material(low, true, i, j) });
   }
+  get bounds(): { x0: number; z0: number; w: number; d: number } { return { x0: this.x0, z0: this.z0, w: this.W, d: this.D }; }
   height(x: number, z: number): number { const fx = Math.min(this.nx - 1.001, Math.max(0, (x - this.x0) / 40)), fz = Math.min(this.nz - 1.001, Math.max(0, (z - this.z0) / 40)), i = fx | 0, j = fz | 0, u = fx - i, v = fz - j, q = (a: number, b: number) => this.lo + this.h[b * this.nx + a]! * this.st; return (q(i, j) * (1 - u) + q(i + 1, j) * u) * (1 - v) + (q(i, j + 1) * (1 - u) + q(i + 1, j + 1) * u) * v; }
   private material(t: Texture, whole: boolean, i: number, j: number): MeshStandardNodeMaterial {
     const m = new MeshStandardNodeMaterial({ roughness: 1 }); m.name = 'fjärr'; const g = vec2(positionWorld.x.sub(this.x0).div(this.W), positionWorld.z.sub(this.z0).div(this.D)); const u: N = whole ? vec2(g.x, g.y.oneMinus()) : vec2(g.x.mul(8).sub(i), g.y.mul(5).sub(j).oneMinus()); void uv;

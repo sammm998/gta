@@ -1,13 +1,13 @@
 /** Motorn: renderare, himmel, skuggor, efterbehandling och strömmad värld. Delas av spelet och testverktygen. */
 import { PerspectiveCamera, Scene, Vector3, type WebGPURenderer } from 'three/webgpu';
 import { CSMShadowNode } from 'three/addons/csm/CSMShadowNode.js';
-import { QUALITY, type QName, type Quality } from './core/settings'; import { createPost, createRenderer, type Post } from './gfx/renderer'; import { loadLibrary } from './gfx/textures'; import { G } from './gfx/globals'; import { Probe, setupProbe } from './gfx/probe'; import { Sky } from './world/sky'; import { World } from './world/world';
+import { QUALITY, type QName, type Quality } from './core/settings'; import { createPost, createRenderer, type Post } from './gfx/renderer'; import { initRoom } from './gfx/roommat'; import { loadLibrary } from './gfx/textures'; import { G } from './gfx/globals'; import { Probe, setupProbe } from './gfx/probe'; import { Sky } from './world/sky'; import { World } from './world/world';
 export interface Weather { cloud: number; rain: number; dust: number; wet: number }
 export class Engine {
   readonly scene = new Scene(); readonly camera: PerspectiveCamera; q!: Quality; r!: WebGPURenderer; sky!: Sky; post!: Post; world!: World; csm?: CSMShadowNode; probe?: Probe; /** Punkt som speglingen utgår från. */ readonly focus = new Vector3(0, -1e4, 0); hour = 17.6; weather: Weather = { cloud: .22, rain: 0, dust: .05, wet: 0 }; frames = 0; expo = 0; expoBias = 1; warmth = 0; indoor = 0;
   constructor(readonly canvas: HTMLCanvasElement) { this.camera = new PerspectiveCamera(58, innerWidth / innerHeight, .12, 120000); }
   async init(q: QName, gl: boolean, progress: (f: number, t: string) => void): Promise<void> {
-    this.q = { ...QUALITY[q] }; setupProbe(this.q.probe); progress(.02, 'Startar grafik'); this.r = await createRenderer(this.canvas, gl); this.resize();
+    this.q = { ...QUALITY[q] }; setupProbe(this.q.probe); progress(.02, 'Startar grafik'); this.r = await createRenderer(this.canvas, gl); initRoom(this.r); this.resize();
     await loadLibrary(this.r, f => progress(.05 + f * .35, 'Laddar material'), q === 'low' ? 1 : 0);
     this.sky = new Sky(this.r, this.scene); this.world = new World(this.scene, this.q); progress(.42, 'Laddar terräng'); await this.world.init();
     if (this.q.probe) this.probe = new Probe(this.r, this.sky, this.world);

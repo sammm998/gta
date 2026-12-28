@@ -2,7 +2,7 @@
 import { IB, mt, type Mt } from './ib'; import { PAT, type Zone } from '../gfx/roommat'; import { TEX } from '../gfx/textures'; import { Kit, type V3 } from './kit'; import { cssFont, type HotelDef } from './hotelkit'; import { mulberry, type Pt } from './meshbuild';
 /** Hissens dörrmitt i hallväggen. ry = riktning ut i hallen. */
 export interface Lift { x: number; y: number; z: number; ry: number; zone: number } export const CAB = { w: 2.1, d: 1.75, h: 2.5, dw: 1.2, dh: 2.2, th: .28 };
-export interface Plan { ib: IB; lifts: Lift[]; lo: V3; hi: V3; probe: V3; pbox: [V3, V3]; slide?: { x: number; z: number }; desk?: { x: number; z: number; yaw: number }; bar?: { x: number; z: number }; hasCasino: boolean; W: number; D: number }
+export interface Plan { ib: IB; lifts: Lift[]; lo: V3; hi: V3; probe: V3; pbox: [V3, V3]; slide?: { x: number; z: number }; desk?: { x: number; z: number; yaw: number }; bar?: { x: number; z: number }; hasCasino: boolean; W: number; D: number; /** riktig spegel; near = hur nära man måste stå */ mirror?: { x: number; y: number; z: number; w: number; h: number; ry: number; zone: number; near?: number }; parts?: Record<string, IB> }
 export interface Theme { wall: Mt; low: Mt; floor: Mt; carpet: string; hall: Mt; ceil: Mt; trim: Mt; metal: string; mr: number; wood: string; accent: string; warm: V3; classic: boolean; sofa: V3; stone: string }
 const MODERN = new Set(['glass', 'fins', 'terrace', 'screen']);
 export function theme(h: HotelDef): Theme {

@@ -86,10 +86,10 @@ export function createPost(renderer: WebGPURenderer, scene: Scene, camera: Camer
     c.assign(mix(c, c.mul(vec3(.94, .985, 1.05)), smoothstep(.35, 0, L).mul(.55)));   // svalare skuggor
     const p = screenUV.sub(.5); c.mulAssign(float(1).sub(dot(p, p).mul(vignette)));
     const n = fract(sin(dot(screenUV.add(fract(time)), vec2(12.9898, 78.233))).mul(43758.5453)).sub(.5);
-    c.addAssign(n.mul(.014).mul(L.oneMinus().mul(.8).add(.2)));
     c.mulAssign(fade.oneMinus());
     // linjär -> sRGB
-    return vec4(mix(c.mul(12.92), c.max(0.0031308).pow(1 / 2.4).mul(1.055).sub(.055), c.step(vec3(0.0031308))), 1);
+    const o = mix(c.mul(12.92), c.max(0.0031308).pow(1 / 2.4).mul(1.055).sub(.055), c.step(vec3(0.0031308)));
+    return vec4(o.add(n.mul(.016).mul(L.oneMinus().mul(.6).add(.4))), 1);                       // filmkorn, lika svagt i mörker som i ljus
   })();
   pipeline.outputNode = (q.taa ? graded : fxaa(graded as never)) as never;
   void [If, texture, renderOutput, length, exp, cameraProjectionMatrixInverse, cameraWorldMatrix, getViewPosition, cameraPosition];

@@ -7,9 +7,10 @@ export const saveOptions = (o: Options): void => { try { localStorage.setItem(KE
 export const clock = (h: number): string => { const m = Math.floor(((h % 24) + 24) % 24 * 60); return `${String(Math.floor(m / 60)).padStart(2, '0')}.${String(m % 60).padStart(2, '0')}`; };
 export class Loading { readonly e = el('div', 'ladda', '<h1 class="titel">NEON<span>MIRAGE</span></h1><div class="stapel"><i></i></div><div class="steg"></div><div class="kalla">Kartdata © OpenStreetMap contributors. Höjddata: USGS.</div>', document.getElementById('ui')!); private i = this.e.querySelector('i')!; private s = this.e.querySelector('.steg')!; set(f: number, t: string): void { this.i.style.width = `${Math.round(f * 100)}%`; this.s.textContent = t; } done(): void { this.e.classList.add('klar'); setTimeout(() => this.e.remove(), 1000); } fail(t: string): void { this.s.textContent = t; } }
 export const CONTROLS: [string, [string, string][]][] = [
-  ['Till fots', [['W A S D', 'gå'], ['Mus', 'titta runt'], ['Shift', 'spring'], ['Blanksteg', 'hoppa eller klättra upp'], ['C', 'huka'], ['Alt', 'gå långsamt'], ['Vänster mus', 'slå'], ['Höger mus', 'kika närmare'], ['F', 'kliv in i fordon'], ['E', 'använd, öppna, prata'], ['V', 'byt kamera'], ['Mushjul', 'kamerans avstånd']]],
+  ['Till fots', [['W A S D', 'gå'], ['Mus', 'titta runt'], ['Shift', 'spring'], ['Blanksteg', 'hoppa eller klättra upp'], ['C', 'huka'], ['Alt', 'gå långsamt'], ['Vänster mus', 'slå'], ['Höger mus', 'kika närmare'], ['F', 'kliv in i fordon'], ['E', 'använd, öppna, prata'], ['V', 'byt kamera'], ['I', 'väskan'], ['M', 'karta och GPS'], ['Mushjul', 'kamerans avstånd']]],
   ['I bil', [['W', 'gas'], ['S', 'broms och back'], ['A D', 'styr'], ['Blanksteg', 'handbroms'], ['L', 'lyse'], ['Z X', 'blinkers'], ['B', 'vänd bilen om den ligger på taket'], ['F', 'kliv ur']]],
-  ['Spelet', [['Esc', 'paus']]],
+  ['Spelet', [['M', 'karta och GPS'], ['I', 'väskan'], ['Esc', 'paus']]],
+  ['På kartan', [['W A S D', 'flytta'], ['Q E', 'zooma ut och in'], ['Mus', 'dra, rulla, klicka på en plats']]],
 ];
 type Page = 'main' | 'opt' | 'keys' | 'save' | 'load';
 export class Menu {

@@ -27,6 +27,8 @@ lfTex.wrapS = lfTex.wrapT = RepeatWrapping; lfTex.minFilter = lfTex.magFilter = 
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type N = any;
+/** Himlen som belyser marken: staden runt omkring kastar tillbaka varmt ljus lågt ner, så att skuggor blir mindre blå. y = riktningens höjd. */
+export const envSky = (c: N, y: N, ground: N): N => mix(mix(c, vec3(dot(c, vec3(.2126, .7152, .0722))), .28), vec3(ground).mul(.85), smoothstep(.36, 0, y).mul(.42));
 /** Himlens strålning i en riktning (world-space). */
 export const skyRadiance = Fn(([d]: [N]) => {
   const h = vec2(d.x, d.z), l = max(sqrt(dot(h, h)), 1e-5);

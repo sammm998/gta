@@ -17,6 +17,8 @@ export class Input {
   held(a: Act): boolean { return this.enabled && (KEYS[a].some(k => this.down.has(k)) || (PAD[a] ?? []).some(b => this.pad.has(b))); }
   pressed(a: Act, ui = false): boolean { return (this.enabled || ui) && !this.eaten.has(a) && (KEYS[a].some(k => this.hit.has(k)) || (PAD[a] ?? []).some(b => this.padHit.has(b))); }
   eat(a: Act): void { this.eaten.add(a); for (const k of KEYS[a]) this.hit.delete(k); for (const b of PAD[a] ?? []) this.padHit.delete(b); }
+  /** Läser tangenter även när spelet inte styrs (menyer, arkadspel, karta). */
+  raw(code: string): boolean { return this.down.has(code); } rawAct(a: Act): boolean { return KEYS[a].some(k => this.down.has(k)) || (PAD[a] ?? []).some(b => this.pad.has(b)); }
   end(): void { this.hit.clear(); this.dx = this.dy = 0; this.wheel = 0; }
   /** För tester: håll en tangent. */
   fake(code: string, on: boolean): void { if (on) { this.down.add(code); this.hit.add(code); } else this.down.delete(code); }

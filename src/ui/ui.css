@@ -91,3 +91,31 @@ kbd{font:600 15px/1 var(--typ);min-width:26px;padding:6px 7px 5px;text-align:cen
 @media (max-width:700px){.panelruta{right:4vw;width:92vw;max-height:78vh}}
 .meny button.val.plats small{display:block;font-size:18px;color:var(--dov)}
 .hud .nyhet small{color:var(--dov)}
+
+.hud .vagvisning{position:absolute;right:28px;top:26px;padding:9px 16px 9px 12px;background:var(--glas);font-size:22px;line-height:1.15;opacity:0;transition:opacity .25s;max-width:320px}
+.hud .vagvisning.pa{opacity:1}.hud .vagvisning i{font-style:normal;font-weight:600;color:#7fe0d4;margin-right:4px;font-size:26px}.hud .vagvisning small{display:block;font-size:16px;color:var(--dov)}
+.hud .klocka{position:absolute;right:28px;bottom:30px;font-size:22px;font-variant-numeric:tabular-nums;text-shadow:0 1px 6px rgba(0,0,0,.7);opacity:0}.hud .klocka.pa{opacity:1}
+/* karta */
+.karta{position:absolute;inset:0;display:none;pointer-events:auto;background:#15100f}
+.karta.pa{display:block}.karta canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none}.karta canvas:active{cursor:grabbing}
+.kartruta{position:absolute;left:0;top:0;bottom:0;width:min(350px,84vw);padding:26px 24px 20px;background:rgba(15,11,12,.9);overflow:auto;font-size:18px;scrollbar-width:thin}
+.kartruta h2{font-weight:600;font-size:34px;line-height:1;margin:0 0 14px}
+.kartruta button{all:unset;box-sizing:border-box;cursor:pointer}
+.kartruta .katt{display:flex;flex-wrap:wrap;gap:6px}.kartruta .katt button{padding:4px 10px;border:1px solid rgba(244,234,217,.24);font-size:17px;color:var(--dov)}.kartruta .katt button.vald,.kartruta .katt button:hover{color:var(--ljus);border-color:var(--ljus)}
+.kartruta i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px;vertical-align:1px}
+.kartruta .rad2{display:flex;justify-content:space-between;gap:14px;align-items:baseline;padding:8px 10px;margin:0 -10px;width:calc(100% + 20px);border-top:1px solid rgba(244,234,217,.13);font-size:19px}
+.kartruta .rad2 small{display:block;font-size:15px;line-height:1.2;color:var(--dov);margin-left:17px}.kartruta .rad2 .p{white-space:nowrap;color:var(--dov);font-variant-numeric:tabular-nums}
+.kartruta .rad2:hover,.kartruta button:focus-visible{background:var(--barnsten);color:#1a0f08}.kartruta .rad2:hover small,.kartruta .rad2:hover .p,.kartruta .rad2:focus-visible small,.kartruta .rad2:focus-visible .p{color:rgba(26,15,8,.75)}
+.kartruta button[disabled]{opacity:.38;cursor:default;pointer-events:none}
+.kartruta .valdplats{margin:18px 0 6px;font-size:18px;color:var(--dov);display:grid;gap:2px}.kartruta .valdplats b{font-size:24px;font-weight:600;color:var(--ljus);line-height:1.05}.kartruta .valdplats .rad2{color:var(--ljus);margin-top:6px}.kartruta .valdplats .rad2+.rad2{margin-top:0}
+.kartruta .lista{margin-top:14px}
+@media (max-width:700px){.kartruta{top:auto;width:100%;height:46%}.hud .vagvisning{right:12px;top:12px;font-size:19px}}
+
+/* arkadspel */
+.arkad{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:12px;pointer-events:auto;background:rgba(9,6,8,.8)}
+.arkad canvas{height:min(78vh,860px);aspect-ratio:3/4;image-rendering:pixelated;border:10px solid #17181b}.arkad p{margin:0;color:var(--dov);font-size:18px}
+/* kikare och kamera */
+.optik{position:absolute;inset:0;opacity:0;visibility:hidden}.optik.pa{opacity:1;visibility:visible}
+.optik.kikare{background:radial-gradient(circle at 50% 50%,transparent 0,transparent 41vh,rgba(3,3,4,.96) 43.5vh)}
+.optik.kamera i{position:absolute;inset:7vh 9vw;border:1px solid rgba(255,255,255,.35);background:linear-gradient(#fff,#fff) 0 0/34px 2px no-repeat,linear-gradient(#fff,#fff) 0 0/2px 34px no-repeat,linear-gradient(#fff,#fff) 100% 0/34px 2px no-repeat,linear-gradient(#fff,#fff) 100% 0/2px 34px no-repeat,linear-gradient(#fff,#fff) 0 100%/34px 2px no-repeat,linear-gradient(#fff,#fff) 0 100%/2px 34px no-repeat,linear-gradient(#fff,#fff) 100% 100%/34px 2px no-repeat,linear-gradient(#fff,#fff) 100% 100%/2px 34px no-repeat;border-color:transparent}
+.optik.blixt{background:rgba(255,255,255,.75)}
