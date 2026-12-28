@@ -1,4 +1,5 @@
 /** Bygglåda för enkla former med hörnfärg. at = (råhet, metall, självlysning natt, självlysning alltid). */
+import { cutInside } from '../gfx/roommat';
 import { BufferAttribute, BufferGeometry, MeshStandardNodeMaterial } from 'three/webgpu'; import { attribute, float, fract, max, mix, normalWorld, positionWorld, select, step, vec3 } from 'three/tsl';
 import { G } from '../gfx/globals'; import { cityE, lin, noise, type N } from '../gfx/worldmat';
 export type V3 = [number, number, number];
@@ -31,5 +32,5 @@ export function kitMaterial(inst = false, opt: { tint?: boolean; dirt?: number }
   if (inst && opt.tint) { const a = attribute('aI', 'vec4') as N; c = mix(c, a.xyz, step(8.5, at.w).mul(step(at.w, 9.5))); }
   c = c.mul(noise(q.mul(1.7)).mul(opt.dirt ?? .16).add(noise(q.mul(9)).mul((opt.dirt ?? .16) * .5)).add(1)); m.colorNode = c.mul(mix(float(1), float(.75), W)); m.roughnessNode = max(at.x.mul(mix(float(1), float(.6), W)).add(noise(q.mul(4)).mul(.08)), .04); m.metalnessNode = at.y; let e: N = c.mul(at.z).mul(G.night).mul(G.lamp as N).add(c.mul(at.w.mul(step(at.w, 8)).mul((G.night as N).oneMinus()))).add(cityE(c, normalWorld.y, normalWorld));
   if (inst && !opt.tint) { const a = attribute('aI', 'vec4') as N; const t = fract((G.time as N).add(a.y.mul(17.3).mod(CYCLE)).add(a.x.mul(CYCLE / 2)).div(CYCLE)).mul(CYCLE), g = step(t, GREEN), y = step(GREEN, t).mul(step(t, GREEN + YELLOW)), r = step(GREEN + YELLOW, t); const on = select(at.w.lessThan(10.5), r, select(at.w.lessThan(11.5), y, g)) as N; e = e.add(vec3(c).mul(on.mul(mix(float(4.2), (G.lamp as N).mul(4), G.night as N))).mul(step(9.5, at.w)).mul(mix(float(2.2), float(.22), G.night as N))); }
-  m.emissiveNode = e; return m;
+  m.emissiveNode = e; cutInside(m); return m;
 }
