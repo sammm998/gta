@@ -1,5 +1,5 @@
 /** Instansfält: tusentals träd och saker ritas med få anrop. Väljer detaljnivå och döljer det som inte syns. */
-import { DynamicDrawUsage, Frustum, Group, InstancedBufferAttribute, InstancedMesh, Matrix4, type PerspectiveCamera, Sphere, Vector3 } from 'three/webgpu';
+import { Frustum, Group, InstancedBufferAttribute, InstancedMesh, Matrix4, type PerspectiveCamera, Sphere, Vector3 } from 'three/webgpu';
 import type { Lods } from '../gfx/models'; import { withInst } from '../gfx/models';
 interface Kind { lods: Lods; dist: number[]; rad: number; h: number; max: number; mesh: InstancedMesh[][]; ai: InstancedBufferAttribute[]; n: number[]; cells: Map<string, Float32Array>; cast: number }
 /** Data per instans: x, y, z, rot, skala, a, b, c (aI = [a, b, c, skala]). */
@@ -9,7 +9,7 @@ export class Field {
   constructor() { this.group.name = 'fält'; }
   add(name: string, lods: Lods, dist: number[], rad: number, h: number, max: number, cast = 90): void {
     const k: Kind = { lods, dist, rad, h, max, mesh: [], ai: [], n: lods.map(() => 0), cells: new Map(), cast };
-    lods.forEach((L, i) => { const ai = new InstancedBufferAttribute(new Float32Array(max * 4), 4); ai.setUsage(DynamicDrawUsage); k.ai.push(ai); const im = L.map(p => { const e = new InstancedMesh(withInst(p.geo, ai), p.mat, max); e.instanceMatrix.setUsage(DynamicDrawUsage); e.frustumCulled = false; e.count = 0; e.castShadow = i < 2; e.receiveShadow = true; e.matrixAutoUpdate = false; e.name = name + i; this.group.add(e); return e; }); for (const e of im.slice(1)) e.instanceMatrix = im[0]!.instanceMatrix; k.mesh.push(im); }); this.kinds.set(name, k); this.dirty = true;
+    lods.forEach((L, i) => { const ai = new InstancedBufferAttribute(new Float32Array(max * 4), 4); k.ai.push(ai); const im = L.map(p => { const e = new InstancedMesh(withInst(p.geo, ai), p.mat, max); e.frustumCulled = false; e.count = 0; e.castShadow = i < 2; e.receiveShadow = true; e.matrixAutoUpdate = false; e.name = name + i; this.group.add(e); return e; }); for (const e of im.slice(1)) e.instanceMatrix = im[0]!.instanceMatrix; const mx = im[0]!.instanceMatrix; mx.clone = () => mx; /* sakerna står still: förra rutans läge är samma buffert */ k.mesh.push(im); }); this.kinds.set(name, k); this.dirty = true;
   }
   has(n: string): boolean { return this.kinds.has(n); }
   set(kind: string, cell: string, d: Float32Array | null): void { const k = this.kinds.get(kind); if (!k) return; if (d && d.length) k.cells.set(cell, d); else k.cells.delete(cell); this.dirty = true; }

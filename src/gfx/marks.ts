@@ -1,0 +1,29 @@
+/** Spår efter skott: kulhål i väggar, mark och bilar, och tomhylsor som studsar. Två ritanrop. */
+import { StaticDrawUsage, Group, InstancedBufferAttribute, InstancedMesh, Matrix4, MeshStandardNodeMaterial, PlaneGeometry, Quaternion, Vector3 } from 'three/webgpu'; import { attribute, float, length, mix, normalWorld, smoothstep, uv, vec2, vec3 } from 'three/tsl'; import { Kit } from '../world/kit'; import { cityE, noise, type N } from './worldmat'; import { indoorAware } from './roommat'; import { gearMaterial } from './gear'; import type { Car } from '../game/cars';
+const Z = new Vector3(0, 0, 1), Q = new Quaternion(), QC = new Quaternion(), P = new Vector3(), S = new Vector3(), M = new Matrix4(), OFF = new Matrix4().makeScale(0, 0, 0);
+interface Hole { car: Car; p: Vector3; q: Quaternion; s: number; i: number }
+interface Shell { i: number; p: Vector3; v: Vector3; q: Quaternion; w: Vector3; t: number; y: number; s: number; big: number; hit: boolean }
+/** 0 = sten och asfalt, 1 = plåt, 2 = trä och tyg. */
+export class Marks {
+  readonly group = new Group(); private holes: InstancedMesh; private kind: InstancedBufferAttribute; private n = 0; private onCar: Hole[] = []; private shells: InstancedMesh; private live: Shell[] = []; private sn = 0; onLand?: (x: number, y: number, z: number) => void;
+  constructor(readonly cap = 140, readonly shellCap = 40) {
+    const g = new PlaneGeometry(1, 1); this.kind = new InstancedBufferAttribute(new Float32Array(cap * 2), 2); this.kind.setUsage(StaticDrawUsage); g.setAttribute('hal', this.kind); const m = new MeshStandardNodeMaterial({ transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }); m.name = 'kulhål';
+    const q = (uv() as N).sub(.5).mul(2) as N, h = attribute('hal', 'vec2') as N, sd = h.y, r = length(q) as N, n = noise(q.mul(3.1).add(vec2(sd, sd.mul(1.7)))) as N, e = r.add(n.mul(.22)) as N, metal = smoothstep(.5, .51, h.x).mul(smoothstep(1.51, 1.5, h.x)) as N, hole = smoothstep(.27, .20, r.add(n.mul(.05))) as N, chip = smoothstep(.72, .40, e) as N, ring = smoothstep(.40, .32, r).mul(smoothstep(.22, .28, r)) as N;
+    const stone = mix(vec3(.40, .37, .33), vec3(.012), hole) as N, plate = mix(mix(vec3(.05), vec3(.55, .56, .58), ring), vec3(.006), hole) as N, col = mix(stone, plate, metal) as N; m.colorNode = col; m.opacityNode = mix(chip.mul(.85), smoothstep(.44, .38, r), metal).max(hole); m.roughnessNode = mix(float(.95), float(.35), metal); m.metalnessNode = metal.mul(ring); m.emissiveNode = cityE(col, (normalWorld as N).y, normalWorld); indoorAware(m, col, normalWorld);
+    this.holes = new InstancedMesh(g, m, cap); this.holes.receiveShadow = true; const k = new Kit(); k.c('b98a35', .28, .95).at(0, 0, -.0095, 0, Math.PI / 2).cyl(0, 0, 0, .019, .0048, .0046, 10).c('7a5a22', .4, .9).cyl(0, -.0004, 0, .0012, .0052, .0052, 10).at(); this.shells = new InstancedMesh(k.geo(), gearMaterial(), shellCap); this.shells.castShadow = true;
+    for (const [e2, c] of [[this.holes, cap], [this.shells, shellCap]] as const) { e2.frustumCulled = false; e2.instanceMatrix.setUsage(StaticDrawUsage); for (let i = 0; i < c; i++) e2.setMatrixAt(i, OFF); e2.count = 0; this.group.add(e2); } this.group.name = 'skottspår';
+  }
+  /** Ett hål i punkten p med normalen n. På en bil följer det med bilen. */
+  hole(p: Vector3, n: Vector3, kind: number, size: number, car: Car | null = null): void {
+    const i = this.n++ % this.cap; this.holes.count = Math.min(this.n, this.cap); this.onCar = this.onCar.filter(h => h.i !== i); Q.setFromUnitVectors(Z, n); QC.setFromAxisAngle(Z, Math.random() * 6.28); Q.multiply(QC); P.copy(p).addScaledVector(n, .003); this.kind.setXY(i, kind, Math.random() * 40); this.kind.needsUpdate = true;
+    if (car) { const c = car.veh.q.clone().invert(); this.onCar.push({ car, p: P.clone().sub(car.veh.pos).applyQuaternion(c), q: c.multiply(Q), s: size, i }); } this.holes.setMatrixAt(i, M.compose(P, Q, S.setScalar(size))); this.holes.instanceMatrix.needsUpdate = true;
+  }
+  /** En tomhylsa flyger ut. big = hagelpatron eller grövre. */
+  shell(p: Vector3, v: Vector3, q: Quaternion, floor: number, big: number): void { const i = this.sn++ % this.shellCap; this.shells.count = Math.min(this.sn, this.shellCap); this.live = this.live.filter(s => s.i !== i); this.live.push({ i, p: p.clone(), v: v.clone(), q: q.clone(), w: new Vector3(Math.random() * 20 - 10, Math.random() * 20 - 10, Math.random() * 8), t: 0, y: floor + .005 * big, s: 1, big, hit: false }); }
+  update(dt: number): void {
+    let ch = false; for (const h of [...this.onCar]) { const v = h.car.veh; if (!v.show || h.car.meta === undefined) continue; P.copy(h.p).applyQuaternion(v.q).add(v.pos); this.holes.setMatrixAt(h.i, M.compose(P, Q.copy(v.q).multiply(h.q), S.setScalar(h.s))); ch = true; } if (ch) this.holes.instanceMatrix.needsUpdate = true;
+    if (!this.live.length) return; for (const s of [...this.live]) { s.t += dt; if (s.t > 40) { this.shells.setMatrixAt(s.i, OFF); this.live.splice(this.live.indexOf(s), 1); continue; } if (s.p.y > s.y + .002 || s.v.y > 0) { s.v.y -= 9.8 * dt; s.p.addScaledVector(s.v, dt); const a = s.w.length(); if (a > .1) s.q.premultiply(QC.setFromAxisAngle(P.copy(s.w).divideScalar(a), a * dt)); if (s.p.y <= s.y) { s.p.y = s.y; if (!s.hit) { s.hit = true; this.onLand?.(s.p.x, s.p.y, s.p.z); } if (s.v.y < -.8) { s.v.y *= -.32; s.v.x *= .5; s.v.z *= .5; s.w.multiplyScalar(.6); } else { s.v.set(0, 0, 0); s.q.setFromAxisAngle(P.set(0, 1, 0), s.i * 1.7); } } } this.shells.setMatrixAt(s.i, M.compose(s.p, s.q, S.set(s.big, s.big, s.big > 1.5 ? 3 : s.big * 1.1))); } this.shells.instanceMatrix.needsUpdate = true;
+  }
+  /** En bil försvinner: hålen med den. */
+  gone(c: Car): void { for (const h of this.onCar) if (h.car === c) this.holes.setMatrixAt(h.i, OFF); this.onCar = this.onCar.filter(h => h.car !== c); this.holes.instanceMatrix.needsUpdate = true; }
+}

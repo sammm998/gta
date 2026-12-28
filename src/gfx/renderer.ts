@@ -40,8 +40,12 @@ export function createPost(renderer: WebGPURenderer, scene: Scene, camera: Camer
   const beauty = pass(scene, camera);
   beauty.renderTarget.texture.type = HalfFloatType;
   let depthNode = beauty.getTextureNode('depth');
-  let color: any;
-  if (q.ao || q.ssr || q.taa) {
+  let color: any, aoTex: any = null;
+  if (!q.pre && (q.ao || q.taa)) { // utan förpass: rörelser skrivs samtidigt som färgen, kontaktskuggan räknas ur djupet och läggs på efteråt
+    beauty.setMRT(mrt({ output, velocity } as never)); const vel = beauty.getTextureNode('velocity'); (beauty.getTexture('velocity') as Texture).type = HalfFloatType; depthNode = beauty.getTextureNode('depth'); color = beauty.getTextureNode('output');
+    if (q.taa) color = (traa(color, depthNode as never, vel as never, camera) as any).getTextureNode();
+    if (q.ao) { const g = ao(depthNode, null as never, camera); g.resolutionScale = q.aoScale; g.radius.value = 1.2; g.thickness.value = 1.5; g.distanceExponent.value = 1.4; g.scale.value = 1.15; g.samples.value = 8; aoTex = g.getTextureNode(); }
+  } else if (q.ao || q.ssr || q.taa) {
     const pre = pass(scene, camera, { samples: 0 } as never); pre.transparent = false;
     pre.setMRT(mrt({ output: vec4(packNormalToRGB(normalView), roughness), velocity: vec4(velocity as never, velocityViewZ, metalness) } as never));
     const nr = pre.getTextureNode('output'), vel = pre.getTextureNode('velocity'); depthNode = pre.getTextureNode('depth');
@@ -82,7 +86,9 @@ export function createPost(renderer: WebGPURenderer, scene: Scene, camera: Camer
     const s = clamp(b.add(d).add(f).add(h).mul(lobe).add(e).div(lobe.mul(4).add(1)), 0, .9995).toVar() as any; return vec4(s.div(max(max(s.r, s.g), s.b).oneMinus()).div(k), 1);
   })();
   const bl = bloom(color, 0.085, 0.72, 0); bl.setResolutionScale?.(q.bloomScale);
-  const lit = mix(col.rgb, col.rgb.add(bl.rgb), q.bloom ? 1 : 0);
+  // kontaktskugga utan förpass: mest i ytor som ligger i skugga, nästan inget i direkt sol eller på lampor
+  const occ: any = aoTex ? Fn(() => { const px = vec2(1, 1).div(screenSize).mul(1 / q.aoScale) as any, tap = (x: number, y: number): any => aoTex.sample(screenUV.add(px.mul(vec2(x, y)))).r, soft = tap(-1.5, -.5).add(tap(.5, -1.5)).add(tap(1.5, .5)).add(tap(-.5, 1.5)).add(tap(0, 0)).div(5), vz = (depthToViewZ as any)(depthNode.sample(screenUV).r, cameraNear, cameraFar, camera).negate(); const k = smoothstep(.45, 1.9, vz).mul(.7).add(.3).mul(smoothstep(.62, .12, luma(col.rgb as never).mul(exposure as never))).mul(smoothstep(260, 120, vz)); return mix(float(1), soft, k); })() : float(1);
+  const base: any = col.rgb.mul(occ), lit = mix(base, base.add(bl.rgb), q.bloom ? 1 : 0);
   const graded = Fn(() => {
     const c = max(lit, vec3(0)).mul(exposure).toVar();
     c.mulAssign(mix(vec3(1), vec3(1.06, 1.0, .92), warmth));

@@ -1,7 +1,7 @@
 /** Fasader: fönster med djup, gardiner och möblerade rum bakom glaset (interior mapping), butiksfronter, tak och nattljus. */
 import { CanvasTexture, LinearFilter, LinearMipmapLinearFilter, MeshStandardNodeMaterial, Vector4 } from 'three/webgpu';
 import { abs, attribute, cameraPosition, clamp, dot, float, floor, fract, fwidth, int, length, max, min, mix, mod, normalize, normalWorldGeometry, positionWorld, round, select, sin, smoothstep, step, texture, transformNormalToView, uniformArray, uv, vec2, vec3, vec4 } from 'three/tsl';
-import { G, skyRadiance } from './globals'; import { TEX } from './textures'; import { cityE, hash1, hash2, libA, libB, lin, noise, tn, within, type N } from './worldmat'; import { SHOPS } from '../world/names';
+import { G, skyRadiance, TABS } from './globals'; import { TEX } from './textures'; import { cityE, hash1, hash2, libA, libB, lin, noise, tn, within, type N } from './worldmat'; import { SHOPS } from '../world/names';
 /* eslint-disable @typescript-eslint/no-explicit-any */
 export interface Style { bay: number; fh: number; w: number; h: number; sill: number; gf: number; mode: number; layer: number; wall: string; pal: number; glass: string; mirror: number; acc: string; lit: number; wash?: string; washI?: number }
 /** mode: 0 hål i vägg, 1 storefront i bottenvåningen, 2 glasfasad, 3 parkeringshus, 4 korrugerad plåt, 5 band med lameller, 6 balkonger */
@@ -15,9 +15,9 @@ export const GENERIC: Style[] = [
 export const STYLES: Style[] = [...GENERIC];
 export const MAXSTY = 480;
 const PALETTE = ['d9c7ab', 'cdb798', 'e3d6c0', 'c4a988', 'd6bca0', 'e8dfcf', 'b99c7e', 'cfae94', 'ddcdb8', 'd2b48f', 'c9bda9', 'ead9bd', 'bfa48c', 'd8c4b0', 'e0cbb0', 'cbb59d'];
-const tab = uniformArray(Array.from({ length: MAXSTY * 6 }, () => new Vector4()));
-export function uploadStyles(): void { const a = tab.array as Vector4[]; STYLES.forEach((s, i) => { a[i * 6]!.set(s.bay, s.fh, s.w, s.h); a[i * 6 + 1]!.set(s.sill, s.gf, s.mode, s.layer); a[i * 6 + 2]!.set(...lin(s.wall), s.pal); a[i * 6 + 3]!.set(...lin(s.glass), s.mirror); a[i * 6 + 4]!.set(...lin(s.acc), s.lit); a[i * 6 + 5]!.set(...lin(s.wash ?? 'ffc98a'), s.washI ?? 0); }); }
-const pal = uniformArray(PALETTE.map(h => new Vector4(...lin(h), 0)));
+const tab = uniformArray(Array.from({ length: MAXSTY * 6 }, () => new Vector4())); (tab as unknown as { setGroup(g: unknown): void }).setGroup(TABS);
+export function uploadStyles(): void { const a = tab.array as Vector4[]; STYLES.forEach((s, i) => { a[i * 6]!.set(s.bay, s.fh, s.w, s.h); a[i * 6 + 1]!.set(s.sill, s.gf, s.mode, s.layer); a[i * 6 + 2]!.set(...lin(s.wall), s.pal); a[i * 6 + 3]!.set(...lin(s.glass), s.mirror); a[i * 6 + 4]!.set(...lin(s.acc), s.lit); a[i * 6 + 5]!.set(...lin(s.wash ?? 'ffc98a'), s.washI ?? 0); }); TABS.needsUpdate = true; }
+const pal = uniformArray(PALETTE.map(h => new Vector4(...lin(h), 0))); (pal as unknown as { setGroup(g: unknown): void }).setGroup(TABS);
 
 let atlas: CanvasTexture | undefined; const AC = 4, AR = 16;
 /** Skyltatlas: vita bokstäver på svart. */
@@ -29,7 +29,7 @@ export function signAtlas(): CanvasTexture {
 }
 
 export function facadeMaterial(): MeshStandardNodeMaterial {
-  const m = new MeshStandardNodeMaterial(); m.name = 'fasad'; const at = attribute('at', 'vec4') as N, ex0 = attribute('ex', 'vec4') as N, U = uv(), ex = vec4(ex0.x, round(ex0.y.mul(16)).div(16), ex0.zw) as N; const st = int(at.x.add(.5)).mul(6), row = (k: number): N => tab.element(st.add(k)) as N;
+  const m = new MeshStandardNodeMaterial(); m.name = 'fasad'; m.shadowSide = 2; const at = attribute('at', 'vec4') as N, ex0 = attribute('ex', 'vec4') as N, U = uv(), ex = vec4(ex0.x, round(ex0.y.mul(16)).div(16), ex0.zw) as N; const st = int(at.x.add(.5)).mul(6), row = (k: number): N => tab.element(st.add(k)) as N;
   const A = row(0), B = row(1), C = row(2), D = row(3), E = row(4), F = row(5), seed = round(at.y.mul(16)).div(16), HT = at.z, part = at.w, L = max(ex.x, .1), x = U.x, y = U.y, mode = B.z; const nw = normalize(normalWorldGeometry); const isW = step(part, .5), roof = within(part, .5, 1.5), equip = within(part, 2.5, 3.5);
   const T = normalize(vec3(nw.z, 1e-5, nw.x.negate())), V = positionWorld.sub(cameraPosition), dist = length(V), fx = max(fwidth(x), 1e-4), fy = max(fwidth(y), 1e-4); const night = G.night as N;
   // --- indelning

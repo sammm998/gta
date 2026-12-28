@@ -1,7 +1,7 @@
 /** Material för mark, vägmarkeringar och vatten. Allt räknas i världsmeter så att skalan alltid stämmer. */
 import { Color, DataTexture, MeshStandardNodeMaterial, Vector4 } from 'three/webgpu';
-import { abs, atan, attribute, cameraPosition, clamp, dot, exp, float, floor, fract, fwidth, int, length, max, min, mix, mod, mx_noise_float, normalize, normalWorldGeometry, positionWorld, positionLocal, pow, reflect, roughness, sin, smoothstep, specularColor, specularColorBlended, specularF90, sqrt, step, texture, transformNormalToView, uniform, uniformArray, uv, vec2, vec3, vec4 } from 'three/tsl';
-import { skyRadiance, G, cityLight, cityDir, lfOut } from './globals'; import { PROBE, envF, probeLight, probeFull } from './probe';
+import { abs, atan, attribute, cameraPosition, clamp, dot, exp, float, floor, fract, fwidth, int, length, max, min, mix, mod, mx_noise_float, normalize, normalWorldGeometry, positionWorld, positionLocal, pow, reflect, roughness, sin, smoothstep, specularColor, specularColorBlended, specularF90, sqrt, step, texture, transformNormalToView, uniform, renderGroup, uniformArray, uv, vec2, vec3, vec4 } from 'three/tsl';
+import { skyRadiance, G, cityLight, cityDir, lfOut, TABS } from './globals'; import { PROBE, envF, probeLight, probeFull } from './probe';
 import { LIB, MEAN, TEX } from './textures';
 /* eslint-disable @typescript-eslint/no-explicit-any */
 export type N = any;
@@ -9,7 +9,7 @@ export const hash1 = (p: N): N => fract(sin(p.mul(127.1)).mul(43758.5453));
 export const hash2 = (p: N): N => fract(sin(dot(p, vec2(127.1, 311.7))).mul(43758.5453));
 export const hashV = (p: N): N => fract(sin(vec2(dot(p, vec2(127.1, 311.7)), dot(p, vec2(269.5, 183.3)))).mul(43758.5453));
 export const noise = (p: N): N => mx_noise_float(p);
-const mean = uniformArray(MEAN.map(m => new Vector4(m[0], m[1], m[2], m[3])));
+const mean = uniformArray(MEAN.map(m => new Vector4(m[0], m[1], m[2], m[3]))); (mean as N).setGroup(TABS);
 /** Normaliserad albedo (medel 1) + råhet från ett lager. */
 export const libA = (uvn: N, layer: N): N => { const t = (texture(LIB.a, uvn) as N).depth(layer); return vec4(t.rgb.div(max((mean.element(layer) as N).rgb, .02)), t.a); };
 export const libB = (uvn: N, layer: N): N => (texture(LIB.b, uvn) as N).depth(layer);
@@ -27,7 +27,7 @@ const GM: [number, number, string, number, number][] = [
   [TEX.whitetile, 1.4, '86ccd4', .5, .4], [TEX.sand, 5, 'd0b993', 1, .8], [TEX.grass, 2.6, '5d7c38', 1, .8], [TEX.concrete, 5, '918e89', .95, .7], [TEX.gravel, 1.8, '8a8279', 1, 1.2], [TEX.dry, 4, '4d5a56', .6, .6], [TEX.concrete, 2.6, 'aea698', .95, .8], [TEX.grass, 3, '6b7f41', 1, .8],
   [TEX.gravel, 3.7, 'ad9275', 1, 1], [TEX.conc2, 2.2, 'c0bab0', .95, .7], [TEX.conc2, 3.4, 'bbb5aa', .95, .9], [TEX.conc2, 3, 'c3bdb3', .95, .8], [TEX.corr, 2, 'a4a7a9', .8, .25], [TEX.rock, 9, 'a4745a', 1, 1.2],
 ];
-const gA = uniformArray(GM.map(m => new Vector4(...lin(m[2]), m[0]))), gB = uniformArray(GM.map(m => new Vector4(1 / m[1], m[3], m[4], 0)));
+const gA = uniformArray(GM.map(m => new Vector4(...lin(m[2]), m[0]))), gB = uniformArray(GM.map(m => new Vector4(1 / m[1], m[3], m[4], 0))); (gA as N).setGroup(TABS); (gB as N).setGroup(TABS);
 /** Lampljus från staden på en yta med given albedo (klux -> knit). */
 export const cityE = (albedo: N, ny: N, n?: N): N => { const e = cityLight(positionWorld).mul(albedo).div(Math.PI).mul(max(ny, 0).mul(.5).add(.5)); return n ? e.mul(clamp(dot(cityDir(positionWorld), n.xz).mul(1.15).add(.82), .25, 1.9)) : e; };
 /** Regn: mörkare och blankare yta, pölar på plan mark. */
@@ -40,7 +40,7 @@ export const wet = (c: N, r: N, n: N, flat: N): { c: N; r: N; n: N; pud: N } => 
 const wetMirror = (n: N, r: N, flat: N): N => { if (!PROBE.size) return vec3(0); const V = normalize((positionWorld as N).sub(cameraPosition)) as N, R = reflect(V, n) as N, nv = clamp(dot(V, n).negate(), 0, 1), l = probeLight(vec3(R.x, abs(R.y), R.z), r); return max(l, l.mul(.8)).mul(envF(r, nv)).mul(smoothstep(0, .25, G.wet)).mul(flat); };
 /** mirror = speglar kvarteret när det är blött. Varianten utan används när själva spegelbilden ritas. */
 /** Satellitens markfärg över hela kartan. Ger öknen och bergen rätt ton: brunt vid Hoover Dam, rött vid Red Rock. Bilden sätts av Terrain.load. */
-export const satMap = texture(new DataTexture(new Uint8Array([184, 160, 130, 255]), 1, 1)) as N, satBox = uniform(new Vector4(0, 0, 1, 1)) as N;
+export const satMap = texture(new DataTexture(new Uint8Array([184, 160, 130, 255]), 1, 1)) as N, satBox = uniform(new Vector4(0, 0, 1, 1)).setGroup(renderGroup as never) as N;
 /** Grova ytor (sand, grus, torr asfalt) har skrovliga korn som skuggar varandra: utan detta blänker öknen som en våt spegel i motljus. */
 export const matte = <T extends MeshStandardNodeMaterial>(m: T, f90?: number): T => { const o = m.setupSpecular.bind(m); (m as N).setupSpecular = () => { o(); const k = f90 !== undefined ? float(f90) as N : mix(float(1), float(.12), smoothstep(.3, .75, roughness)) as N; (specularF90 as N).assign(k); if (f90 === undefined) { const s = mix(float(1), float(.2), smoothstep(.55, .85, roughness)) as N; (specularColor as N).mulAssign(s); (specularColorBlended as N).mulAssign(s); } }; return m; };
 /** Stenarna i asfalten: ljusa korn och mörka hål, syns bara nära. */

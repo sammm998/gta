@@ -31,7 +31,9 @@ export class Geo {
     return { pos: this.pos.slice(0, this.n * 3), nor: this.nor.slice(0, this.n * 4), uv: this.uv.slice(0, this.n * 2), at: this.at.slice(0, this.n * 4), idx: this.n < 65536 ? new Uint16Array(this.idx.subarray(0, this.k)) : this.idx.slice(0, this.k), ex: this.extra ? this.ex.slice(0, this.n * this.extra) : undefined };
   }
 }
-export interface GeoData { pos: Float32Array; nor: Int8Array; uv: Float32Array; at: Float32Array; idx: Uint16Array | Uint32Array; ex?: Float32Array }
+export interface GeoData { pos: Float32Array; nor: Int8Array; uv: Float32Array; at: Float32Array; idx: Uint16Array | Uint32Array; ex?: Float32Array; /** Omslutande klot, räknat i arbetartråden. */ sph?: [number, number, number, number] }
+/** Klot runt alla punkter. */
+export function sphere(p: Float32Array): [number, number, number, number] { let a = 1e9, b = 1e9, c = 1e9, d = -1e9, e = -1e9, f = -1e9; for (let i = 0; i < p.length; i += 3) { const x = p[i]!, y = p[i + 1]!, z = p[i + 2]!; if (x < a) a = x; if (x > d) d = x; if (y < b) b = y; if (y > e) e = y; if (z < c) c = z; if (z > f) f = z; } const X = (a + d) / 2, Y = (b + e) / 2, Z = (c + f) / 2; let r = 0; for (let i = 0; i < p.length; i += 3) { const q = (p[i]! - X) ** 2 + (p[i + 1]! - Y) ** 2 + (p[i + 2]! - Z) ** 2; if (q > r) r = q; } return [X, Y, Z, Math.sqrt(r)]; }
 export const buffers = (g?: GeoData): ArrayBuffer[] => g ? [g.pos.buffer, g.nor.buffer, g.uv.buffer, g.at.buffer, g.idx.buffer, ...(g.ex ? [g.ex.buffer] : [])] as ArrayBuffer[] : [];
 
 /** Deterministisk slump. */

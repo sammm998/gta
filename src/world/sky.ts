@@ -83,6 +83,7 @@ export class Sky {
     const day = s.elevation > -.012; const dir = day ? G.sunDir.value as Vector3 : this.moonDir;
     this.sun.userData.dir = dir; this.clouds.update(G.time.value as number);
   }
+  /** Sätts när ljuset hoppade. Motorn räknar då om speglingen i ett svep. */ jump = false;
   private rebuild(cloud: number, dust: number, night: number): void {
     skyLut(this.elevation, this.air, lutData); 
     const over = Math.min(1, Math.max(0, cloud - .55) / .4), dim = 1 - over * .8;
@@ -109,8 +110,8 @@ export class Sky {
     // automatisk exponering: väger mellan ett gråkort på marken och himlen vid horisonten, natten hålls medvetet mörkare
     const hz = [0.3, 1.2, 2.4].reduce((q, a) => q + sampleLut(lutData, a, .12)[1] / 3, 0);
     const wall = (.2126 * sl[0] + .7152 * sl[1] + .0722 * sl[2]) * Math.cos(this.elevation) * .55; /* solbelysta fasader när solen står lågt */ const card = .18 * (Math.max(lux, lux * .45 + wall) + .011 + .010 * night) / Math.PI, key = Math.sqrt(card * Math.max(hz * .3, card * .45));
-    this.clouds.rebuild(cloud, this.first); this.first = false;
-    this.exposure = (.128 - .013 * night) / Math.max(key, .00140) * (1 - .25 * night); G.lamp.value = Math.min(.12, 1 / (this.exposure * 1.75));
+    const was = this.exposure; this.exposure = (.128 - .013 * night) / Math.max(key, .00140) * (1 - .25 * night); G.lamp.value = Math.min(.12, 1 / (this.exposure * 1.75));
+    /* Ett stort hopp i ljus (man har sovit): gamla moln och speglingar skulle blända. */ this.jump = Math.max(was / this.exposure, this.exposure / was) > 2.5; this.clouds.rebuild(cloud, this.first || this.jump); this.first = false;
     const old = this.rt; this.rt = this.pmrem.fromScene(this.envScene, 0, .1, 100) as RenderTarget; this.scene.environment = this.rt.texture; old?.dispose();
   }
 }

@@ -5,7 +5,7 @@ import { CHUNK } from '../core/geo'; import { Geo, type GeoData, type Pt, area2,
 
 export interface ChunkOut {
   key: string; lo: number; hi: number; h: Float32Array; urban: boolean; strip: boolean; dt: boolean;
-  ground: GeoData; decal?: GeoData; build?: GeoData; water?: GeoData; kit?: GeoData; text?: GeoData; wires?: Int32Array | undefined; props: Float32Array; trees: Float32Array; light: Float32Array; buildings: BInfo[]; solids: Float32Array; surf?: Uint8Array | undefined; decks: Float32Array; waters: { y: number; b: number; r: Pt[] }[];
+  ground: GeoData; decal?: GeoData; build?: GeoData; water?: GeoData; kit?: GeoData; text?: GeoData; wires?: Int32Array | undefined; props: Float32Array; trees: Float32Array; light: Float32Array; /** Ljusfältet som halvflyttal, klart att skickas till grafikkortet. */ half?: Uint16Array; buildings: BInfo[]; solids: Float32Array; surf?: Uint8Array | undefined; decks: Float32Array; waters: { y: number; b: number; r: Pt[] }[];
 }
 /** f = väggen (kantnummer) som vetter mot gatan, -1 om ingen. */
 export interface BInfo { t: number; h: number; y: number; r: Pt[]; f?: number }
@@ -234,7 +234,7 @@ export function building(B: Geo, rings: Pt[][], ty: number, seed: number, base: 
   }
 }
 /** Valmat tak: krymper konturen inåt i steg, vilket ger samma form som en rak skelettkonstruktion. */
-function hip(B: Geo, r0: Pt[], y: number, ty: number, seed: number, h: number): void {
+export function hip(B: Geo, r0: Pt[], y: number, ty: number, seed: number, h: number): void {
   const ov = .5, sl = .36; let r = offset(r0, -ov); if (!r) r = r0; const yb = y - .12; { // takfot
     for (let j = 0; j < r.length; j++) { const A = r[j]!, E = r[(j + 1) % r.length]!, L = Math.hypot(E[0] - A[0], E[1] - A[1]); if (L < .05) continue; const nx = (E[1] - A[1]) / L, nz = -(E[0] - A[0]) / L, i = B.n; for (const [p, yy, u] of [[A, yb - .16, 0], [A, yb + .02, 0], [E, yb + .02, L], [E, yb - .16, L]] as const) { B.v(p[0], yy, p[1], nx, 0, nz, u, 0, ty, seed, h, 3); B.e(L, 0, 0, 0); } B.q(i, i + 1, i + 2, i + 3); }
     const f = r.flat(), t = earcut(f), i0 = B.n; for (const p of r) { B.v(p[0], yb - .16, p[1], 0, -1, 0, p[0], p[1], ty, seed, h, 3); B.e(0, 0, 0, 0); } for (let i = 0; i < t.length; i += 3) { const a = t[i]!, b = t[i + 1]!, c = t[i + 2]!, s = (f[b * 2 + 1]! - f[a * 2 + 1]!) * (f[c * 2]! - f[a * 2]!) - (f[b * 2]! - f[a * 2]!) * (f[c * 2 + 1]! - f[a * 2 + 1]!); if (s < 0) B.t(i0 + a, i0 + b, i0 + c); else B.t(i0 + a, i0 + c, i0 + b); } }

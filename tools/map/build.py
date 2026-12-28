@@ -135,6 +135,12 @@ def init():
     if os.path.exists(hp):
         for h in json.load(open(hp)):
             for k in h['ids']: D.hot[k] = h['id']
+    hq = f'{ROOT}/tools/map/homes.json'; D.tomt = []; D.tmark = []; D.ttrad = []   # hus som går att köpa: egna byggen, egen pool, inga gamla träd på tomten
+    if os.path.exists(hq):
+        for h in json.load(open(hq)):
+            for k in h['ids']: D.hot[k] = h['id']
+            D.tomt.append((Polygon(h['lot']), Polygon(h['pool']))); D.tmark.append([(m, Polygon(r)) for m, r in h['mark']]); D.ttrad.append(h['trad'])
+        D.dem = LotDem(D.dem, [(Polygon(h['lot']), h['y']) for h in json.load(open(hq))])
 
 
 HD = (39106.0, 11041.0)   # Hoover Dams mitt (krönets cirkel, radie 150 m)
@@ -146,6 +152,22 @@ class DamDem:
         h = s.d(x, z); X, Z = np.asarray(x, float) - HD[0], np.asarray(z, float) - HD[1]; r = np.hypot(X, Z)
         if np.all(r > 200): return h
         a = np.arctan2(Z, X); on = (np.abs(r - 150.5) < 15) & (a > -2.02) & (a < .44); return np.where(on, np.minimum(h, -254.62), h)
+class LotDem:
+    """Höjddata där tomterna till husen som går att köpa är jämna. Ändringen läggs i 10 m-nätets punkter, så att mark och vägmarkeringar följs åt."""
+    def __init__(s, d, lots):
+        s.d = d; s.g = {}; s.b = []
+        for lot, y in lots:
+            a, b, c, e = lot.buffer(24).bounds; s.b.append((a, b, c, e))
+            for i in range(math.floor(a / 10), math.ceil(c / 10) + 1):
+                for k in range(math.floor(b / 10), math.ceil(e / 10) + 1):
+                    r = lot.distance(Point(i * 10., k * 10.)); w = 1 - min(1, max(0, (r - 9) / 14)); w = w * w * (3 - 2 * w)
+                    if w > 0: s.g[i, k] = (y - float(d(i * 10., k * 10.))) * w
+    def __getattr__(s, k): return getattr(s.d, k)
+    def __call__(s, x, z):
+        h = s.d(x, z); X, Z = np.asarray(x, float), np.asarray(z, float)
+        if not any(np.any((X > a) & (X < c) & (Z > b) & (Z < e)) for a, b, c, e in s.b): return h
+        i, k = np.floor(X / 10).astype(int), np.floor(Z / 10).astype(int); u, v = X / 10 - i, Z / 10 - k; G = np.vectorize(lambda a, b: s.g.get((int(a), int(b)), 0.), otypes=[float])
+        return h + G(i, k) * (1 - u) * (1 - v) + G(i + 1, k) * u * (1 - v) + G(i, k + 1) * (1 - u) * v + G(i + 1, k + 1) * u * v
 SW_STRIP = 4.6
 def block(cx, cz, M=60.0):
     """Ett 500 m-block. Geometrin beräknas med marginal M så att grannblock passar ihop."""
@@ -203,6 +225,8 @@ def block(cx, cz, M=60.0):
     if math.hypot(X0 + 250 - HD[0], Z0 + 250 - HD[1]) < 620:   # Lake Mead går ända fram till dammens baksida
         an = np.linspace(-1.80, .22, 40); ring = Polygon([(HD[0] + math.cos(t) * 155.2, HD[1] + math.sin(t) * 155.2) for t in an] + [(HD[0] + math.cos(t) * 196, HD[1] + math.sin(t) * 196) for t in an[::-1]]); W0 = [g for m, g in wat if m == WATER and g.area > 2e3]
         if W0: wat = [(m, g) for m, g in wat if not (m == WATER and g.area > 2e3)] + [(WATER, unary_union(W0 + [ring]).intersection(RM))]
+    for (lot, pool), mk in zip(D.tomt, D.tmark):
+        if lot.intersects(RM): wat = [(m, g.difference(lot)) for m, g in wat] + [(POOL, pool)]; fills = [(m, g.difference(lot), p) for m, g, p in fills] + [(m, g, 4) for m, g in mk]
     for g in inf:
         if g[1] == 'fountain' and g[-1].geom_type.endswith('Polygon'): wat.append((POOL, g[-1].buffer(0)))
         if g[1] in ('apron', 'helipad') and g[-1].geom_type.endswith('Polygon'): fills.append((RUNWAY, g[-1].buffer(0), 3))
@@ -414,12 +438,15 @@ def props(out, cx, cz, R, RM, rel, U, LU, W_, med, foot, inf, strip, dt, urban, 
     n, dem = D.n, D.dem; pr, tr = [], []; X0, Z0 = cx * CHUNK, cz * CHUNK
     inR = lambda x, z: X0 <= x < X0 + CHUNK and Z0 <= z < Z0 + CHUNK
     over = unary_union([D.eL[i].buffer(n.ways[n.edges[i]['w']]['w'] / 2 + .9) for i in D.eT.query(R.buffer(30)) if D.elev[i] and not n.ways[n.edges[i]['w']]['tunnel']] or [Polygon()]); shapely.prepare(over)   # under broar växer inget
-    solid = unary_union([U, LU, foot.buffer(.6)]); shapely.prepare(solid); shapely.prepare(foot); shapely.prepare(U)
+    solid = unary_union([U, LU, foot.buffer(.6), *[l for l, _ in D.tomt if l.intersects(RM)]]); shapely.prepare(solid); shapely.prepare(foot); shapely.prepare(U)
     hard = unary_union([p for m, p in P_ if m in (WATER, POOL, RUNWAY, BALLAST)]).buffer(.3) if P_ else Polygon(); shapely.prepare(hard)
     def add(t, x, z, a, v=0):
         if inR(x, z): pr.append([t, *rel((x, z)), int(round((a % (2 * math.pi)) / (2 * math.pi) * 65535)), int(v)])
     def tree(t, x, z, s=1.0):
-        if inR(x, z) and not over.contains(Point(x, z)): tr.append([t, *rel((x, z)), int(round(s * 100)), int(rnd.integers(65536))])
+        if inR(x, z) and not over.contains(Point(x, z)) and not any(l.contains(Point(x, z)) for l, _ in D.tomt): tr.append([t, *rel((x, z)), int(round(s * 100)), int(rnd.integers(65536))])
+    for l in D.ttrad:
+        for t, x, z, s in l:
+            if inR(x, z): tr.append([globals()[t], *rel((x, z)), int(round(s * 100)), int(rnd.integers(65536))])
     # --- kartlagda objekt
     lamps = []
     for g in inf:

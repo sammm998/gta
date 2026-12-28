@@ -3,12 +3,12 @@ import { SR, SVF, TAU, ad, adsr, hz, pulse, reverb, rng, saw, sec, soft, type Bu
 export interface Song { title: string; artist: string; seed: number; style: Style } export type Style = 'synt' | 'jazz' | 'rock' | 'house' | 'latin' | 'lugn'; export interface Station { id: string; name: string; sub: string; songs: Song[] }
 const S = (title: string, artist: string, seed: number, style: Style): Song => ({ title, artist, seed, style });
 export const STATIONS: Station[] = [
-  { id: 'natt', name: 'NIGHTLINE 88.1', sub: 'syntar och neon', songs: [S('Boulevard Ghosts', 'Violet Exit', 11, 'synt'), S('Last Exit Paradise', 'Kelvin Drive', 12, 'synt'), S('Chrome Sunset', 'Violet Exit', 13, 'synt')] },
-  { id: 'sammet', name: 'VELVET 94.3', sub: 'jazz i hotellbaren', songs: [S('Two Olives', 'The Quarter Past Trio', 21, 'jazz'), S('Room 1412', 'Loretta Vance Quartet', 22, 'jazz')] },
-  { id: 'damm', name: 'DUST FM 97.9', sub: 'ökenrock', songs: [S('Rattlesnake Mile', 'The Dry Wells', 31, 'rock'), S('Gypsum Road', 'Coyote Parade', 32, 'rock'), S('Borrowed Pickup', 'The Dry Wells', 33, 'rock')] },
-  { id: 'puls', name: 'PULSE 103.5', sub: 'klubb hela natten', songs: [S('Valet Parking', 'DJ Ostrich', 41, 'house'), S('Forty Second Floor', 'Mono Mesa', 42, 'house'), S('Wristband', 'DJ Ostrich', 43, 'house')] },
-  { id: 'faro', name: 'EL FARO 106.7', sub: 'latinskt från östra sidan', songs: [S('Calle Fremont', 'Orquesta Luz Roja', 51, 'latin'), S('Sal y Limón', 'Los Hermanos Tejón', 52, 'latin')] },
-  { id: 'drift', name: 'DRIFT 90.5', sub: 'lugnt mot gryningen', songs: [S('Salt Flat', 'Harbor Nine', 61, 'lugn'), S('Red Rock, 5 AM', 'Ines Okafor', 62, 'lugn')] },
+  { id: 'natt', name: 'NIGHTLINE 88.1', sub: 'synths and neon', songs: [S('Boulevard Ghosts', 'Violet Exit', 11, 'synt'), S('Last Exit Paradise', 'Kelvin Drive', 12, 'synt'), S('Chrome Sunset', 'Violet Exit', 13, 'synt')] },
+  { id: 'sammet', name: 'VELVET 94.3', sub: 'jazz in the hotel bar', songs: [S('Two Olives', 'The Quarter Past Trio', 21, 'jazz'), S('Room 1412', 'Loretta Vance Quartet', 22, 'jazz')] },
+  { id: 'damm', name: 'DUST FM 97.9', sub: 'desert rock', songs: [S('Rattlesnake Mile', 'The Dry Wells', 31, 'rock'), S('Gypsum Road', 'Coyote Parade', 32, 'rock'), S('Borrowed Pickup', 'The Dry Wells', 33, 'rock')] },
+  { id: 'puls', name: 'PULSE 103.5', sub: 'club all night', songs: [S('Valet Parking', 'DJ Ostrich', 41, 'house'), S('Forty Second Floor', 'Mono Mesa', 42, 'house'), S('Wristband', 'DJ Ostrich', 43, 'house')] },
+  { id: 'faro', name: 'EL FARO 106.7', sub: 'Latin from the east side', songs: [S('Calle Fremont', 'Orquesta Luz Roja', 51, 'latin'), S('Sal y Limón', 'Los Hermanos Tejón', 52, 'latin')] },
+  { id: 'drift', name: 'DRIFT 90.5', sub: 'calm toward dawn', songs: [S('Salt Flat', 'Harbor Nine', 61, 'lugn'), S('Red Rock, 5 AM', 'Ines Okafor', 62, 'lugn')] },
 ];
 type R = () => number; type Voice = (t: number) => number;
 /** Mixerbordet: varje ton läggs på sin plats med panorering, efterklang och eko. */

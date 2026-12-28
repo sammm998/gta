@@ -1,9 +1,13 @@
 import { DataTexture, FloatType, HalfFloatType, LinearFilter, RepeatWrapping, RGBAFormat, Vector2, Vector3, Color, ClampToEdgeWrapping } from 'three/webgpu';
-import { Fn, atan, cameraPosition, exp, float, max, min, mix, positionWorld, positionWorldDirection, pow, sign, smoothstep, sqrt, abs, texture, uniform, vec2, vec3, acos, clamp, dot, asin } from 'three/tsl';
+import { Fn, atan, cameraPosition, exp, float, max, min, mix, positionWorld, positionWorldDirection, pow, sign, smoothstep, sqrt, abs, texture, uniform, renderGroup, sharedUniformGroup, vec2, vec3, acos, clamp, dot, asin } from 'three/tsl';
 import { LUT_H, LUT_W } from '../world/atmosphere';
 
+/** Tabeller som är lika för alla (husstilar, markmaterial, rum). De ligger i en enda buffert och skickas bara när `TABS.needsUpdate = true`. */
+export const TABS = sharedUniformGroup('tabeller', 0) as unknown as { needsUpdate: boolean };
+/** Lägger uniformer i den buffert som delas av hela bilden. Annars skickas de en gång per föremål. */
+export const shared = <T extends object>(o: T): T => { for (const v of Object.values(o)) if (v && (v as { isUniformNode?: boolean }).isUniformNode) (v as { setGroup(g: unknown): void }).setGroup(renderGroup); return o; };
 /** Uniformer som delas av alla material. */
-export const G = {
+export const G = shared({
   /** Bladens kanter: x = bildrutans förskjutning i brusmönstret, y = 1 när TRAA jämnar ut det. */ leaf: uniform(new Vector2(0, 0)),
   /** Markens reflekterade ljus (undersidan av miljökartan). */
   groundRad: uniform(new Color(0, 0, 0)),
@@ -15,7 +19,7 @@ export const G = {
   lamp: uniform(.01),                // självlysande ytors skala: 1 = vitt på skärmen vid aktuell nattexponering
   lfc: uniform(new Vector2(0, 0)),   // ljusfältets mitt
   fog: uniform(4.5e-5), cloud: uniform(.25), glow: uniform(new Color(0, 0, 0)), hour: uniform(12), indoor: uniform(0), /** Blixtens sken i molnen, knit. */ flash: uniform(0),
-};
+});
 export const lutData = new Float32Array(LUT_W * LUT_H * 4);
 export const lutTex = new DataTexture(lutData, LUT_W, LUT_H, RGBAFormat, FloatType);
 lutTex.minFilter = lutTex.magFilter = LinearFilter; lutTex.wrapS = lutTex.wrapT = ClampToEdgeWrapping; lutTex.needsUpdate = true;

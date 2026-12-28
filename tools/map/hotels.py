@@ -94,6 +94,10 @@ H = [
  ('aliante', 'ALIANTE', 'Casino + Hotel + Spa', 'sten och glas i norr', 'bands', 'flat', ['d2bd9a', '4a5a64', '8a6a4a', 'ffd09a'], ['849bfefa'], [], dict(path=[[22, 52, [(-768, -19770), (-640, -19838)]]], hp=12)),
  ('cannery', 'CANNERY', 'Casino & Hotel', '40-talets konservfabrik', 'grid', 'step', ['c8a078', '46525a', 'b8402c', 'ff5a3a'], ['5430ee6e'], [], dict(gen=[[4796, -13690, 34, 62, 0, 40]], hp=11)),
  ('silverton', 'SILVERTON', 'Casino Lodge', 'bergslodge i timmer och sten', 'grid', 'step', ['a8845e', '4a5650', '5a3a26', 'ffa85a'], ['7c72a7c0'], [], dict(hp=13)),
+ # --- bostadshus med lägenheter till salu (riktiga hus, påhittade namn)
+ ('meridian', 'MERIDIAN LOFTS', 'Downtown', 'gräddvitt bostadshus med glasbalkonger', 'terrace', 'flat', ['ddd0b8', '4a5c68', '8a5a3a', 'ffe0b0'], [], ['5ced698b'], dict(ht=83, hp=9, condo='studio', cfl=.55)),
+ ('tessera', 'TESSERA', 'Residences', 'blågrå glasskiva', 'fins', 'flat', ['c3ccd2', '3f566a', 'e6ebee', 'e8f2ff'], [], ['3de6ab2b'], dict(ht=142, hp=11, condo='lagenhet', cfl=.72)),
+ ('halcyon', 'HALCYON TOWER', 'Las Vegas Boulevard', 'sandfärgat torn med havsblått glas', 'bands', 'step', ['e4d8c2', '3c5f7a', 'c9a268', 'ffe2b8'], [], ['ee088900'], dict(ht=152, hp=12, condo='takvaning', cfl=1)),
  ('azdec', "ARIZONA CHARLIE'S", 'Decatur', 'vilda västern', 'grid', 'flat', ['dcc098', '4c565c', 'b8322c', 'ff4a3a'], ['7dd6a416'], [], dict(parts=[('44a91c', 27)], hp=9)),
 ]
 
@@ -189,10 +193,10 @@ def main():
         gy = float(dem(m[0], m[1]))
         # pylonskylt vid the Strip: 25 m från gatans mitt, mot hotellet
         pyl = None
-        if blv is not None and blv.distance(base) < 260 and hid not in FRE:
+        if blv is not None and blv.distance(base) < 260 and hid not in FRE and 'condo' not in ex:
             c = shapely.ops.nearest_points(blv, Point(m))[0]; vx, vz = m[0] - c.x, m[1] - c.y; vl = math.hypot(vx, vz) or 1; pyl = [round(c.x + vx / vl * 27, 1), round(c.y + vz / vl * 27, 1), round(math.atan2(-vx, -vz), 3)]
         out.append(dict(id=hid, name=name, sub=sub, theme=theme, fac=fac, crown=crown, col=col, hp=ex.get('hp', 14), pod=[pts(p) for p in P], tow=[dict(p=pts(t), h=round(h, 1)) for t, h in T], door=[round(float(m[0]), 2), round(float(m[1]), 2), round(nn[0], 4), round(nn[1], 4), round(L, 1)],
-                        y=round(gy, 2), pyl=pyl, feature=ex.get('feature'), at=ex.get('at'), dome=ex.get('dome'), shop=ex.get('shop', 0)))
+                        y=round(gy, 2), pyl=pyl, feature=ex.get('feature'), at=ex.get('at'), dome=ex.get('dome'), shop=ex.get('shop', 0), **({k: ex[k] for k in ('condo', 'cfl') if k in ex})))
         use.append(dict(id=hid, ids=ids)); print(f'{name:18s} podier {len(P)} torn {len(T)} ersätter {len(ids)} entré {m.round()} bredd {L:.0f}')
     lms = []
     for lid, name, x, z, ids in LM:

@@ -4,13 +4,14 @@
 
 ## Fasta regler
 - **Hotellen ska se ut som de verkliga** (ägarens beslut, ersätter det ursprungliga kravet på påhittade hotell). Inga kopierade logotyper: namn skrivs med egen typografi och finns i `tools/map/hotels.py`. Om spelet publiceras eller säljs är namnen varumärken – de kan bytas i den filen.
+- **All text i spelet är på engelska** (ägarens beslut). Till ägaren, i `PLAN.md` och i kommentarer skrivs enkel svenska.
 - Allt annat är eget: figurer, bilmärken, butiker, HUD, radio, uppdrag, musik. Kopiera inget från andra spel. Inget spel om riktiga pengar.
 - "© OpenStreetMap contributors" ska synas i spelet. Varje ny resurs skrivs in i `ASSETS.md` med källa och licens (helst CC0).
 - Säg aldrig att något fungerar utan att ha testat det. Inga döda knappar, dörrar eller platshållare i områden som kallas klara.
 - Efter varje fas: `npm run typecheck`, `npm test`, `npm run build`, spela i riktig webbläsare med Playwright, bilder i gyllene timme/middag/natt/regn, lista fem värsta realismfel, rätta, uppdatera `PLAN.md`, commit.
 
 ## Kommandon
-- `npm install`, sedan `npm run dev` (utveckling, port 5173) eller `npm run build && npm start`.
+- `npm install`, sedan `npm run dev` (utveckling, port 5173) eller `npm run build && npm start`. `npm start` är vår egen server (`server/index.mjs`): packar filerna, sätter cache-regler, lyssnar på `PORT` eller 5173.
 - `node tools/test/lab.cjs "x=-20&z=150&y=2&yaw=200&pitch=2&h=18&q=medium" ut.png 960 540 5` – bild från kontrollvyn `view.html`. Lägg till `&gl` för WebGL2. Env: `PAGE`, `WAIT`.
 - `node tools/test/ev.cjs "<query>" "<js>"` – kör JS i kontrollvyn och skriver ut svaret.
 - Kartdata byggs om med `tools/map/*.py` (se `PLAN.md`). Modeller: `tools/assets/*`.
@@ -21,7 +22,12 @@
 - Starta aldrig om dev-servern medan ett prov kör. Tunga delar körs var för sig, högst två webbläsare åt gången.
 - Spela ett manus: `node tools/test/play.cjs "q=low&still" tools/test/hotell.cjs` (se `PLAN.md`).
 
+- Fart: `tools/test/prestanda.cjs` (`DEL=still,kor,profil,hack`), `skrivet.cjs` (vad som skickas till grafikkortet per bild), `pass.cjs` (ritanrop per pass). `game.blind = true` (i `step`) hoppar över ritningen.
+
 ## Teknik att känna till
+- Grafikkortet tillåter 16 värden mellan hörn och bildpunkt (varyings). Läs instansdata med `textureLoad` i bildpunkten i stället för att lägga till fler.
+- `DynamicDrawUsage` skickas om vid varje ritning: använd aldrig den, sätt `needsUpdate` i stället. Tabeller som sällan ändras ligger i gruppen `TABS` (`gfx/globals.ts`) och kräver `TABS.needsUpdate = true`.
+- Tungt arbete per kvarter görs i `chunkWorker.ts`, inte på huvudtråden. `Engine.warm()` bygger grafikprogrammen bakom laddningsbilden.
 - Slumpfrön i shaders måste avrundas (`round(at.y * 16) / 16`): interpolerade tal skiljer sig mellan pixlar och ger flimmer.
 - Bara ett inomhusrum (`Space`) är aktivt åt gången. Yttre material klipps med `cutInside`, inre med `throughDoor`.
 - Koordinater: origo LV Blvd/Flamingo (36.11478, −115.17279). x = öster, z = **söder**, y = upp, 1 enhet = 1 m, y0 = 630 m. Block om 500 m. `src/core/geo.ts`.
