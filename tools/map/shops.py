@@ -36,24 +36,29 @@ S = [
     ('verkstad', 'DRY CREEK GARAGE', 'Repairs and paint', (-115.1810, 36.1110), 15, ('b9b1a1', '23425a', 'fff0d0')),
     ('verkstad', 'EL CAMINO TIRES', 'Repairs and paint', (-115.1300, 36.1700), 15, ('c9a86a', '7c2a16', 'fff0d0')),
     ('garage', 'VOSS GARAGE', 'Your garage', (-115.1775, 36.1130), 24, ('9b9489', '2a3a3c', 'e8c27a')),
+    ('vapen', 'IRON MESA GUNS', 'Guns and shooting range', (-115.1830, 36.1080), 17, ('3a342c', '14130f', 'f0c26a')),
+    ('vapen', 'SILVER SPUR ARMORY', 'Guns and shooting range', (-115.1610, 36.1420), 17, ('b7a487', '2b2f33', 'f4e6c4')),
+    ('vapen', 'LONGHORN RANGE', 'Guns and shooting range', (-115.1330, 36.1720), 17, ('6e3b26', '1c1a18', 'ffd9a0')),
 ]
-AREA = dict(klader=(250, 9000), mat=(500, 9000), diner=(220, 5000), elektronik=(280, 9000), inredning=(350, 9000), frisor=(150, 9000), bil=(700, 9000), verkstad=(260, 6000), garage=(700, 9000))
+AREA = dict(klader=(250, 9000), mat=(500, 9000), diner=(220, 5000), elektronik=(280, 9000), inredning=(350, 9000), frisor=(150, 9000), bil=(700, 9000), verkstad=(260, 6000), garage=(700, 9000), vapen=(800, 12000))
 
 
 def main():
     dem, n, bl, *_ = pickle.load(open(f'{CACHE}/prep.pkl', 'rb')); used = {i for u in json.load(open(f'{ROOT}/tools/map/hotels.json')) for i in u['ids']}
     H = json.load(open(f'{OUT}/hotels.json')); hd = [(*h['door'][:2], h['id']) for h in H['hotels']]; hp = [shapely.Polygon(p) for h in H['hotels'] for p in h['pod'] + [t['p'] for t in h['tow']]]; hu = shapely.unary_union([p.buffer(8) for p in hp if p.is_valid])
     B = [b for b in bl if b[0] not in used and b[3] not in ('roof', 'canopy', 'carport', 'house', 'garage', 'garages', 'apartments', 'church', 'school', 'hospital', 'hotel') and not (b[6] or 0) and 120 < b[10].area < 12000]
-    T = STRtree([b[10] for b in B]); allt = STRtree([b[10] for b in bl]); E = [(LineString(e['q']), n.ways[e['w']]) for e in n.edges if 3 <= n.ways[e['w']]['cid'] <= 13]; ET = STRtree([l for l, _ in E]); out = []; tagen = set()
+    T = STRtree([b[10] for b in B]); allt = STRtree([b[10] for b in bl]); E = [(LineString(e['q']), n.ways[e['w']]) for e in n.edges if 3 <= n.ways[e['w']]['cid'] <= 13]; ET = STRtree([l for l, _ in E]); out = []; tagen = set(); gamla = {s['id']: s for s in json.load(open(f'{OUT}/shops.json'))['shops']} if os.path.exists(f'{OUT}/shops.json') else {}
+    for s in gamla.values(): tagen.add(int(T.nearest(Point(s['door'][0] - s['door'][2], s['door'][1] - s['door'][3]))))
     big = [(l, w) for l, w in E if n.CLS[w['cid']] if False] if hasattr(n, 'CLS') else E
     for i, (typ, namn, sub, ll, W, col) in enumerate(S):
+        if f'{typ}{i}' in gamla: out.append(gamla[f'{typ}{i}']); continue  # butiker som redan finns står kvar i sitt hus
         x, z = ll2xz(*ll); P = Point(x, z); best = None; amin, amax = AREA[typ]
         for r in (500, 1200, 2600):
             for k in T.query(P.buffer(r)):
                 b = B[k]
                 if k in tagen or not (amin < b[10].area < amax): continue
                 h = float(b[4] or (b[5] or 1) * 3.6)
-                if h < 4.4 or h > 26: continue
+                if h < 4.4 or h > (14 if typ == 'vapen' else 26): continue
                 pol = max(polys(b[10]), key=lambda p: p.area); rek = pol.area / pol.minimum_rotated_rectangle.area
                 if rek < .72 or hu.intersects(pol): continue
                 q = np.asarray(orient(pol.simplify(.4), 1.0).exterior.coords); full = np.asarray(orient(pol, 1.0).exterior.coords)
@@ -65,7 +70,7 @@ def main():
                         m = a + (c - a) * t; nn = np.array([nx, nz]); f = Point(m + nn * 3); j = ET.nearest(f); d = E[j][0].distance(f)
                         if d > 55 or E[j][0].distance(Point(m)) - d < 1.2: continue
                         # rummet ska rymmas i huset och vägen vara fri
-                        tv = np.array([nz, -nx]); djup = {'bil': 20, 'garage': 19}.get(typ, 15)
+                        tv = np.array([nz, -nx]); djup = {'bil': 20, 'garage': 19, 'vapen': 32}.get(typ, 15)
                         rum = shapely.Polygon([m + tv * W / 2, m - tv * W / 2, m - tv * W / 2 - nn * djup, m + tv * W / 2 - nn * djup]); ute = shapely.Polygon([m + tv * 5 + nn * .4, m - tv * 5 + nn * .4, m - tv * 5 + nn * 12, m + tv * 5 + nn * 12])
                         inne = rum.intersection(pol.buffer(.3)).area / rum.area
                         if inne < .93 or any(bl[o][10].intersection(ute).area > .5 for o in allt.query(ute)) or hu.intersects(ute): continue

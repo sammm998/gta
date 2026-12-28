@@ -13,7 +13,8 @@ export function live(r: WebGPURenderer): void {
   R = r; const P = R._pipelines, get = P.getForRender.bind(P), direct = R._renderObjectDirect; if (!direct || !get) return;
   P.updateForRender = (ro: N): void => { if (LIVE.sync || ro.object.isQuadMesh) { get(ro); return; } get(ro, { push(p: Promise<unknown>) { const t = performance.now(), n = ro.material.name || ro.material.type; LIVE.waiting++; LIVE.made++; const q = p.then(() => { LIVE.waiting--; LIVE.last = n; LIVE.lastAt = performance.now(); LIVE.lastMs = LIVE.lastAt - t; }); jobs.push(q); if (jobs.length > 400) jobs = jobs.slice(-200); } }); };
   const draw = function (this: N, o: N, m: N, s: N, c: N, l: N, g: N, cl: N, p: N): void {
-    if (!LIVE.limit || LIVE.sync || o.isQuadMesh) { direct.call(R, o, m, s, c, l, g, cl, p); return; } const sh = !!m.isShadowPassMaterial, k = m.id * 2 + (sh ? 1 : 0); let q = met.get(o); if (q?.has(k)) { direct.call(R, o, m, s, c, l, g, cl, p); return; }
+    if (LIVE.sync || o.isQuadMesh) { direct.call(R, o, m, s, c, l, g, cl, p); return; } const sh = !!m.isShadowPassMaterial, k = m.id * 2 + (sh ? 1 : 0); let q = met.get(o);
+    /* Det som ritats utan gräns (bakom svart skärm) är redan känt när gränsen slås på. */ if (!LIVE.limit) { if (!q) met.set(o, q = new Set()); q.add(k); direct.call(R, o, m, s, c, l, g, cl, p); return; } if (q?.has(k)) { direct.call(R, o, m, s, c, l, g, cl, p); return; }
     if (((sh ? shade > LIVE.shade : spent > LIVE.ms) || sent > LIVE.bytes) && !o.userData.must) { LIVE.skipped++; return; } if (!q) met.set(o, q = new Set()); q.add(k);
     const t = performance.now(); if (!R._geometries.has(o.geometry)) sent += sizeOf(o.geometry); direct.call(R, o, m, s, c, l, g, cl, p); const d = performance.now() - t; if (sh) shade += d; else spent += d; };
   if (R._handleObjectFunction === direct) R._handleObjectFunction = draw; R._renderObjectDirect = draw;
