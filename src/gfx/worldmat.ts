@@ -1,7 +1,7 @@
 /** Material för mark, vägmarkeringar och vatten. Allt räknas i världsmeter så att skalan alltid stämmer. */
 import { Color, DataTexture, MeshStandardNodeMaterial, Vector4 } from 'three/webgpu';
-import { abs, atan, attribute, cameraPosition, clamp, dot, exp, float, floor, fract, fwidth, int, length, max, min, mix, mod, mx_noise_float, normalize, normalWorldGeometry, positionWorld, pow, reflect, roughness, sin, smoothstep, specularF90, sqrt, step, texture, transformNormalToView, uniform, uniformArray, uv, vec2, vec3, vec4 } from 'three/tsl';
-import { skyRadiance, G, cityLight, cityDir } from './globals'; import { PROBE, envF, probeLight, probeFull } from './probe';
+import { abs, atan, attribute, cameraPosition, clamp, dot, exp, float, floor, fract, fwidth, int, length, max, min, mix, mod, mx_noise_float, normalize, normalWorldGeometry, positionWorld, positionLocal, pow, reflect, roughness, sin, smoothstep, specularColor, specularColorBlended, specularF90, sqrt, step, texture, transformNormalToView, uniform, uniformArray, uv, vec2, vec3, vec4 } from 'three/tsl';
+import { skyRadiance, G, cityLight, cityDir, lfOut } from './globals'; import { PROBE, envF, probeLight, probeFull } from './probe';
 import { LIB, MEAN, TEX } from './textures';
 /* eslint-disable @typescript-eslint/no-explicit-any */
 export type N = any;
@@ -23,9 +23,9 @@ export const line = (d: N, w: N, aa: N): N => smoothstep(w.add(aa), max(w.sub(aa
 
 /** Markmaterial: [lager, meter per kakel, färg (sRGB), råhet x, normalstyrka] i samma ordning som M i format.ts. */
 const GM: [number, number, string, number, number][] = [
-  [TEX.asphalt, 3.2, '7d7a74', .97, 1], [TEX.asphalt2, 3.4, '73716c', 1, 1], [TEX.concrete, 3, 'b9b2a6', .95, .8], [TEX.hex, 3.2, 'bba996', .95, .9], [TEX.grass, 2.2, '667a3e', 1, 1], [TEX.gravel, 2.6, 'ac967f', 1, 1.1], [TEX.sandy, 4.5, 'b89f81', 1, 1], [TEX.gravel, 2.2, 'aa937a', 1, 1],
+  [TEX.asphalt, 3.2, '7d7a74', .97, 1], [TEX.asphalt2, 3.4, '73716c', 1, 1], [TEX.concrete, 3, 'b9b2a6', .95, .8], [TEX.hex, 3.2, 'bba996', .95, .9], [TEX.grass, 2.2, '667a3e', 1, 1], [TEX.gravel, 2.6, 'ac967f', 1, 1.1], [TEX.gravel, 3.1, 'b89f81', 1, 1], [TEX.gravel, 2.2, 'aa937a', 1, 1],
   [TEX.whitetile, 1.4, '86ccd4', .5, .4], [TEX.sand, 5, 'd0b993', 1, .8], [TEX.grass, 2.6, '5d7c38', 1, .8], [TEX.concrete, 5, '918e89', .95, .7], [TEX.gravel, 1.8, '8a8279', 1, 1.2], [TEX.dry, 4, '4d5a56', .6, .6], [TEX.concrete, 2.6, 'aea698', .95, .8], [TEX.grass, 3, '6b7f41', 1, .8],
-  [TEX.dry, 5, 'ad9275', 1, 1.1], [TEX.conc2, 2.2, 'c0bab0', .95, .7], [TEX.conc2, 3.4, 'bbb5aa', .95, .9], [TEX.conc2, 3, 'c3bdb3', .95, .8], [TEX.corr, 2, 'a4a7a9', .8, .25], [TEX.rock, 9, 'a4745a', 1, 1.2],
+  [TEX.gravel, 3.7, 'ad9275', 1, 1], [TEX.conc2, 2.2, 'c0bab0', .95, .7], [TEX.conc2, 3.4, 'bbb5aa', .95, .9], [TEX.conc2, 3, 'c3bdb3', .95, .8], [TEX.corr, 2, 'a4a7a9', .8, .25], [TEX.rock, 9, 'a4745a', 1, 1.2],
 ];
 const gA = uniformArray(GM.map(m => new Vector4(...lin(m[2]), m[0]))), gB = uniformArray(GM.map(m => new Vector4(1 / m[1], m[3], m[4], 0)));
 /** Lampljus från staden på en yta med given albedo (klux -> knit). */
@@ -42,7 +42,9 @@ const wetMirror = (n: N, r: N, flat: N): N => { if (!PROBE.size) return vec3(0);
 /** Satellitens markfärg över hela kartan. Ger öknen och bergen rätt ton: brunt vid Hoover Dam, rött vid Red Rock. Bilden sätts av Terrain.load. */
 export const satMap = texture(new DataTexture(new Uint8Array([184, 160, 130, 255]), 1, 1)) as N, satBox = uniform(new Vector4(0, 0, 1, 1)) as N;
 /** Grova ytor (sand, grus, torr asfalt) har skrovliga korn som skuggar varandra: utan detta blänker öknen som en våt spegel i motljus. */
-export const matte = <T extends MeshStandardNodeMaterial>(m: T, f90?: number): T => { const o = m.setupSpecular.bind(m); (m as N).setupSpecular = () => { o(); const k = f90 !== undefined ? float(f90) as N : mix(float(1), float(.12), smoothstep(.5, .92, roughness)) as N; (specularF90 as N).assign(k); }; return m; };
+export const matte = <T extends MeshStandardNodeMaterial>(m: T, f90?: number): T => { const o = m.setupSpecular.bind(m); (m as N).setupSpecular = () => { o(); const k = f90 !== undefined ? float(f90) as N : mix(float(1), float(.12), smoothstep(.3, .75, roughness)) as N; (specularF90 as N).assign(k); if (f90 === undefined) { const s = mix(float(1), float(.2), smoothstep(.55, .85, roughness)) as N; (specularColor as N).mulAssign(s); (specularColorBlended as N).mulAssign(s); } }; return m; };
+/** Stenarna i asfalten: ljusa korn och mörka hål, syns bara nära. */
+const grit = (): N => { const lay = (k: number, o: number): N => { const g = (positionLocal as N).xz.mul(k).add(o) as N, i = floor(g) as N, h = hashV(i) as N, t = hash2(i.add(3)) as N, d = length(fract(g).sub(h.mul(.7).add(.15))) as N, f = smoothstep(.62, .16, max(fwidth(g.x), fwidth(g.y))) as N; return smoothstep(t.mul(.34).add(.12), t.mul(.2), d).mul(step(.45, t).mul(t.mul(.75)).sub(step(t, .2).mul(.5))).mul(f); }; return lay(61, 0).add(lay(97, 5.3).mul(.8)).add(1) as N; };
 export function groundMaterial(mirror = true): MeshStandardNodeMaterial {
   const m = matte(new MeshStandardNodeMaterial()); m.name = 'mark'; const at = attribute('at', 'vec4') as N, id = at.x, mi = int(id.add(.5));
   const ga = gA.element(mi) as N, gb = gB.element(mi) as N, layer = int(ga.w.add(.5)); const nw = normalize(normalWorldGeometry), wall = step(abs(nw.y), .6), q = positionWorld.xz;
@@ -52,27 +54,31 @@ export function groundMaterial(mirror = true): MeshStandardNodeMaterial {
   const ta: N = mix(libA(u1, layer), libA(u2, layer), w); const b2 = libB(u2, layer), tb = mix(libB(u1, layer), vec4(b2.y, b2.x.oneMinus(), b2.z, b2.w), w);
   const road = step(id, 1.5), curb = within(id, 16.5, 17.5), walk = within(id, 1.5, 2.5).add(within(id, 13.5, 14.5)).add(within(id, 17.5, 18.5).mul(wall.oneMinus())), bar = within(id, 18.5, 19.5), metal = within(id, 19.5, 20.5);
   const far = smoothstep(45, 210, length((cameraPosition as N).sub(positionWorld))) as N, loose = step(4.5, id).mul(step(id, 7.5)).add(within(id, 8.5, 9.5)).add(within(id, 14.5, 16.5)).min(1) as N; // på håll syns inte plattans mönster, bara stora fläckar
-  let c: N = mix(ta.rgb, vec3(1), far.mul(.86)).mul(ga.rgb), r: N = ta.a.mul(gb.y); { const big = noise(q.mul(.0062)).mul(.20).add(noise(q.mul(.029).add(7)).mul(.12)).add(noise(q.mul(vec2(.004, .013)).add(3)).mul(.10)) as N; c = c.mul(big.mul(loose.mul(.85).add(.25)).mul(far.mul(.6).add(.4)).add(1)); c = mix(c, c.mul(vec3(1.05, .97, .88)), loose.mul(noise(q.mul(.0035).add(11)).mul(.5).add(.5))); }
+  let c: N = mix(ta.rgb, vec3(1), far.mul(loose.mul(.12).add(.86))).mul(ga.rgb), r: N = ta.a.mul(gb.y); { const big = noise(q.mul(.0062)).mul(.20).add(noise(q.mul(.029).add(7)).mul(.12)).add(noise(q.mul(vec2(.004, .013)).add(3)).mul(.10)) as N; c = c.mul(big.mul(loose.mul(.85).add(.25)).mul(far.mul(.6).add(.4)).add(1)); c = mix(c, c.mul(vec3(1.05, .97, .88)), loose.mul(noise(q.mul(.0035).add(11)).mul(.5).add(.5))); }
   // öken och berg: satellitens färg, och klippa där det är brant
-  { const wild = within(id, 5.5, 6.5).add(within(id, 20.5, 21.5)).add(within(id, 15.5, 16.5).mul(.7)).min(1) as N, wp = positionWorld as N, g = vec2(wp.x.sub(satBox.x).div(satBox.z), wp.z.sub(satBox.y).div(satBox.w)), sat = satMap.sample(vec2(g.x, g.y.oneMinus())).rgb as N; const st = smoothstep(.90, .74, abs(nw.y).add(noise(q.mul(.11)).mul(.05))).mul(within(id, 5.5, 6.5).add(within(id, 20.5, 21.5))) as N; const tri = mix(vec2(q.x.mul(.8).add(q.y.mul(.6)), wp.y), q, smoothstep(.45, .8, abs(nw.y))), rk = libA(tri.div(13), TEX.rock as never), rk2 = libA(tri.yx.div(41).add(.3), TEX.rock as never); const strata = noise(vec2(wp.y.mul(.21), q.x.add(q.y).mul(.004))).mul(.16).add(noise(vec2(wp.y.mul(.9), q.x.mul(.013))).mul(.09)); const base = mix(ta.rgb, rk.rgb.mul(rk2.rgb.mul(.6).add(.4)), st).mul(mix(float(1), strata.add(1), st)); const near = mix(base, vec3(1), far.mul(st.mul(-.5).add(.8))); const lum = sat.dot(vec3(.3, .55, .15)); const tone = mix(vec3(lum), sat, 1.12).max(.02); c = mix(c, near.mul(tone).mul(1.04), wild); r = mix(r, rk.a.mul(1).max(.8), st.mul(wild));
+  { const wild = within(id, 5.5, 6.5).add(within(id, 20.5, 21.5)).add(within(id, 15.5, 16.5).mul(.7)).min(1) as N, wp = positionWorld as N, g = vec2(wp.x.sub(satBox.x).div(satBox.z), wp.z.sub(satBox.y).div(satBox.w)), sat = satMap.sample(vec2(g.x, g.y.oneMinus())).rgb as N; const st = smoothstep(.90, .74, abs(nw.y).add(noise(q.mul(.11)).mul(.05))).mul(within(id, 5.5, 6.5).add(within(id, 20.5, 21.5))) as N; /* klippan målas från sidan och uppifrån var för sig och blandas, annars dras mönstret ut till streck */ const side = vec2(mix(q.x, q.y, step(abs(nw.z), abs(nw.x))), wp.y) as N, top = smoothstep(.5, .74, abs(nw.y).add(noise(q.mul(.31)).mul(.08))) as N, rk = mix(libA(side.div(13), TEX.rock as never), libA(q.div(13), TEX.rock as never), top) as N, rk2 = mix(libA(side.yx.div(41).add(.3), TEX.rock as never), libA(q.yx.div(41).add(.3), TEX.rock as never), top) as N; const strata = noise(vec2(wp.y.mul(.21), q.x.add(q.y).mul(.004))).mul(.16).add(noise(vec2(wp.y.mul(.9), q.x.mul(.013))).mul(.09)); const base = mix(ta.rgb, rk.rgb.mul(rk2.rgb.mul(.6).add(.4)), st).mul(mix(float(1), strata.add(1), st)); const near = mix(base, vec3(1), far.mul(st.mul(-.6).add(.97))); const lum = sat.dot(vec3(.3, .55, .15)); const tone = mix(vec3(lum), sat, 1.12).max(.02); c = mix(c, near.mul(tone).mul(1.04), wild); r = mix(r, rk.a.mul(1).max(.8), st.mul(wild));
     // Lake Meads vita kalkrand: berget som torrlagts när vattnet sjunkit
     const ring = smoothstep(-259, -262, wp.y.add(noise(q.mul(.05)).mul(2))).mul(smoothstep(-303, -300, wp.y)).mul(step(27000, wp.x)).mul(wild).mul(smoothstep(.985, .93, abs(nw.y))); c = mix(c, vec3(.60, .56, .50).mul(base.mul(.5).add(.5)), ring.mul(.62)); }
   // flygplatsens betong: gjutna plattor om 7,6 m med svarta fogar och olja
   { const ap = within(id, 10.5, 11.5), s = q.div(7.6), e = abs(fract(s).sub(.5)), fj = smoothstep(.488, .496, max(e.x, e.y)).mul(far.mul(-.7).add(1)), oil = smoothstep(.35, .75, noise(q.mul(.14).add(40)).add(noise(q.mul(.9)).mul(.25))); c = mix(c, c.mul(1.22).mul(hash2(floor(s)).sub(.5).mul(.14).add(1)).mul(fj.mul(-.62).add(1)).mul(oil.mul(-.28).add(1)), ap); }
+  // kreosotbuskar på långt håll: de riktiga plantorna slutar ritas vid 200–300 m, sedan målas de som mörka prickar så att öknen inte ser kal ut från luften
+  { const s = q.div(5) as N, i = floor(s) as N, h = hashV(i) as N, R = h.x.mul(.6).add(.5) as N, d = length(fract(s).sub(h.mul(.6).add(.2))).mul(5) as N, fw = max(fwidth(q.x), fwidth(q.y)).mul(.75).add(.05) as N, dot = smoothstep(R.add(fw), R.sub(fw), d).mul(clamp(R.div(fw), 0, 1)).mul(step(.42, hash2(i.add(9)))).mul(smoothstep(-.35, .1, noise(q.mul(.013)))) as N; c = mix(c, c.mul(vec3(.36, .40, .30)), dot.mul(within(id, 5.5, 6.5).add(within(id, 15.5, 16.5).mul(.7))).mul(smoothstep(.93, .97, abs(nw.y))).mul(smoothstep(130, 240, length((cameraPosition as N).sub(positionWorld)))).mul(.85)); }
   c = c.mul(noise(q.mul(.021)).mul(.13).add(noise(q.mul(.13)).mul(.11)).add(1));
   // vägar: tjärlagade sprickor, fina sprickor
   const cr = abs(noise(q.mul(.19)).add(noise(q.mul(1.1)).mul(.12))); const crk = smoothstep(.012, .004, cr).mul(smoothstep(-.05, .3, noise(q.mul(.033).add(9)))).mul(road);
   c = mix(c, vec3(.021, .02, .019), crk.mul(.75)); r = mix(r, float(.55), crk);
   const fine = smoothstep(.008, .001, abs(noise(q.mul(.77).add(31)))).mul(road).mul(smoothstep(0, .3, noise(q.mul(.05).add(3)))); c = c.mul(fine.mul(-.4).add(1));
+  // sten i asfalten, blekta och mörka stråk, oljefläckar
+  { const oil = smoothstep(.42, .62, noise(q.mul(.55).add(60)).add(noise(q.mul(3.3)).mul(.22))) as N, sun = noise(q.mul(.045).add(17)).mul(.16) as N; c = mix(c, c.mul(grit()).mul(sun.add(1.10)).mul(oil.mul(-.30).add(1)), road); }
   // gångbanor: fogar var 1.5 m, nyansskillnad mellan plattor, tuggummi
   const g = q.div(1.52), gi = floor(g), j = abs(fract(g).sub(.5)), jo = smoothstep(.485, .496, max(j.x, j.y)); c = c.mul(jo.mul(walk).mul(-.5).add(1)).mul(hash2(gi).sub(.5).mul(.12).mul(walk).add(1));
   const k = floor(q.mul(1.3)), gum = smoothstep(.05, .036, length(fract(q.mul(1.3)).sub(hashV(k).mul(.7).add(.15)))).mul(step(.66, hash2(k.add(5)))).mul(walk); c = c.mul(gum.mul(-.4).add(1));
   // kantsten: gul målning och svärta nertill
   const paint = curb.mul(at.y).mul(smoothstep(-.35, .15, noise(q.mul(3.1)).add(.2))); c = mix(c, vec3(.60, .37, .035), paint); c = c.mul(mix(float(1), smoothstep(-.03, .12, uv().y).mul(.45).add(.55), curb));
   c = c.mul(smoothstep(.05, .5, noise(vec2(uv().x.mul(.4), uv().y.mul(3)))).mul(bar).mul(-.35).add(1));
-  const o = wet(c.mul(tb.z.mul(.5).add(.5)), r, tn(tb, gb.z), wall.oneMinus());
+  r = max(r, loose.mul(.86)); const flatFar = far.mul(loose).mul(.9).oneMinus() as N, o = wet(c.mul(mix(float(1), tb.z.mul(.5).add(.5), flatFar)), r, tn(tb, gb.z.mul(flatFar)), wall.oneMinus());
   const T = normalize(mix(vec3(1, 0, 0), vec3(nw.z, 0, nw.x.negate()), wall)), B = normalize(mix(vec3(0, 0, -1), vec3(0, 1, 0), wall)); const nrm = normalize(T.mul(o.n.x).add(B.mul(o.n.y)).add(nw.mul(o.n.z)));
-  m.colorNode = o.c; m.roughnessNode = clamp(o.r, .03, 1); m.metalnessNode = metal.mul(.7); m.normalNode = transformNormalToView(nrm as never); m.emissiveNode = cityE(o.c, nrm.y).add(mirror ? wetMirror(nrm, o.r, wall.oneMinus()) : vec3(0)); if (mirror && PROBE.size) m.userData.probe = groundMaterial(false); return m;
+  m.colorNode = o.c; m.roughnessNode = clamp(o.r, .03, 1); m.metalnessNode = metal.mul(.7); m.normalNode = transformNormalToView(nrm as never); m.emissiveNode = cityE(o.c, nrm.y).mul(lfOut(positionWorld).mul(road.mul(2.6).sub(.3)).add(1)).add(mirror ? wetMirror(nrm, o.r, wall.oneMinus()) : vec3(0)); if (mirror && PROBE.size) m.userData.probe = groundMaterial(false); return m;
 }
 
 /** Vägmarkeringar och slitage ovanpå vägbanan. Bandens uv = (meter från vänsterkant, meter längs vägen). */
@@ -110,7 +116,7 @@ export function decalMaterial(): MeshStandardNodeMaterial {
   // --- ränndal (3), p-ruta (4), lagning (5), brunn (6), fläck (7)
   const jnt = smoothstep(.012, .004, abs(mod(u, 3.05).sub(1.5))), edge3 = smoothstep(.42, .40, v); const A3 = edge3.mul(.93), C3 = vec3(.36, .335, .30).mul(jnt.mul(-.5).add(1)).mul(noise(q.mul(2.3)).mul(.2).add(.85)).mul(smoothstep(.0, .12, v).mul(.35).add(.65));
   const A4 = max(line(abs(u).sub(ex.x.mul(.5)), float(.05), fw), float(0)).mul(step(abs(v), ex.y.mul(.5))).mul(wear.mul(.75).add(.1)), hw = ex.x.mul(.5), hl = ex.y.mul(.5);
-  const wob = noise(q.mul(2.2)).mul(.09), ed = max(abs(u).sub(hw), abs(v).sub(hl)).add(.12).add(wob.mul(.6)), A5 = smoothstep(.02, -.02, ed).mul(.72), rim5 = smoothstep(.05, .02, abs(ed.add(.03))), C5 = mix(vec3(.075, .072, .069).mul(at.y.mul(.7).add(.6)), vec3(.016, .015, .015), rim5);
+  const wob = noise(q.mul(2.2)).mul(.09), ed = max(abs(u).sub(hw), abs(v).sub(hl)).add(.12).add(wob.mul(.6)), A5 = smoothstep(.02, -.02, ed).mul(.93), rim5 = smoothstep(.045, .015, abs(ed.add(.03))), C5 = mix(vec3(.062, .062, .061).mul(at.y.mul(.8).add(.65)).mul(noise(q.mul(11)).mul(.25).add(noise(q.mul(1.3)).mul(.2)).add(1)).mul(grit()), vec3(.014, .014, .014), rim5.mul(.8));
   const rr = length(U), ring = smoothstep(.36, .35, rr), A6 = smoothstep(.47, .46, rr), pt = step(.45, fract(u.mul(9))).mul(step(.45, fract(v.mul(9)))), C6 = mix(vec3(.17, .165, .16), mix(vec3(.05, .048, .045), vec3(.12, .115, .11), pt), ring).mul(smoothstep(.02, .0, abs(rr.sub(.36))).mul(-.7).add(1));
   const A7 = smoothstep(1, .25, length(U.div(vec2(hw, hl))).add(noise(q.mul(1.6)).mul(.6))).mul(at.y.mul(.32).add(.12)), C7 = vec3(.016, .014, .012);
   const white = vec3(.70, .70, .67);
@@ -132,6 +138,6 @@ export function waterMaterial(mirror = true): MeshStandardNodeMaterial {
   const poolC = vec3(.10, .52, .60).mul(tile).mul(ca.mul(1.1).mul(sun).add(.75)), lakeC = mix(vec3(.014, .046, .048), vec3(.04, .11, .105), through.mul(.6)); const c = mix(lakeC, poolC, pool), ro = clamp(lost.mul(1.1).add(.045), .045, .2) as N;
   m.colorNode = c; m.roughnessNode = ro; m.metalnessNode = float(0); m.normalNode = transformNormalToView(nrm as never); let mir: N = vec3(0);
   if (mirror && PROBE.size) { const R = reflect(V.negate(), nrm) as N; mir = probeFull(normalize(vec3(R.x, abs(R.y).add(.03), R.z)), max(ro, .12)).mul(envF(ro, clamp(dot(V, nrm), .02, 1))).add(c.mul(skyRadiance(vec3(0, 1, 0)))); m.envNode = vec3(0) as never; m.userData.probe = waterMaterial(false); }
-  m.emissiveNode = cityE(c, float(1)).add(vec3(.02, .16, .20).mul(G.night).mul(pool).mul(ca.mul(.5).add(.6)).mul(.9)).add(mir); return m;
+  m.emissiveNode = cityE(c, float(1)).add(vec3(.05, .52, .66).mul(G.lamp as N).mul(G.night).mul(pool).mul(ca.mul(.5).add(.6)).mul(.8)).add(mir); return m;
 }
 void [atan];

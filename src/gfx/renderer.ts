@@ -1,6 +1,6 @@
 import { Camera, HalfFloatType, NoToneMapping, PCFShadowMap, RenderPipeline, Scene, SRGBColorSpace, UnsignedByteType, WebGPURenderer, PassNode, Texture } from 'three/webgpu';
 import {
-  builtinAOContext, builtinIndirectSpecularContext, unpackRGBToNormal, context, packNormalToRGB, float, Fn, If, mix, mrt, normalView, output, pass, roughness, metalness, sample, screenSize, screenUV, smoothstep, time, uniform, vec2, vec3, vec4, velocity, velocityViewZ, texture, renderOutput, clamp, dot, sin, fract, max, length, exp, depthToViewZ, cameraNear, cameraFar, cameraProjectionMatrixInverse, cameraWorldMatrix, getViewPosition, cameraPosition,
+  builtinAOContext, builtinIndirectSpecularContext, unpackRGBToNormal, context, packNormalToRGB, float, Fn, If, mix, mrt, normalView, output, pass, roughness, metalness, sample, screenSize, screenUV, smoothstep, time, uniform, vec2, vec3, vec4, velocity, velocityViewZ, texture, renderOutput, clamp, dot, min, sin, fract, max, length, exp, depthToViewZ, cameraNear, cameraFar, cameraProjectionMatrixInverse, cameraWorldMatrix, getViewPosition, cameraPosition,
 } from 'three/tsl';
 import { ao } from 'three/addons/tsl/display/GTAONode.js';
 import { ssr } from 'three/addons/tsl/display/SSRNode.js';
@@ -13,7 +13,7 @@ import type { Quality } from '../core/settings';
 /* eslint-disable @typescript-eslint/no-explicit-any */
 export interface Post {
   pipeline: RenderPipeline; scenePass: PassNode;
-  exposure: { value: number }; haze: { value: number }; vignette: { value: number }; fade: { value: number }; warmth: { value: number }; rainLens: { value: number };
+  exposure: { value: number }; haze: { value: number }; vignette: { value: number }; fade: { value: number }; warmth: { value: number }; /** Kontrast (1 = neutral) och skärpa (0–1). */ contrast: { value: number }; sharp: { value: number }; rainLens: { value: number };
 }
 
 export async function createRenderer(canvas: HTMLCanvasElement, forceWebGL: boolean): Promise<WebGPURenderer> {
@@ -36,7 +36,7 @@ const filmic = /*@__PURE__*/ Fn(([c0]: [ReturnType<typeof vec3>]) => {
 export function createPost(renderer: WebGPURenderer, scene: Scene, camera: Camera, q: Quality): Post {
   const pipeline = new RenderPipeline(renderer);
   pipeline.outputColorTransform = false;
-  const exposure = uniform(1), haze = uniform(0), vignette = uniform(0.35), fade = uniform(0), warmth = uniform(0), rainLens = uniform(0);
+  const exposure = uniform(1), haze = uniform(0), vignette = uniform(0.35), fade = uniform(0), warmth = uniform(0), rainLens = uniform(0), contrast = uniform(1.2), sharp = uniform(.85);
   const beauty = pass(scene, camera);
   beauty.renderTarget.texture.type = HalfFloatType;
   let depthNode = beauty.getTextureNode('depth');
@@ -74,12 +74,19 @@ export function createPost(renderer: WebGPURenderer, scene: Scene, camera: Camer
     const drop = rainLens.mul(sin(uv.x.mul(61).add(sin(uv.y.mul(43)).mul(3))).mul(sin(uv.y.mul(57).add(time.mul(.6)))).mul(.0016));
     return uv.add(vec2(w.mul(far).add(drop), w.mul(far).mul(.8).add(drop)));
   })();
-  const col = q.haze ? color.sample(uvw) : color;
+  // skärpa: lyfter fram fina detaljer utan att ge glorior (samma idé som RCAS). Räknas i ett sammanpressat ljusomfång.
+  const col: any = Fn(() => {
+    const at = (q.haze ? uvw : screenUV) as any, px = vec2(1, 1).div(screenSize) as any, k = exposure.mul(1.75) as any, tm = (c: any): any => { const x = max(c.rgb, vec3(0)).mul(k); return x.div(max(max(x.r, x.g), x.b).add(1)); };
+    const e = tm(color.sample(at)).toVar(), b = tm(color.sample(at.add(px.mul(vec2(0, -1))))).toVar(), d = tm(color.sample(at.add(px.mul(vec2(-1, 0))))).toVar(), f = tm(color.sample(at.add(px.mul(vec2(1, 0))))).toVar(), h = tm(color.sample(at.add(px.mul(vec2(0, 1))))).toVar();
+    const mn = min(min(b, d), min(f, h)) as any, mx = max(max(b, d), max(f, h)) as any, lo = min(mn, e).div(mx.mul(4).add(1e-4)) as any, hi = float(1).sub(max(mx, e)).div(mn.mul(4).sub(4)) as any, lb = max(lo.negate(), hi) as any, lobe = max(float(-.1875), min(max(max(lb.r, lb.g), lb.b), 0)).mul(sharp) as any;
+    const s = clamp(b.add(d).add(f).add(h).mul(lobe).add(e).div(lobe.mul(4).add(1)), 0, .9995).toVar() as any; return vec4(s.div(max(max(s.r, s.g), s.b).oneMinus()).div(k), 1);
+  })();
   const bl = bloom(color, 0.085, 0.72, 0); bl.setResolutionScale?.(q.bloomScale);
   const lit = mix(col.rgb, col.rgb.add(bl.rgb), q.bloom ? 1 : 0);
   const graded = Fn(() => {
     const c = max(lit, vec3(0)).mul(exposure).toVar();
     c.mulAssign(mix(vec3(1), vec3(1.06, 1.0, .92), warmth));
+    { const Y = max(luma(c as never), 1e-5); c.mulAssign(clamp((Y.div(.10) as any).pow(contrast.sub(1)), .25, 1.6)); }   // kontrast kring en medelgrå yta: djupare skuggor, ljusare solsken
     c.assign(filmic(c.mul(1.75) as never));
     const L = luma(c as never);
     c.assign(mix(vec3(L), c, 1.1));                                        // lätt mättnad
@@ -93,5 +100,5 @@ export function createPost(renderer: WebGPURenderer, scene: Scene, camera: Camer
   })();
   pipeline.outputNode = (q.taa ? graded : fxaa(graded as never)) as never;
   void [If, texture, renderOutput, length, exp, cameraProjectionMatrixInverse, cameraWorldMatrix, getViewPosition, cameraPosition];
-  return { pipeline, scenePass: beauty, exposure, haze, vignette, fade, warmth, rainLens };
+  return { pipeline, scenePass: beauty, exposure, haze, vignette, fade, warmth, rainLens, contrast, sharp };
 }

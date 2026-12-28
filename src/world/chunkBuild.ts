@@ -9,7 +9,7 @@ export interface ChunkOut {
 }
 /** f = väggen (kantnummer) som vetter mot gatan, -1 om ingen. */
 export interface BInfo { t: number; h: number; y: number; r: Pt[]; f?: number }
-const CAP = 0.15, S = 1 / 50, NG = 51;
+export const CAP = 0.15; const S = 1 / 50, NG = 51;
 const LOW = new Set<number>([M.ROAD, M.LOT, M.RUNWAY]);
 /** Kollisionsraster: material per 0,5 m. */
 export const SN = 1000;
@@ -94,7 +94,9 @@ export function buildChunk(key: string, d: Packed, lod = 0, doors: number[][] = 
         const t0 = s / st, t1 = (s + 1) / st, P0: Pt = [A[0] + (E[0] - A[0]) * t0, A[1] + (E[1] - A[1]) * t0], P1: Pt = [A[0] + (E[0] - A[0]) * t1, A[1] + (E[1] - A[1]) * t1], o0: Pt = [oa[0] + (oe[0] - oa[0]) * t0, oa[1] + (oe[1] - oa[1]) * t0], o1: Pt = [oa[0] + (oe[0] - oa[0]) * t1, oa[1] + (oe[1] - oa[1]) * t1];
         const y0 = hAt(P0[0], P0[1]), y1 = hAt(P1[0], P1[1]), u0 = run + L * t0, u1 = run + L * t1; const top = CAP + .006, inn = urban ? .02 : 0;
         const ii = G.n; // sidan, avrundad topp
-        for (const [p, o, y, u] of [[P0, o0, y0, u0], [P1, o1, y1, u1]] as const) { G.v(p[0], y - .02, p[1], nx, .05, nz, u, 0, curbMat, tint); G.v(p[0] + o[0] * inn, y + (urban ? .125 : .05), p[1] + o[1] * inn, nx * .8, .6, nz * .8, u, .13, curbMat, tint); G.v(p[0] + o[0] * (inn + .03), y + top, p[1] + o[1] * (inn + .03), nx * .2, .98, nz * .2, u, .17, curbMat, tint); G.v(p[0] + o[0] * w, y + top - .003, p[1] + o[1] * w, 0, 1, 0, u, .32, curbMat, tint); }
+        // landsväg: grus och jord som sluttar in över asfaltkanten i stället för en kantsten
+        if (!urban) for (const [p, o, y, u] of [[P0, o0, y0, u0], [P1, o1, y1, u1]] as const) { const wi = m === M.ROAD ? .34 + .22 * Math.sin(p[0] * .9 + p[1] * 1.3) ** 2 : .5; for (const [a, b, c] of [[-wi, .004, .06], [-wi * .55, .055, .13], [-.02, top - .012, .16], [.7, top - .003, .3]] as const) G.v(p[0] + o[0] * a, y + b, p[1] + o[1] * a, nx * .22, .97, nz * .22, u, c, M.DESERT); }
+        else for (const [p, o, y, u] of [[P0, o0, y0, u0], [P1, o1, y1, u1]] as const) { G.v(p[0], y - .02, p[1], nx, .05, nz, u, 0, curbMat, tint); G.v(p[0] + o[0] * inn, y + (urban ? .125 : .05), p[1] + o[1] * inn, nx * .8, .6, nz * .8, u, .13, curbMat, tint); G.v(p[0] + o[0] * (inn + .03), y + top, p[1] + o[1] * (inn + .03), nx * .2, .98, nz * .2, u, .17, curbMat, tint); G.v(p[0] + o[0] * w, y + top - .003, p[1] + o[1] * w, 0, 1, 0, u, .32, curbMat, tint); }
         for (let k = 0; k < 3; k++) { const a0 = ii + k, a1 = ii + k + 1, b0 = ii + 4 + k, b1 = ii + 5 + k; G.q(a0, a1, b1, b0); }
         if (urban && m === M.ROAD) { // ränndal av betong
           const gw = .42; const i = D.n; for (const [p, o, y, u] of [[P0, o0, y0, u0], [P1, o1, y1, u1]] as const) for (const w2 of [0, gw]) { const px = p[0] - o[0] * w2, pz = p[1] - o[1] * w2; D.v(px, y + .014, pz, 0, 1, 0, u, w2, 3, 0, 0, 0); D.e(0, 0, 0, 0); }
@@ -115,8 +117,9 @@ export function buildChunk(key: string, d: Packed, lod = 0, doors: number[][] = 
   const dens = (q: [number, number, number][], m: number): [number, number, number][] => { const o: [number, number, number][] = [q[0]!]; for (let i = 1; i < q.length; i++) { const A = q[i - 1]!, E = q[i]!, L = Math.hypot(E[0] - A[0], E[1] - A[1]), n = Math.max(1, Math.ceil(L / m)); for (let k = 1; k <= n; k++) { const t = k / n; o.push([A[0] + (E[0] - A[0]) * t, A[1] + (E[1] - A[1]) * t, A[2] + (E[2] - A[2]) * t]); } } return o; };
   const inside = (x: number, z: number) => x > 0 && z > 0 && x < 500 && z < 500; const gy = (x: number, z: number, y: number, el: boolean) => el || !inside(x, z) ? y : hAt(x, z);
   const rb = a.rb as Int32Array | undefined, rv = a.rv as Int32Array | undefined; let o = 0;
+  /** Asfaltlagningar ritas först, under linjer och pilar. */ const lag: number[] = [];
   const quad = (x: number, z: number, y: number, tx: number, tz: number, w: number, l: number, type: number, p1: number, p2: number, el: boolean) => { // liten dekal: tx,tz = framåt
-    const i = D.n; for (const [u, v] of [[-1, -1], [1, -1], [1, 1], [-1, 1]] as const) { const px = x - tz * u * w / 2 + tx * v * l / 2, pz = z + tx * u * w / 2 + tz * v * l / 2; D.v(px, gy(px, pz, y, el) + .022, pz, 0, 1, 0, u * w / 2, v * l / 2, type, p1, p2, 0); D.e(w, l, 0, 0); } D.q(i, i + 1, i + 2, i + 3);
+    const i = D.n; for (const [u, v] of [[-1, -1], [1, -1], [1, 1], [-1, 1]] as const) { const px = x - tz * u * w / 2 + tx * v * l / 2, pz = z + tx * u * w / 2 + tz * v * l / 2; D.v(px, gy(px, pz, y, el) + (type === 5 ? .017 : .022), pz, 0, 1, 0, u * w / 2, v * l / 2, type, p1, p2, 0); D.e(w, l, 0, 0); } if (type === 5) lag.push(i, i + 1, i + 2, i, i + 2, i + 3); else D.q(i, i + 1, i + 2, i + 3);
   };
   if (rb && rv && !lod) for (let i = 0; i < rb.length; i += 13) {
     const [cls, f, b, fl, w100, lw100, sr100, sl100, n, , t0, t1] = rb.subarray(i, i + 13) as unknown as number[] & [number, number, number, number, number, number, number, number, number, number, number, number]; const q: [number, number, number][] = [];
@@ -204,7 +207,7 @@ export function buildChunk(key: string, d: Packed, lod = 0, doors: number[][] = 
   if (tr) for (let i = 0; i < tr.length; i += 5) { const x = tr[i + 1]! * S, z = tr[i + 2]! * S; if (front(x, z, .5) || road(x, z)) continue; tl.push(tr[i]!, x, hAt(x, z) + CAP - .04, z, tr[i + 3]! / 100 + Math.floor(tr[i + 4]! / 64) * 10); if (strip && tr[i] === TREE.PALM) lamp(x, z, 7, [.012, .010, .006], 0, 2.2); }
   const ex = details({ lod, urban, cx, cz, B, G, hAt, lamp, solids, props, hus, road, front, x: extra, city, W: glyph, blades });
   const trees = new Float32Array(tl); let hi = -1e9; for (const y of H) hi = Math.max(hi, y); for (let i = 3; i < light.length; i += 4) { const k = (i - 3) / 4; light[i] = hAt((k % LFN) * 2 + 1, Math.floor(k / LFN) * 2 + 1); }
-  return { key, lo, hi, h: H, urban, strip, dt, ground: G.out(), decal: D.n && !lod ? D.out() : undefined, build: B.n ? B.out() : undefined, water: W.n ? W.out() : undefined, kit: ex.kit.n ? ex.kit.out() : undefined, text: ex.text.n ? ex.text.out() : undefined, wires: extra?.a.pw as Int32Array | undefined, props: new Float32Array(props), trees, light, buildings: infos, solids: new Float32Array(solids), surf, decks: new Float32Array(decks), waters };
+  return { key, lo, hi, h: H, urban, strip, dt, ground: G.out(), decal: D.n && !lod ? D.out(lag) : undefined, build: B.n ? B.out() : undefined, water: W.n ? W.out() : undefined, kit: ex.kit.n ? ex.kit.out() : undefined, text: ex.text.n ? ex.text.out() : undefined, wires: extra?.a.pw as Int32Array | undefined, props: new Float32Array(props), trees, light, buildings: infos, solids: new Float32Array(solids), surf, decks: new Float32Array(decks), waters };
 }
 
 const DOORH = 3.7;

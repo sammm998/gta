@@ -2,7 +2,7 @@ import { BackSide, Color, DirectionalLight, Mesh, MeshBasicNodeMaterial, PMREMGe
 import { Fn, clamp, dot, exp, float, floor, fract, fog, max, mix, mx_noise_float, normalize, positionLocal, pow, sin, smoothstep, step, uniform, vec2, vec3 } from 'three/tsl';
 import { sunPosition, sunVector } from '../core/geo';
 import { type Air, DRY, sampleLut, skyLut, sunLight } from './atmosphere';
-import { G, fogColor, fogFactor, lutData, lutTex, envSky, skyRadiance } from '../gfx/globals';
+import { Clouds } from './clouds'; import { G, fogColor, fogFactor, lutData, lutTex, envSky, skyRadiance } from '../gfx/globals';
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type N = any;
 
@@ -13,11 +13,12 @@ export class Sky {
   readonly sun = new DirectionalLight(0xffffff, 1);
   readonly dome: Mesh; readonly moonDir = new Vector3(); private envScene = new Scene(); private pmrem: PMREMGenerator; private rt?: RenderTarget;
   private last = { el: 99, cloud: -1, dust: -1, az: 99 }; private ground = uniform(new Color()); air: Air = { ...DRY };
-  elevation = 1; azimuth = 0; exposure = .03; skyLux = 10; env = 1;
+  private first = true; elevation = 1; azimuth = 0; exposure = .03; skyLux = 10; env = 1;
   readonly date = { y: 2026, m: 10, d: 9 };
 
+  readonly clouds: Clouds;
   constructor(private renderer: WebGPURenderer, readonly scene: Scene) {
-    this.pmrem = new PMREMGenerator(renderer);
+    this.pmrem = new PMREMGenerator(renderer); this.clouds = new Clouds(renderer);
     const mk = (forEnv: boolean): Mesh => {
       const m = new MeshBasicNodeMaterial({ side: BackSide, depthWrite: false, fog: false, toneMapped: false });
       m.colorNode = Fn(() => {
@@ -30,12 +31,13 @@ export class Sky {
         const w = vec2(G.time.mul(.0009), G.time.mul(.0004));
         const n1 = fbm(vec2(p.x.mul(.55), p.y.mul(1.9)).add(w), forEnv ? 2 : 5);
         const n2 = fbm(p.mul(1.15).add(w.mul(1.6)).add(31), forEnv ? 3 : 6);
+        // slöjmoln högt upp. Vid mulet väder täcker ett jämnt molntäcke hela himlen.
         const cir = smoothstep(.02, .55, n1).mul(.42), cum = smoothstep(float(.42).sub((G.cloud as N).mul(.75)), float(.72).sub((G.cloud as N).mul(.45)), n2.add(.12));
-        const cov = clamp(cir.mul((G.cloud as N).mul(1.3).add(.12)).add(cum.mul(smoothstep(.05, .5, G.cloud))), 0, 1).mul(smoothstep(.0, .16, d.y));
+        const cov0 = clamp(cir.mul((G.cloud as N).mul(.9).add(.10)).add(cum.mul(smoothstep(.52, .8, G.cloud))), 0, 1).mul(smoothstep(.0, .16, d.y)), puff = this.clouds.sample(d).toVar() as N, cov = cov0.add(puff.w.mul(cov0.oneMinus())) as N;
         const sil = pow(max(sd, 0), 24).mul(3).add(1); const thick = smoothstep(.2, 1, cum).mul(.55).mul(smoothstep(.1, .8, G.cloud));
         const amb = skyRadiance(vec3(d.x, .55, d.z).normalize());
         const cc = vec3(G.sunCol as N).mul(.075).mul(sil).mul(thick.oneMinus()).add(amb.mul(1.15)).add(vec3(G.glow as N).mul(2.2));
-        c.assign(mix(c, cc, cov));
+        c.assign(mix(c, cc, cov0)); c.assign(c.mul(puff.w.oneMinus()).add(puff.xyz));
         c.addAssign(vec3(.78, .86, 1).mul(G.flash as N).mul(cov.mul(.8).add(.2)).mul(n1.mul(.5).add(.7)));
         // stadens ljuskupol och (svaga) stjärnor
         c.addAssign(vec3(G.glow as N).mul(exp(max(d.y, 0).mul(-5.5))).mul(1.6));
@@ -79,7 +81,7 @@ export class Sky {
     }
     // sol eller måne som huvudljus
     const day = s.elevation > -.012; const dir = day ? G.sunDir.value as Vector3 : this.moonDir;
-    this.sun.userData.dir = dir;
+    this.sun.userData.dir = dir; this.clouds.update(G.time.value as number);
   }
   private rebuild(cloud: number, dust: number, night: number): void {
     skyLut(this.elevation, this.air, lutData); 
@@ -107,7 +109,8 @@ export class Sky {
     // automatisk exponering: väger mellan ett gråkort på marken och himlen vid horisonten, natten hålls medvetet mörkare
     const hz = [0.3, 1.2, 2.4].reduce((q, a) => q + sampleLut(lutData, a, .12)[1] / 3, 0);
     const wall = (.2126 * sl[0] + .7152 * sl[1] + .0722 * sl[2]) * Math.cos(this.elevation) * .55; /* solbelysta fasader när solen står lågt */ const card = .18 * (Math.max(lux, lux * .45 + wall) + .011 + .010 * night) / Math.PI, key = Math.sqrt(card * Math.max(hz * .3, card * .45));
-    this.exposure = .115 / Math.max(key, .00140) * (1 - .25 * night); G.lamp.value = Math.min(.12, 1 / (this.exposure * 1.75));
+    this.clouds.rebuild(cloud, this.first); this.first = false;
+    this.exposure = (.128 - .013 * night) / Math.max(key, .00140) * (1 - .25 * night); G.lamp.value = Math.min(.12, 1 / (this.exposure * 1.75));
     const old = this.rt; this.rt = this.pmrem.fromScene(this.envScene, 0, .1, 100) as RenderTarget; this.scene.environment = this.rt.texture; old?.dispose();
   }
 }

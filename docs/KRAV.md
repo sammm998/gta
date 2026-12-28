@@ -8,3 +8,10 @@
 7. **Byggordning:** A grund och kartimport → B en Strip-sträcka med figur, bil, slutlig grafik → C ett komplett hotell → D butiker, pengar, inventarie, karta, sparning → E trafik, fotgängare, polis → F alla färdsätt → G resten av staden → H uppdrag, ljud, väder, menyer → I realismpass, prestanda, buggar, sluttest. B:s kvalitet är lägsta nivå för resten.
 8. **Test efter varje fas:** typkontroll, tester, produktionsbygge, spela i webbläsare och läs konsolen, jämför gator/avstånd med kartdata, bilder i gyllene timme/middag/natt/regn, fem värsta realismfel rättas, mät fps (mål 60 fps i 1080p; låg/medel/hög/ultra), uppdatera PLAN.md, commit.
 9. **Avslut:** startkommando, kontroller, testresultat, kända brister.
+
+## Tillägg från ägaren (28 dec 2026)
+- Grafiken ska komma så nära referensbilderna som möjligt och se verklig ut (gata, torg med trappa och folk, motorväg med lastbilar).
+- Man ska kunna gå in i klädbutiker, prova och köpa kläder; gå in i matbutiker och köpa mat; gå in i bilhandeln och köpa bil.
+- Man ska kunna köpa hus och lägenheter. De ska vara snygga, både utanpå och inuti.
+- Allt man kan göra i verkliga livet ska så långt det går kunna göras i spelet.
+- Man ska kunna slåss, köpa vapen och skjuta med olika vapen (påhittade märken).

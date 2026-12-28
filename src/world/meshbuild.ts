@@ -25,7 +25,9 @@ export class Geo {
     const cap = (y: number, n: number) => { const i = this.n; for (const [x, z] of [[-1, 1], [1, 1], [1, -1], [-1, -1]] as const) this.v(X(x * w / 2, z * d / 2), y, Z(x * w / 2, z * d / 2), 0, n, 0, x * w / 2, z * d / 2, a, b, c, e); if (n > 0) this.q(i, i + 1, i + 2, i + 3); else this.q(i + 3, i + 2, i + 1, i); };
     cap(y1, 1); if (bottom) cap(y0, -1);
   }
-  out(): GeoData {
+  /** first = trianglar som ska ritas före alla andra. */
+  out(first: number[] = []): GeoData {
+    if (first.length) { const k = this.k, a = new Uint32Array(k + first.length); a.set(first); a.set(this.idx.subarray(0, k), first.length); this.idx = a; this.k = a.length; }
     return { pos: this.pos.slice(0, this.n * 3), nor: this.nor.slice(0, this.n * 4), uv: this.uv.slice(0, this.n * 2), at: this.at.slice(0, this.n * 4), idx: this.n < 65536 ? new Uint16Array(this.idx.subarray(0, this.k)) : this.idx.slice(0, this.k), ex: this.extra ? this.ex.slice(0, this.n * this.extra) : undefined };
   }
 }

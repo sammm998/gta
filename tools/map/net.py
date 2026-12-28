@@ -191,6 +191,12 @@ def elevate(n, dem):
                 lo = y[k] - g * e['L']
                 if lo > y[o] + .01: y[o] = lo; heapq.heappush(hq, (-(y[o] - ground[o]), o))
     n.ground = ground
+    # låga broar över diken och kulvertar: körbanan ligger på marken, så de byggs som vanlig väg (annars växer buskar upp genom vägen)
+    for i in up:
+        e = n.edges[i]
+        if y[e['a']] - ground[e['a']] > .25 or y[e['b']] - ground[e['b']] > .25: continue
+        l = lines[i]; k = max(2, int(e['L'] / 5)); s = np.arange(k + 1) / k; p = np.array([l.interpolate(t, normalized=True).coords[0] for t in s]); gap = y[e['a']] * (1 - s) + y[e['b']] * s - dem(p[:, 0], p[:, 1])
+        if gap.max() < 1.6: e['low'] = True
     return n
 
 

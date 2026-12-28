@@ -81,7 +81,8 @@ def far(dem):
     for j in range(5):
         for i in range(8): Image.fromarray(a[j * 1024:j * 1024 + 1024, i * 1024:i * 1024 + 1024].astype(np.uint8)).save(f'{OUT}/sat/{i}_{j}.webp', quality=82, method=6)
     im.resize((1024, 640), Image.LANCZOS).save(f'{OUT}/sat/low.webp', quality=80)
-    json.dump(dict(x0=dem.x0, z0=dem.z0, x1=dem.x1, z1=dem.z1, chunk=CHUNK), open(f'{OUT}/index.json', 'w'))
+    ix = json.load(open(f'{OUT}/index.json')) if os.path.exists(f'{OUT}/index.json') else {}   # behåll listorna över block (chunks) och detaljfiler (x)
+    ix.update(x0=dem.x0, z0=dem.z0, x1=dem.x1, z1=dem.z1, chunk=CHUNK); json.dump(ix, open(f'{OUT}/index.json', 'w'), separators=(',', ':'))
     print('fjärrterräng klar', g.shape, flush=True)
 
 
@@ -108,7 +109,7 @@ def profile(n, e, dem, q):
     d = np.r_[0, np.cumsum(np.hypot(*np.diff(q, axis=0).T))]; s = d / max(d[-1], 1e-6)
     ya, yb = n.y[e['a']], n.y[e['b']]; la, lb = ya - n.ground[e['a']], yb - n.ground[e['b']]
     w = n.ways[e['w']]; g = dem(q[:, 0], q[:, 1])
-    if w['bridge'] or w['layer'] > 0: return ya + (yb - ya) * s
+    if (w['bridge'] or w['layer'] > 0) and not e.get('low'): return ya + (yb - ya) * s
     if la < .25 and lb < .25: return g
     lin = ya + (yb - ya) * s; return np.maximum(g, lin) if min(la, lb) < .25 else np.maximum(g - 1, lin)
 
@@ -125,7 +126,7 @@ def init():
     D.eL = [LineString(e['q']) for e in n.edges]; D.eT = STRtree(D.eL)
     D.elev = np.zeros(len(n.edges), bool)
     for i, e in enumerate(n.edges):
-        w = n.ways[e['w']]; D.elev[i] = w['bridge'] or w['layer'] > 0 or n.y[e['a']] - n.ground[e['a']] > .3 or n.y[e['b']] - n.ground[e['b']] > .3
+        w = n.ways[e['w']]; D.elev[i] = (w['bridge'] or w['layer'] > 0) and not e.get('low') or n.y[e['a']] - n.ground[e['a']] > .3 or n.y[e['b']] - n.ground[e['b']] > .3
     D.bT = STRtree([b[10] for b in bl]); D.lu = lu; D.luT = STRtree([x[-1] for x in lu]); D.wa = wa; D.waT = STRtree([x[-1] for x in wa])
     D.ld = ld; D.ldT = STRtree([x[-1] for x in ld]); D.inf = inf; D.infT = STRtree([x[-1] for x in inf])
     D.fL = [LineString(f[3]) for f in n.foot]; D.fT = STRtree(D.fL)
@@ -412,12 +413,13 @@ T_PALM, T_DATE, T_MESQ, T_PINE, T_SHRUB, T_AGAVE, T_JOSH, T_CREO, T_ROCK, T_CACT
 def props(out, cx, cz, R, RM, rel, U, LU, W_, med, foot, inf, strip, dt, urban, rnd, ei, P_):
     n, dem = D.n, D.dem; pr, tr = [], []; X0, Z0 = cx * CHUNK, cz * CHUNK
     inR = lambda x, z: X0 <= x < X0 + CHUNK and Z0 <= z < Z0 + CHUNK
+    over = unary_union([D.eL[i].buffer(n.ways[n.edges[i]['w']]['w'] / 2 + .9) for i in D.eT.query(R.buffer(30)) if D.elev[i] and not n.ways[n.edges[i]['w']]['tunnel']] or [Polygon()]); shapely.prepare(over)   # under broar växer inget
     solid = unary_union([U, LU, foot.buffer(.6)]); shapely.prepare(solid); shapely.prepare(foot); shapely.prepare(U)
     hard = unary_union([p for m, p in P_ if m in (WATER, POOL, RUNWAY, BALLAST)]).buffer(.3) if P_ else Polygon(); shapely.prepare(hard)
     def add(t, x, z, a, v=0):
         if inR(x, z): pr.append([t, *rel((x, z)), int(round((a % (2 * math.pi)) / (2 * math.pi) * 65535)), int(v)])
     def tree(t, x, z, s=1.0):
-        if inR(x, z): tr.append([t, *rel((x, z)), int(round(s * 100)), int(rnd.integers(65536))])
+        if inR(x, z) and not over.contains(Point(x, z)): tr.append([t, *rel((x, z)), int(round(s * 100)), int(rnd.integers(65536))])
     # --- kartlagda objekt
     lamps = []
     for g in inf:
@@ -557,9 +559,10 @@ if __name__ == '__main__':
     elif cmd in ('chunks', 'hotell'):   # hotell = bara blocken där hotellen står
         t = time.time(); init(); foot_heights(); cluster_id(0); near_nodes((0, 0), 1); print('init', round(time.time() - t), flush=True)
         ix = json.load(open(f'{OUT}/index.json'))
-        if cmd == 'chunks' and len(sys.argv) > 2: x0, z0, x1, z1 = [round(float(v) * 1000 / CHUNK) for v in sys.argv[2:6]]
+        if cmd == 'chunks' and len(sys.argv) == 6: x0, z0, x1, z1 = [round(float(v) * 1000 / CHUNK) for v in sys.argv[2:6]]
         else: x0, z0, x1, z1 = round(ix['x0'] / CHUNK), round(ix['z0'] / CHUNK), round(ix['x1'] / CHUNK), round(ix['z1'] / CHUNK)
         jobs = [(x, z) for x in range(x0, x1) for z in range(z0, z1)]
+        if cmd == 'chunks' and len(sys.argv) == 3: jobs = [tuple(a) for a in json.load(open(sys.argv[2]))]   # lista med block [[x, z], ...]
         if cmd == 'hotell':
             hj = json.load(open(f'{OUT}/hotels.json')); hs = hj['hotels'] + [dict(id=l['id'], pod=l.get('all') or [[[l['x'], l['z']]]], tow=[]) for l in hj['landmarks'] if l.get('k')]; only = set(sys.argv[2].split(',')) if len(sys.argv) > 2 else None; V = [v for h in hs if not only or h['id'] in only for q in h['pod'] + [t['p'] for t in h['tow']] for v in q]
             jobs = sorted({(math.floor(x / CHUNK), math.floor(z / CHUNK)) for x, z in V})

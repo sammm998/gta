@@ -40,12 +40,16 @@ export const skyRadiance = Fn(([d]: [N]) => {
   return texture(lutTex, vec2(u, v)).rgb;
 }) as unknown as (d: N) => N;
 
+/** Medelljuset från lamporna i hela dalen, rutor om 250 m. Används utanför ljusfältets fönster. Fylls av CityLights. */
+export const VAL = { nx: 294, nz: 180, m: 250, x0: -31000, z0: -24500 }, valData = new Float32Array(VAL.nx * VAL.nz * 4), valTex = new DataTexture(valData, VAL.nx, VAL.nz, RGBAFormat, FloatType);
+valTex.minFilter = valTex.magFilter = LinearFilter; valTex.wrapS = valTex.wrapT = ClampToEdgeWrapping; valTex.needsUpdate = true;
+/** 0 i ljusfältets fönster, 1 utanför. */
+export const lfOut = (p: N): N => smoothstep(860, 1010, max(abs(p.x.sub((G.lfc as N).x)), abs(p.z.sub((G.lfc as N).y))));
 /** Upplysning (klux) från stadens lampor vid en världspunkt. */
 export const cityLight = Fn(([p]: [N]) => {
   const t = texture(lfTex, vec2(p.x, p.z).div(LF * LF_M));
   const h = max(p.y.sub(t.a), 0);
-  const d = max(abs(p.x.sub((G.lfc as N).x)), abs(p.z.sub((G.lfc as N).y))), k = smoothstep(1015, 960, d);
-  const c = mix(vec3(.0050, .0036, .0020), t.rgb.mul(exp(h.mul(-.11))), k) as N, e = mix(vec3(dot(c, vec3(.2126, .7152, .0722))).mul(vec3(1.02, 1, .96)), c, .62).mul(G.night).mul(7.5) as N;
+  const c = mix(t.rgb.mul(exp(h.mul(-.11))), vec3(1, .76, .47).mul(texture(valTex, vec2(p.x.sub(VAL.x0).div(VAL.nx * VAL.m), p.z.sub(VAL.z0).div(VAL.nz * VAL.m))).r), lfOut(p)) as N, e = mix(vec3(dot(c, vec3(.2126, .7152, .0722))).mul(vec3(1.02, 1, .96)), c, .62).mul(G.night).mul(7.5) as N;
   // mjukt tak: rakt under en lykta blir ytan ljus men inte utbränd
   return e.div(dot(e, vec3(.2126, .7152, .0722)).div((G.lamp as N).mul(4.4)).add(1));
 }) as unknown as (p: N) => N;

@@ -2,7 +2,7 @@
 import { cutInside } from '../gfx/roommat';
 import { BufferAttribute, BufferGeometry, ClampToEdgeWrapping, DataTexture, Group, LinearFilter, LinearMipmapLinearFilter, Mesh, MeshStandardNodeMaterial, NearestFilter, RedFormat, SRGBColorSpace, Texture, TextureLoader, UnsignedByteType, Vector3 } from 'three/webgpu';
 import { Discard, Fn, cameraPosition, float, length, mix, normalWorldGeometry, normalize, positionWorld, smoothstep, texture, transformNormalToView, uv, vec2, vec3 } from 'three/tsl';
-import { loadPacked } from './format'; import { G } from '../gfx/globals'; import { libA, libB, matte, noise, satBox, satMap, tn, type N } from '../gfx/worldmat'; import { TEX } from '../gfx/textures'; import { CHUNK } from '../core/geo';
+import { loadPacked } from './format'; import { cityE, libA, libB, matte, noise, satBox, satMap, tn, type N } from '../gfx/worldmat'; import { TEX } from '../gfx/textures'; import { CHUNK } from '../core/geo';
 export const CX0 = -62, CZ0 = -49, CNX = 147, CNZ = 90; // block-index för världens nordvästra hörn
 const TS = 1024 * 9; void TS;
 export class Terrain {
@@ -21,9 +21,7 @@ export class Terrain {
     const big = noise(q.mul(.011)).mul(.18).add(noise(q.mul(.06)).mul(.14)).add(1); const c = sat.mul(det.mul(.55).add(.45)).mul(big);
     m.colorNode = Fn(() => { const cell = vec2(positionWorld.x.div(CHUNK).sub(CX0).div(CNX), positionWorld.z.div(CHUNK).sub(CZ0).div(CNZ)); Discard((texture(this.maskTex, cell) as N).r.greaterThan(.5)); return c; })();
     m.normalNode = transformNormalToView(normalize(vec3(nw.x.add(nb.x.mul(.7)), nw.y, nw.z.sub(nb.y.mul(.7)))) as never);
-    // stadens ljusmatta i fjärran nattetid: glesa varma punkter där marken är ljusgrå/bebyggd
-    const cell = q.div(38), id = cell.floor(), h = id.dot(vec2(127.1, 311.7)).sin().mul(43758.5453).fract(), pt = smoothstep(.12, .02, cell.fract().sub(.5).length()), flat = smoothstep(.992, .999, nw.y), val = smoothstep(260, 40, positionWorld.y).mul(smoothstep(17000, 9000, q.sub(vec2(1500, -2500)).length()));
-    m.emissiveNode = mix(vec3(1, .62, .3), vec3(1, .9, .78), h).mul(pt.mul(h.greaterThan(.35).select(1, 0)).mul(.55).add(.0022)).mul(flat).mul(val).mul(G.night); cutInside(m); return m;
+    m.emissiveNode = cityE(c, nw.y); cutInside(m); return m;
   }
   setMask(cx: number, cz: number, on: boolean): void { const i = cx - CX0, j = cz - CZ0; if (i < 0 || j < 0 || i >= CNX || j >= CNZ) return; this.mask[j * CNX + i] = on ? 255 : 0; this.maskTex.needsUpdate = true; }
   private geo(i: number, j: number, st: number): BufferGeometry {
