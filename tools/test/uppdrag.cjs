@@ -6,7 +6,7 @@ module.exports = async ({ ev, step, key, shot, log }) => {
   /** Kör spelet tills villkoret stämmer. Samtal trycks förbi. */
   const until = async (js, sec, act) => { let t = 0, last = 0; while (t < sec) { if (await val(js)) return true; if (act) await act(t); if (await val('game.cutscene && game.player.mode === "busy" && !!game.cam.override')) await tap('KeyE'); await step(10, 1 / 30); t += 1 / 3; await rest(); if (t - last > 60) { last = t; log('   …', Math.round(t), await st()); } } log('   tiden gick:', js.slice(0, 90), await st()); return false; };
   const say = () => until('!game.cutscene', 90); const text = t => `(game.missions.run?.text || '').includes(${JSON.stringify(t)})`;
-  /** Flyttar Mara, eller fordonet hon sitter i, till en plats. */
+  /** Flyttar Cole, eller fordonet han sitter i, till en plats. */
   const tp = async (x, z, dy = 0) => { await ev(`(async () => { const p = game.player, c = p.mode === 'car' ? p.car : null; if (c) { p.out(); } await game.goto(${x}, ${z}, p.yaw); if (c) { const g = game.col.ground(${x}, ${z}, game.eng.world.height(${x}, ${z}) + 3, 1); c.set(${x}, Math.max(g.y, g.w) + .4 + ${dy}, ${z}, c.yaw); c.wake(game.ph); p.sit(c); game.cam.snap(); } })()`); await step(8); };
   /** Går raka vägen. */
   const walk = async (x, z, r = 1.4, sec = 40) => { await key('KeyW'); const f = await until(`(() => { const p = game.player.pos; game.cam.yaw = Math.atan2(${x} - p.x, ${z} - p.z); return Math.hypot(p.x - ${x}, p.z - ${z}) < ${r}; })()`, sec); await key('KeyW', false); await step(2); return f; };

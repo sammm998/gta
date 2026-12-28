@@ -3,7 +3,7 @@ module.exports = async ({ ev, step, key, shot, log }) => {
   const D = (process.env.DEL || 'trafik,slag,kor,lobby,sjukhus,polis').split(','), res = {}; const ok = (n, v, x = '') => { res[n] = v; log(v ? 'OK  ' : 'FEL ', n, x); };
   await ev('game.play()'); await ev('game.o.clock = false; game.eng.hour = 16.8'); await ev('window.kr = 0; { const o = game.traffic.onCrash; game.traffic.onCrash = (D, v, p) => { window.kr++; o(D, v, p); } }');
   const fresh = async (x = -33, z = 150, y = 0) => { await ev(`game.police.clear(); game.goto(${x}, ${z}, ${y})`); await step(20); }, crime = (w, l) => ev(`game.police.crime(${JSON.stringify(w)}, ${l}, game.player.pos.x, game.player.pos.y, game.player.pos.z, null, false, true)`);
-  /** Ställer Mara framför någon på trottoaren. */
+  /** Ställer Cole framför någon på trottoaren. */
   const face = (d = .8) => ev(`(() => { let b = null; for (const p of game.people.list) if (p.st === 'walk' && !p.cop && !p.lead && p.d < 70 && p.e && p.e.k === 0 && (!b || p.d < b.d)) b = p; if (!b) return 0; const x = b.x + Math.sin(b.yaw) * ${d}, z = b.z + Math.cos(b.yaw) * ${d}; game.player.teleport(x, z, b.yaw + Math.PI, b.y + .5); game.cam.yaw = b.yaw + Math.PI; game.cam.snap(); window.mal = b; return b.id; })()`);
   if (D.includes('trafik')) { await fresh(); await step(900); const s = JSON.parse(await ev(`JSON.stringify({ n: game.traffic.list.size, v: [...game.traffic.list].reduce((a, d) => a + d.v, 0) / game.traffic.list.size, folk: game.people.list.size, kr: window.kr })`)); ok('trafik rullar', s.n > 15 && s.v > 2, JSON.stringify(s)); ok('högst en krock på 30 s', s.kr <= 1); ok('folk på gatan', s.folk > 10);
     await ev(`game.player.teleport(-10, 80); game.eng.expo = 0`); await step(60); await shot('trafik'); }

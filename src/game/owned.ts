@@ -1,4 +1,4 @@
-/** Maras egna bilar: var de står, garaget, hämtning, lackering och reparation. */
+/** Coles egna bilar: var de står, garaget, hämtning, lackering och reparation. */
 import type { Game } from './game'; import type { Car } from './cars'; import type { OwnCar } from './store'; import type { Veh } from '../gfx/vehicles'; import type { HotelDef } from '../world/hotelkit'; import type { ShopPlan } from '../world/shops'; import type { Space } from '../world/space';
 export const CARNAME: Record<string, string> = { sedan: 'Sedan', suv: 'SUV', komp: 'Compact EV', pickup: 'Pickup', skap: 'Van', muskel: 'Muscle car', sport: 'Sports car', mc: 'Motorcycle', cruiser: 'Cruiser', moped: 'Moped', bat: 'Motorboat', vskoter: 'Jet ski', plan: 'Airplane', heli: 'Helicopter' };
 export class OwnCars {

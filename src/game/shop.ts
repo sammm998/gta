@@ -23,7 +23,7 @@ export class Shops {
   // --- frisör
   private hair(): void { const g = this.g, cost = 45; g.panel.show({ title: 'New hair color', sub: this.h.name, text: `Cut and color, ${usd(cost)}.`, list: HAIR.map(h => ({ label: h.name, tone: '#' + h.tone, right: g.store.d.hair === h.id ? 'now' : usd(cost), off: g.store.d.hair === h.id || g.store.money < cost, run: () => { if (!g.store.pay(cost, this.h.name)) return; g.panel.close(); void this.salon(h.id); } })) }); }
   private async salon(id: string): Promise<void> { const g = this.g, b = g.hud.black.classList; g.cutscene = true; b.add('pa'); await wait(.9); g.wear.hair(id); g.eng.hour = (g.eng.hour + .75) % 24; this.portrait(3.6); await wait(.35); b.remove('pa'); await wait(3.3); g.cutscene = false; g.hud.say('Looking good! Welcome back.', 3); }
-  /** Kameran framför Mara en stund, så att man ser vad som ändrats. */
+  /** Kameran framför Cole en stund, så att man ser vad som ändrats. */
   portrait(sec: number, full = false): void { const g = this.g, p = g.player; let t = 0; g.cam.override = (c, dt) => { t += dt; if (t > sec) { g.cam.override = null; g.cam.snap(); return false; } const a = p.yaw + .5 - t * .22, d = full ? 2.6 : .95, y = full ? 1.15 : 1.6; p.fig.show = true; c.position.set(p.vis.x + Math.sin(a) * d, p.vis.y + y, p.vis.z + Math.cos(a) * d); c.lookAt(p.vis.x, p.vis.y + (full ? .92 : 1.56), p.vis.z); if (c.fov !== 42) { c.fov = 42; c.updateProjectionMatrix(); } return true; }; }
   // --- bilhandlare
   private deal(i: number): CarDeal { return DEALS[this.h.id]![i]!; }

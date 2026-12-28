@@ -105,7 +105,7 @@ def build(name, s):
     ix = lambda f: np.array([i for i, b_ in enumerate(ORD) if f(b_)]); arm = ix(lambda b_: b_.startswith(('lowerarm', 'hand', 'thumb', 'index', 'middle', 'ring', 'pinky')) or b_ in ('head', 'neck_01')); far = ix(lambda b_: b_.startswith(('upperarm', 'lowerarm', 'hand', 'thumb', 'index', 'middle', 'ring', 'pinky')))
     for it in s.get('sew', []):
         k, a = it[0], it[1] if len(it) > 1 else {}
-        if k == 'tank': c, *o = sy.tank(P, W, VT, bf, bt, JJ, S, arm, **a); sew(c, *o, 1, (S, 0)); dele |= c.field(P, W) > .28
+        if k == 'tank': c, *o = sy.tank(P, W, VT, bf, bt, JJ, S, ix(lambda b_: b_.startswith(('lowerarm', 'hand', 'thumb', 'index', 'middle', 'ring', 'pinky')) or b_ == 'head'), **a); sew(c, *o, 1, (S, 0)); dele |= (c.field(P, W) > .28) & ((W[:, far].sum(1) < .3) | (P[:, 1] > JJ['upperarm_l'][1] - 1.7))
         elif k == 'shorts': c, *o = sy.shorts(P, W, VT, bf, bt, JJ, S, far, **a); sew(c, *o, 2, (S, S)); dele |= c.field(P, W) > .5
         elif k == 'cap': c, *o, under = sy.cap(P, W, VT, bf, bt, JJ, hb, S, **a); sew(c, *o, 7, (S, 0)); dele |= (c.field(P, W) > .3)
         elif k == 'watch': c, *o = sy.watch(P, W, VT, bf, bt, JJ, S, **a); sew(c, *o, 7, (S, 0))

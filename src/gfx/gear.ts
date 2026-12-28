@@ -1,4 +1,4 @@
-/** Saker som Mara bär: hatt, keps, solglasögon, hörlurar, ryggsäck, klocka och det hon håller i handen. Formerna ligger i kroppens grundställning och följer ett ben. */
+/** Saker som Cole bär: hatt, keps, solglasögon, hörlurar, ryggsäck, klocka och det hon håller i handen. Formerna ligger i kroppens grundställning och följer ett ben. */
 import { Group, Matrix4, Mesh, MeshStandardNodeMaterial } from 'three/webgpu'; import { attribute, normalWorld } from 'three/tsl'; import { Kit } from '../world/kit'; import { cityE, type N } from './worldmat'; import { indoorAware } from './roommat'; import type { Fig, Figures } from './figures'; import { cap, hat, shades } from '../world/shops';
 let mat: MeshStandardNodeMaterial | null = null;
 export const gearMaterial = (): MeshStandardNodeMaterial => { if (mat) return mat; const m = mat = new MeshStandardNodeMaterial(), at = attribute('at', 'vec4') as N, c = attribute('color', 'vec3') as N; m.name = 'buret'; m.colorNode = c; m.roughnessNode = at.x; m.metalnessNode = at.y; m.emissiveNode = cityE(c, (normalWorld as N).y, normalWorld); indoorAware(m, c, normalWorld); return m; };
