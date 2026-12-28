@@ -11,6 +11,8 @@ export class Hud {
   prompt(key: string, text: string): void { const k = key + text; if (k === this.ask) return; this.ask = k; if (text) this.fr.innerHTML = `<kbd>${esc(key)}</kbd><span>${esc(text)}</span>`; this.fr.classList.toggle('pa', !!text); }
   say(text: string, sec = 4): void { this.tx.textContent = text; this.tx.style.opacity = '1'; this.textT = sec; }
   news(html: string, sec = 5): void { const n = el('div', 'nyhet', html, this.ny); setTimeout(() => { n.classList.add('ut'); setTimeout(() => n.remove(), 500); }, sec * 1000); while (this.ny.children.length > 4) this.ny.firstChild!.remove(); }
+  /** Stort besked mitt på skärmen några sekunder. */
+  banner(text: string, cls = '', sub = '', sec = 3): void { const b = el('div', 'besked ' + cls, `<span>${esc(text)}</span>${sub ? `<small>${esc(sub)}</small>` : ''}`, this.root); requestAnimationFrame(() => b.classList.add('pa')); setTimeout(() => { b.classList.remove('pa'); setTimeout(() => b.remove(), 700); }, sec * 1000); }
   setStreet(a: string, b = ''): void { const k = a + '|' + b; if (k === this.street || !a) return; this.street = k; this.ga.innerHTML = esc(a) + (b ? `<small>${esc(b)}</small>` : ''); this.ga.classList.add('pa'); this.streetT = 7; }
   /** Vägvisning: nästa sväng och hur långt det är kvar. Tom text döljer. */
   gps(html: string): void { if (html) this.vg.innerHTML = html; this.vg.classList.toggle('pa', !!html); } clock(t: string): void { if (this.kl.textContent !== t) this.kl.textContent = t; this.kl.classList.toggle('pa', !!t); }

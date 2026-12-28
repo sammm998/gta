@@ -15,6 +15,7 @@
 - `node tools/test/ev.cjs "<query>" "<js>"` – kör JS i kontrollvyn och skriver ut svaret.
 - Kartdata byggs om med `tools/map/*.py` (se `PLAN.md`). Modeller: `tools/assets/*`.
 
+- Fas E-prov (trafik, folk, polis): `tools/test/gata.cjs`, välj delar med `DEL=`.
 - Spela ett manus: `node tools/test/play.cjs "q=low&still" tools/test/hotell.cjs` (se `PLAN.md`).
 
 ## Teknik att känna till
