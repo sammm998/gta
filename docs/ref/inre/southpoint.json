@@ -1,0 +1,133 @@
+{
+ "id": "southpoint",
+ "look": "Big Mediterranean-style locals resort with a tall painted/coloured lobby ceiling and mural, classic warm casino; equestrian arena.",
+ "arrive": "Porte-cochère into the hotel lobby with desk; casino straight beyond, very large and on one level.",
+ "lobby": {
+  "shape": "rect",
+  "w": 24,
+  "d": 26,
+  "h": 9,
+  "floor": {
+   "material": "polished marble",
+   "pattern": "medallion and borders",
+   "colors": [
+    "#e0d0b0",
+    "#8a5a3a"
+   ]
+  },
+  "walls": {
+   "material": "cream stone, arches",
+   "colors": [
+    "#e4d4b0",
+    "#a07850"
+   ]
+  },
+  "columns": "round columns",
+  "ceiling": {
+   "form": "tall tray/dome with painted centre",
+   "colors": [
+    "#e8d8b0",
+    "#7a9ab8"
+   ]
+  },
+  "lights": "large chandelier",
+  "center": "medallion with flowers",
+  "seating": "plush seating",
+  "plants": "palms"
+ },
+ "desk": {
+  "where": "left",
+  "length": 20,
+  "form": "long marble counter",
+  "colors": [
+   "#e0d0b0",
+   "#6a4228"
+  ],
+  "behind": "colourful mural"
+ },
+ "casino": {
+  "carpet": {
+   "colors": [
+    "#5a1c24",
+    "#c89848",
+    "#2a3a5a"
+   ],
+   "pattern": "burgundy-gold scroll"
+  },
+  "ceiling": {
+   "form": "flat with coves",
+   "h": 4.2,
+   "colors": [
+    "#e4d4b4",
+    "#6a4428"
+   ]
+  },
+  "columns": "round clad",
+  "lights": "drum chandeliers",
+  "walls": "cream and wood",
+  "signature": "island bars, sportsbook"
+ },
+ "sights": [],
+ "corridor": {
+  "carpet": {
+   "colors": [
+    "#6a1c2a",
+    "#c8a050"
+   ],
+   "pattern": "burgundy and gold"
+  },
+  "walls": [
+   "#e0c878",
+   "#e8dcc0"
+  ],
+  "doors": "dark wood flush doors in shallow recesses, number plate beside",
+  "lights": "round wall sconces every second door, small ceiling downlights"
+ },
+ "room": {
+  "m2": 46,
+  "walls": [
+   "#e0cc88",
+   "#d8c8a8"
+  ],
+  "carpet": {
+   "colors": [
+    "#6a2030",
+    "#c8a050"
+   ],
+   "pattern": "burgundy and gold"
+  },
+  "headboard": "wood-framed padded panel",
+  "bed": "king or two queens, white linen, runner in accent colour",
+  "furniture": "beige palette, yellow striped wallpaper",
+  "curtains": [
+   "#8a6a4c",
+   "#f2ede2"
+  ],
+  "bath": "granite or stone-look vanity, white tile, walk-in shower",
+  "view": "city and mountains"
+ },
+ "lifts": "tower banks",
+ "facilities": [
+  "Michael's steakhouse",
+  "buffet",
+  "bowling",
+  "cinema",
+  "Equestrian Center arena",
+  "showroom"
+ ],
+ "sources": [
+  "https://www.oyster.com/las-vegas/hotels/south-point-hotel-casino-and-spa/rooms/",
+  "https://hotels.com/ho235986/south-point-hotel-casino-and-spa-las-vegas-united-states-of-america"
+ ],
+ "guess": [
+  "lobby.w",
+  "lobby.d",
+  "lobby.h",
+  "desk.length",
+  "casino.ceiling.h",
+  "all hex colours",
+  "no interior photo viewed",
+  "lobby and casino details"
+ ],
+ "sure": "low"
+}

@@ -1,0 +1,27 @@
+{
+"id":"westgate",
+"look":"Old-school glamour from the former Hilton: polished white marble with black diamond dots, white marble columns with gold capitals, stepped gold ceiling coves and long curtains of crystal chandeliers over the casino.",
+"arrive":"Under a deep porte-cochere with marble piers into an open marble lobby; queue for check-in on a checkerboard square; casino opens directly beside it with no wall.",
+"lobby":{"shape":"rect","w":35,"d":30,"h":4.8,
+ "floor":{"material":"polished marble","pattern":"cream squares laid diagonally with small black diamond insets; black border bands; gold-brown/white checkerboard under the check-in queue; round star medallion","colors":["#ece5d6","#141211","#a07c48"]},
+ "walls":{"material":"cream plaster, red-brown wall at back","colors":["#e3dac6","#7a2f22"]},
+ "columns":"square and round white veined marble, gold ring capital, black base",
+ "ceiling":{"form":"low cream ceiling with angular stepped coves in gold, hidden warm light","colors":["#e6ddca","#b8964e","#ffd27a"]},
+ "lights":"cove strips, downlights","center":"silver life-size statue of a guitarist on a round floor medallion; large black multi-screen wayfinding sign overhead",
+ "seating":"almost none; brass stanchions with black ropes","plants":"tall white vases with pink blossom"},
+"desk":{"where":"right","length":20,"form":"long counter behind rope queue","colors":["#d9ceb6","#2a2018"],"behind":"marble and screens"},
+"casino":{"carpet":{"colors":["#3d4a66","#c9a043","#aab0bc","#5a3c28"],"pattern":"large gold and grey acanthus scrolls on slate blue"},
+ "ceiling":{"form":"mirrored coffers in a tight square grid of gold-pink beams, with long bands of hanging crystal","h":4,"colors":["#c99a6a","#8a2a30","#e8e4dc"]},
+ "columns":"marble with gold capitals","lights":"continuous waterfalls of crystal prisms ~0.8 m deep","walls":"mostly open; sportsbook","signature":"crystal curtain chandeliers and mirror-grid ceiling"},
+"sights":[
+ {"name":"SuperBook","what":"huge sportsbook: curved LED wall ~67 m x 5.5 m, 300+ lounge chairs in tiers, 30 m curved bar"},
+ {"name":"Guitarist statue","what":"see lobby.center"},
+ {"name":"Porte-cochere","what":"white book-matched marble piers with gold fan sconces, gold cove ceiling, amber bowl lamps with black straps"}
+],
+"corridor":{"carpet":{"colors":["#3a3048","#b8964e"],"pattern":"scroll"},"walls":["#d8ccb4"],"doors":"dark wood","lights":"sconces"},
+"room":{"m2":39,"walls":["#e4ded2"],"carpet":{"colors":["#6a6258","#a89c8a"],"pattern":"cameo medallions"},"headboard":"tall upholstered grey","bed":"white, accent runner","furniture":"dark wood desk, chair, 60 inch TV","curtains":["#b0a48c"],"bath":"marble floor and vanity","view":"Strip or convention center"},
+"lifts":"off lobby past casino","facilities":["sportsbook","theatre","buffet and restaurants","pool deck","Vegas Loop station"],
+"sources":["commons 'West gate hotel Las Vegas Nevada 2022' photos - viewed lobby, check-in queue, casino, porte-cochere","WebSearch: SuperBook dimensions, renovated rooms"],
+"guess":["lobby.w","lobby.d","lobby.h","desk","casino.ceiling.h","corridor","room","lifts"],
+"sure":"high"
+}

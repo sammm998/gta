@@ -1,0 +1,142 @@
+{
+ "id": "ggate",
+ "look": "Tiny 1906 hotel-casino with 1930s San Francisco styling updated with contemporary fittings; antique slot machines and artefacts by the front desk; dancing dealers and bartenders at the open OneBar on Fremont.",
+ "arrive": "Open front with OneBar at the Fremont/Main corner, straight into a narrow casino; small lobby with desk and antique slots inside.",
+ "lobby": {
+  "shape": "rect",
+  "w": 7,
+  "d": 9,
+  "h": 3.8,
+  "floor": {
+   "material": "small mosaic tile",
+   "pattern": "white with dark key border",
+   "colors": [
+    "#e8e0d0",
+    "#2a2420"
+   ]
+  },
+  "walls": {
+   "material": "dark wood wainscot, cream above",
+   "colors": [
+    "#4a2a18",
+    "#e8dcc0"
+   ]
+  },
+  "columns": "none",
+  "ceiling": {
+   "form": "coffered wood",
+   "colors": [
+    "#4a2a18",
+    "#e8dcc0"
+   ]
+  },
+  "lights": "schoolhouse/opal pendants",
+  "center": "glass cases with antique one-armed bandits and hotel artefacts",
+  "seating": "none",
+  "plants": "one palm"
+ },
+ "desk": {
+  "where": "left",
+  "length": 4,
+  "form": "small old-style wood counter",
+  "colors": [
+   "#4a2a18",
+   "#b08d57"
+  ],
+  "behind": "key rack and old photos"
+ },
+ "casino": {
+  "carpet": {
+   "colors": [
+    "#241418",
+    "#7a2430",
+    "#b89458"
+   ],
+   "pattern": "deco fans"
+  },
+  "ceiling": {
+   "form": "low flat with coves",
+   "h": 3.4,
+   "colors": [
+    "#2a1c18",
+    "#c9a45a"
+   ]
+  },
+  "columns": "square dark columns",
+  "lights": "deco lamps, LED accents",
+  "walls": "wood and mirror, big screens",
+  "signature": "OneBar: long outdoor bar with screens and dancing platforms"
+ },
+ "sights": [
+  {
+   "name": "Antique artefacts",
+   "what": "Antique slot machines, first telephone (number 1), early hotel items in cases."
+  },
+  {
+   "name": "OneBar",
+   "what": "Bar on the street front with screens above."
+  }
+ ],
+ "corridor": {
+  "carpet": {
+   "colors": [
+    "#3a1c20",
+    "#a88a58"
+   ],
+   "pattern": "deco"
+  },
+  "walls": [
+   "#d9ccb4",
+   "#4a3424"
+  ],
+  "doors": "dark wood flush doors in shallow recesses, number plate beside",
+  "lights": "round wall sconces every second door, small ceiling downlights"
+ },
+ "room": {
+  "m2": 19,
+  "walls": [
+   "#e8dcc4",
+   "#4a2a18"
+  ],
+  "carpet": {
+   "colors": [
+    "#4a2428",
+    "#a88a58"
+   ],
+   "pattern": "deco"
+  },
+  "headboard": "dark wood deco panel",
+  "bed": "king or two queens, white linen, runner in accent colour",
+  "furniture": "compact: bed, small desk, chair",
+  "curtains": [
+   "#8a6a4c",
+   "#f2ede2"
+  ],
+  "bath": "very small, white tile",
+  "view": "city and mountains"
+ },
+ "lifts": "one small bank",
+ "facilities": [
+  "OneBar",
+  "Bar Prohibition",
+  "snack counter"
+ ],
+ "sources": [
+  "https://www.8newsnow.com/news/local-news/this-las-vegas-hotel-is-120-years-old-and-still-renting-10-rooms-its-had-from-the-start/amp/",
+  "https://www.lonelyplanet.com/usa/las-vegas/attractions/golden-gate/a/poi-sig/1103337/1339006",
+  "https://www.aaa.com/travelinfo/nv/las-vegas/attractions/golden-gate-hotel--casino-560579.html",
+  "https://gensler.com/projects/golden-gate-casino"
+ ],
+ "guess": [
+  "lobby.w",
+  "lobby.d",
+  "lobby.h",
+  "desk.length",
+  "casino.ceiling.h",
+  "all hex colours",
+  "no interior photo viewed",
+  "all shapes, sizes and colours",
+  "room.m2"
+ ],
+ "sure": "low"
+}

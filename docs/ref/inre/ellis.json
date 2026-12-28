@@ -1,0 +1,19 @@
+{
+"id":"ellis",
+"look":"Homely locals' casino and brewery off the Strip: compact, warm and dim, wood and brick pub feel, copper brewing, karaoke lounge and a two-storey beer garden.",
+"arrive":"From the car park straight into the casino; small hotel desk at the side.",
+"lobby":{"shape":"rect","w":8,"d":8,"h":3.2,
+ "floor":{"material":"tile","pattern":"plain","colors":["#b4a48a"]},
+ "walls":{"material":"wood and paint","colors":["#5a3c26","#d8c8a8"]},
+ "columns":"none","ceiling":{"form":"flat","colors":["#e0d8c8"]},
+ "lights":"downlights","center":"none","seating":"bench","plants":"none"},
+"desk":{"where":"right","length":4,"form":"small wood counter","colors":["#5a3c26"],"behind":"sign"},
+"casino":{"carpet":{"colors":["#4a1c1c","#9a7a3a","#1c3428"],"pattern":"repeat"},"ceiling":{"form":"low, dark, some beams","h":3.4,"colors":["#2a1c14","#6a4428"]},"columns":"wood","lights":"warm pendants, screens","walls":"wood, brick, beer signs","signature":"long brewery bar with copper tanks"},
+"sights":[{"name":"Brewery and BBQ","what":"pub booths, tap wall"},{"name":"Front Yard","what":"two-storey indoor/outdoor beer garden with many TVs, balcony floor around it"},{"name":"Karaoke lounge","what":"small stage with coloured lights"}],
+"corridor":{"carpet":{"colors":["#3a2a24","#8a6a44"],"pattern":"repeat"},"walls":["#d8ccb0"],"doors":"wood","lights":"ceiling"},
+"room":{"m2":28,"walls":["#e4dccc"],"carpet":{"colors":["#6a5a48"],"pattern":"plain"},"headboard":"wood","bed":"white","furniture":"basic with flat TV","curtains":["#7a5c40"],"bath":"tile","view":"off-Strip"},
+"lifts":"one small lift","facilities":["casino","brewery","BBQ restaurant","karaoke","beer garden"],
+"sources":["WebSearch: brewery, casino expansion from 2024, Front Yard two-storey beer garden, remodelled lobby"],
+"guess":["look","arrive","lobby","desk","casino","corridor","room","lifts"],
+"sure":"low"
+}

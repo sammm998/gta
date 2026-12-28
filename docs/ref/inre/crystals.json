@@ -1,0 +1,80 @@
+{
+ "id": "crystals",
+ "look": "Sharp tilted white and glass shard planes soaring up to about 36 m, an 'urban park' below with a tall wooden treehouse, ice columns and water vortex cylinders between luxury shopfronts.",
+ "arrive": "From the Strip or from Aria/tram you step into a tall irregular atrium of slanted planes and skylights; luxury boutiques line two levels; the treehouse stands in the main hall. Mall only: no hotel desk, casino or rooms.",
+ "lobby": {
+  "shape": "atrium",
+  "w": 90,
+  "d": 45,
+  "h": 30,
+  "floor": {
+   "material": "polished stone",
+   "pattern": "angled bands following the shards",
+   "colors": [
+    "#d8d3c8",
+    "#8a837a",
+    "#3a3834"
+   ]
+  },
+  "walls": {
+   "material": "white plaster shards, glass, stone",
+   "colors": [
+    "#f0eee9",
+    "#9fb4c0"
+   ]
+  },
+  "columns": "few, slanted",
+  "ceiling": {
+   "form": "faceted sloping planes with glass skylight slashes",
+   "colors": [
+    "#f4f2ec",
+    "#a8c4d8"
+   ]
+  },
+  "lights": "daylight plus linear lights along fold edges",
+  "center": "wooden treehouse ~21 m high: curved slats of warm wood around a trunk-like core, with seating platforms",
+  "seating": "restaurant tables under/in the treehouse",
+  "plants": "seasonal flower beds, hanging gardens"
+ },
+ "desk": null,
+ "casino": null,
+ "corridor": null,
+ "room": null,
+ "sights": [
+  {
+   "name": "Treehouse",
+   "what": "see lobby.center; colours #a06a38 #c89458"
+  },
+  {
+   "name": "Glacia",
+   "what": "ice columns up to ~4.5 m rising from floor, slowly melting, lit"
+  },
+  {
+   "name": "Halo",
+   "what": "clear water-filled cylinders (~3 m) with spinning vortex, coloured light"
+  },
+  {
+   "name": "Grand staircase",
+   "what": "wide stair with flower-planted steps"
+  }
+ ],
+ "lifts": "glass lifts and escalators",
+ "facilities": [
+  "luxury boutiques",
+  "Mastro's Ocean Club (in treehouse)",
+  "restaurants",
+  "tram station"
+ ],
+ "sources": [
+  "search summaries: architecturalrecord/wikipedia/architectmagazine - Libeskind shell, Rockwell interior, 120 ft planes, 70 ft treehouse, Glacia, Halo"
+ ],
+ "guess": [
+  "lobby.w",
+  "lobby.d",
+  "lobby.floor",
+  "lobby.walls",
+  "lobby.columns",
+  "sights.halo.size"
+ ],
+ "sure": "medium"
+}

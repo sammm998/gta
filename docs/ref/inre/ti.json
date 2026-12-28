@@ -1,0 +1,19 @@
+{
+"id":"ti",
+"look":"Toned-down former pirate resort: a warm, fairly dark casino with tropical striated carpet, a lobby with white pillars, ornate ceiling lights, patterned carpet and big windows to greenery.",
+"arrive":"From the porte-cochere into the lobby with desks, then into the low dim casino.",
+"lobby":{"shape":"rect","w":24,"d":20,"h":5.5,
+ "floor":{"material":"marble with carpet field","pattern":"decorative medallions","colors":["#d8c8a8","#7a3a28","#2a3a4a"]},
+ "walls":{"material":"cream with mouldings, windows to garden","colors":["#e8dcc4","#8a6a44"]},
+ "columns":"white classical pillars","ceiling":{"form":"ornamental coffers","colors":["#efe6d0","#b8964e"]},
+ "lights":"ornate ceiling fixtures","center":"flower table","seating":"some armchairs","plants":"greenery outside windows"},
+"desk":{"where":"left","length":18,"form":"long counter","colors":["#6a4228","#d8c8a8"],"behind":"panelled wall with art"},
+"casino":{"carpet":{"colors":["#7a2430","#c87030","#2a6a5a","#c8a040"],"pattern":"tropical colours in flowing stripes"},"ceiling":{"form":"low dark with coves","h":4,"colors":["#3a2a22","#b8862e"]},"columns":"dark wood/gold","lights":"dim warm","walls":"dark wood, red","signature":"dim room, central bars"},
+"sights":[{"name":"Pirate remnants","what":"skull motifs are mostly gone; lagoon outside with ship"},{"name":"Tram","what":"free tram to The Mirage site, from an upper-level station"}],
+"corridor":{"carpet":{"colors":["#5a2a28","#b89050"],"pattern":"scroll"},"walls":["#d8ccb0"],"doors":"dark wood","lights":"sconces"},
+"room":{"m2":37,"walls":["#e4dccb"],"carpet":{"colors":["#8a7a64","#b4a48a"],"pattern":"subtle"},"headboard":"dark wood with upholstery","bed":"pillow-top, white","furniture":"sleek dark wood","curtains":["#8a6a44"],"bath":"marble floor","view":"floor-to-ceiling windows, Strip or mountains"},
+"lifts":"Y-shaped tower core past casino","facilities":["casino","pool","showroom","bars","restaurants"],
+"sources":["WebSearch: lobby with white pillars, ornate lights, decorative carpet, windows; dark casino; tropical carpet; 400 sq ft rooms"],
+"guess":["lobby","desk","casino","corridor","room","lifts"],
+"sure":"low"
+}

@@ -1,0 +1,139 @@
+{
+ "id": "boulderst",
+ "look": "Victorian railway station casino: table pit ringed by big stained-glass pictures of 19th-century trains, dark wood and hardwood floors.",
+ "arrive": "Entrance into the casino; the stained-glass table pit is central; desk near the hotel tower.",
+ "lobby": {
+  "shape": "rect",
+  "w": 10,
+  "d": 14,
+  "h": 4.5,
+  "floor": {
+   "material": "hardwood boards",
+   "pattern": "",
+   "colors": [
+    "#7a4a28",
+    "#5a3418"
+   ]
+  },
+  "walls": {
+   "material": "dark wood wainscot, cream above",
+   "colors": [
+    "#4a2614",
+    "#e4d4b0"
+   ]
+  },
+  "columns": "turned wood posts",
+  "ceiling": {
+   "form": "wood coffers",
+   "colors": [
+    "#4a2614"
+   ]
+  },
+  "lights": "brass station lamps",
+  "center": "station clock",
+  "seating": "wood benches",
+  "plants": "ferns"
+ },
+ "desk": {
+  "where": "left",
+  "length": 8,
+  "form": "ticket-counter style with brass grille",
+  "colors": [
+   "#4a2614",
+   "#b08d57"
+  ],
+  "behind": "key boxes, clock"
+ },
+ "casino": {
+  "carpet": {
+   "colors": [
+    "#3a1418",
+    "#9a3828",
+    "#b89048",
+    "#2a4432"
+   ],
+   "pattern": "Victorian floral"
+  },
+  "ceiling": {
+   "form": "flat with stained-glass frieze above the pit",
+   "h": 4,
+   "colors": [
+    "#3a2014",
+    "#d8a030"
+   ]
+  },
+  "columns": "dark wood posts with brass",
+  "lights": "schoolhouse and brass lamps",
+  "walls": "dark wood",
+  "signature": "hardwood walkways"
+ },
+ "sights": [
+  {
+   "name": "Train stained glass",
+   "what": "Backlit panels of steam locomotives around the pit; the main one ~15 m long."
+  }
+ ],
+ "corridor": {
+  "carpet": {
+   "colors": [
+    "#3a1c18",
+    "#a07c48"
+   ],
+   "pattern": "Victorian"
+  },
+  "walls": [
+   "#d9ccb4",
+   "#4a3424"
+  ],
+  "doors": "dark wood flush doors in shallow recesses, number plate beside",
+  "lights": "round wall sconces every second door, small ceiling downlights"
+ },
+ "room": {
+  "m2": 32,
+  "walls": [
+   "#e0d4bc",
+   "#6a4428"
+  ],
+  "carpet": {
+   "colors": [
+    "#4a2a20",
+    "#a08050"
+   ],
+   "pattern": "small floral"
+  },
+  "headboard": "wood panel",
+  "bed": "king or two queens, white linen, runner in accent colour",
+  "furniture": "dark wood dresser with TV, desk, one armchair, two nightstands with lamps",
+  "curtains": [
+   "#8a6a4c",
+   "#f2ede2"
+  ],
+  "bath": "granite or stone-look vanity, white tile, walk-in shower",
+  "view": "city and mountains"
+ },
+ "lifts": "one tower bank",
+ "facilities": [
+  "Broiler Steakhouse",
+  "food court",
+  "cinema",
+  "Railhead showroom",
+  "bingo"
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Boulder_Station",
+  "https://vegaschanges.com/?p=3574",
+  "https://www.timeout.com/las-vegas/casinos/boulder-station-casino"
+ ],
+ "guess": [
+  "lobby.w",
+  "lobby.d",
+  "lobby.h",
+  "desk.length",
+  "casino.ceiling.h",
+  "all hex colours",
+  "no photo viewed",
+  "everything except stained-glass trains, dark wood, hardwood",
+  "the 1994 theme may have been updated"
+ ],
+ "sure": "low"
+}

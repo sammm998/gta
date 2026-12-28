@@ -1,0 +1,132 @@
+{
+ "id": "goldcoast",
+ "look": "Plain, roomy locals casino with southwestern-Mediterranean warmth; bowling centre.",
+ "arrive": "Entrance straight into the large one-level casino; desk off to a side near the tower lifts.",
+ "lobby": {
+  "shape": "rect",
+  "w": 12,
+  "d": 14,
+  "h": 4.5,
+  "floor": {
+   "material": "stone tile",
+   "pattern": "diagonal squares",
+   "colors": [
+    "#d8c8ac",
+    "#8a6a48"
+   ]
+  },
+  "walls": {
+   "material": "cream stucco and wood",
+   "colors": [
+    "#e4d4b4",
+    "#6a4428"
+   ]
+  },
+  "columns": "square piers",
+  "ceiling": {
+   "form": "tray",
+   "colors": [
+    "#efe6d2"
+   ]
+  },
+  "lights": "iron/drum chandeliers",
+  "center": "flower table",
+  "seating": "few",
+  "plants": "palms"
+ },
+ "desk": {
+  "where": "right",
+  "length": 10,
+  "form": "wood counter, stone top",
+  "colors": [
+   "#6a4428",
+   "#d8c8ac"
+  ],
+  "behind": "mural"
+ },
+ "casino": {
+  "carpet": {
+   "colors": [
+    "#3a1c1c",
+    "#a04828",
+    "#c8a050",
+    "#2a4a3a"
+   ],
+   "pattern": "leaf swirls"
+  },
+  "ceiling": {
+   "form": "flat with coves",
+   "h": 3.8,
+   "colors": [
+    "#e0d0b0",
+    "#4a3020"
+   ]
+  },
+  "columns": "square clad",
+  "lights": "drum pendants",
+  "walls": "stucco and wood",
+  "signature": "bars, sportsbook"
+ },
+ "sights": [],
+ "corridor": {
+  "carpet": {
+   "colors": [
+    "#4a3028",
+    "#b08a58"
+   ],
+   "pattern": "leaf"
+  },
+  "walls": [
+   "#d9ccb4",
+   "#4a3424"
+  ],
+  "doors": "dark wood flush doors in shallow recesses, number plate beside",
+  "lights": "round wall sconces every second door, small ceiling downlights"
+ },
+ "room": {
+  "m2": 33,
+  "walls": [
+   "#e4ddd0",
+   "#6a5a4a"
+  ],
+  "carpet": {
+   "colors": [
+    "#6f5a44",
+    "#b59a74"
+   ],
+   "pattern": "small tonal geometric"
+  },
+  "headboard": "modern panel (all 684 rooms renovated 2023-24)",
+  "bed": "king or two queens, white linen, runner in accent colour",
+  "furniture": "dark wood dresser with TV, desk, one armchair, two nightstands with lamps",
+  "curtains": [
+   "#8a6a4c",
+   "#f2ede2"
+  ],
+  "bath": "granite or stone-look vanity, white tile, walk-in shower",
+  "view": "city and mountains"
+ },
+ "lifts": "one tower bank",
+ "facilities": [
+  "bowling centre (70 lanes)",
+  "steakhouse",
+  "food outlets",
+  "bingo",
+  "showroom"
+ ],
+ "sources": [
+  "https://develop.reviewjournal.com/business/casinos-gaming/boyd-completes-hotel-renovation-at-off-strip-casino-photos-2894175",
+  "https://vegasinc.com/business/2013/mar/29/new-rooms-are-just-beginning-gold-coasts-renovatio/"
+ ],
+ "guess": [
+  "lobby.w",
+  "lobby.d",
+  "lobby.h",
+  "desk.length",
+  "casino.ceiling.h",
+  "all hex colours",
+  "interior styling is unverified",
+  "bowling lane count from memory"
+ ],
+ "sure": "low"
+}

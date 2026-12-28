@@ -1,0 +1,27 @@
+{
+"id":"palazzo",
+"look":"Calm, pale Italian palazzo: tall cream stone atrium with glass skylight and ringed marble floor, a long planted water bed with a black gondola, and a round rotunda with a glass dome carried on slender dark bronze columns.",
+"arrive":"From the porte-cochere into the domed rotunda (signs: front desk to the right), then the casino ahead; the waterfall atrium and shops lie between Palazzo and Venetian.",
+"lobby":{"shape":"rotunda","w":24,"d":24,"h":18,
+ "floor":{"material":"cream marble with green-ochre veined marble rings","pattern":"large circles (~5 m) with central dot, diamonds, dark border lines","colors":["#e6dccb","#b98c4e","#6f8a78","#2a2a28"]},
+ "walls":{"material":"cream stone with diamond scoring, small round oculus frames, dark metal grilles","colors":["#d9c7a6","#3a3a3e"]},
+ "columns":"ring of ~8 slender round dark bronze columns ~7 m with ornate capitals carrying arches around the centre",
+ "ceiling":{"form":"ribbed glass dome (~18 m dia) with green ivy ring at its base; outer ceiling ochre with pale blue sky-painted panels and round medallions","colors":["#eef2f6","#8a6a4a","#c8994e","#a9c6c8"]},
+ "lights":"daylight from dome, warm downlights, coves",
+ "center":"octagonal low stone base under the dome (formerly a crystal fountain sculpture, removed 2025)","seating":"","plants":"ivy garland"},
+"desk":{"where":"right","length":20,"form":"stone counter","colors":["#d9c7a6","#2a1c14"],"behind":"arched wall with art"},
+"casino":{"carpet":{"colors":["#5a2a24","#8a5a3a","#c0a070"],"pattern":"muted scrolls/medallions on red-brown"},
+ "ceiling":{"form":"dark flat ceiling with large round recessed domes painted pale green sky-and-branches, gold rim; some rectangular red-glazed skylight trays","h":6,"colors":["#2a1c14","#c9d4b8","#c8a060"]},
+ "columns":"square black-and-gold piers with vertical lit white glass panels and lit cream capitals","lights":"cluster of 5-7 tall cylindrical crystal-bead chandeliers (tallest ~3 m) under each dome; downlights","walls":"cream",
+ "signature":"chandelier clusters in painted ovals; black hanging signs"},
+"sights":[
+ {"name":"Waterfall atrium","what":"~20x45 m, 3 storeys cream stone, shop windows with red awnings and iron balconies, long glass gable skylight with blue lattice, round blue ceiling ovals and pink panels; centre: rectangular planter ~4x14 m with red leather seat edge, ferns, green water, black gondola; potted trees in red-banded white planters; beyond three tall openings: two-storey waterfall wall with escalators on both sides and seasonal display, large red LOVE letters"},
+ {"name":"Shoppes at the Palazzo","what":"two-level cream shopping galleries linked to Grand Canal Shoppes"}
+],
+"corridor":{"carpet":{"colors":["#8a7354","#cbb58d","#1f3a7a"],"pattern":"interlocking geometric chain"},"walls":["#cfc3ae","#a5927a","#f3efe6"],"doors":"white panelled doors","lights":"alabaster pendants and sconces","guess_like":"same style as Venetian towers"},
+"room":{"m2":67,"walls":["#ece8dc"],"carpet":{"colors":["#a49a80","#d8d0ba"],"pattern":"interlocking octagon lattice"},"headboard":"tall padded champagne panel over dark wood","bed":"king, white linen, patterned runner","furniture":"sunken living area behind a half wall capped with black marble, black marble step; beige L-sofa with red cushions, nailhead armchair, round black table with two chairs, black desk and dresser with TV, two-tier drum pendant with lattice pattern","curtains":["#3a1418","#d0e0e8"],"bath":"marble, double vanity, tub and shower","view":"Strip"},
+"lifts":"lift lobbies off casino; cream stone, brass","facilities":["Lavo","sportsbook","Shoppes at the Palazzo","restaurants"],
+"sources":["commons Category:Interior_of_the_Palazzo and subcategories: viewed atrium with gondola (2025), dome rotunda, casino chandeliers, suite","WebSearch: waterfall atrium, LOVE letters, Acqua di Cristallo in dome until 2025"],
+"guess":["lobby.w","lobby.d","lobby.h","desk","casino.ceiling.h","casino.carpet","corridor","room.headboard","lifts","sights sizes"],
+"sure":"high"
+}

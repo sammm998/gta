@@ -1,0 +1,162 @@
+{
+ "id": "mainst",
+ "look": "A real Victorian interior: barrel-vaulted casino ceiling in cream pressed tin with dark mahogany arches, large backlit amber stained-glass panels, big brass chandeliers, carved wood, marble and bronze figures, antiques everywhere.",
+ "arrive": "From the main doors you are in the casino hall almost at once; the vaulted table-game aisle runs ahead with slots under lower dark soffits on both sides. A mahogany registration desk is in the lobby area; escalators visible at the far end up to a gallery.",
+ "lobby": {
+  "shape": "rect",
+  "w": 16,
+  "d": 20,
+  "h": 6,
+  "floor": {
+   "material": "small ceramic tile with patterned carpet runners",
+   "pattern": "cream squares with red diamonds",
+   "colors": [
+    "#ddd0b0",
+    "#7a2a20",
+    "#c9a86a"
+   ]
+  },
+  "walls": {
+   "material": "cream-gold textured wallpaper over sage-cream wainscot, mahogany trim",
+   "colors": [
+    "#e0c488",
+    "#b9bc92",
+    "#4a1e12"
+   ]
+  },
+  "columns": "slender cream cast-iron columns with gilt capitals",
+  "ceiling": {
+   "form": "pressed tin, coffered",
+   "colors": [
+    "#d9c48a",
+    "#4a2414"
+   ]
+  },
+  "lights": "antique bronze chandeliers; lazy ceiling fans",
+  "center": "carved antique sideboards and cabinets along walls",
+  "seating": "antique chairs",
+  "plants": "potted palms"
+ },
+ "desk": {
+  "where": "left",
+  "length": 9,
+  "form": "ornate mahogany counter with carved panels and brass",
+  "colors": [
+   "#4a1e12",
+   "#b08d57"
+  ],
+  "behind": "mahogany back cabinet with key pigeonholes and mirrors"
+ },
+ "casino": {
+  "carpet": {
+   "colors": [
+    "#2a1812",
+    "#6a2a1e",
+    "#8a7038",
+    "#2e3a2a"
+   ],
+   "pattern": "dark Victorian floral"
+  },
+  "ceiling": {
+   "form": "long barrel vault divided into bays by mahogany arches; cream pressed-tin vault lit by warm cove at the springing; flat rectangular stained-glass panel at crown of each bay",
+   "h": 8,
+   "colors": [
+    "#d8bc70",
+    "#4a1e12",
+    "#d9a830"
+   ]
+  },
+  "columns": "thin cream columns at the ends with gilt capitals; carved brackets on the mahogany entablature",
+  "lights": "one big 3-tier brass chandelier (~2 m, dozens of candle bulbs) under each stained-glass panel",
+  "walls": "deep mahogany entablature ~4 m up, dark pressed-metal soffits over slot areas",
+  "signature": "line of chandeliers down the central aisle of green-felt tables"
+ },
+ "sights": [
+  {
+   "name": "Stained-glass ceiling panels",
+   "what": "Rectangles ~6 x 4 m, amber-yellow scale glass, oval central medallion, red/green borders, backlit."
+  },
+  {
+   "name": "Bar with caryatids",
+   "what": "Grey-veined marble bar front/back with two dark bronze female figures framing an etched-glass window lit from behind."
+  },
+  {
+   "name": "Antiques",
+   "what": "Carved oak sideboard ~2 m, orchestrion music machines, antique slot machines, old letter box, stained-glass windows."
+  },
+  {
+   "name": "Berlin Wall segment",
+   "what": "Painted concrete slab with graffiti, in the men's restroom with urinals on it."
+  },
+  {
+   "name": "Railway car",
+   "what": "Victorian private railway carriage displayed/used as smoking car near the casino/outside."
+  }
+ ],
+ "corridor": {
+  "carpet": {
+   "colors": [
+    "#4a1a14",
+    "#a88a50"
+   ],
+   "pattern": "Victorian medallion"
+  },
+  "walls": [
+   "#e0d0a8",
+   "#5a2c18"
+  ],
+  "doors": "dark wood flush doors in shallow recesses, number plate beside",
+  "lights": "round wall sconces every second door, small ceiling downlights"
+ },
+ "room": {
+  "m2": 37,
+  "walls": [
+   "#e2d2ac",
+   "#6a4a2a"
+  ],
+  "carpet": {
+   "colors": [
+    "#5a2a20",
+    "#a88a50",
+    "#2e4a38"
+   ],
+   "pattern": "floral"
+  },
+  "headboard": "dark wood Victorian-style headboard",
+  "bed": "king or two queens, white linen, runner in accent colour",
+  "furniture": "dark wood furniture, plantation shutters instead of curtains",
+  "curtains": [
+   "#f2ede0",
+   "#f2ede0"
+  ],
+  "bath": "granite or stone-look vanity, white tile, walk-in shower",
+  "view": "city and mountains"
+ },
+ "lifts": "brass-and-wood; hotel tower reached past the casino",
+ "facilities": [
+  "Triple 7 microbrewery",
+  "Garden Court buffet with opera-house chandeliers",
+  "Pullman Grille",
+  "bars"
+ ],
+ "sources": [
+  "https://commons.wikimedia.org/wiki/Category:Interior_of_Main_Street_Station_Hotel_and_Casino_and_Brewery (viewed: casino vault x2, marble bar, sideboard)",
+  "https://aaa.com/travelinfo/nv/las-vegas/attractions/main-street-station-561010.html",
+  "https://www.frommers.com/destinations/las-vegas/hotels/main-street-station"
+ ],
+ "guess": [
+  "lobby.w",
+  "lobby.d",
+  "lobby.h",
+  "desk.length",
+  "casino.ceiling.h",
+  "all hex colours",
+  "arrive",
+  "lobby (only details viewed)",
+  "desk",
+  "corridor",
+  "room",
+  "sights Railway car position"
+ ],
+ "sure": "high"
+}

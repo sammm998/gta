@@ -1,0 +1,154 @@
+{
+ "id": "linq",
+ "look": "Bright modern millennial style: white and light wood, colourful LED accents, vintage Las Vegas sign graphics, open 'living room' lobby with a glowing bar.",
+ "arrive": "From the Strip or porte-cochere you enter the 'living room' lounge area which leads to check-in (with self-service kiosks), lobby bar glowing, then the low casino. LINQ Promenade and High Roller wheel outside to the side.",
+ "lobby": {
+  "shape": "rect",
+  "w": 30,
+  "d": 18,
+  "h": 4.5,
+  "floor": {
+   "material": "polished stone / terrazzo",
+   "pattern": "geometric bands",
+   "colors": [
+    "#d8d4ce",
+    "#3a3a3e",
+    "#d85a9a"
+   ]
+  },
+  "walls": {
+   "material": "white panels, light wood, LED screens",
+   "colors": [
+    "#ecebe8",
+    "#c9a878",
+    "#2a2a30"
+   ]
+  },
+  "columns": "white round/square columns",
+  "ceiling": {
+   "form": "flat with colour LED coves",
+   "colors": [
+    "#f0efec",
+    "#7a3ad8"
+   ]
+  },
+  "lights": "LED coves, drum pendants",
+  "center": "none",
+  "seating": "modern sofas in living-room groups",
+  "plants": "few"
+ },
+ "desk": {
+  "where": "right",
+  "length": 18,
+  "form": "white counter stations with lit front",
+  "colors": [
+   "#f0efec",
+   "#7a3ad8",
+   "#c9a878"
+  ],
+  "behind": "wall of screens/graphics"
+ },
+ "casino": {
+  "carpet": {
+   "colors": [
+    "#26242c",
+    "#6a3a8a",
+    "#2a7a9a",
+    "#c8486a"
+   ],
+   "pattern": "bold geometric"
+  },
+  "ceiling": {
+   "form": "low, open with lit rings and recesses",
+   "h": 4,
+   "colors": [
+    "#1c1a22",
+    "#8a4ae0"
+   ]
+  },
+  "columns": "columns with LED/graphic wraps",
+  "lights": "colour-changing LED",
+  "walls": "dark with video screens",
+  "signature": "glowing central lobby bar; dealer pits with screens"
+ },
+ "sights": [
+  {
+   "name": "Lobby bar",
+   "what": "glowing counter, colour changing"
+  },
+  {
+   "name": "Vintage sign graphics",
+   "what": "large stylised old-Vegas neon sign art"
+  },
+  {
+   "name": "High Roller",
+   "what": "167 m observation wheel at the end of the outdoor promenade"
+  }
+ ],
+ "corridor": {
+  "carpet": {
+   "colors": [
+    "#3a3a42",
+    "#8a4a9a",
+    "#3a8aa0"
+   ],
+   "pattern": "modern stripes"
+  },
+  "walls": [
+   "#e4e2de"
+  ],
+  "doors": "light wood with large numbers",
+  "lights": "LED"
+ },
+ "room": {
+  "m2": 23,
+  "walls": [
+   "#eeeeec",
+   "#c9a878"
+  ],
+  "carpet": {
+   "colors": [
+    "#5a5a62"
+   ],
+   "pattern": "plain with colour accents"
+  },
+  "headboard": "full-wall photo mural of vintage Las Vegas signage (three variants)",
+  "bed": "white linen",
+  "furniture": "light wood veneer desk and shelf, simple chair",
+  "curtains": [
+   "#4a4a52"
+  ],
+  "bath": "compact white, walk-in shower",
+  "view": "Strip or High Roller"
+ },
+ "lifts": "simple lobbies, colour accent walls",
+ "facilities": [
+  "lobby bar",
+  "Chayo",
+  "sportsbook",
+  "The LINQ Promenade",
+  "pool",
+  "Fly LINQ zipline",
+  "High Roller"
+ ],
+ "sources": [
+  "search summaries: frommers/oyster/elkus-manfredi - living room lobby, lobby bar, vintage signage accent walls, light wood furniture"
+ ],
+ "guess": [
+  "lobby.w",
+  "lobby.d",
+  "lobby.h",
+  "desk.length",
+  "desk.colors",
+  "casino.ceiling.h",
+  "corridor",
+  "lifts",
+  "arrive",
+  "lobby",
+  "casino",
+  "corridor",
+  "room.m2",
+  "room.carpet"
+ ],
+ "sure": "low"
+}

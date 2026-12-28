@@ -1,0 +1,20 @@
+{
+"id":"sahara",
+"look":"Bright modern Moroccan: cream walls, warm wood, champagne-gold columns, jewel-tone accents and a repeated diagonal lattice of thin lines that glows on black columns.",
+"arrive":"Huge round porte-cochere disc with a wooden star lattice lit by coves, a ring of slim silver columns and a cluster of white rectangular crystal pendants over a fountain; doors into a light lobby.",
+"lobby":{"shape":"rect","w":22,"d":20,"h":6,
+ "floor":{"material":"polished stone with inlay","pattern":"circular lantern-inspired inlays","colors":["#e6ddd0","#8a7460","#b89a5c"]},
+ "walls":{"material":"cream panels, wood, woven metal screens","colors":["#efe8dc","#8a5c34","#c8b078"]},
+ "columns":"round, reflective champagne metal; some black with glowing diagonal diamond lattice",
+ "ceiling":{"form":"warm wood and cream with coves","colors":["#a97a48","#f0e6d2"]},
+ "lights":"coves, crystal cluster pendants","center":"open","seating":"low modern chairs in teal and rust","plants":"palms"},
+"desk":{"where":"ahead","length":12,"form":"straight counter","colors":["#e8e0d0","#6a4a2c"],"behind":"patterned screen"},
+"casino":{"carpet":{"colors":["#2a3a5c","#9a4a3a","#c8a460"],"pattern":"Moroccan tile-like geometry"},"ceiling":{"form":"light with wood lattice and coves","h":4.5,"colors":["#ece4d6","#a97a48"]},"columns":"champagne metal","lights":"warm coves, lantern pendants","walls":"cream","signature":"light airy room with lantern motifs; central bar"},
+"sights":[{"name":"Porte-cochere disc","what":"see arrive; rim carries LED screen band; diameter ~35 m"},{"name":"Lattice walls","what":"curved white walls crossed by dark diagonal lines; black oval columns with lit diamond grid"},{"name":"S marquee","what":"interlaced S monogram of bulbs outside"}],
+"corridor":{"carpet":{"colors":["#5a5048","#b09a70"],"pattern":"geometric"},"walls":["#e4dccc"],"doors":"wood","lights":"sconces"},
+"room":{"m2":32,"walls":["#e9e4da"],"carpet":{"colors":["#8c857a","#b8b0a2"],"pattern":"subtle geometric"},"headboard":"upholstered with Moroccan pattern","bed":"white with coloured accent","furniture":"compact modern wood","curtains":["#c8bca4"],"bath":"white tile, glass shower","view":"Strip north / mountains"},
+"lifts":"per tower, off casino","facilities":["casino","pools","theatre","steakhouse","spa"],
+"sources":["commons Sahara_Las_Vegas 2026-09-26 photos - viewed porte-cochere and entrance","WebSearch: 2019-2022 renovation, Moroccan motif, champagne columns, lobby floor inlays"],
+"guess":["lobby","desk","casino.carpet","casino.ceiling","casino.lights","corridor","room","lifts"],
+"sure":"low"
+}

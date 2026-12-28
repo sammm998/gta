@@ -1,0 +1,141 @@
+{
+ "id": "fourq",
+ "look": "Turn-of-the-century New Orleans saloon style: rows of big brass chandeliers with dozens of white globes under a mirrored ceiling strip edged with gilt ironwork and marquee bulbs.",
+ "arrive": "Fremont/Casino Center doors straight into the casino; long aisle of tables under the chandeliers; desk and tower lifts at the back/side (signs point to North Tower lifts).",
+ "lobby": {
+  "shape": "rect",
+  "w": 9,
+  "d": 12,
+  "h": 3.8,
+  "floor": {
+   "material": "tile and floral carpet",
+   "pattern": "",
+   "colors": [
+    "#cdb898",
+    "#2a1c1c"
+   ]
+  },
+  "walls": {
+   "material": "red-brown brick and dark wood",
+   "colors": [
+    "#8a5040",
+    "#3a2014"
+   ]
+  },
+  "columns": "black iron scroll brackets",
+  "ceiling": {
+   "form": "white planks",
+   "colors": [
+    "#e8e4da"
+   ]
+  },
+  "lights": "small globe chandelier",
+  "center": "none",
+  "seating": "few",
+  "plants": "none"
+ },
+ "desk": {
+  "where": "separate room",
+  "length": 8,
+  "form": "dark wood counter with brass",
+  "colors": [
+   "#3a2014",
+   "#b08d57"
+  ],
+  "behind": "wood and brick"
+ },
+ "casino": {
+  "carpet": {
+   "colors": [
+    "#241c20",
+    "#a03a30",
+    "#d08840",
+    "#3a6a50"
+   ],
+   "pattern": "dense multicolour flowers on near-black"
+  },
+  "ceiling": {
+   "form": "long central recess lined with mirror panels in a brass grid, edged by gilt filigree iron valance with tiny bulbs; side ceilings of white painted planks with a clerestory row of small square lit frosted panes; black iron brackets",
+   "h": 4.5,
+   "colors": [
+    "#e8e4da",
+    "#1a1412",
+    "#b08d40"
+   ]
+  },
+  "columns": "brick-clad piers with iron scrollwork",
+  "lights": "brass chandeliers ~1.8 m with ~30 white globes in two tiers, one every 5 m; smaller 6-globe ones at sides; red-orange marquee bulb rows",
+  "walls": "brick, wood",
+  "signature": "black chairs with brass studs and legs; blackjack row under chandeliers"
+ },
+ "sights": [
+  {
+   "name": "Globe chandelier row",
+   "what": "Five or more identical chandeliers doubled by the mirror ceiling."
+  }
+ ],
+ "corridor": {
+  "carpet": {
+   "colors": [
+    "#3a2030",
+    "#a07848"
+   ],
+   "pattern": "floral"
+  },
+  "walls": [
+   "#d9ccb4",
+   "#4a3424"
+  ],
+  "doors": "dark wood flush doors in shallow recesses, number plate beside",
+  "lights": "round wall sconces every second door, small ceiling downlights"
+ },
+ "room": {
+  "m2": 32,
+  "walls": [
+   "#e0d8c8",
+   "#4a3428"
+  ],
+  "carpet": {
+   "colors": [
+    "#4a3a34",
+    "#a08a6a"
+   ],
+   "pattern": "tonal"
+  },
+  "headboard": "contemporary dark panel (tower renovated, $24M)",
+  "bed": "king or two queens, white linen, runner in accent colour",
+  "furniture": "dark wood dresser with TV, desk, one armchair, two nightstands with lamps",
+  "curtains": [
+   "#8a6a4c",
+   "#f2ede2"
+  ],
+  "bath": "granite or stone-look vanity, white tile, walk-in shower",
+  "view": "city and mountains"
+ },
+ "lifts": "North Tower and South Tower",
+ "facilities": [
+  "Hugo's Cellar steakhouse",
+  "Magnolia's",
+  "Canyon Club / bar",
+  "Noble Roman's pizza counter",
+  "Chicago Brewing bar"
+ ],
+ "sources": [
+  "https://commons.wikimedia.org/wiki/Category:Interior_of_the_Four_Queens (viewed: casino x2)",
+  "https://www.casino.org/vitalvegas/four-queens-shows-off-24-million-hotel-tower-renovation/"
+ ],
+ "guess": [
+  "lobby.w",
+  "lobby.d",
+  "lobby.h",
+  "desk.length",
+  "casino.ceiling.h",
+  "all hex colours",
+  "arrive",
+  "lobby",
+  "desk",
+  "corridor",
+  "room"
+ ],
+ "sure": "medium"
+}

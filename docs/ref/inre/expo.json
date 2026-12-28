@@ -1,0 +1,17 @@
+{
+"id":"expo",
+"look":"Large plain convention-centre lobby next to the Venetian: broad carpeted concourse, a curved wave-like ceiling, glass front and banners.",
+"arrive":"Glass doors from the drive or walkway from the Venetian into a long high foyer with escalators.",
+"lobby":{"shape":"street","w":18,"d":70,"h":9,
+ "floor":{"material":"carpet and stone bands","pattern":"large sweeping curves","colors":["#3a3440","#8a6a4a","#c8b48c"]},
+ "walls":{"material":"cream panels, wide door rows to halls","colors":["#e4dac6","#6a5038"]},
+ "columns":"round cream, ~9 m spacing","ceiling":{"form":"undulating curved bands","colors":["#eee8da","#c8b48c"]},
+ "lights":"coves along the waves, downlights","center":"registration counters and hanging banners","seating":"benches","plants":"few"},
+"desk":{"where":"left","length":20,"form":"modular registration counters","colors":["#2a2a30","#e8e4da"],"behind":"event banners and screens"},
+"casino":{"none":true},
+"sights":[{"name":"Wave ceiling","what":"curved undulating lobby ceiling"}],
+"lifts":"banks of escalators","facilities":["exhibit halls","ballroom","food counters"],
+"sources":["WebSearch: contractor page on curved undulating lobby ceiling; hall ceiling heights"],
+"guess":["look","arrive","lobby","desk","lifts","facilities"],
+"sure":"low"
+}

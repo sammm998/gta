@@ -1,0 +1,27 @@
+{
+"id":"resorts",
+"look":"Bright modern white-and-red: a three-storey shopping atrium with red LED outlines on every pier, white ribbon sculptures and hundreds of red paper birds under a skylight, and a 15 m video globe on the glossy stone floor. Towers outside are red and bronze glass.",
+"arrive":"Three hotels (Hilton, Conrad, Crockfords) with own porte-cocheres and lobbies feed one casino. From the Strip side you enter through The District atrium with the globe; the casino lies beyond.",
+"lobby":{"shape":"rect (Conrad/Hilton check-in hall)","w":20,"d":35,"h":8,
+ "floor":{"material":"polished cream stone with dark inlaid squares","pattern":"large square grid","colors":["#d8cfc0","#f0ece4","#15141a"]},
+ "walls":{"material":"white panels, dark wood, red accents","colors":["#eeeae4","#3a241a","#c8102e"]},
+ "columns":"square white piers with vertical red LED slots","ceiling":{"form":"flat white with coves","colors":["#f2efe9"]},
+ "lights":"cove light; glowing faceted multicolour orbs (~0.8 m) over concierge; cluster of glass globes over VIP desk",
+ "center":"none","seating":"low modern sofas","plants":"some"},
+"desk":{"where":"ahead","length":20,"form":"long modern counter, stone","colors":["#e8e2d8","#2a2024"],"behind":"Conrad: white elephants floating inside clear bubbles (art wall)"},
+"casino":{"carpet":{"colors":["#8a1020","#1a1420","#c8a060"],"pattern":"red and dark flowing Asian-inspired shapes","guess":true},
+ "ceiling":{"form":"white and dark soffits with large oval gold light rings (visible from the atrium)","h":7,"colors":["#eae6de","#e8c060","#1a1418"]},
+ "columns":"white with red light","lights":"gold ring coves","walls":"red and dark wood",
+ "signature":"large curved LED screens; red lantern-like accents; bars with illuminated back walls"},
+"sights":[
+ {"name":"Globe","what":"LED sphere ~15 m dia made of triangular panels, on a low round pale plinth, centre of the atrium floor; shows emoji faces, earth, fishbowl"},
+ {"name":"The District atrium","what":"~18 m wide, ~60 m long, 3 floors: glass balustrades, square piers with red vertical LED, thin red LED outlines framing white wall panels, pitched white trussed ceiling with central skylight, 6+ wavy white ribbon bands hanging across, flocks of small red origami cranes on wires, coloured uplight (red or blue-violet); floor cream terrazzo with a grid of black glossy squares ~3 m framed in white bands"},
+ {"name":"Exterior LED","what":"giant screens on the towers and podium"}
+],
+"corridor":{"carpet":{"colors":["#6a6a70","#8a1a28","#c8c4bc"],"pattern":"abstract flowing lines"},"walls":["#e6e2da","#4a3426"],"doors":"wood veneer doors, red accent number plates","lights":"recessed, coves"},
+"room":{"m2":36,"walls":["#e8e4dc","#4a3628"],"carpet":{"colors":["#8d8880","#b4aea4"],"pattern":"subtle texture"},"headboard":"wide upholstered panel, grey with wood surround","bed":"white linen","furniture":"low modern desk, lounge chair; red/orange artwork","curtains":["#9a9288","#f0ece4"],"bath":"white stone, glass rain shower","view":"Strip through floor-to-ceiling bronze-tinted glass"},
+"lifts":"separate lift banks per hotel; stone and bronze","facilities":["The District shops","Gatsby's lounge","Zouk nightclub","food hall","theatre","sportsbook"],
+"sources":["commons Category:Resorts_World_Las_Vegas: viewed globe, District atrium 2021 and 2025, exteriors","WebSearch: Forbes Travel Guide/vegas411 (Conrad floating elephants, glowing orbs, red-orange art in rooms); globe 50 ft"],
+"guess":["lobby","desk.length","desk.form","casino","corridor","room","lifts"],
+"sure":"medium"
+}

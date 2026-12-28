@@ -1,0 +1,150 @@
+{
+ "id": "harrahs",
+ "look": "Unpretentious classic casino in grey and purple with purple cove lighting, patterned carpet and a low ceiling; the old carnival theme is gone.",
+ "arrive": "Strip doors open straight into the casino; the registration lobby is toward the back near the porte-cochere; a circular lobby bar stands on the ground floor of Valley Tower; piano bar near the Strip side.",
+ "lobby": {
+  "shape": "rect",
+  "w": 28,
+  "d": 18,
+  "h": 5,
+  "floor": {
+   "material": "large tile",
+   "pattern": "plain with borders",
+   "colors": [
+    "#b8b2aa",
+    "#4a4450"
+   ]
+  },
+  "walls": {
+   "material": "grey panels and dark wood with purple light",
+   "colors": [
+    "#8a868c",
+    "#3a2a24",
+    "#6a3a9a"
+   ]
+  },
+  "columns": "square columns, dark cladding",
+  "ceiling": {
+   "form": "flat coves lit purple",
+   "colors": [
+    "#d8d4d0",
+    "#7a3ab0"
+   ]
+  },
+  "lights": "purple and warm coves",
+  "center": "none",
+  "seating": "few",
+  "plants": "few"
+ },
+ "desk": {
+  "where": "ahead",
+  "length": 22,
+  "form": "long counter",
+  "colors": [
+   "#3a2a24",
+   "#8a868c",
+   "#c9a45c"
+  ],
+  "behind": "panel wall with purple backlight"
+ },
+ "casino": {
+  "carpet": {
+   "colors": [
+    "#3a2a4a",
+    "#6a4a7a",
+    "#8a8488",
+    "#b09050"
+   ],
+   "pattern": "swirls and circles"
+  },
+  "ceiling": {
+   "form": "low flat with new tiles and round coves",
+   "h": 4,
+   "colors": [
+    "#c8c4c8",
+    "#7a3ab0"
+   ]
+  },
+  "columns": "square columns",
+  "lights": "purple coves, drum lights",
+  "walls": "neutral grey",
+  "signature": "circular lobby bar with 12 bar-top games; Carnaval Court outdoor bar with stage"
+ },
+ "sights": [
+  {
+   "name": "Circular lobby bar",
+   "what": "ring bar with purple-lit canopy"
+  },
+  {
+   "name": "Carnaval Court",
+   "what": "open-air courtyard bar and stage next to the Strip"
+  }
+ ],
+ "corridor": {
+  "carpet": {
+   "colors": [
+    "#4a3a58",
+    "#8a8690",
+    "#2a2430"
+   ],
+   "pattern": "geometric"
+  },
+  "walls": [
+   "#cfccc8"
+  ],
+  "doors": "dark wood",
+  "lights": "sconces"
+ },
+ "room": {
+  "m2": 30,
+  "walls": [
+   "#a8a6a8",
+   "#3a2a22"
+  ],
+  "carpet": {
+   "colors": [
+    "#6a6470",
+    "#5a3a70"
+   ],
+   "pattern": "subtle pattern"
+  },
+  "headboard": "tall padded headboard, grey with purple accent",
+  "bed": "white linen, purple runner",
+  "furniture": "dark wood desk and dresser, dark plank tile at entry",
+  "curtains": [
+   "#6a6670",
+   "#4a2a60"
+  ],
+  "bath": "tile, walk-in shower",
+  "view": "Strip or mountains"
+ },
+ "lifts": "tower banks off the casino",
+ "facilities": [
+  "piano bar",
+  "lobby bar",
+  "Carnaval Court",
+  "Ruth's Chris",
+  "showroom",
+  "pool"
+ ],
+ "sources": [
+  "search summaries: lodgingmagazine/Caesars releases - grey and purple rooms with dark wood and plank tile; circular lobby bar; purple lighting in lobby and casino; carnival theme removed"
+ ],
+ "guess": [
+  "lobby.w",
+  "lobby.d",
+  "lobby.h",
+  "desk.length",
+  "desk.colors",
+  "casino.ceiling.h",
+  "corridor",
+  "lifts",
+  "arrive",
+  "lobby",
+  "desk",
+  "casino.carpet",
+  "casino.columns",
+  "corridor"
+ ],
+ "sure": "low"
+}

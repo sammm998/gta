@@ -1,0 +1,132 @@
+{
+ "id": "azdec",
+ "look": "Old-West town casino: red-brick western facade with green awnings and white balcony rails; simple western-accented interior.",
+ "arrive": "Under the porch marked casino/registration straight into the low casino; desk just to one side.",
+ "lobby": {
+  "shape": "rect",
+  "w": 8,
+  "d": 10,
+  "h": 3.6,
+  "floor": {
+   "material": "wood-look tile",
+   "pattern": "",
+   "colors": [
+    "#8a5a38",
+    "#c8b494"
+   ]
+  },
+  "walls": {
+   "material": "brick and wood",
+   "colors": [
+    "#7a3424",
+    "#5a3820"
+   ]
+  },
+  "columns": "wood posts",
+  "ceiling": {
+   "form": "flat with beams",
+   "colors": [
+    "#5a3820",
+    "#e8dcc4"
+   ]
+  },
+  "lights": "lantern fixtures",
+  "center": "portrait of a cowboy showman (draw original)",
+  "seating": "none",
+  "plants": "none"
+ },
+ "desk": {
+  "where": "left",
+  "length": 5,
+  "form": "saloon-style wood counter",
+  "colors": [
+   "#5a3820",
+   "#1e4a2e"
+  ],
+  "behind": "wood panelling"
+ },
+ "casino": {
+  "carpet": {
+   "colors": [
+    "#3a1814",
+    "#a04428",
+    "#1e4a2e",
+    "#c09850"
+   ],
+   "pattern": "western scroll"
+  },
+  "ceiling": {
+   "form": "low flat with beams",
+   "h": 3.2,
+   "colors": [
+    "#e0d4bc",
+    "#5a3820"
+   ]
+  },
+  "columns": "square wood posts",
+  "lights": "wagon-wheel/lantern lamps, neon",
+  "walls": "brick, wood, green accents",
+  "signature": "saloon bar"
+ },
+ "sights": [],
+ "corridor": {
+  "carpet": {
+   "colors": [
+    "#4a241c",
+    "#a88450"
+   ],
+   "pattern": "western"
+  },
+  "walls": [
+   "#d9ccb4",
+   "#4a3424"
+  ],
+  "doors": "dark wood flush doors in shallow recesses, number plate beside",
+  "lights": "round wall sconces every second door, small ceiling downlights"
+ },
+ "room": {
+  "m2": 28,
+  "walls": [
+   "#e0d0b0",
+   "#6a3a24"
+  ],
+  "carpet": {
+   "colors": [
+    "#6f5a44",
+    "#b59a74"
+   ],
+   "pattern": "small tonal geometric"
+  },
+  "headboard": "wood panel",
+  "bed": "king or two queens, white linen, runner in accent colour",
+  "furniture": "dark wood dresser with TV, desk, one armchair, two nightstands with lamps",
+  "curtains": [
+   "#8a6a4c",
+   "#f2ede2"
+  ],
+  "bath": "granite or stone-look vanity, white tile, walk-in shower",
+  "view": "city and mountains"
+ },
+ "lifts": "small bank",
+ "facilities": [
+  "diner",
+  "steakhouse",
+  "bingo",
+  "bar lounge"
+ ],
+ "sources": [
+  "https://commons.wikimedia.org/wiki/Category:Arizona_Charlie%27s_Decatur (viewed: facade)",
+  "https://www.wikiwand.com/en/articles/Arizona_Charlie's_Decatur",
+  "https://cdcgaming.com/golden-entertainment-unveils-arizona-charlies-refreshed-rooms/"
+ ],
+ "guess": [
+  "lobby.w",
+  "lobby.d",
+  "lobby.h",
+  "desk.length",
+  "casino.ceiling.h",
+  "all hex colours",
+  "all interior values unverified"
+ ],
+ "sure": "low"
+}

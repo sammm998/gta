@@ -5,7 +5,7 @@ const args = gl => gl ? ['--use-angle=swiftshader', '--enable-unsafe-swiftshader
 // RUTOR = antal ritade bildrutor per bild. Speglingar (q=medium och upp) behöver minst 8: en kubsida ritas per ruta.
 (async () => {
   const [q = 'q=low', script, w = 960, h = 540] = process.argv.slice(2), out = process.env.OUT || '.', gl = /(^|&)gl(&|$)/.test(q); fs.mkdirSync(out, { recursive: true });
-  const b = await chromium.launch({ args: args(gl) }), page = await b.newPage({ viewport: { width: +w, height: +h } }); if (!gl) await page.addInitScript({ path: __dirname + '/gpu-canvas.js' });
+  const b = await chromium.launch({ args: args(gl) }), page = await b.newPage({ viewport: { width: +w, height: +h } }); if (!gl) await page.addInitScript({ path: __dirname + '/gpu-canvas.js' }); if (process.env.INIT) await page.addInitScript({ path: process.env.INIT });
   const seen = new Set(); let bad = 0; page.on('console', m => { const t = m.text().slice(0, 900); if (m.type() !== 'debug' && !seen.has(t) && !t.includes('[vite]')) { seen.add(t); if (m.type() === 'error') bad++; console.log(m.type() + ':', t); } }); page.on('pageerror', e => { bad++; console.log('PAGEERROR', e.message, String(e.stack).slice(0, 700)); }); page.on('response', r => { if (r.status() >= 400) { bad++; console.log('HTTP', r.status(), r.url()); } });
   const T = Date.now(); await page.goto(`${process.env.URL || 'http://localhost:5173'}/index.html?` + q); const ev = js => page.evaluate(js);
   while (Date.now() - T < +(process.env.WAIT || 100000)) { if (await ev('!!(window.game && window.lab && window.lab.n > 0)').catch(() => 0)) break; await new Promise(r => setTimeout(r, 300)); } console.log('start', Date.now() - T, 'ms', await ev('window.lab && window.lab.n'));

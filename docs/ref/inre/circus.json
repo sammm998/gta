@@ -1,0 +1,27 @@
+{
+"id":"circus",
+"look":"A circus big top: casino under a huge pink-and-white striped tent with a carnival mezzanine ringing it and trapeze artists flying overhead; plus the Adventuredome, a pink glass dome full of rides and red fake canyon rock.",
+"arrive":"Main porte-cochere leads under a low ceiling into the casino; the round big-top casino has the Midway carnival ring one floor up (escalators). Registration is a separate hall near the main entrance. Adventuredome is at the back (west).",
+"lobby":{"shape":"rect","w":25,"d":35,"h":5,
+ "floor":{"material":"beige polished tile/marble with carpet","pattern":"large squares","colors":["#cdb894","#8a2a2a"]},
+ "walls":{"material":"cream with red accents, circus posters","colors":["#e8dcc0","#a81e2e"]},
+ "columns":"round columns, gold/red","ceiling":{"form":"flat with red-white striped canopy swags","colors":["#f4efe6","#c8102e"]},
+ "lights":"downlights, marquee bulb strips","center":"none","seating":"queue ropes","plants":"none"},
+"desk":{"where":"left","length":20,"form":"long counter","colors":["#3a1a1a","#c9a050"],"behind":"circus murals and video screens"},
+"casino":{"carpet":{"colors":["#14101c","#7a1f2a","#4a4a6a"],"pattern":"large curling spiral swirls, dark red and grey-blue on near-black"},
+ "ceiling":{"form":"big-top tent: radial pink/red-and-white striped fabric rising to a centre peak held by masts; dark underside with rigging where acts perform","h":20,"colors":["#e86a8a","#f4efe6","#2a1f3a"]},
+ "columns":"tent masts","lights":"marquee bulbs, slot glow, spotlights on acts",
+ "walls":"ring-shaped mezzanine with dark red curved balcony front; black fascia with white ornate carved picture frames holding circus paintings",
+ "signature":"trapeze platforms with blue gold-fringed trim, gold ropes, safety net with stars high above the floor"},
+"sights":[
+ {"name":"Midway","what":"ring-shaped mezzanine ~60 m dia around the central void: carnival booths with striped awnings, prize plush walls, arcade machines, horse-race games, central circus stage/ring; red-white-yellow with bulb signs"},
+ {"name":"Adventuredome","what":"glazed dome over ~120x90 m, ~30 m high, pink-magenta glass (reads violet inside) on a dark blue space-frame lattice; big white curved air ducts; white central column; red-brown artificial canyon rock walls with waterfall; yellow lattice drop tower; red steel coaster looping the space; small balloon-shaped ride on a column; carousel, booths"},
+ {"name":"Lucky the clown","what":"giant clown sign outdoors on the Strip, not interior"}
+],
+"corridor":{"carpet":{"colors":["#5a1a2a","#b08a50","#2a2a4a"],"pattern":"medallions"},"walls":["#d8c090"],"doors":"wood-grain doors with brass numbers","lights":"simple sconces"},
+"room":{"m2":34,"walls":["#c9a46a","#d8b878"],"carpet":{"colors":["#6a2a2a","#a88a58"],"pattern":"scroll"},"headboard":"simple padded/wood headboard, red-brown","bed":"two queens, white linen with red accent runner","furniture":"dark wood dresser, small table, TV; gold damask wallpaper with scroll border; black-framed floral print over half-round iron console","curtains":["#7a2a2a","#e8dcc0"],"bath":"tiled tub-shower, single vanity","view":"Strip or dome"},
+"lifts":"lift lobbies in separate towers, plain brass/beige","facilities":["THE Steak House","buffet","Midway","Adventuredome","Slots-A-Fun"],
+"sources":["commons: Interior_of_Circus_Circus_Las_Vegas, Casino_at_Circus_Circus, Adventuredome: viewed dome 2017, casino from mezzanine 2018, trapeze, room entry","WebSearch: pink-and-white tent roof repainted 2023, Midway above casino with live acts"],
+"guess":["lobby","desk","casino.ceiling.h","sights sizes","corridor","room.carpet","room.headboard","room.curtains","room.bath","lifts"],
+"sure":"medium"
+}

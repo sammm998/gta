@@ -1,0 +1,132 @@
+{
+ "id": "tuscany",
+ "look": "Low-rise Italian garden suite resort: ochre stucco, stone arches, warm tile, gardens; no tower.",
+ "arrive": "Entrance into a modest casino with central piazza-style bar; suites are in separate low buildings across landscaped grounds (outdoor walk).",
+ "lobby": {
+  "shape": "rect",
+  "w": 10,
+  "d": 14,
+  "h": 5,
+  "floor": {
+   "material": "terracotta/travertine tile",
+   "pattern": "diagonal with insets",
+   "colors": [
+    "#c89a6a",
+    "#8a5a3a"
+   ]
+  },
+  "walls": {
+   "material": "ochre stucco, stone arches",
+   "colors": [
+    "#d8b070",
+    "#a89478"
+   ]
+  },
+  "columns": "round Tuscan columns",
+  "ceiling": {
+   "form": "timber beams",
+   "colors": [
+    "#5a3820",
+    "#e8d4a8"
+   ]
+  },
+  "lights": "wrought-iron chandeliers",
+  "center": "small fountain",
+  "seating": "wicker/leather",
+  "plants": "cypress and olive in pots"
+ },
+ "desk": {
+  "where": "ahead",
+  "length": 8,
+  "form": "wood counter with stone base",
+  "colors": [
+   "#5a3820",
+   "#c8b090"
+  ],
+  "behind": "arched niche with landscape painting"
+ },
+ "casino": {
+  "carpet": {
+   "colors": [
+    "#5a1c18",
+    "#b07030",
+    "#3a5030"
+   ],
+   "pattern": "vine and scroll"
+  },
+  "ceiling": {
+   "form": "medium, beams or sky-like coves",
+   "h": 4,
+   "colors": [
+    "#c9a878",
+    "#5a3820"
+   ]
+  },
+  "columns": "stone columns",
+  "lights": "iron chandeliers",
+  "walls": "stucco, arches",
+  "signature": "piazza bar, small sportsbook"
+ },
+ "sights": [],
+ "corridor": {
+  "carpet": {
+   "colors": [
+    "#8a4a30",
+    "#d8b070"
+   ],
+   "pattern": "outdoor walkways: tiled/concrete"
+  },
+  "walls": [
+   "#d8b070",
+   "#8a5a3a"
+  ],
+  "doors": "painted exterior doors",
+  "lights": "iron wall lanterns"
+ },
+ "room": {
+  "m2": 60,
+  "walls": [
+   "#e4d0a8",
+   "#7a5a3a"
+  ],
+  "carpet": {
+   "colors": [
+    "#8a6a48",
+    "#c8a878"
+   ],
+   "pattern": "tonal scroll"
+  },
+  "headboard": "dark wood arched headboard",
+  "bed": "king or two queens, white linen, runner in accent colour",
+  "furniture": "large suite: king bed area, separate sofa sitting area, dining table, kitchenette, wet bar",
+  "curtains": [
+   "#8a6a4c",
+   "#f2ede2"
+  ],
+  "bath": "granite or stone-look vanity, white tile, walk-in shower",
+  "view": "gardens and pools"
+ },
+ "lifts": "few; low buildings",
+ "facilities": [
+  "Marilyn's lounge/cafe",
+  "Pub 365",
+  "piano bar",
+  "pools",
+  "convention space"
+ ],
+ "sources": [
+  "https://tuscanylv.com/hotel-suites/",
+  "https://www.frommers.com/destinations/las-vegas/hotels/tuscany-suites--casino"
+ ],
+ "guess": [
+  "lobby.w",
+  "lobby.d",
+  "lobby.h",
+  "desk.length",
+  "casino.ceiling.h",
+  "all hex colours",
+  "all interior finishes",
+  "facility names partly from memory"
+ ],
+ "sure": "low"
+}

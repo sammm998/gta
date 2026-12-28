@@ -1,0 +1,130 @@
+{
+ "id": "santafe",
+ "look": "Northwest-valley Station casino with a modern warm southwestern style.",
+ "arrive": "Entrance into the casino; small desk near the low hotel tower.",
+ "lobby": {
+  "shape": "rect",
+  "w": 10,
+  "d": 12,
+  "h": 4.5,
+  "floor": {
+   "material": "stone tile",
+   "pattern": "",
+   "colors": [
+    "#d4c4a8",
+    "#9a6a48"
+   ]
+  },
+  "walls": {
+   "material": "stone and warm plaster",
+   "colors": [
+    "#d8b890",
+    "#8a5a38"
+   ]
+  },
+  "columns": "stone piers",
+  "ceiling": {
+   "form": "flat with coves",
+   "colors": [
+    "#ece0c8"
+   ]
+  },
+  "lights": "drum lamps",
+  "center": "none",
+  "seating": "few",
+  "plants": "desert plants"
+ },
+ "desk": {
+  "where": "left",
+  "length": 7,
+  "form": "wood counter",
+  "colors": [
+   "#7a4a2c",
+   "#d4c4a8"
+  ],
+  "behind": "southwest art"
+ },
+ "casino": {
+  "carpet": {
+   "colors": [
+    "#4a2018",
+    "#c0702c",
+    "#2a6a68",
+    "#d0a860"
+   ],
+   "pattern": "southwest abstract"
+  },
+  "ceiling": {
+   "form": "flat coves",
+   "h": 4,
+   "colors": [
+    "#d8c4a0",
+    "#5a3820"
+   ]
+  },
+  "columns": "clad square",
+  "lights": "drum pendants",
+  "walls": "stone and wood",
+  "signature": "centre bar"
+ },
+ "sights": [],
+ "corridor": {
+  "carpet": {
+   "colors": [
+    "#5a3424",
+    "#c09058"
+   ],
+   "pattern": "southwest"
+  },
+  "walls": [
+   "#d9ccb4",
+   "#4a3424"
+  ],
+  "doors": "dark wood flush doors in shallow recesses, number plate beside",
+  "lights": "round wall sconces every second door, small ceiling downlights"
+ },
+ "room": {
+  "m2": 36,
+  "walls": [
+   "#e0d0b0",
+   "#8a5a38"
+  ],
+  "carpet": {
+   "colors": [
+    "#6f5a44",
+    "#b59a74"
+   ],
+   "pattern": "small tonal geometric"
+  },
+  "headboard": "wide padded panel, brown leather look",
+  "bed": "king or two queens, white linen, runner in accent colour",
+  "furniture": "dark wood dresser with TV, desk, one armchair, two nightstands with lamps",
+  "curtains": [
+   "#8a6a4c",
+   "#f2ede2"
+  ],
+  "bath": "granite or stone-look vanity, white tile, walk-in shower",
+  "view": "city and mountains"
+ },
+ "lifts": "single bank",
+ "facilities": [
+  "bowling centre",
+  "ice arena",
+  "cinema",
+  "food court",
+  "bars"
+ ],
+ "sources": [
+  "https://www.oyster.com/las-vegas/hotels/aliante-casino-hotel/ (none found specific to Santa Fe Station)"
+ ],
+ "guess": [
+  "lobby.w",
+  "lobby.d",
+  "lobby.h",
+  "desk.length",
+  "casino.ceiling.h",
+  "all hex colours",
+  "no sources: whole file is general knowledge and unverified"
+ ],
+ "sure": "low"
+}

@@ -1,0 +1,21 @@
+{
+"id":"mandalay",
+"look":"South-East Asian / South Seas resort: tall calm lobby with a big saltwater fish tank, pale stone, dark tropical wood, palms and water, temple-style statues and carved screens, warm golden light; casino with pagoda-like canopies and palm greens.",
+"arrive":"From the porte-cochere you enter a high rotunda-like entry hall with a centrepiece and planting; the registration lobby with its two-storey aquarium is to one side; the casino (about 12500 m2) opens ahead. Restaurants, Shark Reef, events center and the passage to the W tower lie further back; the Shoppes walkway leads to Luxor.",
+"lobby":{"shape":"rect","w":45,"d":25,"h":10,"floor":{"material":"polished stone","pattern":"large squares with dark borders and medallion","colors":["#d8c6a4","#6b4a32","#2f3a30"]},"walls":{"material":"cream stone and dark wood panels, carved lattice screens","colors":["#e2d2b0","#4a2f20"]},"columns":"round or square cream columns with carved gilded capitals","ceiling":{"form":"coffered with a raised centre","colors":["#eadbb8","#8a5a30"]},"lights":"large bronze lantern chandeliers, warm coves","center":"tall floral arrangement in an urn","seating":"rattan/dark wood benches","plants":"palms and tropical leaves in big pots"},
+"desk":{"where":"left","length":28,"form":"long dark wood counter","colors":["#3f2718","#c9a45c","#d8c6a4"],"behind":"two-storey saltwater aquarium (about 47 m3 of water) with coral and bright tropical fish, lit blue"},
+"casino":{"carpet":{"colors":["#5a2226","#23443a","#b08a3e","#d0b888"],"pattern":"tropical leaves and flowing floral on dark ground"},"ceiling":{"form":"high flat with coffers and round domed recesses","h":6,"colors":["#3a2a22","#c9ad7a"]},"columns":"carved pillars with wood and gilt","lights":"lantern pendants, coves","walls":"stone and carved wood, plantation-shutter details","signature":"round central bar with tiered canopy; palms; Asian guardian/temple statues at entrances"},
+"sights":[
+{"name":"Lobby aquarium","what":"two-storey tank behind registration, ~9 x 4 m, blue"},
+{"name":"Shark Reef Aquarium","what":"separate attraction at the far end: temple-ruin themed rooms and a walk-through acrylic tunnel with sharks","colors":["#0b5f8a","#7a7560"]},
+{"name":"House of Blues","what":"folk-art covered walls and roof"},
+{"name":"Temple details","what":"Buddha-like heads and carved panels near restaurants"}
+],
+"corridor":{"carpet":{"colors":["#6a5238","#b59a66","#3c5a48"],"pattern":"leaf repeat"},"walls":["#e4d7ba","#7a5436"],"doors":"dark wood","lights":"wall sconces"},
+"room":{"m2":47,"walls":["#e9e4da","#8fa7a8"],"carpet":{"colors":["#8f8578","#4f7a80"],"pattern":"soft organic wave"},"headboard":"wide upholstered or wood headboard wall in neutral with teal accent","bed":"white linen, teal/sand throw","furniture":"dark wood desk, lounge chair","curtains":["#d9d0bc","#4f7a80"],"bath":"stone, separate tub and shower (well known large baths)","view":"floor-to-ceiling gold-tinted windows, Strip or mountains"},
+"lifts":"central lift lobby at the tower core where three wings meet; stone and wood",
+"facilities":["Shark Reef","Michelob Ultra Arena","House of Blues","Eyecandy lounge","Aureole/Stripsteak","beach wave pool","convention center"],
+"sources":["search summaries: en.m.wikipedia Mandalay Bay - South Seas theme, two-storey 12600 gallon lobby aquarium; mandalay fact sheet 2025 - refresh","Commons exterior photos only"],
+"guess":["lobby","desk","casino","corridor","room","lifts","arrive","sights.1.size"],
+"sure":"low"
+}

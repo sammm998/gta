@@ -1,0 +1,27 @@
+{
+"id":"planet",
+"look":"Dark, glossy Hollywood nightclub style: black mirror-like floor, tan stone piers, desks backed by glowing pink-purple perforated panels and LED stripes, film memorabilia in lit cases; next door a mall street under a painted stormy sky with an indoor rain lagoon.",
+"arrive":"Main porte-cochere leads into the low, dark registration lobby; continue to the large oval-ish casino with the Miracle Mile Shops wrapping around behind and around the casino.",
+"lobby":{"shape":"rect","w":22,"d":45,"h":5,
+ "floor":{"material":"polished black granite","pattern":"large slabs, mirror reflective","colors":["#0c0a0a","#1c1614"]},
+ "walls":{"material":"textured glass, backlit panels with a grid of round dimples","colors":["#d78ae0","#6a5a42"]},
+ "columns":"large square piers ~1.8 m, tan stone slabs with black plinth, about every 8 m, small uplights",
+ "ceiling":{"form":"flat dark with scattered small downlights and a curved gold-lit cove ring","colors":["#3a2a2c","#e0a030"]},
+ "lights":"downlights, purple wash, green LED lines on desk; 8 crystal chandeliers (large, cylindrical)",
+ "center":"none","seating":"rope queues with chrome posts","plants":"none"},
+"desk":{"where":"left","length":24,"form":"long gently curved counter, tan stone with thin green LED stripes and black top","colors":["#a5855c","#3ad08a","#0c0a0a"],"behind":"backlit pink-white wall of round dimples with framed screens in bronze frames"},
+"casino":{"carpet":{"colors":["#2a0f2e","#7a1f4a","#c07a30"],"pattern":"large bold swirls/circles on dark purple","guess":true},
+ "ceiling":{"form":"tall dark ceiling (up to ~4 storeys in centre) with hanging coloured neon tubes and light rings","h":9,"colors":["#140c14","#d0208a","#e8a030"]},
+ "columns":"round columns wrapped in LED / red","lights":"neon, LED wall lines, crystal curtains","walls":"LED video walls",
+ "signature":"glass cases with film costumes and props and show motorcycles on plinths; central round bar; party-pit dance podiums among tables"},
+"sights":[
+ {"name":"Miracle Mile Shops","what":"loop mall ~2 km, ~10 m wide, painted cloud sky ceiling ~9 m (warm clouds on blue, dark sunset tones), 2-storey cream/sand Moroccan and seaside facades with wooden balconies, awnings, strings of bulbs, lantern lamps; some newer stretches have dark navy arcade walls and a flat pale ceiling with two zig-zag white cove-lit bands"},
+ {"name":"Rain lagoon","what":"harbour-like pool ~10x25 m with black mirror water, red-brown rocks on one side, wooden pier with round timber bollards and thick rope along the walkway; thunderstorm show on the hour"}
+],
+"corridor":{"carpet":{"colors":["#1c1418","#6a1a3a","#b09060"],"pattern":"film-strip like bands"},"walls":["#2a2224","#b8a890"],"doors":"dark doors with a lit memorabilia case or framed film still beside each","lights":"dim, pools of light at doors"},
+"room":{"m2":42,"walls":["#3a2e2a","#c8bca8"],"carpet":{"colors":["#1a1418","#5a2a40"],"pattern":"abstract"},"headboard":"tall dark upholstered or mirrored panel with framed film memorabilia display","bed":"white linen with dark/red runner","furniture":"black-lacquer desk, chaise, glass display case with a movie item, big film photographs","curtains":["#2a1a20","#d8d0c0"],"bath":"black granite and white, glass shower","view":"Strip, Bellagio fountains opposite"},
+"lifts":"lift lobbies off casino/registration; dark mirrored walls","facilities":["PH Live theatre","Miracle Mile Shops","Heart Bar","sportsbook","Gordon Ramsay Burger"],
+"sources":["commons Interior_of_Planet_Hollywood (lobby photo, c.2009), Interior_of_the_Miracle_Mile_Shops (lagoon, ceiling)","WebSearch: black granite floor, textured glass, columns, LED desk, eight crystal chandeliers, neon in 4-storey casino, movie-themed rooms"],
+"guess":["lobby.w","lobby.d","lobby.h","desk.length","casino.carpet","casino.ceiling","casino.columns","corridor","room","lifts","sights sizes"],
+"sure":"medium"
+}

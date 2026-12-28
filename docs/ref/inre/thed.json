@@ -1,0 +1,152 @@
+{
+ "id": "thed",
+ "look": "Red-and-black modern art-deco casino downstairs, \"Vintage Vegas\" upstairs with old coin machines, neon and the Sigma Derby horse-race game.",
+ "arrive": "Fremont doors into the red/black ground-floor casino; a big escalator with vintage slot art and retro music rises to the second-floor vintage casino. Small hotel desk off the casino.",
+ "lobby": {
+  "shape": "rect",
+  "w": 9,
+  "d": 12,
+  "h": 4,
+  "floor": {
+   "material": "black polished tile",
+   "pattern": "",
+   "colors": [
+    "#141214",
+    "#8a0f18"
+   ]
+  },
+  "walls": {
+   "material": "black gloss and red panels",
+   "colors": [
+    "#161214",
+    "#b0101c"
+   ]
+  },
+  "columns": "none",
+  "ceiling": {
+   "form": "black with red coves",
+   "colors": [
+    "#101010",
+    "#c01824"
+   ]
+  },
+  "lights": "sleek chandeliers",
+  "center": "logo wall",
+  "seating": "none",
+  "plants": "none"
+ },
+ "desk": {
+  "where": "right",
+  "length": 8,
+  "form": "black gloss counter with red light",
+  "colors": [
+   "#111111",
+   "#c01824"
+  ],
+  "behind": "red backlit wall"
+ },
+ "casino": {
+  "carpet": {
+   "colors": [
+    "#160c0e",
+    "#a0101c",
+    "#4a4a4e"
+   ],
+   "pattern": "red-black contemporary swirls"
+  },
+  "ceiling": {
+   "form": "low dark with red LED coves",
+   "h": 3.6,
+   "colors": [
+    "#121012",
+    "#c01824"
+   ]
+  },
+  "columns": "black square columns",
+  "lights": "red coves, crystal drum fixtures",
+  "walls": "black and red",
+  "signature": "upstairs: neon signs, coin-drop machines, Sigma Derby oval race table"
+ },
+ "sights": [
+  {
+   "name": "Sigma Derby",
+   "what": "Round/oval table ~3 m with mechanical horses under glass."
+  },
+  {
+   "name": "Manneken Pis",
+   "what": "Small bronze boy statue fountain replica at the property (from memory)."
+  },
+  {
+   "name": "Long Bar",
+   "what": "Very long bar with screens."
+  }
+ ],
+ "corridor": {
+  "carpet": {
+   "colors": [
+    "#8a6a40",
+    "#3a2418",
+    "#c0503a"
+   ],
+   "pattern": "bold cross stripes in bands of brown, tan, red"
+  },
+  "walls": [
+   "#e8e0d4",
+   "#d0486a"
+  ],
+  "doors": "white doors in white frames with raspberry edge strip; thin white dado rail",
+  "lights": "low square wall lights near the dado; round downlights; raspberry-red ceiling panel down the middle"
+ },
+ "room": {
+  "m2": 33,
+  "walls": [
+   "#e8e4de",
+   "#b0101c"
+  ],
+  "carpet": {
+   "colors": [
+    "#141214",
+    "#8a1820"
+   ],
+   "pattern": "black with red; suites houndstooth"
+  },
+  "headboard": "black panel on bright red accent wall",
+  "bed": "white linen with red runner",
+  "furniture": "dark wood dresser with TV, desk, one armchair, two nightstands with lamps",
+  "curtains": [
+   "#8a6a4c",
+   "#f2ede2"
+  ],
+  "bath": "granite or stone-look vanity, white tile, walk-in shower",
+  "view": "city and mountains"
+ },
+ "lifts": "plain steel doors with round call buttons",
+ "facilities": [
+  "Andiamo Italian Steakhouse",
+  "American Coney Island diner",
+  "Long Bar",
+  "Vue bar",
+  "vintage casino floor"
+ ],
+ "sources": [
+  "https://www.gensler.com/projects/the-d-hotel-and-casino",
+  "https://www.oyster.com/downtown-fremont-street/hotels/the-d-las-vegas/",
+  "https://en.wikipedia.com/wiki/The_D_Las_Vegas",
+  "https://commons.wikimedia.org/wiki/Category:Interior_of_the_D_Las_Vegas (viewed: corridor)"
+ ],
+ "guess": [
+  "lobby.w",
+  "lobby.d",
+  "lobby.h",
+  "desk.length",
+  "casino.ceiling.h",
+  "all hex colours",
+  "arrive",
+  "lobby",
+  "desk",
+  "casino (not viewed)",
+  "room.m2",
+  "sights Manneken Pis"
+ ],
+ "sure": "low"
+}

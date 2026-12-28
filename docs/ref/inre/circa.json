@@ -1,0 +1,164 @@
+{
+ "id": "circa",
+ "look": "Curvy retro-modern atrium in walnut, ribbed light-wood columns and warm cove light, with the giant neon cowgirl Vegas Vickie sitting cross-legged in mid-air. Gold slat wall in nested squares; blue-gold-silver casino.",
+ "arrive": "Main doors open into a multi-level curved atrium: casino on the levels around, Mega Bar (very long straight bar) on the casino floor near the entrance, Vickie just past the hotel lobby and visible from three levels with her cocktail lounge below. Three-storey sportsbook off the casino. Long escalators up to Stadium Swim.",
+ "lobby": {
+  "shape": "atrium",
+  "w": 20,
+  "d": 24,
+  "h": 14,
+  "floor": {
+   "material": "large pale terrazzo/carpet-like beige floor",
+   "pattern": "plain with curved borders",
+   "colors": [
+    "#cbb89a",
+    "#4a3426"
+   ]
+  },
+  "walls": {
+   "material": "wall of thin vertical slats arranged in nested right-angle squares, champagne-gold on dark",
+   "colors": [
+    "#b8955f",
+    "#3a271c"
+   ]
+  },
+  "columns": "big round columns clad in vertical light-wood ribs with two dark walnut bands, ~1.4 m diameter",
+  "ceiling": {
+   "form": "stacked curved rings stepping back, cream with hidden warm coves",
+   "colors": [
+    "#e8dccb",
+    "#f2c27a"
+   ]
+  },
+  "lights": "indirect warm coves under every curved edge; short brass tube sconces",
+  "center": "Vegas Vickie",
+  "seating": "round lounge seating under Vickie",
+  "plants": "none"
+ },
+ "desk": {
+  "where": "separate room",
+  "length": 16,
+  "form": "curved or straight counter, walnut with brass trim",
+  "colors": [
+   "#4a2c1c",
+   "#b8955f"
+  ],
+  "behind": "gold slat panels"
+ },
+ "casino": {
+  "carpet": {
+   "colors": [
+    "#141c38",
+    "#2a4a8a",
+    "#c9a45a"
+   ],
+   "pattern": "custom, dark blue with gold retro curves"
+  },
+  "ceiling": {
+   "form": "curved soffits and coves in two floors of casino",
+   "h": 4.5,
+   "colors": [
+    "#2a1e18",
+    "#e8dccb"
+   ]
+  },
+  "columns": "ribbed round wood columns with dark bands",
+  "lights": "warm coves, ring-shaped fixtures, LED screens",
+  "walls": "walnut curves, gold slats",
+  "signature": "curved balcony fronts in dark walnut with glass rail and brass handrail; Mega Bar; neon signs"
+ },
+ "sights": [
+  {
+   "name": "Vegas Vickie",
+   "what": "Neon cowgirl ~7.6 m, flat 3D sign figure seated with one leg kicked out horizontally to the right: white cowboy hat with red-blue band, yellow neon hair, white top with red/blue stripes, white fringed skirt, gold belt buckle, white boots with red tops and red diamond. White/red/blue/yellow/orange neon outlines. Mounted against the slat wall, spanning about two floors, balconies curving around."
+  },
+  {
+   "name": "Lift surrounds",
+   "what": "Below Vickie: bronze lift doors with oval framed painted close-ups of faces and eyes between them."
+  },
+  {
+   "name": "Sportsbook",
+   "what": "Three storeys of seating facing one huge curved LED wall."
+  },
+  {
+   "name": "Stadium Swim",
+   "what": "Roof amphitheatre: six terraced pools facing a ~40 m wide LED screen with STADIUM SWIM letters on top, rows of sling loungers, striped day beds, bars under the screen, artificial grass."
+  },
+  {
+   "name": "Escalator",
+   "what": "Very long narrow escalator with big flat retro curves painted on the walls (mustard, white, navy, orange, teal) and a white ceiling with a line of light."
+  },
+  {
+   "name": "Legacy Club",
+   "what": "60th floor lounge and terrace with fire pits; bronze busts of Vegas pioneers at the entry."
+  }
+ ],
+ "corridor": {
+  "carpet": {
+   "colors": [
+    "#1c2448",
+    "#b8955f"
+   ],
+   "pattern": "deco curves"
+  },
+  "walls": [
+   "#d8d0c4",
+   "#3a271c"
+  ],
+  "doors": "dark wood flush doors in shallow recesses, number plate beside",
+  "lights": "round wall sconces every second door, small ceiling downlights"
+ },
+ "room": {
+  "m2": 35,
+  "walls": [
+   "#d8d2c8",
+   "#24304e"
+  ],
+  "carpet": {
+   "colors": [
+    "#22283e",
+    "#8a7a5a"
+   ],
+   "pattern": "dark with retro geometric"
+  },
+  "headboard": "wide upholstered panel; Vegas-themed graphic wallpaper",
+  "bed": "king or two queens, white linen, runner in accent colour",
+  "furniture": "dark wood dresser with TV, desk, one armchair, two nightstands with lamps",
+  "curtains": [
+   "#8a6a4c",
+   "#f2ede2"
+  ],
+  "bath": "double sink, large backlit mirrors, white tile",
+  "view": "city and mountains"
+ },
+ "lifts": "bronze doors, dark walnut, face portraits",
+ "facilities": [
+  "Mega Bar",
+  "Vegas Vickie's lounge",
+  "Barry's Downtown Prime",
+  "Saginaw's deli",
+  "Circa Sports book",
+  "Stadium Swim",
+  "Legacy Club"
+ ],
+ "sources": [
+  "https://commons.wikimedia.org/wiki/Category:Vegas_Vickie%27s_Cocktail_Lounge (viewed: Vickie and atrium)",
+  "https://commons.wikimedia.org/wiki/Category:Stadium_Swim (viewed: pool screen, escalator)",
+  "https://thepointsguy.com/hotel/reviews/circa-las-vegas-downtown",
+  "https://www.reviewjournal.com/?p=2160479"
+ ],
+ "guess": [
+  "lobby.w",
+  "lobby.d",
+  "lobby.h",
+  "desk.length",
+  "casino.ceiling.h",
+  "all hex colours",
+  "desk",
+  "casino.carpet",
+  "room",
+  "corridor",
+  "lifts for hotel floors"
+ ],
+ "sure": "medium"
+}

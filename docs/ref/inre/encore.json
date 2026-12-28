@@ -1,0 +1,27 @@
+{
+"id":"encore",
+"look":"Red, gold and butterflies: bright red carpet strewn with big multicoloured butterflies, red-shaded chandeliers, mosaic butterflies in cream marble and a garden conservatory with glowing peacocks.",
+"arrive":"From the porte-cochere into a cream marble gallery with garden planting; a curving mosaic-butterfly walkway with iron railings leads over flower beds to curtained casino/baccarat rooms. Registration is a red lobby to the side; casino ahead; Esplanade corridor links to Wynn.",
+"lobby":{"shape":"rect (registration hall) off a garden gallery","w":18,"d":30,"h":6,
+ "floor":{"material":"red wool carpet by desk, cream marble with mosaic butterflies in galleries","pattern":"fine red lattice with scattered large butterflies; marble laid as diagonal squares with tan bands","colors":["#c41422","#efe3c8","#c9a368","#3b3f9a","#e8862a"]},
+ "walls":{"material":"cream-gold square panelled walls","colors":["#e7c48a","#f4e6c8"]},
+ "columns":"square piers ~1.6 m clad in framed honey-onyx/cream square panels with stepped capitals",
+ "ceiling":{"form":"flat cream with large circular domed recesses lit orange","colors":["#f0d9b0","#e98a3a"]},
+ "lights":"drum ring chandeliers ~3 m dia with two tiers of red-pink conical shades; matching red-shaded sconce candelabra; black table lamps with cream shades on the desk",
+ "center":"red chandelier","seating":"rope queues with brass posts","plants":"palms; flower beds beside walkways"},
+"desk":{"where":"left","length":20,"form":"long counter faced in figured honey onyx panels split by black posts, black top","colors":["#b88a52","#141110"],"behind":"deep red ribbed wall panels with giant sculpted red flowers and dragonflies"},
+"casino":{"carpet":{"colors":["#c41422","#3f2590","#e8a030","#2aa39a","#e05a9a"],"pattern":"red lattice with big butterflies, framed by purple-orange-red striped border; cream marble walkways"},
+ "ceiling":{"form":"warm coffers and draped canopies; red parasol/shade lights over pits","h":5,"colors":["#7a3b1e","#efdcb8","#b3121f"]},
+ "columns":"cream round and square columns","lights":"red-shaded pendants over tables, amber flower-bud chandeliers in baccarat","walls":"full-height gold damask curtains with red trim tied back at room entries, cream columns",
+ "signature":"many red lampshades; garden-facing windows in casino"},
+"sights":[
+ {"name":"Butterfly mosaic bridge","what":"curved marble walkway ~4 m wide, ~15 m, glass mosaic butterflies 1-1.5 m; black wrought-iron scroll rails with brass handrail; two white peacocks ~2.5 m high with lit lace-like tails flanking"},
+ {"name":"Encore Esplanade","what":"barrel-vaulted shop corridor ~8 m wide: cream square lattice coffer ceiling with red patterned infill, arched ribs, multicoloured blown-glass bead chandeliers, red butterfly carpet runners with purple border on cream marble, black-and-gold striped awnings, palms"}
+],
+"corridor":{"carpet":{"colors":["#8a7458","#c2ae8c"],"pattern":"tone-on-tone fine stripe"},"walls":["#c9b290","#1b1612"],"doors":"light wood with black frame","lights":"small shaded sconces, downlights"},
+"room":{"m2":65,"walls":["#c2ab88","#7a1018","#111111"],"carpet":{"colors":["#a2947e","#c4b8a2"],"pattern":"fine broken horizontal stripe"},"headboard":"cream upholstered rectangle with pale wood frame against a deep red lacquer wall","bed":"white linen, small monogram bolster, black skirt","furniture":"separate salon: black L-sofa with white piping, cream oval ottoman, pale sycamore wood desk and chests, gold gourd lamps, mirrored wall panels framed in black, black-white artwork","curtains":["#a07a62","#f0e8dc"],"bath":"marble with tub, double sinks","view":"Strip through floor-to-ceiling windows"},
+"lifts":"lift lobby off casino; cream, black and red","facilities":["XS nightclub","Encore Beach Club","Esplanade shops","theatre","baccarat salon"],
+"sources":["commons Category:Interior_of_the_Encore, Corridors_at_the_Encore, Hotel_rooms_at_the_Encore: viewed registration desk, butterfly walkway with peacocks, esplanade, resort suite","WebSearch: butterflies motif, red Venetian-glass chandeliers"],
+"guess":["lobby.w","lobby.d","lobby.h","desk.length","casino.ceiling","corridor","room.m2","room.bath","lifts"],
+"sure":"high"
+}

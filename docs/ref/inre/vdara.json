@@ -1,0 +1,126 @@
+{
+ "id": "vdara",
+ "look": "Quiet, modern, non-gaming condo-hotel: compact pale lobby with a very long, brightly coloured painting of interlocking half-circles behind the reception desk.",
+ "arrive": "Curving porte-cochere with a fountain; glass doors straight into the lobby; reception with the painting opposite the door; Bar Vdara and a concierge alcove to the sides; NO casino. Walkway to Bellagio and Aria.",
+ "lobby": {
+  "shape": "rect",
+  "w": 28,
+  "d": 14,
+  "h": 6,
+  "floor": {
+   "material": "pale polished stone",
+   "pattern": "large plain slabs",
+   "colors": [
+    "#d9d2c4",
+    "#8a8278"
+   ]
+  },
+  "walls": {
+   "material": "light wood, stone, glass",
+   "colors": [
+    "#cbb796",
+    "#e8e4dc",
+    "#5a5048"
+   ]
+  },
+  "columns": "few slim round columns",
+  "ceiling": {
+   "form": "flat with linear coves",
+   "colors": [
+    "#eeeae2"
+   ]
+  },
+  "lights": "linear cove light, spot lights on art",
+  "center": "none",
+  "seating": "low modern sofas by the bar",
+  "plants": "orchids, bamboo-like plants"
+ },
+ "desk": {
+  "where": "ahead",
+  "length": 12,
+  "form": "straight sleek counter",
+  "colors": [
+   "#3a302a",
+   "#d9d2c4"
+  ],
+  "behind": "shaped canvas ~9.7 x 2.4 m of interlaced semicircle bands in fluorescent red, orange, yellow, blue, white"
+ },
+ "casino": null,
+ "sights": [
+  {
+   "name": "Reception painting",
+   "what": "see desk.behind"
+  },
+  {
+   "name": "Sun and moon text wall pieces",
+   "what": "two large wall works in the concierge lobby, one warm sunrise tones, one cool night tones"
+  },
+  {
+   "name": "Coloured collage artwork",
+   "what": "large work by Bar Vdara"
+  }
+ ],
+ "corridor": {
+  "carpet": {
+   "colors": [
+    "#4a423a",
+    "#8a7a62"
+   ],
+   "pattern": "subtle stripes"
+  },
+  "walls": [
+   "#dcd6ca"
+  ],
+  "doors": "flush wood doors",
+  "lights": "recessed"
+ },
+ "room": {
+  "m2": 54,
+  "walls": [
+   "#e4ded2",
+   "#6a5240"
+  ],
+  "carpet": {
+   "colors": [
+    "#8a8074"
+   ],
+   "pattern": "plain/subtle"
+  },
+  "headboard": "tall upholstered panel",
+  "bed": "white linen",
+  "furniture": "all suites: kitchenette with dark cabinets, sofa bed, dining counter",
+  "curtains": [
+   "#cfc8ba"
+  ],
+  "bath": "stone, soaking tub and separate shower",
+  "view": "floor-to-ceiling windows, Bellagio fountains or CityCenter"
+ },
+ "lifts": "small lobbies, wood and stone",
+ "facilities": [
+  "Bar Vdara",
+  "Vdara Market",
+  "pool and lounge",
+  "spa",
+  "fitness"
+ ],
+ "sources": [
+  "search summary: artdaily/wikiwand/CityCenter art pages - Damascus Gate Variation I (Frank Stella) over reception, Day for Night wall pieces, Rauschenberg in lobby"
+ ],
+ "guess": [
+  "lobby.w",
+  "lobby.d",
+  "lobby.h",
+  "desk.length",
+  "desk.colors",
+  "casino.ceiling.h",
+  "corridor",
+  "lifts",
+  "arrive",
+  "lobby.floor",
+  "lobby.walls",
+  "lobby.columns",
+  "lobby.ceiling",
+  "room"
+ ],
+ "sure": "low"
+}

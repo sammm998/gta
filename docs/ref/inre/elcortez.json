@@ -1,0 +1,151 @@
+{
+ "id": "elcortez",
+ "look": "1940s downtown original with vintage Vegas graphics: bold carpet with fiery leopard-and-leaf print, pop-art wall murals of old Vegas, retro-modern rooms.",
+ "arrive": "Fremont Street doors straight into the low casino with several bars (circular Roulette Bar, Show Bar, Parlour lounge); hotel lobby (refreshed 2021) off to one side toward the tower.",
+ "lobby": {
+  "shape": "rect",
+  "w": 10,
+  "d": 14,
+  "h": 4,
+  "floor": {
+   "material": "wood-look parquet",
+   "pattern": "basket-weave squares",
+   "colors": [
+    "#6a4a30",
+    "#4a3020"
+   ]
+  },
+  "walls": {
+   "material": "full-wall printed mural and walnut panels",
+   "colors": [
+    "#efe2d4",
+    "#1a1a1a",
+    "#d8603a",
+    "#6a4228"
+   ]
+  },
+  "columns": "none",
+  "ceiling": {
+   "form": "dark wood raft below white ceiling",
+   "colors": [
+    "#3a2416",
+    "#f0ece4"
+   ]
+  },
+  "lights": "open black-iron box lantern; white drum fixtures",
+  "center": "mural",
+  "seating": "low beige bench with striped bolsters",
+  "plants": "none"
+ },
+ "desk": {
+  "where": "left",
+  "length": 7,
+  "form": "short counter in walnut",
+  "colors": [
+   "#5a3820",
+   "#d8c8a8"
+  ],
+  "behind": "vintage photos / logo wall"
+ },
+ "casino": {
+  "carpet": {
+   "colors": [
+    "#2a1008",
+    "#c0481c",
+    "#e09030",
+    "#3a4a20"
+   ],
+   "pattern": "leopard spots with large leaves, fiery"
+  },
+  "ceiling": {
+   "form": "low flat new ceiling with coves",
+   "h": 3.6,
+   "colors": [
+    "#2a1c14",
+    "#e0b870"
+   ]
+  },
+  "columns": "clad square columns",
+  "lights": "warm downlights, marquee bulbs, vintage neon",
+  "walls": "dark wood, red",
+  "signature": "Roulette Bar: circular bar with roulette-wheel details on the ceiling above; Show Bar with 6 x 3 m screen"
+ },
+ "sights": [
+  {
+   "name": "Tower lift lobby mural",
+   "what": "Black-line pop-art couple about to kiss, mushroom cloud, old neon signs, sepia-pink ground, orange spot accents."
+  },
+  {
+   "name": "Roulette Bar",
+   "what": "Round bar, roulette wheel in the ceiling."
+  }
+ ],
+ "corridor": {
+  "carpet": {
+   "colors": [
+    "#5a5458",
+    "#e8dcc0",
+    "#b08860"
+   ],
+   "pattern": "grey-brown with thin looping lines and large cream flower medallions"
+  },
+  "walls": [
+   "#f0ece4",
+   "#6a4228"
+  ],
+  "doors": "dark wood doors",
+  "lights": "cube wall sconces; big white drum ceiling lamp at lift junction; art panels in yellow/blue on walls"
+ },
+ "room": {
+  "m2": 30,
+  "walls": [
+   "#f4f2ee",
+   "#5a3820"
+  ],
+  "carpet": {
+   "colors": [
+    "#1c2a50",
+    "#b8904a"
+   ],
+   "pattern": "vintage blue-gold rug on wood-look plank floor, terracotta square tile patch"
+  },
+  "headboard": "dark carved-wood frame with tall turned spindle posts",
+  "bed": "king, white linen, navy runner",
+  "furniture": "walnut dresser with wall TV, grey-blue nightstands, mid-century lamps, navy bench; ceiling with dark wood beams",
+  "curtains": [
+   "#4a3020",
+   "#f0ece4"
+  ],
+  "bath": "marble-look, updated",
+  "view": "downtown; balcony-height windows at sunset"
+ },
+ "lifts": "plain modern doors opening onto mural lobby with parquet floor",
+ "facilities": [
+  "Roulette Bar",
+  "Show Bar",
+  "Parlour lounge",
+  "Alex Prime steakhouse (ex Siegel's 1941)",
+  "vintage coin slots"
+ ],
+ "sources": [
+  "https://commons.wikimedia.org/wiki/Category:Interior_of_the_El_Cortez_(Las_Vegas) (viewed: hallway, premium tower room, lift lobby mural, green room with white tufted patent headboard and black-white geometric wallpaper)",
+  "https://www.reviewjournal.com/?p=3251026",
+  "https://lodgingmagazine.com/el-cortez-hotel-casino-marks-80-years-with-25-million-remodel/",
+  "https://www.travelweekly.com/North-America-Travel/Refit-El-Cortez-retains-its-vintage-vibe"
+ ],
+ "guess": [
+  "lobby.w",
+  "lobby.d",
+  "lobby.h",
+  "desk.length",
+  "casino.ceiling.h",
+  "all hex colours",
+  "arrive",
+  "lobby dimensions",
+  "desk",
+  "casino ceiling and columns",
+  "room.bath",
+  "room.m2"
+ ],
+ "sure": "medium"
+}

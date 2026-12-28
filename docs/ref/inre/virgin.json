@@ -1,0 +1,149 @@
+{
+ "id": "virgin",
+ "look": "Desert-oasis boutique resort with bold Virgin-red accents: cacti, Joshua trees, red-rock colours, lounge-like public rooms around a central casino.",
+ "arrive": "New porte-cochère and entry to the main lobby \"The Junction\"; check-in there; the Commons Club (bar ringed by casual dining, opening to a terrace) and the Shag Room are beside the casino, which is central. A separate Harmony Lobby has VIP check-in and a bar.",
+ "lobby": {
+  "shape": "rect",
+  "w": 22,
+  "d": 26,
+  "h": 7,
+  "floor": {
+   "material": "terrazzo / stone",
+   "pattern": "warm speckle",
+   "colors": [
+    "#c8b098",
+    "#8a5a44"
+   ]
+  },
+  "walls": {
+   "material": "plaster and wood, rust tones",
+   "colors": [
+    "#d0a078",
+    "#7a3a2a"
+   ]
+  },
+  "columns": "slim round columns",
+  "ceiling": {
+   "form": "wood slats",
+   "colors": [
+    "#8a6040",
+    "#2a1c14"
+   ]
+  },
+  "lights": "globe and fabric pendants, warm",
+  "center": "large desert planting display",
+  "seating": "low lounge sofas, rugs, red accents",
+  "plants": "Joshua trees, tall cacti, succulents"
+ },
+ "desk": {
+  "where": "ahead",
+  "length": 10,
+  "form": "compact counters",
+  "colors": [
+   "#c8102e",
+   "#8a6040"
+  ],
+  "behind": "art wall"
+ },
+ "casino": {
+  "carpet": {
+   "colors": [
+    "#2a1a2a",
+    "#a02030",
+    "#c07040"
+   ],
+   "pattern": "abstract desert layers"
+  },
+  "ceiling": {
+   "form": "dark ceiling with warm lit features",
+   "h": 4.5,
+   "colors": [
+    "#181214",
+    "#d08050"
+   ]
+  },
+  "columns": "dark round columns",
+  "lights": "warm pendants and red neon",
+  "walls": "wood, stone, red accents",
+  "signature": "Commons Club bar"
+ },
+ "sights": [
+  {
+   "name": "Shag Room",
+   "what": "Hidden lounge in deep red and purple, soft upholstery."
+  },
+  {
+   "name": "Desert motif",
+   "what": "Real/sculpted cacti, Joshua trees, red-rock shapes."
+  }
+ ],
+ "corridor": {
+  "carpet": {
+   "colors": [
+    "#5a2a2a",
+    "#c08060"
+   ],
+   "pattern": "desert strata"
+  },
+  "walls": [
+   "#e0d4c4",
+   "#7a3a30"
+  ],
+  "doors": "dark wood flush doors in shallow recesses, number plate beside",
+  "lights": "round wall sconces every second door, small ceiling downlights"
+ },
+ "room": {
+  "m2": 43,
+  "walls": [
+   "#e8e2d8",
+   "#b85a40"
+  ],
+  "carpet": {
+   "colors": [
+    "#b8a890",
+    "#8a7a68"
+   ],
+   "pattern": "light texture"
+  },
+  "headboard": "upholstered panel, warm sand with red accent",
+  "bed": "king or two queens, white linen, runner in accent colour",
+  "furniture": "\"Chamber\": separate dressing room with large make-up vanity and lit mirror before the bedroom; lounge seat at bed",
+  "curtains": [
+   "#8a6a4c",
+   "#f2ede2"
+  ],
+  "bath": "walk-in shower, vanity in the dressing area",
+  "view": "city and mountains"
+ },
+ "lifts": "three towers: Opal, Canyon, Ruby",
+ "facilities": [
+  "Commons Club",
+  "Shag Room",
+  "casino (operated by Mohegan)",
+  "pool with beach",
+  "theatre/concert venue",
+  "restaurants"
+ ],
+ "sources": [
+  "https://hoteldesigns.net/industry-news/in-pictures-inside-virgin-hotels-las-vegas/",
+  "https://newsroom.hilton.com/releases/virgin-hotels-las-vegas-curio-debuts-chamber-plans",
+  "https://virginhotelslv.com/2025/10/chambers-and-suites-at-virgin-hotels-las-vegas/",
+  "https://hospitalitydesign.com/?p=123267"
+ ],
+ "guess": [
+  "lobby.w",
+  "lobby.d",
+  "lobby.h",
+  "desk.length",
+  "casino.ceiling.h",
+  "all hex colours",
+  "no photo viewed",
+  "all shapes and colours",
+  "desk",
+  "casino",
+  "corridor",
+  "room finishes",
+  "facilities casino operator"
+ ],
+ "sure": "low"
+}

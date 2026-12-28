@@ -1,0 +1,150 @@
+{
+ "id": "cromwell",
+ "look": "Now The Vanderpump Hotel (opened 2026): small boutique casino in 'industrial romantic' style, dark polished surfaces, black velvet banquettes, deep-red chandelier shades, brass, purple velvet furniture and gold accents, and a big dog statue by the central lounge.",
+ "arrive": "Corner entrance (Strip/Flamingo) into a compact space: reception to the side, casino (about 3700 m2, 21 tables, 440 slots) immediately, with the circular Gigolo lounge in its middle. Rooftop pool club above.",
+ "lobby": {
+  "shape": "rect",
+  "w": 18,
+  "d": 14,
+  "h": 5,
+  "floor": {
+   "material": "dark polished stone and wood",
+   "pattern": "herringbone/inlay",
+   "colors": [
+    "#241c1a",
+    "#6a4a32"
+   ]
+  },
+  "walls": {
+   "material": "dark wood panelling, brick-like industrial details, gallery wall",
+   "colors": [
+    "#2a201e",
+    "#5a3a2a"
+   ]
+  },
+  "columns": "dark square columns",
+  "ceiling": {
+   "form": "coffered/dark with mouldings",
+   "colors": [
+    "#1c1618",
+    "#a8884e"
+   ]
+  },
+  "lights": "chandeliers with deep red shades, brass lamps",
+  "center": "none; gallery wall of framed pictures",
+  "seating": "velvet armchairs in purple",
+  "plants": "roses / floral arrangements"
+ },
+ "desk": {
+  "where": "left",
+  "length": 8,
+  "form": "dark counter with brass",
+  "colors": [
+   "#2a1c18",
+   "#b08a4a"
+  ],
+  "behind": "gallery wall of framed photos"
+ },
+ "casino": {
+  "carpet": {
+   "colors": [
+    "#1c1418",
+    "#6a1f2a",
+    "#8a6a40",
+    "#3a2a48"
+   ],
+   "pattern": "ornate floral/scroll"
+  },
+  "ceiling": {
+   "form": "dark with exposed-industrial and ornate sections",
+   "h": 4,
+   "colors": [
+    "#181416",
+    "#8a6a40"
+   ]
+  },
+  "columns": "dark, brass-banded",
+  "lights": "red-shaded chandeliers, brass",
+  "walls": "dark wood, velvet drapes",
+  "signature": "central circular bar (Gigolo) with black velvet banquettes; ~1.6 m tall statue of a small fluffy dog guarding it"
+ },
+ "sights": [
+  {
+   "name": "Gigolo lounge",
+   "what": "circular central bar, 8 bar-top games, black velvet, red shades, brass"
+  },
+  {
+   "name": "Dog statue",
+   "what": "~1.6 m resin Pomeranian; in game make an original dog figure"
+  }
+ ],
+ "corridor": {
+  "carpet": {
+   "colors": [
+    "#221a1e",
+    "#7a5a68",
+    "#a88a5a"
+   ],
+   "pattern": "ornate"
+  },
+  "walls": [
+   "#3a3034"
+  ],
+  "doors": "dark doors with brass",
+  "lights": "sconces"
+ },
+ "room": {
+  "m2": 35,
+  "walls": [
+   "#4a4248",
+   "#d8d0c4"
+  ],
+  "carpet": {
+   "colors": [
+    "#3a343a"
+   ],
+   "pattern": "subtle ornate"
+  },
+  "headboard": "charcoal velvet headboard with silver geometric frame",
+  "bed": "white linen",
+  "furniture": "custom ornate furniture, purple velvet seating, gold accents",
+  "curtains": [
+   "#2a2428",
+   "#6a4a6a"
+  ],
+  "bath": "marble-look, walk-in shower",
+  "view": "Strip/Caesars/Bellagio fountains"
+ },
+ "lifts": "small single lobby",
+ "facilities": [
+  "Gigolo lounge",
+  "Giada restaurant",
+  "Soleia rooftop pool club",
+  "Drai's",
+  "sportsbook",
+  "Starbucks",
+  "Interlude"
+ ],
+ "sources": [
+  "search summaries: caesars newsroom/fact sheet, lasvegasmagazine, highfashion.top - Vanderpump Alain design, Gigolo, headboard, casino size"
+ ],
+ "guess": [
+  "lobby.w",
+  "lobby.d",
+  "lobby.h",
+  "desk.length",
+  "desk.colors",
+  "casino.ceiling.h",
+  "corridor",
+  "lifts",
+  "arrive",
+  "lobby",
+  "desk",
+  "casino.carpet",
+  "casino.ceiling",
+  "corridor",
+  "room.walls",
+  "room.carpet"
+ ],
+ "sure": "low"
+}

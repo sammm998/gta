@@ -1,0 +1,19 @@
+{
+"id":"elara",
+"look":"Sleek timeshare tower with no casino: quiet contemporary lobby in dark wood, stone and red accents, linked by a passage to the Miracle Mile shops and Planet Hollywood.",
+"arrive":"Own drive off Harmon into the lobby; also a walkway from Miracle Mile.",
+"lobby":{"shape":"rect","w":22,"d":16,"h":6,
+ "floor":{"material":"polished stone","pattern":"large tiles","colors":["#d4cabb","#2a2422"]},
+ "walls":{"material":"dark wood panels, stone, glass","colors":["#4a3426","#cfc4b0","#8a1c22"]},
+ "columns":"square dark","ceiling":{"form":"flat with rectangular coves","colors":["#e8e2d6"]},
+ "lights":"cluster pendants, coves","center":"flower table","seating":"lounge groups","plants":"few"},
+"desk":{"where":"ahead","length":12,"form":"separate stations","colors":["#3a2a1e","#d4cabb"],"behind":"lit feature wall"},
+"casino":{"none":true},
+"sights":[{"name":"Tower exterior","what":"blue mirror glass slab with a red glass wedge at one top corner (seen in photo)"}],
+"corridor":{"carpet":{"colors":["#3a2e2a","#8a4a3a"],"pattern":"geometric"},"walls":["#d8d0c0"],"doors":"dark wood","lights":"sconces"},
+"room":{"m2":50,"walls":["#e4ded2"],"carpet":{"colors":["#6a5a4c","#9a8a74"],"pattern":"subtle"},"headboard":"dark wood/upholstery","bed":"king, white","furniture":"studio suite: kitchenette, sofa, dining","curtains":["#8a7a64"],"bath":"stone, tub and shower","view":"floor-to-ceiling, Strip"},
+"lifts":"off lobby","facilities":["pool","fitness","market","lounge"],
+"sources":["commons Category:Elara_by_Hilton_Grand_Vacations - viewed exterior","WebSearch: former PH Towers, timeshare, suites with kitchens"],
+"guess":["lobby","desk","corridor","room","lifts","facilities"],
+"sure":"low"
+}

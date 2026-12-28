@@ -169,6 +169,8 @@ def build(S):
     if S.get('open'): k = S['open'](M); M = M.sub(~k)
     # insida: karossens baksida i kupén
     if S.get('cab'): z0, z1 = S['cab']; k = (M.m != glass) & (M.mean(M.P[:, 2]) < z0) & (M.mean(M.P[:, 2]) > z1) & (M.mean(M.A[:, 0]) > 1.6) & (M.m != MAT['under']); I = M.sub(k); I.P = I.P - I.N * S.get('wall', .045); I.N = -I.N; I.F = I.F[:, ::-1]; I.m[:] = MAT['inner']; hi_ = I.mean(I.P[:, 1]) > S['yb0'] + .05; I.m[hi_] = MAT['seat']; parts.append(I)
+    # golv: bottenplattans insida (utan den såg man vägen genom bilen), med mattlist mot trösklarna
+    if S.get('cab'): k = (M.m != glass) & (M.mean(M.P[:, 2]) < z0 + .25) & (M.mean(M.P[:, 2]) > z1) & (M.mean(M.A[:, 0]) <= 1.6); I = M.sub(k); I.P = I.P - I.N * S.get('wall', .045); I.N = -I.N; I.F = I.F[:, ::-1]; I.m[:] = MAT['inner']; parts.append(I)
     sx = lambda z, y: float(G[np.argmin(np.abs(G[:, 0, 2] - z)), :, 0][(V > 1) & (V < 4.95)][np.argmin(np.abs(G[np.argmin(np.abs(G[:, 0, 2] - z)), (V > 1) & (V < 4.95), 1] - y))]); S['sx'] = sx; S['doorpoly'] = doors
     half = [M] + parts + (S['half'](S, sx) if S.get('half') else []); full = join(half + [h.mirror() for h in half]); full.g[(full.mean(full.P[:, 0]) < 0)] = 0; one = S['one'](S, sx) if S.get('one') else []; return join([full] + one)
 import shapely.affinity

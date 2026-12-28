@@ -1,6 +1,6 @@
 /** Molntussar: cumulusmoln räknas fram med strålgång genom en volym och sparas i en karta över himlen. Räknas om bit för bit när solen eller vädret ändras. */
 import { ClampToEdgeWrapping, Data3DTexture, DataTexture, HalfFloatType, LinearFilter, MeshBasicNodeMaterial, QuadMesh, RenderTarget, RepeatWrapping, RGBAFormat, RGFormat, UnsignedByteType, type WebGPURenderer } from 'three/webgpu';
-import { Break, Fn, If, Loop, atan, clamp, dot, exp, float, floor, fract, max, min, mix, normalize, pow, sin, smoothstep, sqrt, texture, texture3D, uniform, uv, vec2, vec3, vec4 } from 'three/tsl'; import { mulberry } from './meshbuild';
+import { renderGroup, Break, Fn, If, Loop, atan, clamp, dot, exp, float, floor, fract, max, min, mix, normalize, pow, sin, smoothstep, sqrt, texture, texture3D, uniform, uv, vec2, vec3, vec4 } from 'three/tsl'; import { mulberry } from './meshbuild';
 import { G, skyRadiance } from '../gfx/globals';
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type N = any;
@@ -17,7 +17,7 @@ function cover2(): DataTexture {
   const t = new DataTexture(d, n, n, RGFormat, UnsignedByteType); t.wrapS = t.wrapT = RepeatWrapping; t.minFilter = t.magFilter = LinearFilter; t.unpackAlignment = 1; t.needsUpdate = true; return t;
 }
 export class Clouds {
-  private a = mk(); private b = mk(); private cover = uniform(.2); private seed = uniform(0); private spin = uniform(0); private quad: QuadMesh; private n = -1; private map: N = texture(this.a.texture);
+  private a = mk(); private b = mk(); private cover = uniform(.2).setGroup(renderGroup); private seed = uniform(0).setGroup(renderGroup); private spin = uniform(0).setGroup(renderGroup); private quad: QuadMesh; private n = -1; private map: N = texture(this.a.texture);
   constructor(private r: WebGPURenderer) { const m = new MeshBasicNodeMaterial({ depthTest: false, depthWrite: false, fog: false, toneMapped: false }); m.fragmentNode = this.march(); this.quad = new QuadMesh(m); }
   /** Molnens ljus (rgb) och täckning (a) i en riktning. */
   sample(d: N): N { const el = clamp(d.y, 0, 1), v = sqrt(el), u = (atan(d.z, d.x) as N).div(Math.PI * 2).add(this.spin); return this.map.sample(vec2(fract(u), v.mul((H - 1) / H).add(.5 / H))).mul(smoothstep(.012, .06, d.y)); }

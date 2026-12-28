@@ -1,0 +1,161 @@
+{
+ "id": "aria",
+ "look": "Modern and light: a tall glazed wall held by huge leaning wood-clad struts, a long dark registration desk under a winding metallic river sculpture, glossy dark floor with pale dashes, curved layered soffits and fretwork metal ceiling panels. No historical theme.",
+ "arrive": "North porte-cochere with water walls; glass doors into a tall curving atrium lobby with daylight and seasonal giant floral installations; registration desk along one side under the Silver River; casino ahead/below on the same level, with curved walkways; escalators up to restaurants and down to the tram and Crystals passage.",
+ "lobby": {
+  "shape": "atrium",
+  "w": 50,
+  "d": 22,
+  "h": 14,
+  "floor": {
+   "material": "polished dark stone",
+   "pattern": "irregular long pale dashes/stripes all running one way",
+   "colors": [
+    "#2e2a29",
+    "#5a514c",
+    "#d8d2c8"
+   ]
+  },
+  "walls": {
+   "material": "large square panels of reddish-pink veined stone; tilted glass curtain wall",
+   "colors": [
+    "#a8705c",
+    "#8a5a48",
+    "#cfe0e4"
+   ]
+  },
+  "columns": "big slanted (leaning ~15 degrees) rectangular struts clad in warm wood/bronze, ~1.2 x 0.8 m, uplit",
+  "ceiling": {
+   "form": "sweeping curved layered soffits with recessed rectangular panels of dark leaf-like fretwork; timber beams by the glass",
+   "colors": [
+    "#e0d3bc",
+    "#7a5a3a",
+    "#2a2420"
+   ]
+  },
+  "lights": "uplights on struts, warm coves, small spots",
+  "center": "seasonal flower installations (tall 4-6 m cones/trees of flowers on planter boxes)",
+  "seating": "dark benches, rope queue lines",
+  "plants": "planter boxes, garden visible outside glass"
+ },
+ "desk": {
+  "where": "right",
+  "length": 30,
+  "form": "long low counter with dark mosaic stone front, warm light strip under top, many stations with small lamps",
+  "colors": [
+   "#1e1a18",
+   "#c8923a",
+   "#5a4030"
+  ],
+  "behind": "tilted glass wall with wood struts; 'Silver River' (~26 m branching metallic river, reads silver to warm gold in light) hung above the desk"
+ },
+ "casino": {
+  "carpet": {
+   "colors": [
+    "#3a2a26",
+    "#8a4a30",
+    "#b88a4a",
+    "#4a4550"
+   ],
+   "pattern": "large flowing curves/organic shapes"
+  },
+  "ceiling": {
+   "form": "low-medium with sweeping curved soffits and wood ribs",
+   "h": 5,
+   "colors": [
+    "#2a2220",
+    "#7a5436"
+   ]
+  },
+  "columns": "cylindrical, wood or mosaic clad",
+  "lights": "warm coves, drum pendants",
+  "walls": "wood slats, stone, glass screens",
+  "signature": "curved bar lounges with glowing screens; curving walkways; windows letting daylight into parts of the casino"
+ },
+ "sights": [
+  {
+   "name": "Silver River",
+   "what": "see desk.behind"
+  },
+  {
+   "name": "Focus water wall",
+   "what": "curved water wall along the porte-cochere, ~80 m, dark stone with sheets of water"
+  },
+  {
+   "name": "Latisse water walls",
+   "what": "four illuminated water walls with lattice patterns"
+  },
+  {
+   "name": "Lumia fountain",
+   "what": "arcs of water lit in colour in the drive circle"
+  }
+ ],
+ "corridor": {
+  "carpet": {
+   "colors": [
+    "#4a3f38",
+    "#9a7a58",
+    "#6a5560"
+   ],
+   "pattern": "abstract flowing lines"
+  },
+  "walls": [
+   "#d6cdbd",
+   "#6f5038"
+  ],
+  "doors": "wood with lit room numbers and electronic do-not-disturb",
+  "lights": "recessed, warm"
+ },
+ "room": {
+  "m2": 48,
+  "walls": [
+   "#d9d2c6",
+   "#6a4a34"
+  ],
+  "carpet": {
+   "colors": [
+    "#8a8078",
+    "#5a5068"
+   ],
+   "pattern": "subtle contemporary"
+  },
+  "headboard": "full-width upholstered wall behind bed with wood frame",
+  "bed": "white linen, accent throw",
+  "furniture": "sleek wood desk, lounge chaise, bedside control tablet",
+  "curtains": [
+   "#cfc6b6",
+   "#4a4248"
+  ],
+  "bath": "stone, double sink, tub and glass shower",
+  "view": "floor-to-ceiling curtain wall with motorised blinds"
+ },
+ "lifts": "sleek lobbies, wood and stone, dark metal doors",
+ "facilities": [
+  "Lobby Bar",
+  "Alibi",
+  "Jean Georges Steakhouse",
+  "Carbone",
+  "Din Tai Fung",
+  "Catch",
+  "Jewel nightclub",
+  "spa",
+  "tram"
+ ],
+ "sources": [
+  "Commons: Aria lobby.jpg - desk, river sculpture, floor, stone wall",
+  "Commons: Lobby at the Aria Resort & Casino.jpg - slanted struts, fretwork ceiling, flower displays",
+  "search summaries: Wikipedia and CityCenter press - three-storey daylit lobby, wood/stone; Silver River 84-87 ft above registration; Focus and Latisse water walls"
+ ],
+ "guess": [
+  "lobby.w",
+  "lobby.d",
+  "lobby.h",
+  "desk.length",
+  "casino",
+  "corridor",
+  "room",
+  "lifts",
+  "arrive"
+ ],
+ "sure": "medium"
+}

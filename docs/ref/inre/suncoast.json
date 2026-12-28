@@ -1,0 +1,138 @@
+{
+ "id": "suncoast",
+ "look": "Summerlin locals casino, Mediterranean origin, modernised 2024-25 with a contemporary 70-seat raised centre bar.",
+ "arrive": "Entrance into the casino, raised centre bar ahead; desk by the hotel tower.",
+ "lobby": {
+  "shape": "rect",
+  "w": 11,
+  "d": 14,
+  "h": 5,
+  "floor": {
+   "material": "stone tile",
+   "pattern": "",
+   "colors": [
+    "#d8ccb4",
+    "#8a7258"
+   ]
+  },
+  "walls": {
+   "material": "cream plaster and wood",
+   "colors": [
+    "#e8dcc4",
+    "#7a5434"
+   ]
+  },
+  "columns": "square piers",
+  "ceiling": {
+   "form": "tray",
+   "colors": [
+    "#efe8da"
+   ]
+  },
+  "lights": "drum chandeliers",
+  "center": "flowers",
+  "seating": "few",
+  "plants": "palms"
+ },
+ "desk": {
+  "where": "right",
+  "length": 9,
+  "form": "wood and stone counter",
+  "colors": [
+   "#7a5434",
+   "#d8ccb4"
+  ],
+  "behind": "art panel"
+ },
+ "casino": {
+  "carpet": {
+   "colors": [
+    "#2a2a38",
+    "#8a5a38",
+    "#c8a868"
+   ],
+   "pattern": "contemporary flowing"
+  },
+  "ceiling": {
+   "form": "flat with new coves",
+   "h": 4,
+   "colors": [
+    "#e0d8c8",
+    "#3a2c24"
+   ]
+  },
+  "columns": "clad square",
+  "lights": "modern ring pendants",
+  "walls": "modern neutral",
+  "signature": "raised oval centre bar, 70 seats"
+ },
+ "sights": [
+  {
+   "name": "Centre bar",
+   "what": "Raised contemporary bar with lit canopy."
+  }
+ ],
+ "corridor": {
+  "carpet": {
+   "colors": [
+    "#4a4448",
+    "#b0987a"
+   ],
+   "pattern": "modern"
+  },
+  "walls": [
+   "#d9ccb4",
+   "#4a3424"
+  ],
+  "doors": "dark wood flush doors in shallow recesses, number plate beside",
+  "lights": "round wall sconces every second door, small ceiling downlights"
+ },
+ "room": {
+  "m2": 46,
+  "walls": [
+   "#e6e0d4",
+   "#6a5a4c"
+  ],
+  "carpet": {
+   "colors": [
+    "#6f5a44",
+    "#b59a74"
+   ],
+   "pattern": "small tonal geometric"
+  },
+  "headboard": "modern padded panel (renovated 2025)",
+  "bed": "king or two queens, white linen, runner in accent colour",
+  "furniture": "dark wood dresser with TV, desk, one armchair, two nightstands with lamps",
+  "curtains": [
+   "#8a6a4c",
+   "#f2ede2"
+  ],
+  "bath": "granite or stone-look vanity, white tile, walk-in shower",
+  "view": "Red Rock mountains or golf"
+ },
+ "lifts": "tower bank",
+ "facilities": [
+  "bowling centre",
+  "cinema",
+  "steakhouse",
+  "food court",
+  "showroom",
+  "sportsbook"
+ ],
+ "sources": [
+  "https://www.hotel-online.com/news/summerlin-area-casino-nears-completion-of-major-modernization-project",
+  "https://www.fox5vegas.com/2024/03/20/new-renderings-all-new-suncoast-hotel-casino-released/?outputType=amp",
+  "https://en.wikipedia.com/wiki/Suncoast_Hotel_and_Casino"
+ ],
+ "guess": [
+  "lobby.w",
+  "lobby.d",
+  "lobby.h",
+  "desk.length",
+  "casino.ceiling.h",
+  "all hex colours",
+  "no interior photo viewed",
+  "all finishes"
+ ],
+ "sure": "low"
+}

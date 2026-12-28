@@ -1,0 +1,152 @@
+{
+ "id": "orleans",
+ "look": "Indoor Mardi Gras: very high casino hall with New Orleans street facades, iron balconies and shutters, a giant multi-faced jester hanging from the ceiling and purple-gold-green banners.",
+ "arrive": "Main doors into the big casino; the jester hangs over the table games; desk by the hotel tower entrance to one side; arena and cinema beyond.",
+ "lobby": {
+  "shape": "rect",
+  "w": 16,
+  "d": 20,
+  "h": 6,
+  "floor": {
+   "material": "patterned tile",
+   "pattern": "fleur-de-lis inlay",
+   "colors": [
+    "#d8c8a8",
+    "#5a2a4a"
+   ]
+  },
+  "walls": {
+   "material": "brick and cream shutters",
+   "colors": [
+    "#8a4a38",
+    "#e0d0a8"
+   ]
+  },
+  "columns": "slim iron posts",
+  "ceiling": {
+   "form": "beamed",
+   "colors": [
+    "#c9a86a",
+    "#2a3a5a"
+   ]
+  },
+  "lights": "wrought-iron street lamps",
+  "center": "mask/jester art",
+  "seating": "benches",
+  "plants": "palms"
+ },
+ "desk": {
+  "where": "left",
+  "length": 14,
+  "form": "wood counter",
+  "colors": [
+   "#5a3420",
+   "#c9a45a"
+  ],
+  "behind": "French Quarter mural"
+ },
+ "casino": {
+  "carpet": {
+   "colors": [
+    "#2a1030",
+    "#8a2050",
+    "#c8a040",
+    "#1e5a40"
+   ],
+   "pattern": "mardi gras swirls"
+  },
+  "ceiling": {
+   "form": "very high (~12 m): coffers of blue panels between gold-ornamented beams with rows of round lamps; mirrored slots",
+   "h": 12,
+   "colors": [
+    "#2a3a5a",
+    "#b89050",
+    "#e8d8a0"
+   ]
+  },
+  "columns": "iron posts and brick piers",
+  "lights": "street lamps, downlights in beams, neon",
+  "walls": "two-storey New Orleans facades: brick, lit French doors, cream shutters, green-black iron balconies, red backlight",
+  "signature": "Crawfish Bar: kiosk with rusty corrugated roof and red neon script"
+ },
+ "sights": [
+  {
+   "name": "Jester head cluster",
+   "what": "~5 m, hung on a pole over the tables: three laughing faces with white-gold half masks, green/purple hats, gold bells, beads."
+  },
+  {
+   "name": "Banners",
+   "what": "Long pennant banners (navy, yellow, purple) with masks, beads, fleur-de-lis, ~1 x 4 m."
+  },
+  {
+   "name": "Alligators",
+   "what": "Giant sax-playing bayou gators near the slots."
+  }
+ ],
+ "corridor": {
+  "carpet": {
+   "colors": [
+    "#3a1c3a",
+    "#b89048"
+   ],
+   "pattern": "fleur-de-lis"
+  },
+  "walls": [
+   "#d9ccb4",
+   "#4a3424"
+  ],
+  "doors": "dark wood flush doors in shallow recesses, number plate beside",
+  "lights": "round wall sconces every second door, small ceiling downlights"
+ },
+ "room": {
+  "m2": 40,
+  "walls": [
+   "#d8c4a0",
+   "#6a3a2a"
+  ],
+  "carpet": {
+   "colors": [
+    "#5a3a30",
+    "#b08a50"
+   ],
+   "pattern": "warm scroll"
+  },
+  "headboard": "warm upholstered panel",
+  "bed": "king or two queens, white linen, runner in accent colour",
+  "furniture": "sitting corner with chaise/armchair",
+  "curtains": [
+   "#8a6a4c",
+   "#f2ede2"
+  ],
+  "bath": "granite or stone-look vanity, white tile, walk-in shower",
+  "view": "city and mountains"
+ },
+ "lifts": "tower banks",
+ "facilities": [
+  "Crawfish Bar",
+  "Orleans Arena",
+  "Orleans Showroom",
+  "bowling centre",
+  "cinema",
+  "steakhouse"
+ ],
+ "sources": [
+  "https://commons.wikimedia.org/wiki/Category:Interior_of_The_Orleans (viewed: jester, balcony, banners, Crawfish Bar)",
+  "https://www.timeout.com/las-vegas/casinos/orleans-casino"
+ ],
+ "guess": [
+  "lobby.w",
+  "lobby.d",
+  "lobby.h",
+  "desk.length",
+  "casino.ceiling.h",
+  "all hex colours",
+  "arrive",
+  "lobby",
+  "desk",
+  "casino.ceiling.h (source says 40 ft)",
+  "corridor",
+  "room"
+ ],
+ "sure": "medium"
+}

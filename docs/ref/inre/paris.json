@@ -1,0 +1,31 @@
+{
+"id":"paris",
+"look":"A Paris street under a painted sky: the casino sits outdoors-style with a blue cloud-painted ceiling, huge brown-grey riveted Eiffel Tower legs coming down through it, green iron Metro-style awnings, street lamps and stone bridges. The lobby is a long white-and-gold Versailles gallery with a row of big crystal chandeliers.",
+"arrive":"Main porte-cochere doors open into the long white-gold lobby gallery with the front desk along one side; straight through/along it you reach the casino under the painted sky. From the Strip side you walk directly into the casino beneath the tower legs. Le Boulevard shopping street leads south-east from the casino toward Horseshoe.",
+"lobby":{"shape":"rect (long gallery)","w":14,"d":60,"h":7,
+ "floor":{"material":"white-grey marble with large inset Aubusson-style carpets","pattern":"rectangular rugs with central floral medallion and blue-grey border, marble strips between","colors":["#d9d5cc","#cdb98a","#44546a","#9a6a5a"]},
+ "walls":{"material":"white boiserie panelling with gilded mouldings, arched French doors, tapestries","colors":["#efe9dc","#b8913f"]},
+ "columns":"square white fluted pilaster-piers with thin gold lines and gilt Corinthian capitals, about every 6 m along the open side",
+ "ceiling":{"form":"flat smooth cream plaster with a gilded lattice cove cornice along the sides and round gilt rosettes above each chandelier","colors":["#efe6d4","#b8913f"]},
+ "lights":"row of 5-6 tiered crystal candle chandeliers on the centre line, largest ~2.5 m dia and 3 m tall, spacing ~8 m; crystal wall sconces; small downlights",
+ "center":"the chandelier row; no floor centrepiece","seating":"few; rope queues, black check-in kiosks","plants":"potted shrubs on dark pedestals by doors"},
+"desk":{"where":"left","length":25,"form":"long counter set in white-gold arched wall","colors":["#efe9dc","#b8913f","#3a2a1e"],"behind":"panelled wall with painted French garden/sky murals"},
+"casino":{"carpet":{"colors":["#8a1f33","#b8495a","#1c1630","#c98a3a"],"pattern":"large interlocking dark rings and swirls on red-pink; newer areas pink-mauve paisley swirls; main walkway is dark polished cobblestone ~4 m wide"},
+ "ceiling":{"form":"painted sky, smooth, gently curved, blue with white-pink clouds, darker toward edges","h":10,"colors":["#3f8fb0","#9cc0d6","#e8ded6"]},
+ "columns":"Eiffel Tower legs: 3 massive riveted lattice-iron legs, each ~12 m wide at floor, slanting up through the sky; also lattice-iron flared 'tree' columns ~9 m tall",
+ "lights":"cast-iron street lamps with orange/red globes, neon slot signs, warm lamps under awnings",
+ "walls":"Paris facades 2-3 storeys with lit windows",
+ "signature":"table pits under iron-and-glass Art Nouveau/Metro canopies; a stone bridge (replica Pont Alexandre III) spanning over slot rows with carved garlands and red multi-lamp posts, underside ~4 m; yellow-white arrow street signs"},
+"sights":[
+ {"name":"Eiffel Tower legs","what":"brown-grey rivetted lattice legs landing on stone bases in the casino; one holds the lift entrance to the observation deck/restaurant"},
+ {"name":"Le Boulevard","what":"curving cobblestone shopping street ~8 m wide with 2-storey Parisian facades, awnings, wrought-iron balconies, lamps, painted sky ~7 m"},
+ {"name":"Bridge over casino","what":"see casino.signature"},
+ {"name":"Arc-like stone monument and fake trees","what":"stone clock/fountain pillar ~9 m at walkway end; large artificial trees with thick trunks over a cafe/cabaret stage with red curtain and red-facade buildings (Vanderpump/show area)"}
+],
+"corridor":{"carpet":{"colors":["#1f2a52","#c9b27a","#e8e2d2"],"pattern":"navy and cream with gold scroll/fleur motif"},"walls":["#e8e0cf","#f4f1e8"],"doors":"white or dark-wood panel doors with gilt number plaques","lights":"brass sconces with shades between doors"},
+"room":{"m2":41,"walls":["#ece7dc","#2a3a66"],"carpet":{"colors":["#8a8578","#2a3a66"],"pattern":"soft grey with blue motif"},"headboard":"tall upholstered panel in deep blue (some rooms red) with white-gold moulded frame","bed":"king, white linen with blue/red accent runner","furniture":"white/gold Louis-style desk and chairs, small sofa, 55-65 inch TV","curtains":["#8f8a7e","#ece7dc"],"bath":"white marble-look, walk-in shower, black-gold fittings","view":"Bellagio fountains, tower or city"},
+"lifts":"lift lobbies off the lobby/casino edge; cream panelling, gilt doors","facilities":["Eiffel Tower Viewing Deck","Eiffel Tower Restaurant","Le Cabaret","Nobu (in adjoining tower area)","Vanderpump a Paris","Le Boulevard shops","sportsbook"],
+"sources":["commons.wikimedia.org Category:Interior_of_Paris_Las_Vegas - viewed lobby 2019 (white-gold gallery, chandeliers), casino 2026 (sky, iron columns, cobble walkway), bridge and carpet photo, cabaret area","WebSearch: travelweekly/forbes on Versailles Tower renovation (445 sq ft, French flag colours, marble-design bath)"],
+"guess":["lobby.w","lobby.d","lobby.h","desk","casino.ceiling.h","columns sizes","corridor","room.walls","room.carpet","room.headboard","room.curtains","lifts"],
+"sure":"high"
+}

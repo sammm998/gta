@@ -1,0 +1,154 @@
+{
+ "id": "nugget",
+ "look": "Old-downtown luxury: dark wood, brass, cream marble and warm amber light; the casino is lit by clusters of orange-red-amber tulip-shaped glass lamps. The 27 kg Hand of Faith gold nugget in a mirrored case and the shark tank with a tube slide through it are unmistakable.",
+ "arrive": "Doors from Fremont Street lead straight into the casino. Hotel lobby and front desk are a separate, calmer room off the casino (side not verified). The Hand of Faith case stands in the lobby area near the North Tower lifts. The Tank pool is at the back/upper pool deck, reached through the hotel.",
+ "lobby": {
+  "shape": "rect",
+  "w": 22,
+  "d": 28,
+  "h": 6,
+  "floor": {
+   "material": "polished marble",
+   "pattern": "large squares with inlaid border",
+   "colors": [
+    "#e6dac4",
+    "#8c6a48",
+    "#2a1c14"
+   ]
+  },
+  "walls": {
+   "material": "cream stone and dark wood panelling, brass trim",
+   "colors": [
+    "#e3d3b6",
+    "#4a2a1a",
+    "#c9a45a"
+   ]
+  },
+  "columns": "square dark-wood and marble piers, brass capitals",
+  "ceiling": {
+   "form": "stepped tray with gold cove",
+   "colors": [
+    "#f0e6d2",
+    "#c9a45a"
+   ]
+  },
+  "lights": "one large blown-glass chandelier (coiled coloured glass, ~3 m) plus small downlights",
+  "center": "mirrored glass display case with the gold nugget",
+  "seating": "a few upholstered armchairs",
+  "plants": "potted palms and fresh flowers"
+ },
+ "desk": {
+  "where": "separate room",
+  "length": 14,
+  "form": "straight counter, dark wood front, marble top",
+  "colors": [
+   "#4a2a1a",
+   "#e3d3b6"
+  ],
+  "behind": "wood panels with framed artwork"
+ },
+ "casino": {
+  "carpet": {
+   "colors": [
+    "#2a1012",
+    "#6e1f24",
+    "#b08a50"
+   ],
+   "pattern": "dense dark floral/scroll"
+  },
+  "ceiling": {
+   "form": "flat with stepped bands of cream and wood, coved",
+   "h": 4,
+   "colors": [
+    "#d8b47a",
+    "#3a2416"
+   ]
+  },
+  "columns": "square dark-wood columns, brass collars",
+  "lights": "hanging clusters of many tulip glass shades (amber, orange, pink-red), each cluster ~1.8 m wide, around columns and over slot aisles",
+  "walls": "dark wood, brass rails separating raised aisles",
+  "signature": "brass-and-wood handrails; white-cushioned wooden slot chairs"
+ },
+ "sights": [
+  {
+   "name": "Hand of Faith",
+   "what": "Gold nugget 46 cm tall, rough knobbly yellow metal, upright in a clear hexagonal box on red cushion, inside a mirrored glass case with draped red velvet and a brass-framed plaque. Case ~1.5 w x 2 h m."
+  },
+  {
+   "name": "The Tank pool",
+   "what": "Outdoor pool around a 200,000-gallon (750 m3) shark aquarium; a three-storey water slide ends in a clear tube passing through the tank. Thick curved acrylic walls, orange-red painted rim band above, sand tiger sharks and schools of silver jacks, rock scenery. Cabanas and terraces on several levels around it."
+  },
+  {
+   "name": "Rush Tower aquarium",
+   "what": "Smaller fish tank in the Rush Tower lobby."
+  }
+ ],
+ "corridor": {
+  "carpet": {
+   "colors": [
+    "#3a2418",
+    "#8a6238",
+    "#c9a060"
+   ],
+   "pattern": "brown with gold scrolls"
+  },
+  "walls": [
+   "#d9ccb4",
+   "#4a3424"
+  ],
+  "doors": "dark wood flush doors in shallow recesses, number plate beside",
+  "lights": "round wall sconces every second door, small ceiling downlights"
+ },
+ "room": {
+  "m2": 40,
+  "walls": [
+   "#d6c5a8",
+   "#4a3020"
+  ],
+  "carpet": {
+   "colors": [
+    "#4a3020",
+    "#a07c4e"
+   ],
+   "pattern": "chocolate with warm tan geometric"
+  },
+  "headboard": "tall dark-wood framed padded panel, gold-brown",
+  "bed": "king or two queens, white linen, runner in accent colour",
+  "furniture": "dark wood dresser with TV, desk, one armchair, two nightstands with lamps",
+  "curtains": [
+   "#8a5a30",
+   "#efe6d4"
+  ],
+  "bath": "granite or stone-look vanity, white tile, walk-in shower",
+  "view": "city and mountains"
+ },
+ "lifts": "brass/dark-wood doors; separate lift banks per tower (North Tower, Gold, Carson, Rush)",
+ "facilities": [
+  "Vic & Anthony's Steakhouse",
+  "Chart House (large aquarium tank)",
+  "The Tank / Hideout pool",
+  "poker room in Rush Tower lobby (2026, 9 tables)",
+  "convention stair with 209-tube glass chandelier at the parking entrance"
+ ],
+ "sources": [
+  "https://commons.wikimedia.org/wiki/Category:Golden_Nugget_Las_Vegas_Hotel_%26_Casino (viewed photos: casino slots with tulip-glass chandeliers, Hand of Faith case, shark tank)",
+  "https://vegasexperience.com/casino-hotels/golden-nugget/tank-pool/",
+  "https://lasvegasthenandnow.com/?p=58391",
+  "https://meetingstoday.com/articles/133622/vegas-icon-revamps-convention-space"
+ ],
+ "guess": [
+  "lobby.w",
+  "lobby.d",
+  "lobby.h",
+  "desk.length",
+  "casino.ceiling.h",
+  "all hex colours",
+  "arrive",
+  "lobby (no lobby photo viewed)",
+  "desk",
+  "corridor",
+  "room",
+  "casino carpet colours"
+ ],
+ "sure": "medium"
+}

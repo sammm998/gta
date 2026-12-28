@@ -1,0 +1,28 @@
+{
+"id":"mirage",
+"look":"A real rainforest under a tall ribbed glass dome, then a long registration counter with a huge blue coral-reef aquarium filling the wall behind it. Warm stone, dark wood, tropical magenta-and-lime carpet.",
+"arrive":"From the porte-cochere you turn into the registration lobby with the aquarium desk; straight on from the main/Strip entrance you enter the domed atrium rainforest, and the casino spreads beyond the atrium under low ceilings.",
+"lobby":{"shape":"rect (long registration hall), separate from the domed atrium","w":18,"d":50,"h":6,
+ "floor":{"material":"polished tan-brown marble with large inset carpets in the queue areas","pattern":"carpet: huge tropical leaf/flower swirls, stone border","colors":["#a57b52","#a0206e","#c9b93a","#5a4a78","#e8e0d0"]},
+ "walls":{"material":"rough tan stone piers, dark red-brown wood trim","colors":["#a89c88","#4a2418"]},
+ "columns":"square grey-tan stone piers at the desk",
+ "ceiling":{"form":"flat cream with leaf-relief texture, rectangular gold-lit tray recesses with round dark wood centres","colors":["#d8ccb4","#d9a441","#4a2a18"]},
+ "lights":"chandeliers ~2.5 m: bronze looping arms with ~14 white drum shades, one per tray",
+ "center":"stone urn planter with tall tropical flower arrangement in front of desk","seating":"rope queues with brass posts and black rope","plants":"arrangements"},
+"desk":{"where":"right","length":18,"form":"long counter, ribbed gold-bronze front, dark stone top","colors":["#b89a62","#3a241a"],"behind":"saltwater coral-reef aquarium 16 m long (53 ft), ~2.4 m high, bright blue with fish, set between stone piers"},
+"casino":{"carpet":{"colors":["#3a1a14","#8a2a1c","#c99a3a","#6a6a30"],"pattern":"dense large floral/paisley scrolls, red and gold on dark brown"},
+ "ceiling":{"form":"low flat white acoustic tile grid with downlights and black camera domes, red-pink neon cove along edges","h":3.8,"colors":["#cfc8bc","#e0506a"]},
+ "columns":"round cream columns with pink-lit capitals and gold ring","lights":"downlights, pink cove","walls":"dark wood",
+ "signature":"newer areas had thatch-like and wood slat canopies over bars; Heritage Steak and bar pavilions with dark slatted roofs facing the atrium","guess_signature":true},
+"sights":[
+ {"name":"Atrium rainforest dome","what":"circular hall ~40 m dia, glass dome ~27 m high with white curved ribs meeting at a central round hub and concentric glazing bars; palms 8-15 m, broadleaf tropical plants, rock outcrops and waterfall/stream; path of polished salmon-pink marble winding through with dark wood railings"},
+ {"name":"Lobby aquarium","what":"see desk.behind"},
+ {"name":"Volcano","what":"outdoors at the Strip front, not an interior"}
+],
+"corridor":{"carpet":{"colors":["#7a6a4a","#a0906a"],"pattern":"wavy lines"},"walls":["#d8ccb4"],"doors":"wood-veneer doors","lights":"sconces"},
+"room":{"m2":34,"walls":["#e6ded0","#a8794a"],"carpet":{"colors":["#6e6448","#948a68"],"pattern":"small repeating wavy lines"},"headboard":"deep aubergine-grey tufted upholstery under a tall bamboo/zebrawood panel with matching canopy box","bed":"white linen, patterned grey runner with black edges, red bed base","furniture":"glass-topped wood nightstand, lamp with stacked clear base and white drum shade, framed mirror","curtains":["#8a6a64","#f4f0ea"],"bath":"beige marble with tub-shower","view":"Strip"},
+"lifts":"lift bank past the casino; dark wood, bronze doors","facilities":["atrium bars","Heritage Steak","LOVE theatre","sportsbook","dolphin habitat (outdoors)"],
+"sources":["commons Category:Interior_of_the_Mirage and subcategories: viewed lobby with aquarium (2022), atrium dome (2022), casino (c.2010), twin room","WebSearch: aquarium 53 ft, 20,000 gallons"],
+"guess":["lobby.w","lobby.d","lobby.h","desk.length","casino.ceiling.h","casino.signature","sights atrium sizes","corridor","room.m2","room.bath","lifts"],
+"sure":"high"
+}

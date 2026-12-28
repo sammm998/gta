@@ -1,6 +1,7 @@
 /** Inomhusljus och inomhusmaterial. Taklamporna räknas som ett rutnät per zon, så hundratals lampor kostar lika lite som fyra. */
 import { DoubleSide, Matrix4, MeshStandardNodeMaterial, PMREMGenerator, Scene, Vector3, Vector4, type Material, type MeshStandardMaterial, type Object3D, type RenderTarget, type Texture, type WebGPURenderer } from 'three/webgpu';
-import { abs, attribute, cameraPosition, clamp, cos, dFdx, dFdy, dot, exp, float, floor, fract, int, length, max, min, mix, mod, normalMap, normalWorld, normalize, pmremTexture, positionWorld, pow, reflect, round, select, sin, smoothstep, sqrt, step, texture, uniform, uniformArray, uv, varying, vec2, vec3, vec4 } from 'three/tsl';
+import { renderGroup, abs, attribute, cameraPosition, clamp, cos, dFdx, dFdy, dot, exp, float, floor, fract, int, length, max, min, mix, mod, normalMap, normalWorld, normalize, pmremTexture, positionWorld, pow, reflect, round, select, sin, smoothstep, sqrt, step, texture, uniform, uniformArray, uv, varying, vec2, vec3, vec4 } from 'three/tsl';
+import { PAT } from './pat';
 import { G, shared, skyRadiance, TABS } from './globals'; import { hash1, hash2, libA, libB, noise, tn, type N } from './worldmat';
 /** En zon = ett rum eller en hall. Koordinater i våningens lokala system (x åt vänster, z framåt, y upp). */
 export interface Zone { x0: number; z0: number; x1: number; z1: number; y: number; h: number; /** lampavstånd */ sx: number; sz: number; /** ljusstyrka: 1 = golv med albedo 0,5 blir ljusgrått */ E: number; beam: number; col: [number, number, number]; amb: number; tint: [number, number, number]; /** fönster: mitt, halv storlek, riktning inåt */ win?: { x: number; y: number; z: number; w: number; h: number; nx: number; nz: number } | undefined; on?: number }
@@ -34,11 +35,11 @@ export const setRoomEnv = (t: Texture): void => { envNow = t; for (const n of en
 const reflections = (col: N, n: N, rough: N, metal: N, gain: N | number = 1): N => { const V = normalize((cameraPosition as N).sub(positionWorld)) as N, nv = clamp(dot(n, V), 0, 1), R = reflect(V.negate(), n) as N; // spegling med rätt perspektiv mot rummets väggar
   const pl = (ROOM.inv as N).mul(vec4(positionWorld, 1)).xyz as N, rl = (ROOM.inv as N).mul(vec4(R, 0)).xyz as N, c = vec3((ROOM.lo as N).w, (ROOM.hi as N).w, ROOM_C.z) as N, lo = (ROOM_C2 as N).xyz, hi = (ROOM_C3 as N).xyz; const t1 = hi.sub(pl).div(rl), t2 = lo.sub(pl).div(rl), tm = max(t1, t2) as N, t = min(min(tm.x, tm.y), tm.z).max(0), dir = pl.add(rl.mul(t)).sub(c), dw = vec4(dir, 0).mul(ROOM.inv as N).xyz;
   const F = (mix(vec3(.04), col, metal) as N).add(pow(nv.oneMinus(), 5).mul(max(float(.96).sub(rough.mul(1.1)), 0))); const e = (pmremTexture as N)(envNow, dw, rough); envN.push(e); return e.rgb.mul(F).mul(gain).mul(G.inl as N); };
-const ROOM_C = uniform(new Vector4()) as N, ROOM_C2 = uniform(new Vector4()) as N, ROOM_C3 = uniform(new Vector4()) as N;
+const ROOM_C = uniform(new Vector4()).setGroup(renderGroup) as N, ROOM_C2 = uniform(new Vector4()).setGroup(renderGroup) as N, ROOM_C3 = uniform(new Vector4()).setGroup(renderGroup) as N;
 /** Sätter spegelrummets låda (hallen) och mittpunkt. */
 export function setProbeBox(c: [number, number, number], lo: [number, number, number], hi: [number, number, number]): void { (ROOM.lo.value as Vector4).w = c[0]; (ROOM.hi.value as Vector4).w = c[1]; ROOM_C.value.set(0, 0, c[2], 0); ROOM_C2.value.set(...lo, 0); ROOM_C3.value.set(...hi, 0); }
 /** Mönster ovanför 40 är egna; under är de foton ur materialbiblioteket. */
-export const PAT = { plain: 40, inlay: 41, casino: 42, hall: 43, paper: 44, panel: 45, screen: 46, coffer: 47, art: 48, mirror: 49, slot: 50, damask: 51, keno: 52, lift: 53, weave: 54, tv: 55, /** stora klinkerplattor med tunna fogar */ platta: 56, /** slätslipad betong med sågade fogar */ slab: 57 } as const;
+export { PAT };
 let mat: MeshStandardNodeMaterial | null = null;
 /** Allt fast i rummen: väggar, golv, tak, snickerier, lampor. at = (mönster, råhet, metall, ljus), color = färg. */
 export function roomMaterial(): MeshStandardNodeMaterial {

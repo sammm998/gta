@@ -1,0 +1,29 @@
+{
+"id":"fontainebleau",
+"look":"A white-and-gold circular lobby under a huge tent-like disc ceiling, ringed by tall hourglass 'bowtie' columns of glowing strands, with red rose urns on gold bases. Casino of white glossy floor, round dark-blue carpet islands and scalloped ceiling discs.",
+"arrive":"From the porte-cochere straight into the round lobby; flower sculpture in the middle, registration desk along the curved far wall; corridor from the rotunda leads to the casino, where the Bleau Bar sits raised in the centre.",
+"lobby":{"shape":"rotunda","w":40,"d":40,"h":10,
+ "floor":{"material":"polished white and grey veined marble with dark blue speckled terrazzo outer ring","pattern":"concentric rings and radial bands centred under the oculus, small gold bowtie inlays","colors":["#e8e6e2","#8f8f94","#1c2233","#b8975a"]},
+ "walls":{"material":"smooth white curved wall","colors":["#e9e6df"]},
+ "columns":"6 hourglass bowtie columns ~9 m: polished chrome funnel capital at top, flaring cage of white lit criss-crossing strands, chrome-and-dark-terrazzo round base ~3 m dia; in a ring around the centre",
+ "ceiling":{"form":"shallow cone/dome of concentric rings of pale textured panels divided by thin radial black-and-brass ribs, each ring edged by warm cove light; central brass ring ~10 m dia with flat white disc","colors":["#eee9dd","#b08d4a","#1a1a1a"]},
+ "lights":"concentric coves, downlights on the brass ring",
+ "center":"cluster of ~9 faceted twisted gold mirror pedestals (0.6-1.8 m) each topped by a dense dome of red roses; cluster ~6 m wide",
+ "seating":"none in centre","plants":"red roses only"},
+"desk":{"where":"ahead","length":22,"form":"long low counter, brass-gold trim, rope queues","colors":["#b89048","#222228"],"behind":"black wall studded with a regular grid of small glowing gold bowties"},
+"casino":{"carpet":{"colors":["#0f1530","#22305a"],"pattern":"circular deep navy carpet islands with fine speckle, set in glossy cream terrazzo walkways with black oval/bowtie inlays","guess":false},
+ "ceiling":{"form":"white flat soffit with large oval recesses holding overlapping scallop-shaped panels lit blue-violet with gold edges; white light rings around columns","h":6,"colors":["#ecebe8","#6a5a78","#b89a5a"]},
+ "columns":"white fluted round-square columns ~1.2 m","lights":"cove rings, black camera domes in lit saucers","walls":"burgundy ribbed panels, pale grey panels",
+ "signature":"Bleau Bar: raised central bar with glowing marble top under a large crystal chandelier with bowtie shapes; gold bead curtain chandelier visible over centre; escalators to upper level"},
+"sights":[
+ {"name":"Bowtie lobby rotunda","what":"see lobby"},
+ {"name":"Bleau Bar","what":"see casino.signature; fluted leather and ribbed metal front","guess":true},
+ {"name":"Promenade food hall","what":"wavy layered white ceiling discs with cove light, fluted white columns, terracotta circle screens, grey channel-tufted booths, mustard chairs, small hexagon tile floor"}
+],
+"corridor":{"carpet":{"colors":["#9aa0aa","#2a3f6a","#c8c4bc"],"pattern":"linear art-deco lines"},"walls":["#e6e0d4","#5a4632"],"doors":"dark wood doors with brass trim","lights":"vertical brass sconces"},
+"room":{"m2":47,"walls":["#e4ded2"],"carpet":{"colors":["#a9aab0","#3a5580"],"pattern":"linear art-deco, dove grey and blues"},"headboard":"wide channel-upholstered panel, soft grey/blue with brass inlay","bed":"white linen, blue accent","furniture":"curved sofa/chaise, round marble table, brass and walnut desk","curtains":["#b0b2b8","#efece6"],"bath":"white marble with brass fittings, separate tub and shower","view":"floor-to-ceiling Strip view"},
+"lifts":"lift lobbies off casino; white stone, brass","facilities":["Bleau Bar","LIV nightclub","LIV Beach","Promenade food hall","restaurants","sportsbook","theatre"],
+"sources":["commons Category:Fontainebleau_Las_Vegas: viewed lobby (two angles), casino floor, food hall","WebSearch: Bleau Bar (Jeffrey Beers) marble top, crystal chandelier; lobby by David Collins Studio with white columns and signature circles; room carpet dove grey and blue"],
+"guess":["lobby.w","lobby.d","lobby.h","desk.length","casino.ceiling.h","corridor","room.m2","room.headboard","room.furniture","room.bath","lifts"],
+"sure":"high"
+}

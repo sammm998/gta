@@ -1,0 +1,142 @@
+{
+ "id": "cannery",
+ "look": "1940s cannery/factory theme: brick, steel, smokestack, retro pin-up art and a Pin-Ups bar.",
+ "arrive": "Entrance into the factory-hall casino; desk toward the 3-storey hotel wing.",
+ "lobby": {
+  "shape": "rect",
+  "w": 9,
+  "d": 11,
+  "h": 4.5,
+  "floor": {
+   "material": "concrete-look tile",
+   "pattern": "",
+   "colors": [
+    "#a8a094",
+    "#6a5a4c"
+   ]
+  },
+  "walls": {
+   "material": "red brick and corrugated metal",
+   "colors": [
+    "#8a4430",
+    "#8a8e90"
+   ]
+  },
+  "columns": "riveted steel columns",
+  "ceiling": {
+   "form": "steel trusses",
+   "colors": [
+    "#4a4a4c"
+   ]
+  },
+  "lights": "factory dome pendants",
+  "center": "vintage poster wall",
+  "seating": "few",
+  "plants": "none"
+ },
+ "desk": {
+  "where": "left",
+  "length": 6,
+  "form": "wood and metal counter",
+  "colors": [
+   "#6a4a30",
+   "#8a8e90"
+  ],
+  "behind": "retro posters"
+ },
+ "casino": {
+  "carpet": {
+   "colors": [
+    "#2a1c1c",
+    "#a0342c",
+    "#c09840",
+    "#2a4a5a"
+   ],
+   "pattern": "retro labels/geometric"
+  },
+  "ceiling": {
+   "form": "exposed trusses and ducts painted dark",
+   "h": 5,
+   "colors": [
+    "#1c1a1a",
+    "#8a4430"
+   ]
+  },
+  "columns": "steel I-columns",
+  "lights": "enamel factory lamps, neon",
+  "walls": "brick, metal, large pin-up murals",
+  "signature": "Pin-Ups bar"
+ },
+ "sights": [
+  {
+   "name": "Pin-up murals",
+   "what": "Large 1940s-style poster art (draw original figures)."
+  },
+  {
+   "name": "Smokestack",
+   "what": "36 m stack outside."
+  }
+ ],
+ "corridor": {
+  "carpet": {
+   "colors": [
+    "#4a2a24",
+    "#a08858"
+   ],
+   "pattern": "retro geometric"
+  },
+  "walls": [
+   "#d9ccb4",
+   "#4a3424"
+  ],
+  "doors": "dark wood flush doors in shallow recesses, number plate beside",
+  "lights": "round wall sconces every second door, small ceiling downlights"
+ },
+ "room": {
+  "m2": 32,
+  "walls": [
+   "#e0d4bc",
+   "#8a4430"
+  ],
+  "carpet": {
+   "colors": [
+    "#6f5a44",
+    "#b59a74"
+   ],
+   "pattern": "small tonal geometric"
+  },
+  "headboard": "wood panel with retro print",
+  "bed": "king or two queens, white linen, runner in accent colour",
+  "furniture": "dark wood dresser with TV, desk, one armchair, two nightstands with lamps",
+  "curtains": [
+   "#8a6a4c",
+   "#f2ede2"
+  ],
+  "bath": "granite or stone-look vanity, white tile, walk-in shower",
+  "view": "city and mountains"
+ },
+ "lifts": "small bank (201 rooms, 3 storeys)",
+ "facilities": [
+  "Pin-Ups bar",
+  "steakhouse",
+  "buffet/food outlets",
+  "The Club event hall",
+  "pool"
+ ],
+ "sources": [
+  "https://Www.wikipedia.org/wiki/Cannery_Casino_and_Hotel",
+  "https://vegaschanges.com/2024/08/23/cannery-casino-hotel"
+ ],
+ "guess": [
+  "lobby.w",
+  "lobby.d",
+  "lobby.h",
+  "desk.length",
+  "casino.ceiling.h",
+  "all hex colours",
+  "no photo viewed",
+  "exposed steel/brick is inferred from the factory theme",
+  "all finishes"
+ ],
+ "sure": "low"
+}

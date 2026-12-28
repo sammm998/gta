@@ -1,0 +1,141 @@
+{
+ "id": "gvr",
+ "look": "Mediterranean villa resort (Henderson): stone floors, arches, wrought iron, warm plaster; rooms now a calm contemporary-residential style.",
+ "arrive": "Hotel entrance to the south lobby with desk (refreshed in the $200M project); casino adjoins; pool garden behind.",
+ "lobby": {
+  "shape": "rect",
+  "w": 18,
+  "d": 22,
+  "h": 7,
+  "floor": {
+   "material": "travertine",
+   "pattern": "diamond insets",
+   "colors": [
+    "#e0d0b0",
+    "#8a6a4a"
+   ]
+  },
+  "walls": {
+   "material": "warm plaster and stone arches",
+   "colors": [
+    "#e4cfa4",
+    "#a89070"
+   ]
+  },
+  "columns": "round stone columns",
+  "ceiling": {
+   "form": "dark beams / shallow vault",
+   "colors": [
+    "#5a3820",
+    "#efe2c4"
+   ]
+  },
+  "lights": "wrought-iron chandeliers",
+  "center": "table with large flower arrangement",
+  "seating": "contemporary sofas",
+  "plants": "olive trees"
+ },
+ "desk": {
+  "where": "right",
+  "length": 12,
+  "form": "wood and stone counter",
+  "colors": [
+   "#5a3820",
+   "#d8c8a8"
+  ],
+  "behind": "arched niches"
+ },
+ "casino": {
+  "carpet": {
+   "colors": [
+    "#4a1c18",
+    "#b07838",
+    "#3a4a38"
+   ],
+   "pattern": "scroll and leaf"
+  },
+  "ceiling": {
+   "form": "flat with beam grid and coves",
+   "h": 4.5,
+   "colors": [
+    "#c9a878",
+    "#4a3020"
+   ]
+  },
+  "columns": "stone-clad",
+  "lights": "iron and alabaster fixtures",
+  "walls": "plaster, arches",
+  "signature": "Drop Bar: round central bar"
+ },
+ "sights": [
+  {
+   "name": "Drop Bar",
+   "what": "Round bar under a ring canopy in the casino centre (from memory)."
+  }
+ ],
+ "corridor": {
+  "carpet": {
+   "colors": [
+    "#6a5a48",
+    "#c0a880"
+   ],
+   "pattern": "soft scroll"
+  },
+  "walls": [
+   "#d9ccb4",
+   "#4a3424"
+  ],
+  "doors": "dark wood flush doors in shallow recesses, number plate beside",
+  "lights": "round wall sconces every second door, small ceiling downlights"
+ },
+ "room": {
+  "m2": 46,
+  "walls": [
+   "#e8e2d6",
+   "#8a7260"
+  ],
+  "carpet": {
+   "colors": [
+    "#b0a490",
+    "#7a6a58"
+   ],
+   "pattern": "subtle organic"
+  },
+  "headboard": "tall upholstered panel, taupe",
+  "bed": "king or two queens, white linen, runner in accent colour",
+  "furniture": "dark wood dresser with TV, desk, one armchair, two nightstands with lamps",
+  "curtains": [
+   "#8a6a4c",
+   "#f2ede2"
+  ],
+  "bath": "stone, tub and separate shower",
+  "view": "pool gardens or Strip"
+ },
+ "lifts": "wood and bronze",
+ "facilities": [
+  "Hank's Fine Steaks",
+  "Drop Bar",
+  "food court",
+  "cinema",
+  "spa",
+  "pool beach",
+  "69,000 sq ft convention space"
+ ],
+ "sources": [
+  "https://www.hotel-online.com/news/green-valley-ranch-resort-completes-200-million-transformation-with-reimagined-rooms-and-luxury-suites",
+  "https://smallmarketmeetings.com/articles/green-valley-ranch-resort-europe-in-the-desert/",
+  "https://www.travelweekly.com/North-America-Travel/Green-Valley-Ranch-Resort-undergoes-200-million-transformation-in-Henderson"
+ ],
+ "guess": [
+  "lobby.w",
+  "lobby.d",
+  "lobby.h",
+  "desk.length",
+  "casino.ceiling.h",
+  "all hex colours",
+  "no interior photo viewed",
+  "all finishes",
+  "restaurant/bar names from memory"
+ ],
+ "sure": "low"
+}

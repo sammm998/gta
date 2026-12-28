@@ -1,0 +1,133 @@
+{
+ "id": "aliante",
+ "look": "Modern earth-tone resort: large tiled lobby, curving sculptures against angular furniture, rough stone columns with wooden geometric patterns.",
+ "arrive": "Entrance into the big tiled lobby with desk; casino beyond; pool behind.",
+ "lobby": {
+  "shape": "rect",
+  "w": 20,
+  "d": 22,
+  "h": 7,
+  "floor": {
+   "material": "large tile",
+   "pattern": "",
+   "colors": [
+    "#d0c4ac",
+    "#8a7458"
+   ]
+  },
+  "walls": {
+   "material": "stone and wood",
+   "colors": [
+    "#a08a6c",
+    "#5a3c28"
+   ]
+  },
+  "columns": "rough stone columns with geometric wood inlay",
+  "ceiling": {
+   "form": "flat with wood geometry",
+   "colors": [
+    "#7a5436",
+    "#efe8da"
+   ]
+  },
+  "lights": "contemporary pendants",
+  "center": "curving abstract sculpture",
+  "seating": "angular sofas and tables",
+  "plants": "grasses"
+ },
+ "desk": {
+  "where": "right",
+  "length": 10,
+  "form": "angular stone counter",
+  "colors": [
+   "#a08a6c",
+   "#3a2a1c"
+  ],
+  "behind": "wood panel wall"
+ },
+ "casino": {
+  "carpet": {
+   "colors": [
+    "#3a241c",
+    "#b0642c",
+    "#6a7a50"
+   ],
+   "pattern": "desert organic"
+  },
+  "ceiling": {
+   "form": "large round coves",
+   "h": 5,
+   "colors": [
+    "#d8c8a8",
+    "#5a3c28"
+   ]
+  },
+  "columns": "stone columns",
+  "lights": "drum and ring pendants",
+  "walls": "wood and stone",
+  "signature": "centre bar"
+ },
+ "sights": [],
+ "corridor": {
+  "carpet": {
+   "colors": [
+    "#4a3628",
+    "#a88858"
+   ],
+   "pattern": "geometric"
+  },
+  "walls": [
+   "#d9ccb4",
+   "#4a3424"
+  ],
+  "doors": "dark wood flush doors in shallow recesses, number plate beside",
+  "lights": "round wall sconces every second door, small ceiling downlights"
+ },
+ "room": {
+  "m2": 40,
+  "walls": [
+   "#e0d4bc",
+   "#6a4a30"
+  ],
+  "carpet": {
+   "colors": [
+    "#6f5a44",
+    "#b59a74"
+   ],
+   "pattern": "small tonal geometric"
+  },
+  "headboard": "wide dark wood and fabric panel",
+  "bed": "king or two queens, white linen, runner in accent colour",
+  "furniture": "42-inch TV, sitting area",
+  "curtains": [
+   "#8a6a4c",
+   "#f2ede2"
+  ],
+  "bath": "granite or stone-look vanity, white tile, walk-in shower",
+  "view": "city and mountains"
+ },
+ "lifts": "single tower bank (202 rooms, 9 storeys)",
+ "facilities": [
+  "MRKT steakhouse",
+  "Access showroom",
+  "cinema",
+  "food outlets",
+  "pool"
+ ],
+ "sources": [
+  "https://www.oyster.com/las-vegas/hotels/aliante-casino-hotel",
+  "https://www.aaa.com/tripcanvas/hotel/aliante-casino-hotel-spa-AA120348"
+ ],
+ "guess": [
+  "lobby.w",
+  "lobby.d",
+  "lobby.h",
+  "desk.length",
+  "casino.ceiling.h",
+  "all hex colours",
+  "no photo viewed",
+  "all sizes and colours",
+  "restaurant names from memory"
+ ],
+ "sure": "low"
+}

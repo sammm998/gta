@@ -1,0 +1,141 @@
+{
+ "id": "calif",
+ "look": "Hawaiian locals' home downtown: modern Hawaiian-colonial style (2016), beige stone floors, dark green marble, white lattice screens, and a lei-draped laughing wooden Buddha.",
+ "arrive": "Doors into a tiled entry where the Buddha stands against a green marble pier; casino and registration just beyond; bridge leads to Main Street Station.",
+ "lobby": {
+  "shape": "rect",
+  "w": 12,
+  "d": 16,
+  "h": 4.2,
+  "floor": {
+   "material": "travertine-look tile",
+   "pattern": "large rectangles",
+   "colors": [
+    "#d8cfc0",
+    "#b8ac98"
+   ]
+  },
+  "walls": {
+   "material": "white geometric lattice screens, dark green marble",
+   "colors": [
+    "#f2eee6",
+    "#2e4a40",
+    "#c9b068"
+   ]
+  },
+  "columns": "dark green marble square piers with steel edge trim",
+  "ceiling": {
+   "form": "flat cream with coves",
+   "colors": [
+    "#efe8da"
+   ]
+  },
+  "lights": "downlights",
+  "center": "carved Buddha on octagonal stone plinth",
+  "seating": "rattan-style chairs",
+  "plants": "palms, orchids"
+ },
+ "desk": {
+  "where": "left",
+  "length": 10,
+  "form": "wood counter with stone top",
+  "colors": [
+   "#6a4a30",
+   "#e0d6c4"
+  ],
+  "behind": "Hawaiian art / lattice"
+ },
+ "casino": {
+  "carpet": {
+   "colors": [
+    "#1c3a38",
+    "#a83828",
+    "#c8a060"
+   ],
+   "pattern": "tropical leaves and flowers"
+  },
+  "ceiling": {
+   "form": "flat with coves",
+   "h": 3.8,
+   "colors": [
+    "#e8dcc4",
+    "#5a3a24"
+   ]
+  },
+  "columns": "square columns",
+  "lights": "warm drum pendants",
+  "walls": "cream, wood, lattice",
+  "signature": "bars; Hawaiian details"
+ },
+ "sights": [
+  {
+   "name": "Laughing Buddha",
+   "what": "~1.6 m reddish polished wood figure, arms raised, huge pale belly, draped with leis and beads; octagonal travertine plinth ~1 x 0.4 m."
+  }
+ ],
+ "corridor": {
+  "carpet": {
+   "colors": [
+    "#2a4a44",
+    "#b89868"
+   ],
+   "pattern": "leaf"
+  },
+  "walls": [
+   "#d9ccb4",
+   "#4a3424"
+  ],
+  "doors": "dark wood flush doors in shallow recesses, number plate beside",
+  "lights": "round wall sconces every second door, small ceiling downlights"
+ },
+ "room": {
+  "m2": 30,
+  "walls": [
+   "#d8d6d2",
+   "#8a8a86"
+  ],
+  "carpet": {
+   "colors": [
+    "#6a6a68",
+    "#a8a49c"
+   ],
+   "pattern": "grey tonal"
+  },
+  "headboard": "grey contemporary panel",
+  "bed": "king or two queens, white linen, runner in accent colour",
+  "furniture": "dark wood dresser with TV, desk, one armchair, two nightstands with lamps",
+  "curtains": [
+   "#8a6a4c",
+   "#f2ede2"
+  ],
+  "bath": "granite or stone-look vanity, white tile, walk-in shower",
+  "view": "city and mountains"
+ },
+ "lifts": "brass/steel",
+ "facilities": [
+  "Redwood Steakhouse",
+  "Aloha Specialties (Hawaiian food)",
+  "bars",
+  "bridge to Main Street Station"
+ ],
+ "sources": [
+  "https://commons.wikimedia.org/wiki/Category:California_Hotel_and_Casino (viewed: Buddha)",
+  "https://www.ktnv.com/positivelylv/california-hotel-casino-completes-sweeping-redesign",
+  "https://www.broadwayworld.com/las-vegas/article/California-Hotel-and-Casino-Completes-Sweeping-Redesign-20161206"
+ ],
+ "guess": [
+  "lobby.w",
+  "lobby.d",
+  "lobby.h",
+  "desk.length",
+  "casino.ceiling.h",
+  "all hex colours",
+  "arrive",
+  "lobby except floor/pier/screen/Buddha",
+  "desk",
+  "casino",
+  "corridor",
+  "room"
+ ],
+ "sure": "low"
+}

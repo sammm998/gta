@@ -1,5 +1,5 @@
 import { BackSide, Color, DirectionalLight, Mesh, MeshBasicNodeMaterial, PMREMGenerator, Scene, SphereGeometry, Vector3, WebGPURenderer, type RenderTarget } from 'three/webgpu';
-import { Fn, clamp, dot, exp, float, floor, fract, fog, max, mix, mx_noise_float, normalize, positionLocal, pow, sin, smoothstep, step, uniform, vec2, vec3 } from 'three/tsl';
+import { renderGroup, Fn, clamp, dot, exp, float, floor, fract, fog, max, mix, mx_noise_float, normalize, positionLocal, pow, sin, smoothstep, step, uniform, vec2, vec3 } from 'three/tsl';
 import { sunPosition, sunVector } from '../core/geo';
 import { type Air, DRY, sampleLut, skyLut, sunLight } from './atmosphere';
 import { Clouds } from './clouds'; import { G, fogColor, fogFactor, lutData, lutTex, envSky, skyRadiance } from '../gfx/globals';
@@ -12,7 +12,7 @@ const fbm = (p: N, oct: number): N => { let s: N = float(0), a = .5, q = p; for 
 export class Sky {
   readonly sun = new DirectionalLight(0xffffff, 1);
   readonly dome: Mesh; readonly moonDir = new Vector3(); private envScene = new Scene(); private pmrem: PMREMGenerator; private rt?: RenderTarget;
-  private last = { el: 99, cloud: -1, dust: -1, az: 99 }; private ground = uniform(new Color()); air: Air = { ...DRY };
+  private last = { el: 99, cloud: -1, dust: -1, az: 99 }; private ground = uniform(new Color()).setGroup(renderGroup); air: Air = { ...DRY };
   private first = true; elevation = 1; azimuth = 0; exposure = .03; skyLux = 10; env = 1;
   readonly date = { y: 2026, m: 10, d: 9 };
 
@@ -49,7 +49,7 @@ export class Sky {
           const disc = smoothstep(.99994, .999965, sd); c.addAssign(vec3(G.sunCol as N).mul(disc).mul(90).mul(cov.oneMinus().pow(3)));
           c.addAssign(vec3(G.sunCol as N).mul(pow(max(sd, 0), 900)).mul(.35).mul(cov.oneMinus()));
           // måne
-          const md = dot(d, uniform(this.moonDir) as N); const mdisc = smoothstep(.99995, .999965, md);
+          const md = dot(d, uniform(this.moonDir).setGroup(renderGroup) as N); const mdisc = smoothstep(.99995, .999965, md);
           c.addAssign(vec3(.92, .95, 1).mul(mdisc).mul(night).mul(.35).mul(mx_noise_float(d.mul(420)).mul(.3).add(.8)).mul(cov.oneMinus()));
           c.addAssign(vec3(.6, .7, .9).mul(pow(max(md, 0), 1200)).mul(night).mul(.0025));
         } else {
@@ -112,6 +112,6 @@ export class Sky {
     const wall = (.2126 * sl[0] + .7152 * sl[1] + .0722 * sl[2]) * Math.cos(this.elevation) * .55; /* solbelysta fasader när solen står lågt */ const card = .18 * (Math.max(lux, lux * .45 + wall) + .011 + .010 * night) / Math.PI, key = Math.sqrt(card * Math.max(hz * .3, card * .45));
     const was = this.exposure; this.exposure = (.128 - .013 * night) / Math.max(key, .00140) * (1 - .25 * night); G.lamp.value = Math.min(.12, 1 / (this.exposure * 1.75));
     /* Ett stort hopp i ljus (man har sovit): gamla moln och speglingar skulle blända. */ this.jump = Math.max(was / this.exposure, this.exposure / was) > 2.5; this.clouds.rebuild(cloud, this.first || this.jump); this.first = false;
-    const old = this.rt; this.rt = this.pmrem.fromScene(this.envScene, 0, .1, 100) as RenderTarget; this.scene.environment = this.rt.texture; old?.dispose();
+    this.rt = this.pmrem.fromScene(this.envScene, 0, .1, 100, { renderTarget: (this.rt ?? null) as never }) as RenderTarget; /* samma bild återanvänds: en ny skulle tvinga fram nya kopplingar för varje föremål i staden */ this.scene.environment = this.rt.texture;
   }
 }

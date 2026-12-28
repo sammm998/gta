@@ -1,0 +1,129 @@
+{
+ "id": "silver7",
+ "look": "Small \"classic Las Vegas\" locals casino, simple and bright, red-and-silver sevens signage.",
+ "arrive": "Doors straight into a compact casino; desk to the side.",
+ "lobby": {
+  "shape": "rect",
+  "w": 8,
+  "d": 10,
+  "h": 3.5,
+  "floor": {
+   "material": "tile",
+   "pattern": "plain",
+   "colors": [
+    "#cfc6b4",
+    "#8a1c24"
+   ]
+  },
+  "walls": {
+   "material": "painted drywall, red accent",
+   "colors": [
+    "#e8e2d6",
+    "#a01c28"
+   ]
+  },
+  "columns": "none",
+  "ceiling": {
+   "form": "flat",
+   "colors": [
+    "#eeeae0"
+   ]
+  },
+  "lights": "downlights",
+  "center": "none",
+  "seating": "few chairs",
+  "plants": "none"
+ },
+ "desk": {
+  "where": "left",
+  "length": 5,
+  "form": "plain counter",
+  "colors": [
+   "#3a2a2a",
+   "#c0c0c4"
+  ],
+  "behind": "logo wall"
+ },
+ "casino": {
+  "carpet": {
+   "colors": [
+    "#2a1014",
+    "#a01c28",
+    "#b8b8c0"
+   ],
+   "pattern": "geometric with sevens"
+  },
+  "ceiling": {
+   "form": "low flat",
+   "h": 3.2,
+   "colors": [
+    "#d8d0c0",
+    "#8a1c24"
+   ]
+  },
+  "columns": "square drywall columns",
+  "lights": "downlights, neon",
+  "walls": "plain with signs",
+  "signature": "one island bar"
+ },
+ "sights": [],
+ "corridor": {
+  "carpet": {
+   "colors": [
+    "#3a2028",
+    "#a09088"
+   ],
+   "pattern": "geometric"
+  },
+  "walls": [
+   "#d9ccb4",
+   "#4a3424"
+  ],
+  "doors": "dark wood flush doors in shallow recesses, number plate beside",
+  "lights": "round wall sconces every second door, small ceiling downlights"
+ },
+ "room": {
+  "m2": 30,
+  "walls": [
+   "#e4ded2",
+   "#8a1c24"
+  ],
+  "carpet": {
+   "colors": [
+    "#6f5a44",
+    "#b59a74"
+   ],
+   "pattern": "small tonal geometric"
+  },
+  "headboard": "wide padded panel, brown leather look",
+  "bed": "king or two queens, white linen, runner in accent colour",
+  "furniture": "dark wood dresser with TV, desk, one armchair, two nightstands with lamps",
+  "curtains": [
+   "#8a6a4c",
+   "#f2ede2"
+  ],
+  "bath": "granite or stone-look vanity, white tile, walk-in shower",
+  "view": "city and mountains"
+ },
+ "lifts": "single bank",
+ "facilities": [
+  "diner-style restaurant",
+  "bar",
+  "pool",
+  "bingo"
+ ],
+ "sources": [
+  "https://en.wikipedia.com/wiki/Silver_Sevens",
+  "https://www.wyndhamhotels.com/wyndham-garden/las-vegas-nevada/silver-sevens-hotel-and-casino-a-wyndham-garden"
+ ],
+ "guess": [
+  "lobby.w",
+  "lobby.d",
+  "lobby.h",
+  "desk.length",
+  "casino.ceiling.h",
+  "all hex colours",
+  "all interior values are unverified"
+ ],
+ "sure": "low"
+}

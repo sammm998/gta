@@ -1,0 +1,4 @@
+/** Ett rums plan ur en kort beskrivning. Samma beskrivning ger alltid samma plan, både i spelet och i bakgrundstråden. */
+import type { HotelDef } from './hotelkit'; import { lobby, type Plan } from './lobby'; import { floorPlan, roofPlan, type HotelRoom } from './suite'; import { shopPlan } from './shops'; import { homePlan, type HomePlan } from './home'; import type { HomeStyle } from './homefurn';
+export type Ask = { k: 'lobby'; h: HotelDef; own: string[] } | { k: 'home'; h: HotelDef; plan: HomePlan; st: HomeStyle; floor: number } | { k: 'floor'; h: HotelDef; kind: HotelRoom; floor: number; L: number } | { k: 'roof'; h: HotelDef };
+export const makePlan = (q: Ask): Plan => q.k === 'lobby' ? q.h.kind ? shopPlan(q.h, q.own) : lobby(q.h) : q.k === 'home' ? homePlan(q.plan, q.st, q.floor) : q.k === 'floor' ? floorPlan(q.h, q.kind, q.floor, q.L) : roofPlan(q.h);

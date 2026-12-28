@@ -1,0 +1,148 @@
+{
+ "id": "rio",
+ "look": "Brazil-carnival resort: red and blue mirrored twin glass outside, bright carnival colours inside, all-suite rooms with a whole wall of floor-to-ceiling windows.",
+ "arrive": "Main entrance into the large casino; front desk near the Ipanema tower entrance; Lapa Lounge (lobby bar, former iBar) is the central gathering spot; food hall and theatres off the casino.",
+ "lobby": {
+  "shape": "rect",
+  "w": 25,
+  "d": 30,
+  "h": 8,
+  "floor": {
+   "material": "polished light stone",
+   "pattern": "curving bands",
+   "colors": [
+    "#e6ded0",
+    "#1f6f6a",
+    "#b0306a"
+   ]
+  },
+  "walls": {
+   "material": "light plaster with colourful art walls and greenery",
+   "colors": [
+    "#efe8dc",
+    "#0e6b62"
+   ]
+  },
+  "columns": "round columns, light stone",
+  "ceiling": {
+   "form": "flat with curved coves",
+   "colors": [
+    "#f2ede4",
+    "#d0408a"
+   ]
+  },
+  "lights": "contemporary ring and cluster pendants",
+  "center": "Lapa Lounge bar",
+  "seating": "curved velvet seating in teal and coral",
+  "plants": "tropical palms and leaves"
+ },
+ "desk": {
+  "where": "left",
+  "length": 14,
+  "form": "straight counter with light stone front",
+  "colors": [
+   "#efe8dc",
+   "#0e6b62"
+  ],
+  "behind": "tropical mural"
+ },
+ "casino": {
+  "carpet": {
+   "colors": [
+    "#2a0e3a",
+    "#a02068",
+    "#e08a20",
+    "#107a80"
+   ],
+   "pattern": "carnival ribbons/feathers"
+  },
+  "ceiling": {
+   "form": "flat high ceiling with dark coffers and colour-lit coves",
+   "h": 5,
+   "colors": [
+    "#1a1020",
+    "#c03080"
+   ]
+  },
+  "columns": "square clad columns",
+  "lights": "colour LED coves, pendants",
+  "walls": "dark with neon accents",
+  "signature": "Lapa Lounge; large LED signage"
+ },
+ "sights": [
+  {
+   "name": "Rio suite window",
+   "what": "Full-width floor-to-ceiling glazing with dark red frames in a grid (~4 columns, low transom rail); exterior glass red/blue reflective."
+  }
+ ],
+ "corridor": {
+  "carpet": {
+   "colors": [
+    "#1c5a60",
+    "#d0507a",
+    "#e0a040"
+   ],
+   "pattern": "wavy Ipanema-promenade bands"
+  },
+  "walls": [
+   "#ece4d8",
+   "#1c4a50"
+  ],
+  "doors": "dark wood flush doors in shallow recesses, number plate beside",
+  "lights": "round wall sconces every second door, small ceiling downlights"
+ },
+ "room": {
+  "m2": 56,
+  "walls": [
+   "#efe8da",
+   "#1c6a62"
+  ],
+  "carpet": {
+   "colors": [
+    "#3a5a54",
+    "#c8a870"
+   ],
+   "pattern": "tonal wave"
+  },
+  "headboard": "bold Brazilian-inspired wall panel, teal or coral",
+  "bed": "king or two queens, white linen, runner in accent colour",
+  "furniture": "sofa sitting area by the window, small dark square table on turned pedestal with two chairs, desk",
+  "curtains": [
+   "#8a6a4c",
+   "#f2ede2"
+  ],
+  "bath": "granite or stone-look vanity, white tile, walk-in shower",
+  "view": "full glass wall towards the Strip"
+ },
+ "lifts": "separate banks for Ipanema and Masquerade towers",
+ "facilities": [
+  "Lapa Lounge",
+  "Canteen food hall",
+  "sportsbook",
+  "Penn & Teller Theater",
+  "VooDoo rooftop deck",
+  "pools"
+ ],
+ "sources": [
+  "https://www.riolasvegas.com/news/rio-completes-phase-one-of-its-multi-year-property-wide-transformation",
+  "https://www.travelweekly.com/North-America-Travel/Rio-Hotel-Casino-Las-Vegas-whats-new",
+  "https://lasvegasweekly.com/ae/2024/feb/15/rio-las-vegas-is-reclaiming-its-mojo-with-a-series",
+  "https://commons.wikimedia.org/wiki/File:Rio_Las_Vegas_Hotel,_Las_Vegas_(450267)_(9466631366).jpg (viewed: pre-renovation suite window)"
+ ],
+ "guess": [
+  "lobby.w",
+  "lobby.d",
+  "lobby.h",
+  "desk.length",
+  "casino.ceiling.h",
+  "all hex colours",
+  "arrive",
+  "lobby (not viewed)",
+  "desk",
+  "casino (not viewed)",
+  "corridor",
+  "room finishes",
+  "room.m2"
+ ],
+ "sure": "low"
+}

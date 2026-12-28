@@ -1,0 +1,143 @@
+{
+ "id": "palms",
+ "look": "Art-gallery party casino: dark, glossy, modern, with contemporary art; the Damien Hirst tiger shark in three glass tanks behind a round bar near the entrance.",
+ "arrive": "Doors into the casino; the Unknown Bar with the shark sits right by the entrance and anchors the floor. Slots and tables arranged in pods. Hotel desk off the casino toward the Ivory tower.",
+ "lobby": {
+  "shape": "rect",
+  "w": 18,
+  "d": 24,
+  "h": 6,
+  "floor": {
+   "material": "polished stone",
+   "pattern": "large slabs",
+   "colors": [
+    "#d8d4cc",
+    "#2a2826"
+   ]
+  },
+  "walls": {
+   "material": "white plaster gallery walls with large artworks",
+   "colors": [
+    "#eceae6",
+    "#2a2826"
+   ]
+  },
+  "columns": "square piers",
+  "ceiling": {
+   "form": "flat with coves",
+   "colors": [
+    "#f0eee8"
+   ]
+  },
+  "lights": "recessed downlights, a few sculptural pendants",
+  "center": "one large contemporary artwork",
+  "seating": "low modern sofas, velvet",
+  "plants": "a few planters"
+ },
+ "desk": {
+  "where": "right",
+  "length": 12,
+  "form": "straight modern counter",
+  "colors": [
+   "#1e1c1c",
+   "#d8d4cc"
+  ],
+  "behind": "large artwork or textured stone"
+ },
+ "casino": {
+  "carpet": {
+   "colors": [
+    "#3a1018",
+    "#7a2a30",
+    "#2a3a2a",
+    "#c08040"
+   ],
+   "pattern": "large loose floral/organic on dark"
+  },
+  "ceiling": {
+   "form": "dark flat ceiling with big rounded-edge raised soffits, mirrored and LED strips",
+   "h": 5,
+   "colors": [
+    "#141012",
+    "#c9a46a"
+   ]
+  },
+  "columns": "round dark columns",
+  "lights": "small drum pendants, coloured LED edges",
+  "walls": "dark wood and black, big LED walls",
+  "signature": "island bars hung with black sign boxes and TV screens"
+ },
+ "sights": [
+  {
+   "name": "Unknown Bar shark",
+   "what": "4 m tiger shark sliced in three, each in a formaldehyde-blue glass tank with white steel frame, mounted behind/above a round bar (bar 2018 design; verify still present)."
+  }
+ ],
+ "corridor": {
+  "carpet": {
+   "colors": [
+    "#241a30",
+    "#6a3a70",
+    "#2a8a90"
+   ],
+   "pattern": "abstract violet/turquoise"
+  },
+  "walls": [
+   "#d9ccb4",
+   "#4a3424"
+  ],
+  "doors": "dark wood flush doors in shallow recesses, number plate beside",
+  "lights": "round wall sconces every second door, small ceiling downlights"
+ },
+ "room": {
+  "m2": 41,
+  "walls": [
+   "#e8e4dc",
+   "#3a2a40"
+  ],
+  "carpet": {
+   "colors": [
+    "#2e2438",
+    "#2a7a80"
+   ],
+   "pattern": "violet-turquoise abstract"
+  },
+  "headboard": "velvet panel with mural above the bed, violet/turquoise",
+  "bed": "king or two queens, white linen, runner in accent colour",
+  "furniture": "dark wood, velvet chair, custom art",
+  "curtains": [
+   "#8a6a4c",
+   "#f2ede2"
+  ],
+  "bath": "granite or stone-look vanity, white tile, walk-in shower",
+  "view": "city and mountains"
+ },
+ "lifts": "Ivory, Fantasy and Palms Place banks; dark glossy",
+ "facilities": [
+  "Unknown Bar",
+  "Scotch 80 Prime",
+  "food hall",
+  "Pearl concert theatre",
+  "multi-level pool with two pools and 39 cabanas"
+ ],
+ "sources": [
+  "https://thenevadaindependent.com/article/whats-old-is-new-again-palms-debuts-after-a-two-year-closure",
+  "https://hospitalitydesign.com/projects/project-breakdown-art-and-soul/70125",
+  "https://travelzork.com/palms-casino-resort-vegas-hotel-room-review-palms-ivory-room/",
+  "https://commons.wikimedia.org/wiki/Category:Palms_Casino_Resort (viewed: 2013 casino floor, pre-renovation: dark, drum pendants, island bar with screens)"
+ ],
+ "guess": [
+  "lobby.w",
+  "lobby.d",
+  "lobby.h",
+  "desk.length",
+  "casino.ceiling.h",
+  "all hex colours",
+  "arrive",
+  "lobby (not viewed, invented)",
+  "desk",
+  "casino (only 2013 photo)",
+  "corridor"
+ ],
+ "sure": "low"
+}

@@ -1,0 +1,149 @@
+{
+ "id": "redrock",
+ "look": "Desert-modern luxury: chocolate-brown wood, sandstone columns, honey and red onyx (backlit), teak-coloured stone floors, and masses of crystal; a 10 m crystal chandelier over a red lobby bar.",
+ "arrive": "Porte-cochère into the hotel lobby with stone floor and front desk; the Lobby Bar with the long crystal chandelier is there, and the casino ring opens just beyond, with a long pool backyard behind the casino.",
+ "lobby": {
+  "shape": "rect",
+  "w": 24,
+  "d": 32,
+  "h": 9,
+  "floor": {
+   "material": "polished sandstone marble",
+   "pattern": "large slabs with darker onyx inlays",
+   "colors": [
+    "#c9a87c",
+    "#8a5a38"
+   ]
+  },
+  "walls": {
+   "material": "sandstone and dark exotic-wood panels, backlit onyx",
+   "colors": [
+    "#c8a478",
+    "#3a2014",
+    "#e0903c"
+   ]
+  },
+  "columns": "square and round sandstone columns with onyx accents",
+  "ceiling": {
+   "form": "coffered with gold leaf and coves",
+   "colors": [
+    "#c9a45a",
+    "#3a2416"
+   ]
+  },
+  "lights": "32 ft (9.75 m) long crystal chandelier over the bar; crystal and coloured-glass globe fixtures",
+  "center": "Lobby Bar, red hues and leather",
+  "seating": "red and brown leather seats",
+  "plants": "desert grasses, orchids"
+ },
+ "desk": {
+  "where": "right",
+  "length": 18,
+  "form": "long counter fronted with onyx or wood",
+  "colors": [
+   "#3a2014",
+   "#e0a050"
+  ],
+  "behind": "stone wall with backlit onyx panels"
+ },
+ "casino": {
+  "carpet": {
+   "colors": [
+    "#5a2a14",
+    "#a85a28",
+    "#d0a860",
+    "#3a2014"
+   ],
+   "pattern": "flowing desert organic forms"
+  },
+  "ceiling": {
+   "form": "flat with wood-framed recesses and round coves",
+   "h": 5,
+   "colors": [
+    "#3a2416",
+    "#e8d4a8"
+   ]
+  },
+  "columns": "sandstone columns with backlit onyx bands",
+  "lights": "colourful glass and crystal globe chandeliers, crystal drums",
+  "walls": "chocolate wood, Venetian plaster",
+  "signature": "bars with red/honey onyx fronts"
+ },
+ "sights": [
+  {
+   "name": "Lobby Bar chandelier",
+   "what": "~9.75 m long linear curtain of crystal strands above an oval/long bar, red-lit surroundings."
+  }
+ ],
+ "corridor": {
+  "carpet": {
+   "colors": [
+    "#4a2a18",
+    "#a86a34"
+   ],
+   "pattern": "desert geometric"
+  },
+  "walls": [
+   "#d9ccb4",
+   "#4a3424"
+  ],
+  "doors": "dark wood flush doors in shallow recesses, number plate beside",
+  "lights": "round wall sconces every second door, small ceiling downlights"
+ },
+ "room": {
+  "m2": 47,
+  "walls": [
+   "#d8c4a0",
+   "#4a2c1a"
+  ],
+  "carpet": {
+   "colors": [
+    "#5a3a24",
+    "#b8905a"
+   ],
+   "pattern": "tonal desert"
+  },
+  "headboard": "tall dark-wood and leather panel",
+  "bed": "king or two queens, white linen, runner in accent colour",
+  "furniture": "dark wood dresser with TV, desk, one armchair, two nightstands with lamps",
+  "curtains": [
+   "#8a6a4c",
+   "#f2ede2"
+  ],
+  "bath": "large stone bathroom, tub and separate shower",
+  "view": "Red Rock mountains or Strip"
+ },
+ "lifts": "wood and bronze",
+ "facilities": [
+  "Lobby Bar",
+  "T-Bones Chophouse",
+  "Rouge Room lounge",
+  "cinema",
+  "bowling",
+  "pool backyard",
+  "spa",
+  "sportsbook"
+ ],
+ "sources": [
+  "https://redrockresort.com/eat-and-drink/lobby-bar",
+  "https://artandliving.com/red-rock/",
+  "https://www.hotel-online.com/News/PR2006_1st/Mar06_RedRock.html",
+  "https://www.oyster.com/las-vegas/hotels/red-rock-casino-resort-and-spa/rooms/"
+ ],
+ "guess": [
+  "lobby.w",
+  "lobby.d",
+  "lobby.h",
+  "desk.length",
+  "casino.ceiling.h",
+  "all hex colours",
+  "arrive",
+  "no photo viewed",
+  "lobby layout",
+  "desk",
+  "casino carpet",
+  "corridor",
+  "room finishes"
+ ],
+ "sure": "low"
+}

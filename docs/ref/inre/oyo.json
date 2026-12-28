@@ -1,0 +1,133 @@
+{
+ "id": "oyo",
+ "look": "Small, worn, budget off-Strip casino (former Hooters): low ceiling, simple tiles and dark carpet, red-and-white OYO branding; no theming spectacle. Hooters restaurant closed late 2025 (orange wood decor partly remains).",
+ "arrive": "Small porte-cochere off Tropicana Ave; doors straight into a compact casino (about 2400 m2); short front desk just inside to one side; pool courtyard behind.",
+ "lobby": {
+  "shape": "rect",
+  "w": 14,
+  "d": 10,
+  "h": 3.5,
+  "floor": {
+   "material": "ceramic tile",
+   "pattern": "plain grid",
+   "colors": [
+    "#c8bca8",
+    "#6a5a48"
+   ]
+  },
+  "walls": {
+   "material": "painted drywall, some wood",
+   "colors": [
+    "#e4ddd0",
+    "#b8722e",
+    "#c81e2e"
+   ]
+  },
+  "columns": "square painted columns",
+  "ceiling": {
+   "form": "flat acoustic tile",
+   "colors": [
+    "#e8e6e0"
+   ]
+  },
+  "lights": "recessed panels",
+  "center": "none",
+  "seating": "few chairs",
+  "plants": "artificial palms"
+ },
+ "desk": {
+  "where": "right",
+  "length": 7,
+  "form": "simple counter",
+  "colors": [
+   "#8a5a30",
+   "#2a2a2a",
+   "#c81e2e"
+  ],
+  "behind": "red brand panel"
+ },
+ "casino": {
+  "carpet": {
+   "colors": [
+    "#5a1a1e",
+    "#2a2a3a",
+    "#a8803a"
+   ],
+   "pattern": "small busy repeat"
+  },
+  "ceiling": {
+   "form": "low flat",
+   "h": 3.2,
+   "colors": [
+    "#2a2624",
+    "#d8d4cc"
+   ]
+  },
+  "columns": "plain square",
+  "lights": "recessed and simple pendants",
+  "walls": "plain, screens",
+  "signature": "sports bar with wood counter and many TVs"
+ },
+ "sights": [
+  {
+   "name": "Pool courtyard",
+   "what": "simple pool with palms and tiki bar"
+  }
+ ],
+ "corridor": {
+  "carpet": {
+   "colors": [
+    "#4a2a2a",
+    "#8a7a5a"
+   ],
+   "pattern": "simple repeat"
+  },
+  "walls": [
+   "#e0d8c8"
+  ],
+  "doors": "painted/wood doors",
+  "lights": "ceiling fixtures"
+ },
+ "room": {
+  "m2": 29,
+  "walls": [
+   "#ece8e0",
+   "#c81e2e"
+  ],
+  "carpet": {
+   "colors": [
+    "#5a5250"
+   ],
+   "pattern": "plain"
+  },
+  "headboard": "simple wood or painted panel with red accent",
+  "bed": "white linen, red runner",
+  "furniture": "basic desk, chair, TV dresser",
+  "curtains": [
+   "#7a3a34"
+  ],
+  "bath": "small tub-shower",
+  "view": "Tropicana Ave, airport, stadium site"
+ },
+ "lifts": "single old lift bank",
+ "facilities": [
+  "sports bar",
+  "casino",
+  "pool",
+  "small food outlets"
+ ],
+ "sources": [
+  "search summaries: reviewjournal/fox5 Dec 2026 - Fifth Street Gaming taking over casino, Hooters restaurant closed late 2025, maintenance complaints; no source describes the interior"
+ ],
+ "guess": [
+  "lobby",
+  "desk",
+  "casino",
+  "corridor",
+  "room",
+  "lifts",
+  "arrive",
+  "look"
+ ],
+ "sure": "low"
+}

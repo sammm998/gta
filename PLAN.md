@@ -41,6 +41,9 @@ Senast uppdaterad: fas A–F klara, fas G och H byggda och i slutprov.
 - Uppdrag: `src/game/missions.ts` (motorn: `Run` med `until`, `fail`, `lines`, `talk`, `shot`, `use`, `rings`, `enemy` …), `story.ts` (rollista och tio uppdrag), `wheelman.ts` (förare som följer en väg), `src/gfx/marker.ts` (ljuspelare, ringar, saker). Prov: `UPPDRAG=spar,leverans node tools/test/play.cjs "q=low&still" tools/test/uppdrag.cjs`.
 - Tävlingar: `src/game/races.ts` (listan `RACES`, samma motor med `side: true`). Telefon, vinka och siren: `src/game/phone.ts`. Prov: `DEL=telefon,vinka,siren,strip,mead,damm,tak node tools/test/play.cjs "q=low&still" tools/test/lopp.cjs`.
 
+- Fart (efter ägarens rapport om lagg): himlens speglingar byggde om alla grafikprogram var 20:e sekund (2,4 s stopp, nu 0,06 s), rum byggs i en bakgrundstråd (stopp i lobbyn 430 → 5–17 ms), stillastående saker skickas inte om till grafikkortet (`gfx/slim.ts`: 1 600 → 300 skrivningar per bild), 191 grafikprogram byggs bakom laddningsbilden och bara 4 små i spelet. Autokvaliteten prövar en sänkning i 3 s och tar tillbaka den om den inte hjälper, så bilden blir inte dålig i onödan. Mätt utan riktig grafikprocessor: verklig fps hos spelaren läses i `PERF`-raderna i Railways logg.
+- Research om hotellens insidor: `docs/ref/inre/<id>.json` (form, golv, väggar, tak, sevärdheter, hur säkra uppgifterna är) och `BRIEF.md`. Ska byggas in i `lobby.ts`.
+
 ## Bygga om kartdata (behövs normalt inte, resultatet ligger i public/world)
 `cd tools/map; python fetch_osm.py; fetch_dem.py; fetch_sat.py; build.py; hotels.py; rail.py; extra.py stad; streets.py; airport.py` (behöver duckdb, shapely, numpy, scipy, rasterio, pillow). Rådata hamnar i `data/raw` (ej i Git).
 

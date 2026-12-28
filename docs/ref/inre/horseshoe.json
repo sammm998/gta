@@ -1,0 +1,25 @@
+{
+"id":"horseshoe",
+"look":"Warm old-school casino: cream coffered ceiling with purple-amber light, striped red-and-gold tent canopies over the pits, square cream piers, and new carpet strewn with horseshoes.",
+"arrive":"From the Strip or porte-cochere you walk into the casino; Hall of Fame poker room on the right as you enter; front desk beside the casino; corridor links north-west to Paris' Le Boulevard.",
+"lobby":{"shape":"rect","w":22,"d":40,"h":6,
+ "floor":{"material":"glossy stone with rugs","pattern":"warm earth tones, large squares","colors":["#cbb293","#7a5236","#2a1c16"]},
+ "walls":{"material":"wood and cream panels","colors":["#d9c4a0","#5a3520"]},
+ "columns":"square cream piers with stepped mouldings","ceiling":{"form":"coffered","colors":["#e0cca8"]},
+ "lights":"recessed lights, modern pendants","center":"none known","seating":"rope queues","plants":""},
+"desk":{"where":"left","length":20,"form":"long counter, stone top, warm wood front","colors":["#4a2c1c","#cbb293"],"behind":"warm lit panels"},
+"casino":{"carpet":{"colors":["#17121a","#8a1c22","#c99a48","#d8c8a8"],"pattern":"dark ground with scattered tan horseshoes/paisley, red border bands along walkways"},
+ "ceiling":{"form":"deep square coffers with cream beams and stepped mouldings, downlights; purple wash","h":5,"colors":["#d9bd92","#9a6e50","#6a50a0"]},
+ "columns":"square cream piers ~0.9 m with moulded capital, about every 10 m","lights":"downlights, amber under canopies","walls":"cream and wood",
+ "signature":"row of draped tent canopies (striped gold-orange with dark red scalloped trim) over table pits, hung from lit drum columns; horseshoe emblems in decor"},
+"sights":[
+ {"name":"Hall of Fame Poker Room","what":"poker room with framed champion portraits and memorabilia, right of the entrance","guess":true},
+ {"name":"Grand Bazaar Shops","what":"outdoor market at the Strip front with coloured crystal-like canopy umbrellas; not interior"}
+],
+"corridor":{"carpet":{"colors":["#3a2418","#a87a48","#d8c4a0"],"pattern":"geometric"},"walls":["#d8c8a8"],"doors":"dark wood with brass","lights":"sconces"},
+"room":{"m2":42,"walls":["#d8ccb8","#6a5444"],"carpet":{"colors":["#7a6a58","#a89880"],"pattern":"subtle geometric"},"headboard":"wide dark upholstered panel","bed":"white linen with dark runner","furniture":"sofa, desk, dresser with TV","curtains":["#8a7660","#ece6da"],"bath":"marble bathroom","view":"High Roller / Strip"},
+"lifts":"lift lobbies off casino","facilities":["Hall of Fame poker room","sportsbook","high-limit room","steakhouse","food court"],
+"sources":["commons Category:Interior_of_Horseshoe_Las_Vegas - viewed Bally's-era casino (coffers, striped canopies); may have changed after the 2022 rebrand","WebSearch: horseshoe motif carpet, warm earth tones, glossy floors, poker room on right, 450 sq ft Resort Room"],
+"guess":["lobby","desk","casino.ceiling.h","casino.carpet","corridor","room.walls","room.carpet","room.headboard","room.curtains","lifts"],
+"sure":"low"
+}

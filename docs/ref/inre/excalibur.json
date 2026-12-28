@@ -1,0 +1,21 @@
+{
+"id":"excalibur",
+"look":"A castle courtyard indoors: rough stone walls with crenellations and little round turrets corbelled out high up (lit underneath, stained-glass slits), tall stone columns, dark blue ceiling crossed by radiating timber beams with hanging heraldic shields.",
+"arrive":"From the drawbridge/moat entrance you go up or across by moving walkway into the casino level; a big circular bar (Sword in the Stone) under a round battlemented balcony sits where you arrive; casino (about 9300 m2) spreads around; registration is a long desk on the casino level to one side near the north entrance. Castle Walk shops are one floor up, Fun Dungeon and Tournament of Kings arena one floor down.",
+"lobby":{"shape":"rect","w":40,"d":25,"h":9,"floor":{"material":"dark polished stone tile and carpet","pattern":"large squares with diamonds","colors":["#2a2622","#6b5a48","#5a1f24"]},"walls":{"material":"rough ashlar fieldstone, crenellated top, warm plaster above","colors":["#8c7456","#5e4c38","#c98f2e"]},"columns":"tall round stone columns ~1.1 m diameter with red-brown collar, to the ceiling","ceiling":{"form":"flat dark with radiating cream timber beams","colors":["#101a30","#cdbb94","#c99a2a"]},"lights":"warm bulb strips under every turret and parapet ledge; downlights","center":"round stone balcony with battlements and a second round tower drum above the bar","seating":"bar stools","plants":"a few ivy swags"},
+"desk":{"where":"left","length":30,"form":"long wooden counter with panelled front","colors":["#4a2a18","#c99a2a","#8c7456"],"behind":"stone wall with heraldic banners and arched niches"},
+"casino":{"carpet":{"colors":["#4a1520","#1e2a55","#b0893a","#2f4a33"],"pattern":"medieval medallions, fleur-de-lis and shields"},"ceiling":{"form":"low flat dark with beams and shield plaques","h":5,"colors":["#141826","#b89a62","#c99a2a"]},"columns":"stone-clad round columns","lights":"iron-style wheel chandeliers and amber lanterns; warm cove strips","walls":"stone castle facades with turrets and red-lit arrow slits","signature":"corbelled turret clusters (cylinder + cone roof + battlements, 2-3 m diameter) projecting from walls ~4-6 m up; heraldic shields in a row along beams"},
+"sights":[
+{"name":"Sword in the Stone bar","what":"bar under a semicircular crenellated balcony with flanking turrets and lit drum tower, at the top of the walkway"},
+{"name":"Turret facades","what":"clusters of three round bartizans with conical dark roofs, orange-lit corbels and stained glass, above shops"},
+{"name":"Merlin / knight figures","what":"large knight and wizard decorations, dragons, shields"},
+{"name":"Exterior-like turrets","what":"outside: white towers with red, blue and gold cone roofs (reuse for any indoor turret accent colours)","colors":["#c4183c","#1c74c4","#b89a4a"]}
+],
+"corridor":{"carpet":{"colors":["#5a1f28","#23305c","#b89a5a"],"pattern":"repeating small shields/diamonds"},"walls":["#d9ceb4","#8c7456"],"doors":"wood-grain doors in plain frames","lights":"lantern-like sconces"},
+"room":{"m2":32,"walls":["#e4ddcc","#5f6670"],"carpet":{"colors":["#6f6a66","#9a938a"],"pattern":"modern subtle (Resort Tower); red/blue heraldic feel in older Royal Tower"},"headboard":"Resort Tower: padded dark panel (from MGM Grand furniture); Royal Tower: wooden headboard with castle motif","bed":"white linen, coloured runner","furniture":"simple dark wood desk, TV dresser, one chair","curtains":["#6a2a30","#8a8478"],"bath":"white tile, tub/shower combination","view":"small square castle windows"},
+"lifts":"banks for Tower 1 and 2 off the casino; dim gold doors",
+"facilities":["Sword in the Stone bar","Castle Walk Food Court","Dick's Last Resort","Tournament of Kings arena","Fun Dungeon arcade","Thunder from Down Under theatre","buffet site/food outlets"],
+"sources":["Commons: Excalibur hotel (Las Vegas) interior.jpg - bar, ceiling beams, turrets","Commons: Interior of Excalibur hotel (Las Vegas).jpg - turret clusters, stone columns","Commons: Excalibur Casino panoramio - exterior turret colours","search summary lasvegasthenandnow/hoteltiplasvegas - tower room state"],
+"guess":["lobby.w","lobby.d","lobby.h","desk","casino.carpet","corridor","room","lifts","arrive"],
+"sure":"medium"
+}

@@ -1,0 +1,122 @@
+{
+ "id": "waldorf",
+ "look": "Small, hushed non-gaming luxury tower: Asian-influenced Art Deco with dark lacquer, marble and gold; a ground-floor lobby with reception, and a 23rd-floor bar floor with huge windows over the Strip.",
+ "arrive": "Porte-cochere to a ground-floor lobby; since 2025 reception/front desk is here (moved down from the former 23rd-floor sky lobby). Lifts go up to the 23rd floor bars (Peacock Alley tea lounge, Hard Shake bar). No casino.",
+ "lobby": {
+  "shape": "rect",
+  "w": 18,
+  "d": 16,
+  "h": 6,
+  "floor": {
+   "material": "polished marble",
+   "pattern": "dark borders, radiating Deco inlay",
+   "colors": [
+    "#ddd3c0",
+    "#241e1a",
+    "#a8884e"
+   ]
+  },
+  "walls": {
+   "material": "lacquered wood, silk panels, marble",
+   "colors": [
+    "#3a2418",
+    "#cbb894"
+   ]
+  },
+  "columns": "2-4 stone or lacquer piers",
+  "ceiling": {
+   "form": "coffered",
+   "colors": [
+    "#e9e0cc",
+    "#b9964e"
+   ]
+  },
+  "lights": "Deco chandeliers, table lamps",
+  "center": "floral arrangement on round table",
+  "seating": "few deep armchairs",
+  "plants": "orchids"
+ },
+ "desk": {
+  "where": "ahead",
+  "length": 9,
+  "form": "short marble counter with two or three stations",
+  "colors": [
+   "#2a201a",
+   "#b9964e",
+   "#e0d6c2"
+  ],
+  "behind": "backlit art panel"
+ },
+ "casino": null,
+ "sights": [
+  {
+   "name": "Hard Shake bar (23rd floor)",
+   "what": "Art Deco-influenced lounge with marbled dark stone bar, gold light fixture, panoramic windows over Las Vegas Blvd"
+  },
+  {
+   "name": "Peacock Alley (23rd floor)",
+   "what": "afternoon tea lounge, warm desert-and-glamour palette with marble and clock-like centrepiece"
+  }
+ ],
+ "corridor": {
+  "carpet": {
+   "colors": [
+    "#3c342e",
+    "#a8905e"
+   ],
+   "pattern": "refined geometric"
+  },
+  "walls": [
+   "#d9d0bc"
+  ],
+  "doors": "dark wood",
+  "lights": "sconces"
+ },
+ "room": {
+  "m2": 46,
+  "walls": [
+   "#e6ddca",
+   "#5a3a28"
+  ],
+  "carpet": {
+   "colors": [
+    "#b4a88e"
+   ],
+   "pattern": "subtle"
+  },
+  "headboard": "wide padded or lacquer headboard with Asian motif",
+  "bed": "white linen",
+  "furniture": "dark wood desk, chaise",
+  "curtains": [
+   "#cbbd9c"
+  ],
+  "bath": "marble, soaking tub and shower",
+  "view": "floor-to-ceiling Strip view"
+ },
+ "lifts": "direct lifts to 23rd floor, dark lacquer and bronze",
+ "facilities": [
+  "Hard Shake",
+  "Peacock Alley",
+  "spa",
+  "pool deck"
+ ],
+ "sources": [
+  "search summary: boutiquehotelier/Wikipedia - 2025 redesign by Rockwell Group, Hard Shake and Peacock Alley, lobby moved to ground floor"
+ ],
+ "guess": [
+  "lobby.w",
+  "lobby.d",
+  "lobby.h",
+  "desk.length",
+  "desk.colors",
+  "casino.ceiling.h",
+  "corridor",
+  "lifts",
+  "arrive",
+  "lobby",
+  "desk",
+  "room",
+  "sights.1.what"
+ ],
+ "sure": "low"
+}

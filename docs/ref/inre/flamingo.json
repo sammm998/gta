@@ -1,0 +1,154 @@
+{
+ "id": "flamingo",
+ "look": "Pink and tropical-retro: hot-pink neon, flamingo motifs, palm leaves, gold; live flamingos in a garden with ponds behind the casino.",
+ "arrive": "Strip entrance under the neon feather plume goes directly into a long, low casino; the lobby (redesigned for the 80th anniversary 2026: pod-style front desk, bronze flamingo sculptures, custom murals, new lobby bar) is toward the back/porte-cochere side; beyond it the garden, wildlife habitat and pools.",
+ "lobby": {
+  "shape": "rect",
+  "w": 30,
+  "d": 20,
+  "h": 5,
+  "floor": {
+   "material": "polished stone",
+   "pattern": "curved inlays",
+   "colors": [
+    "#e8dccb",
+    "#c25a78",
+    "#2a4a3a"
+   ]
+  },
+  "walls": {
+   "material": "tropical murals with flamingos and palms, wood slats",
+   "colors": [
+    "#2f6a52",
+    "#e87aa0",
+    "#e8d8b8"
+   ]
+  },
+  "columns": "round columns, pink/gold",
+  "ceiling": {
+   "form": "curved coves",
+   "colors": [
+    "#f2e6da",
+    "#e0457a"
+   ]
+  },
+  "lights": "pink and warm coves, gold pendants",
+  "center": "life-size bronze flamingo sculptures",
+  "seating": "curved pink seating",
+  "plants": "palms, big tropical leaves"
+ },
+ "desk": {
+  "where": "left",
+  "length": 18,
+  "form": "separate rounded pod desks",
+  "colors": [
+   "#c9a45c",
+   "#e87aa0",
+   "#f2e6da"
+  ],
+  "behind": "custom flamingo/tropical mural"
+ },
+ "casino": {
+  "carpet": {
+   "colors": [
+    "#6a1a3a",
+    "#c23a6a",
+    "#2a5a48",
+    "#c9a45c"
+   ],
+   "pattern": "feather/flamingo-like swirls"
+  },
+  "ceiling": {
+   "form": "low flat with pink-lit coves and mirrored sections",
+   "h": 4,
+   "colors": [
+    "#2a1a22",
+    "#ff4f9a"
+   ]
+  },
+  "columns": "mirrored or pink-gold columns",
+  "lights": "hot-pink neon tubes, pink downlights",
+  "walls": "warm with palm motifs",
+  "signature": "Bugsy's Bar in the middle of the floor with pink neon (renovated 2026), pink seating"
+ },
+ "sights": [
+  {
+   "name": "Wildlife habitat",
+   "what": "outdoor garden with ponds, small waterfalls, about a dozen Chilean flamingos (#f4667f), palms, curved paths; visible from the back"
+  },
+  {
+   "name": "Neon plume facade",
+   "what": "giant pink/orange neon feather fan over the Strip entrance"
+  }
+ ],
+ "corridor": {
+  "carpet": {
+   "colors": [
+    "#3a2a30",
+    "#d0457a",
+    "#c9a45c"
+   ],
+   "pattern": "abstract flamingo-like shapes"
+  },
+  "walls": [
+   "#efe6dc"
+  ],
+  "doors": "white or wood with gold numbers",
+  "lights": "warm"
+ },
+ "room": {
+  "m2": 33,
+  "walls": [
+   "#e8e2da",
+   "#d8306a"
+  ],
+  "carpet": {
+   "colors": [
+    "#5a5258",
+    "#d8306a"
+   ],
+   "pattern": "subtle with pink flecks"
+  },
+  "headboard": "upholstered or lacquer headboard, gold with flamingo-pink accents (magenta in premium)",
+  "bed": "white linen, pink runner",
+  "furniture": "white/wood desk, flamingo art",
+  "curtains": [
+   "#8a8288",
+   "#d8306a"
+  ],
+  "bath": "white, compact",
+  "view": "Strip, garden pool"
+ },
+ "lifts": "lift lobbies with flamingo art, gold doors",
+ "facilities": [
+  "Bugsy's Bar",
+  "lobby bar",
+  "Carlos'n Charlie's",
+  "Bird Bar",
+  "showroom",
+  "GO Pool",
+  "wildlife habitat"
+ ],
+ "sources": [
+  "search summaries: Caesars/yogonet Nov 2025 lobby refresh (pod desk, bronze flamingos, murals, lobby bar, Bugsy's); fact sheet June 2025 (gold and flamingo pink rooms, 350 sq ft); lasvegasthenandnow (pink in carpets and seats)"
+ ],
+ "guess": [
+  "lobby.w",
+  "lobby.d",
+  "lobby.h",
+  "desk.length",
+  "desk.colors",
+  "casino.ceiling.h",
+  "corridor",
+  "lifts",
+  "arrive",
+  "lobby",
+  "casino.carpet",
+  "casino.ceiling",
+  "casino.columns",
+  "corridor",
+  "room.walls",
+  "room.carpet"
+ ],
+ "sure": "low"
+}

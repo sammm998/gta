@@ -1,0 +1,120 @@
+{
+ "id": "platinum",
+ "look": "Small non-gaming, smoke-free all-suite condo-hotel: black-and-white marble floor, brushed chrome, a wall of round porthole mirrors, chandeliers.",
+ "arrive": "Porte-cochere on Flamingo Road side into a compact lobby; front desk ahead; lounge/restaurant to one side, pool and spa beyond. No casino.",
+ "lobby": {
+  "shape": "rect",
+  "w": 14,
+  "d": 10,
+  "h": 4,
+  "floor": {
+   "material": "polished marble",
+   "pattern": "black-and-white geometric",
+   "colors": [
+    "#f0eee8",
+    "#161616"
+   ]
+  },
+  "walls": {
+   "material": "painted walls, chrome trim, wall of round porthole mirrors",
+   "colors": [
+    "#e8e4da",
+    "#b8bcc0",
+    "#2a2a2a"
+   ]
+  },
+  "columns": "1-2 slim",
+  "ceiling": {
+   "form": "flat with cove",
+   "colors": [
+    "#f4f2ee"
+   ]
+  },
+  "lights": "sparkling crystal chandelier",
+  "center": "none",
+  "seating": "modern armchairs",
+  "plants": "orchids"
+ },
+ "desk": {
+  "where": "ahead",
+  "length": 5,
+  "form": "short counter",
+  "colors": [
+   "#2a2a2a",
+   "#b8bcc0"
+  ],
+  "behind": "porthole mirror wall"
+ },
+ "casino": null,
+ "sights": [
+  {
+   "name": "Porthole mirror wall",
+   "what": "many round mirrors in chrome rings"
+  },
+  {
+   "name": "Pool terrace",
+   "what": "small pool with fire feature and cabanas"
+  }
+ ],
+ "corridor": {
+  "carpet": {
+   "colors": [
+    "#3a3a34",
+    "#8a9a5a"
+   ],
+   "pattern": "subtle"
+  },
+  "walls": [
+   "#dcd8cc"
+  ],
+  "doors": "wood",
+  "lights": "sconces"
+ },
+ "room": {
+  "m2": 85,
+  "walls": [
+   "#e8e2d4",
+   "#8a9a4a"
+  ],
+  "carpet": {
+   "colors": [
+    "#a89a84"
+   ],
+   "pattern": "plain"
+  },
+  "headboard": "padded neutral headboard against textured green wall",
+  "bed": "white linen",
+  "furniture": "full kitchen with granite counter, separate living room with sofa, dining table",
+  "curtains": [
+   "#c8bea8"
+  ],
+  "bath": "marble, jetted tub and shower",
+  "view": "walk-out balcony to Strip or mountains"
+ },
+ "lifts": "one small lobby",
+ "facilities": [
+  "bar/restaurant",
+  "spa",
+  "heated pool",
+  "fitness"
+ ],
+ "sources": [
+  "search summaries: oyster review and theplatinumhotel.com - black-white marble, chrome, porthole mirrors, suites with kitchen and balcony, neutral with green"
+ ],
+ "guess": [
+  "lobby.w",
+  "lobby.d",
+  "lobby.h",
+  "desk.length",
+  "desk.colors",
+  "casino.ceiling.h",
+  "corridor",
+  "lifts",
+  "arrive",
+  "lobby.walls.colors",
+  "corridor",
+  "room.m2",
+  "room.carpet"
+ ],
+ "sure": "low"
+}

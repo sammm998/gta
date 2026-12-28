@@ -1,0 +1,23 @@
+{
+"id":"strat",
+"look":"Remodelled budget-modern casino in blue and gold with sky themes (sun, moon, stars), plain cream walls, and the tower entry with a deep-blue world-towers wall; an indoor shopping street under a painted-blue ceiling.",
+"arrive":"Through glass doors into the casino; signs lead up to the shops and the tower ticket level.",
+"lobby":{"shape":"rect","w":25,"d":18,"h":4.5,
+ "floor":{"material":"polished grey-tan concrete/stone","pattern":"plain with darker diamond bands","colors":["#a89e8e","#5a5048"]},
+ "walls":{"material":"cream paint, blue feature wall","colors":["#e8e0d0","#14306e","#c8a44c"]},
+ "columns":"round","ceiling":{"form":"flat cream with blue and gold accents","colors":["#e8e0d0","#1c3a7a"]},
+ "lights":"downlights, coves","center":"open","seating":"few","plants":"few"},
+"desk":{"where":"right","length":14,"form":"straight counter","colors":["#e0d6c4","#1c3a7a"],"behind":"gold celestial graphic"},
+"casino":{"carpet":{"colors":["#1c3466","#c8a44c","#6a86b8"],"pattern":"suns, stars and sweeping curves"},"ceiling":{"form":"low flat with light panels and coves, black camera domes","h":4,"colors":["#e4e0d8","#2a4a8c","#c8a44c"]},"columns":"round cream","lights":"bright, natural-looking","walls":"cream and blue","signature":"blue-and-gold sky theme"},
+"sights":[
+ {"name":"Tower entry wall","what":"deep-blue wall with white silhouettes comparing world towers (The Strat 1,149 ft, Eiffel, Tokyo, Sydney etc.); restaurant check-in desk in front"},
+ {"name":"Shops street","what":"glossy concrete walk, painted deep-blue ceiling with downlights, stylised art-deco city facades, neon, mushroom columns ringed with red neon (seen 2008)"},
+ {"name":"SkyPod","what":"round observation deck with slanted windows, thrill rides outside at the top"}
+],
+"corridor":{"carpet":{"colors":["#1c2c56","#8a98b8"],"pattern":"waves"},"walls":["#dcd6c8"],"doors":"wood/grey","lights":"ceiling"},
+"room":{"m2":33,"walls":["#e6e2da"],"carpet":{"colors":["#1e3a70","#4a6090"],"pattern":"subtle"},"headboard":"upholstered with warm light behind","bed":"king, white with blue accent","furniture":"modern light wood, lamps both sides","curtains":["#b8b4ac"],"bath":"compact tile","view":"Strip from the north, tower"},
+"lifts":"separate tower lifts from the upper level","facilities":["casino","shops","observation deck and rides","pool","theatre"],
+"sources":["commons photos - viewed casino 2015 (pre-remodel), tower level 2026, shops 2008","WebSearch: 2019-2020 remodel, blue and gold celestial casino, Elevate room"],
+"guess":["lobby","desk","casino.carpet","casino.ceiling","corridor","room","lifts"],
+"sure":"medium"
+}

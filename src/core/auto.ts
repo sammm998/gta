@@ -1,6 +1,6 @@
 /** Håller spelet flytande: väljer grafiknivå efter datorn och sänker eller höjer upplösningen medan man spelar. */
 import type { QName } from './settings';
-export const STEPS = [1, .88, .77, .67, .58, .5];
+export const STEPS = [1, .9, .8, .7];
 const ORDER: QName[] = ['low', 'medium', 'high', 'ultra'];
 /** Gissar en nivå av grafikkortets namn. Hellre för låg än för hög: bilden skärps ändå när det finns kraft över. */
 export function guess(vendor: string, arch: string, cores: number, webgpu: boolean): QName {
@@ -17,16 +17,23 @@ export async function pickLevel(): Promise<QName> {
   return guess(v, a, navigator.hardwareConcurrency || 4, ok);
 }
 export const keepLevel = (q: QName): void => { try { localStorage.setItem(KEY, q); } catch { /* privat läge */ } };
-/** Mäter bildrutor i fönster om en sekund. set(k) ändrar upplösningen, load(f) hur mycket folk, trafik och växter som visas. */
+type Way = 'res' | 'light';
+/** Mäter bildrutor i fönster om en sekund. set(k) ändrar upplösningen, load(n) hur mycket folk, trafik och växter som visas.
+ *  Varje sänkning är ett försök: blev det inte snabbare tas den tillbaka, så att bilden aldrig försämras i onödan. */
 export class Auto {
-  /** steg i STEPS */ i = 0; /** 0 = allt, 1 = lättare, 2 = lättast */ light = 0; fps = 60; private t = 0; private n = 0; private c = 0; private good = 0; private lock = 0; private since = 0; private bad = 0; /** Ropas när ingenting mer går att sänka. */ onHeavy?: () => void;
+  /** steg i STEPS */ i = 0; /** 0 = allt, 1 = lättare, 2 = lättast */ light = 0; fps = 60; private d: number[] = []; private t = 0; private c = 0; private g = 0; private now = 0; private slow = 0; private good = 0; private dead = 0;
+  private trial: { way: Way; from: number; fps: number; n: number; sum: number } | null = null; /** När ett sätt får provas igen, och hur länge det vilar nästa gång det inte hjälper. */ private rest: Record<Way, number> = { res: 0, light: 0 }; private pause: Record<Way, number> = { res: 120, light: 120 }; private raised = -99;
+  /** Ropas när ingenting mer går att sänka. */ onHeavy?: () => void;
   constructor(readonly set: (k: number) => void, readonly load: (level: number) => void) { }
   get k(): number { return STEPS[this.i]!; }
-  /** dt = tid sedan förra rutan, cpu = tid i vår egen kod (sekunder). */
-  frame(dt: number, cpu: number): void {
-    if (dt > .3) { this.t = this.n = this.c = 0; return; } /* laddning eller fliken var dold */ this.t += dt; this.n++; this.c += cpu; if (this.t < 1) return; const T = this.t, fps = this.n / T, busy = this.c / T; this.fps = fps; this.t = this.n = this.c = 0; this.lock -= T; this.since += T;
-    if (fps < 44) { this.good = 0; if (++this.bad < 2) return; this.bad = 0; if (this.since < 6) this.lock = 60; this.since = 0;
-      if (busy > .62 && this.light < 2) { this.load(++this.light); return; } if (this.i < STEPS.length - 1) { this.i = Math.min(STEPS.length - 1, this.i + (fps < 26 ? 2 : 1)); this.set(this.k); return; } if (this.light < 2) { this.load(++this.light); return; } if (fps < 27) this.onHeavy?.(); return; }
-    this.bad = 0; if (fps > 56) this.good += T; else this.good = Math.max(0, this.good - T); if (this.good > 7 && this.lock <= 0) { this.good = 0; this.since = 0; if (this.i > 0) this.set(STEPS[--this.i]!); else if (this.light > 0 && busy < .45) this.load(--this.light); }
+  private put(w: Way, v: number): void { if (w === 'res') { this.i = v; this.set(this.k); } else { this.light = v; this.load(v); } }
+  private can(w: Way): boolean { return this.now >= this.rest[w] && (w === 'res' ? this.i < STEPS.length - 1 : this.light < 2); }
+  /** dt = tid sedan förra rutan, cpu = tid i vår egen kod, gpu = tid tills grafikkortet var klart (sekunder, 0 = okänt). */
+  frame(dt: number, cpu: number, gpu = 0): void {
+    if (dt > .3) return; /* laddning eller fliken var dold */ this.d.push(dt); this.t += dt; this.c += cpu; this.g += gpu; if (this.t < 1) return;
+    const n = this.d.length, T = this.t, busy = this.c / T, card = this.g / n > this.c / n * 1.15 || this.g === 0 && busy < .55; this.d.sort((a, b) => a - b); /* mitten av alla rutor: enstaka hack räknas inte */ const fps = this.fps = 1 / this.d[n >> 1]!; this.d = []; this.t = this.c = this.g = 0; this.now += T;
+    const q = this.trial; if (q) { if (++q.n > 1) q.sum += fps; if (q.n < 4) return; this.trial = null; this.slow = 0; const gain = q.sum / 3 / q.fps; if (gain < (q.way === 'res' ? 1.08 : 1.04)) { this.put(q.way, q.from); this.rest[q.way] = this.now + this.pause[q.way]; this.pause[q.way] *= 2; } return; }
+    if (fps < 44) { this.good = 0; if (++this.slow < 3) return; if (this.now - this.raised < 8) this.rest.res = 0; for (const w of card ? ['res', 'light'] as const : ['light', 'res'] as const) if (this.can(w)) { const from = w === 'res' ? this.i : this.light; this.trial = { way: w, from, fps, n: 0, sum: 0 }; this.put(w, from + 1); this.dead = 0; return; } if (fps < 24 && (this.dead += T) > 8) { this.dead = 0; this.onHeavy?.(); } return; }
+    this.slow = 0; this.good = fps > 56 ? this.good + T : 0; if (this.good > (this.now - this.raised < 90 ? 60 : 10)) { this.good = 0; this.raised = this.now; if (this.i > 0) this.put('res', this.i - 1); else if (this.light > 0 && busy < .5) this.put('light', this.light - 1); }
   }
 }

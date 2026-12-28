@@ -1,0 +1,156 @@
+{
+ "id": "parkmgm",
+ "look": "A New York-style elegant residence: pale marble, mirrored columns, soft green ceiling, glittering chandeliers, fresh flowers and a huge tangled reclaimed-wood root sculpture hanging in the lobby; calm European-style casino.",
+ "arrive": "Porte-cochere doors open into the lobby with the wood sculpture overhead and registration to one side; the casino is ahead. Eataly marketplace fronts the Strip side entrance; a theatre lies at the back.",
+ "lobby": {
+  "shape": "rect",
+  "w": 35,
+  "d": 22,
+  "h": 7,
+  "floor": {
+   "material": "marble",
+   "pattern": "checker/inlaid border pattern",
+   "colors": [
+    "#e8e2d6",
+    "#3c3a36",
+    "#9a9284"
+   ]
+  },
+  "walls": {
+   "material": "white mouldings, mirrors, dark wood",
+   "colors": [
+    "#ece7dc",
+    "#3a2c22"
+   ]
+  },
+  "columns": "mirror-clad square columns, about 6",
+  "ceiling": {
+   "form": "flat with mouldings, pale green tint",
+   "colors": [
+    "#cfe0d0",
+    "#f2eee4"
+   ]
+  },
+  "lights": "crystal chandeliers, warm lamps",
+  "center": "hanging sculpture of weathered reclaimed wood like tree roots, ~6 m, from the ceiling",
+  "seating": "residential sofas and armchairs",
+  "plants": "fresh flower arrangements, potted plants"
+ },
+ "desk": {
+  "where": "right",
+  "length": 18,
+  "form": "wood and marble counter in separate stations",
+  "colors": [
+   "#5a3a2a",
+   "#e8e2d6",
+   "#b9975a"
+  ],
+  "behind": "framed artworks on panelled wall"
+ },
+ "casino": {
+  "carpet": {
+   "colors": [
+    "#5a1f24",
+    "#1f3f33",
+    "#c2a36a",
+    "#20242c"
+   ],
+   "pattern": "classic European medallions"
+  },
+  "ceiling": {
+   "form": "crown mouldings with stained-glass panels",
+   "h": 5,
+   "colors": [
+    "#e8ddc4",
+    "#7a9a78"
+   ]
+  },
+  "columns": "square columns with mouldings",
+  "lights": "sparkling crystal chandeliers",
+  "walls": "cream with mouldings",
+  "signature": "stained-glass ceiling sections, intimate bars with velvet seating"
+ },
+ "sights": [
+  {
+   "name": "Root sculpture",
+   "what": "see lobby.center"
+  },
+  {
+   "name": "Eataly",
+   "what": "Italian food market hall with white tiles, red signs, counters, open ceiling"
+  },
+  {
+   "name": "The Pool / Juniper bar",
+   "what": "garden-like lounge"
+  }
+ ],
+ "corridor": {
+  "carpet": {
+   "colors": [
+    "#2f4a3c",
+    "#c9b890",
+    "#7a2a28"
+   ],
+   "pattern": "small repeating motif"
+  },
+  "walls": [
+   "#e6e0d2"
+  ],
+  "doors": "painted doors with framed art between",
+  "lights": "wall lamps"
+ },
+ "room": {
+  "m2": 37,
+  "walls": [
+   "#e9e4d8",
+   "#2f5a44"
+  ],
+  "carpet": {
+   "colors": [
+    "#6a6a60",
+    "#2f5a44"
+   ],
+   "pattern": "plain/rug"
+  },
+  "headboard": "upholstered headboard in deep green or red",
+  "bed": "white linen with coloured accent",
+  "furniture": "vintage-style wood desk, armchair, gallery wall of many differently framed artworks",
+  "curtains": [
+   "#2f5a44",
+   "#8a2a28"
+  ],
+  "bath": "white tile and marble, walk-in shower",
+  "view": "Strip or mountains"
+ },
+ "lifts": "wood-panelled lobbies",
+ "facilities": [
+  "Eataly",
+  "Bavette's",
+  "Best Friend",
+  "Dolby Live theatre",
+  "Juniper cocktail lounge",
+  "On The Record lounge",
+  "pool"
+ ],
+ "sources": [
+  "search summaries: oursouthbay/frommers/forbes - lobby marble, mirrored columns, pale green ceiling, chandeliers, reclaimed-wood sculpture; casino chandeliers, mouldings, stained glass; rooms red or green with art gallery (2018 opening, Brudnizki)"
+ ],
+ "guess": [
+  "lobby.w",
+  "lobby.d",
+  "lobby.h",
+  "desk.length",
+  "desk.colors",
+  "casino.ceiling.h",
+  "corridor",
+  "lifts",
+  "arrive",
+  "lobby.floor.colors",
+  "casino.carpet",
+  "corridor",
+  "room.carpet",
+  "room.bath",
+  "desk"
+ ],
+ "sure": "low"
+}

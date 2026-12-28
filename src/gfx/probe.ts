@@ -1,8 +1,8 @@
 /** Lokal spegelbild av kvarteret runt spelaren: en kub där en sida ritas om per bildruta. Används i billack, glas och blanka ytor. */
-import { AgXToneMapping, Color, CubeCamera, CubeRenderTarget, DirectionalLight, HalfFloatType, LinearFilter, LinearMipmapLinearFilter, Mesh, NoToneMapping, Scene, type Object3D, type PerspectiveCamera, type Vector3, type WebGPURenderer } from 'three/webgpu'; import { cubeTexture, exp2, float, min, mix, smoothstep, uniform, vec3, vec4 } from 'three/tsl'; import { G, envSky, skyRadiance } from './globals'; import type { Sky } from '../world/sky'; import type { World, Chunk } from '../world/world';
+import { AgXToneMapping, Color, CubeCamera, CubeRenderTarget, DirectionalLight, HalfFloatType, LinearFilter, LinearMipmapLinearFilter, Mesh, NoToneMapping, Scene, type Object3D, type PerspectiveCamera, type Vector3, type WebGPURenderer } from 'three/webgpu'; import { renderGroup, cubeTexture, exp2, float, min, mix, smoothstep, uniform, vec3, vec4 } from 'three/tsl'; import { G, envSky, skyRadiance } from './globals'; import type { Sky } from '../world/sky'; import type { World, Chunk } from '../world/world';
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type N = any; void AgXToneMapping;
-export const PROBE = { size: 0, rt: null as CubeRenderTarget | null, on: uniform(0) };
+export const PROBE = { size: 0, rt: null as CubeRenderTarget | null, on: uniform(0).setGroup(renderGroup) };
 export function setupProbe(size: number): void { PROBE.size = size; if (!size) return; const rt = PROBE.rt = new CubeRenderTarget(size, { type: HalfFloatType, generateMipmaps: true, minFilter: LinearMipmapLinearFilter, magFilter: LinearFilter }); rt.texture.name = 'kvartersspegel'; }
 /** Hur mycket en icke-metallisk yta speglar vid en viss råhet och vinkel (samma formel som miljökartan använder). */
 export const envF = (r: N, nv: N): N => { const r4 = vec4(-1, -.0275, -.572, .022).mul(r).add(vec4(1, .0425, 1.04, -.04)) as N, a = min(r4.x.mul(r4.x), exp2(nv.mul(-9.28))).mul(r4.x).add(r4.y); return a.mul(-1.04).add(r4.z).mul(.04).add(a.mul(1.04)).add(r4.w).max(0); };

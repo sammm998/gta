@@ -1,0 +1,22 @@
+{
+"id":"trump",
+"look":"Small, quiet, very golden hotel lobby with no casino: cream fluted pilasters, three big crystal chandeliers, veined white-and-brown marble floor with a dark rug, black-and-gold lattice panels and polished brass revolving doors.",
+"arrive":"Through brass-and-glass doors straight into the lobby; reception desks ahead along the far wall, concierge at the side; lounge/restaurant beyond. No casino at all.",
+"lobby":{"shape":"rect","w":18,"d":26,"h":7,
+ "floor":{"material":"polished marble with large dark carpet","pattern":"white veined border strips framing brown marble rectangles; rug with fine scroll pattern","colors":["#e9e4da","#8a6a4c","#1c140f","#3a2a1c"]},
+ "walls":{"material":"cream fluted pilasters and panels, mirrored/gold glass, black-gold ring lattice screens, bronze-brown curtains","colors":["#efe6d2","#c9a552","#1a120c","#9a5a22"]},
+ "columns":"square piers with gold-bronze mirror cladding and vertical crystal light strips (~4 m)",
+ "ceiling":{"form":"cream with three round recessed coffers in a row, mouldings and downlights","colors":["#e4d3ac","#f2e8d0"]},
+ "lights":"3 crystal chandeliers ~1.8 m dia with glass hurricane shades; tall cylindrical crystal pendants ~1.5 m by the desk",
+ "center":"round black-topped table on a bronze base of dancing figures, tall flower vases, middle of the rug",
+ "seating":"lounge chairs at the side","plants":"flower arrangements"},
+"desk":{"where":"ahead","length":14,"form":"3 separate cream counters with black tops and lit fronts","colors":["#efe2bc","#140f0a"],"behind":"large hammered gold relief wall panel; lattice panels"},
+"casino":{"none":true},
+"sights":[{"name":"Golden tower glass","what":"exterior only: 24 k gold-tinted windows"},{"name":"Brass entrance","what":"revolving doors and luggage carts in polished brass along the glazed front"}],
+"corridor":{"carpet":{"colors":["#3a2a1c","#a88c5c"],"pattern":"scroll, like lobby rug","guess":true},"walls":["#e8dcc0"],"doors":"dark wood with brass","lights":"sconces"},
+"room":{"m2":57,"walls":["#e8dec8"],"carpet":{"colors":["#8a7458","#b4a184"],"pattern":"subtle"},"headboard":"tall cream/tan upholstered panel with dark wood frame","bed":"white linen, gold accent","furniture":"studio suite: kitchenette with dark granite, sofa, desk, gold lamps","curtains":["#a8884e","#f0e8d8"],"bath":"white-and-brown marble, jetted tub under window, separate shower, gold-tone fittings","view":"floor-to-ceiling windows through gold glass to Strip"},
+"lifts":"behind the lobby; brass doors, marble","facilities":["DJT restaurant","lobby lounge","pool terrace","spa"],
+"sources":["commons Category:Lobby_of_the_Trump_International_Hotel_Las_Vegas - viewed two lobby photos (2018)","WebSearch: marble floor, crystal chandeliers, gilded accents; gold glass"],
+"guess":["lobby.w","lobby.d","lobby.h","desk.length","corridor","room","lifts"],
+"sure":"high"
+}

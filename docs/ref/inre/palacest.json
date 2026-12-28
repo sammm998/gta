@@ -1,0 +1,133 @@
+{
+ "id": "palacest",
+ "look": "2018 remake of an old railway-themed casino into mid-century modern: warm earth tones, wood slats, clean lines.",
+ "arrive": "Entrance into the casino; hotel lobby and desk toward the 21-floor tower on one side.",
+ "lobby": {
+  "shape": "rect",
+  "w": 14,
+  "d": 18,
+  "h": 5.5,
+  "floor": {
+   "material": "large stone tile",
+   "pattern": "",
+   "colors": [
+    "#d8d0c0",
+    "#8a7a64"
+   ]
+  },
+  "walls": {
+   "material": "wood slats and light stone",
+   "colors": [
+    "#9a6a40",
+    "#e4dccc"
+   ]
+  },
+  "columns": "square clad",
+  "ceiling": {
+   "form": "flat with wood rafts",
+   "colors": [
+    "#9a6a40",
+    "#efeadf"
+   ]
+  },
+  "lights": "mid-century brass pendants",
+  "center": "planter or art",
+  "seating": "low mid-century chairs",
+  "plants": "potted plants"
+ },
+ "desk": {
+  "where": "right",
+  "length": 12,
+  "form": "wood-front counter, stone top",
+  "colors": [
+   "#8a5a34",
+   "#e4dccc"
+  ],
+  "behind": "slat wall with art"
+ },
+ "casino": {
+  "carpet": {
+   "colors": [
+    "#3a2a24",
+    "#b86a30",
+    "#2a6a70",
+    "#d0b080"
+   ],
+   "pattern": "mid-century overlapping shapes"
+  },
+  "ceiling": {
+   "form": "flat with large round/rectangular coves",
+   "h": 4.5,
+   "colors": [
+    "#e8e0d0",
+    "#7a5030"
+   ]
+  },
+  "columns": "wood-clad",
+  "lights": "drum and sputnik fixtures",
+  "walls": "wood, stone",
+  "signature": "centre bar"
+ },
+ "sights": [],
+ "corridor": {
+  "carpet": {
+   "colors": [
+    "#4a3a30",
+    "#b08a60"
+   ],
+   "pattern": "mid-century geometric"
+  },
+  "walls": [
+   "#d9ccb4",
+   "#4a3424"
+  ],
+  "doors": "dark wood flush doors in shallow recesses, number plate beside",
+  "lights": "round wall sconces every second door, small ceiling downlights"
+ },
+ "room": {
+  "m2": 34,
+  "walls": [
+   "#e0d6c4",
+   "#8a6a4a"
+  ],
+  "carpet": {
+   "colors": [
+    "#8a7a64",
+    "#c8b898"
+   ],
+   "pattern": "earth tones"
+  },
+  "headboard": "leather padded panel",
+  "bed": "king or two queens, white linen, runner in accent colour",
+  "furniture": "55-inch TV, desk, chair",
+  "curtains": [
+   "#8a6a4c",
+   "#f2ede2"
+  ],
+  "bath": "granite or stone-look vanity, white tile, walk-in shower",
+  "view": "city and mountains"
+ },
+ "lifts": "tower bank",
+ "facilities": [
+  "Boathouse Asian Eatery",
+  "Charcoal Room steakhouse",
+  "food court",
+  "sportsbook"
+ ],
+ "sources": [
+  "https://hotelexecutive.com/newswire/64488/las-vegasrsquo-palace-station-debuts-its-192-million-modernization",
+  "https://www.frommers.com/destinations/las-vegas/hotels/palace-station"
+ ],
+ "guess": [
+  "lobby.w",
+  "lobby.d",
+  "lobby.h",
+  "desk.length",
+  "casino.ceiling.h",
+  "all hex colours",
+  "no interior photo viewed",
+  "restaurant names from memory",
+  "all finishes except earth tones, leather headboard"
+ ],
+ "sure": "low"
+}

@@ -1,0 +1,151 @@
+{
+ "id": "durango",
+ "look": "Newest (2023) Station resort: bright contemporary desert-southwest, cream and gold casino with real daylight windows, stone floors and walls, vivid agave-flower carpet.",
+ "arrive": "Lobby with stone floor and walls and much daylight; Bel-Aire lounge is the lobby bar flowing from it; casino adjoins, ringed by the Eat Your Heart Out food hall and The George sports lounge next to the sportsbook.",
+ "lobby": {
+  "shape": "rect",
+  "w": 18,
+  "d": 22,
+  "h": 7,
+  "floor": {
+   "material": "stone tile",
+   "pattern": "large slabs",
+   "colors": [
+    "#d8ccb8",
+    "#b09878"
+   ]
+  },
+  "walls": {
+   "material": "pale stone and warm wood, big windows",
+   "colors": [
+    "#ded2bc",
+    "#8a5a38"
+   ]
+  },
+  "columns": "few square stone piers",
+  "ceiling": {
+   "form": "flat with wood slats and coves",
+   "colors": [
+    "#efe6d4",
+    "#9a6a40"
+   ]
+  },
+  "lights": "sculptural warm pendants",
+  "center": "lobby bar",
+  "seating": "cosy nooks, curved sofas in sand, rust, sage",
+  "plants": "agave, olive trees and cacti"
+ },
+ "desk": {
+  "where": "left",
+  "length": 10,
+  "form": "stone-fronted counter",
+  "colors": [
+   "#d8ccb8",
+   "#8a5a38"
+  ],
+  "behind": "textured plaster with southwest artwork"
+ },
+ "casino": {
+  "carpet": {
+   "colors": [
+    "#c8a878",
+    "#3a7a68",
+    "#c0503a",
+    "#e0a838",
+    "#2a3a50"
+   ],
+   "pattern": "large floral agave rosettes with colour pops"
+  },
+  "ceiling": {
+   "form": "light ceiling with large recessed coves",
+   "h": 5.5,
+   "colors": [
+    "#efe4cc",
+    "#c9a45a"
+   ]
+  },
+  "columns": "cream square columns",
+  "lights": "gold drum and ring chandeliers",
+  "walls": "clean cream walls, windows to daylight and pool",
+  "signature": "bars with adjustable green hedge dividers at The George"
+ },
+ "sights": [
+  {
+   "name": "Daylight casino windows",
+   "what": "Tall glazing along gaming floor toward the backyard."
+  },
+  {
+   "name": "Bel-Aire Lounge and Backyard",
+   "what": "Indoor-outdoor lounge with sofas and art, opening to pool garden."
+  }
+ ],
+ "corridor": {
+  "carpet": {
+   "colors": [
+    "#8a7a68",
+    "#b86a40"
+   ],
+   "pattern": "southwest linear"
+  },
+  "walls": [
+   "#d9ccb4",
+   "#4a3424"
+  ],
+  "doors": "dark wood flush doors in shallow recesses, number plate beside",
+  "lights": "round wall sconces every second door, small ceiling downlights"
+ },
+ "room": {
+  "m2": 45,
+  "walls": [
+   "#e4dac8",
+   "#9a6a44"
+  ],
+  "carpet": {
+   "colors": [
+    "#a89478",
+    "#8a5a40"
+   ],
+   "pattern": "soft desert texture"
+  },
+  "headboard": "wide upholstered panel in sand with wood surround",
+  "bed": "king or two queens, white linen, runner in accent colour",
+  "furniture": "dark wood dresser with TV, desk, one armchair, two nightstands with lamps",
+  "curtains": [
+   "#8a6a4c",
+   "#f2ede2"
+  ],
+  "bath": "oversized shower, double sink",
+  "view": "Strip or Red Rock mountains"
+ },
+ "lifts": "bronze and stone",
+ "facilities": [
+  "Bel-Aire Lounge",
+  "The George sportsman's lounge",
+  "STN Sportsbook",
+  "Eat Your Heart Out food hall (2,300 m2, 11 outlets)",
+  "Mijo (agave-toned)",
+  "Nicco's steakhouse (walnut burl, brass)"
+ ],
+ "sources": [
+  "https://hospitalitydesign.com/news/durango-casino-resort-las-vegas/154592",
+  "https://chiccompass.com/the-new-southwest/",
+  "https://hauteliving.com/2023/12/an-inside-look-at-las-vegas-new-780m-durango-casino-resort/741503/",
+  "https://durangoresort.com/?p=11772"
+ ],
+ "guess": [
+  "lobby.w",
+  "lobby.d",
+  "lobby.h",
+  "desk.length",
+  "casino.ceiling.h",
+  "all hex colours",
+  "no photo viewed",
+  "arrive",
+  "lobby",
+  "desk",
+  "casino details",
+  "corridor",
+  "room finishes"
+ ],
+ "sure": "low"
+}

@@ -1,0 +1,130 @@
+{
+ "id": "fremont",
+ "look": "1956 downtown casino kept modern-simple: low ceiling, warm wood, bright patterned carpet, lots of machines, little theming.",
+ "arrive": "Fremont Street doors straight into the casino; small registration desk off the floor; tower lifts at the side.",
+ "lobby": {
+  "shape": "rect",
+  "w": 7,
+  "d": 10,
+  "h": 3.6,
+  "floor": {
+   "material": "stone tile",
+   "pattern": "",
+   "colors": [
+    "#d0c4ac",
+    "#6a4a34"
+   ]
+  },
+  "walls": {
+   "material": "wood and cream",
+   "colors": [
+    "#7a5236",
+    "#e4d8c0"
+   ]
+  },
+  "columns": "none",
+  "ceiling": {
+   "form": "flat",
+   "colors": [
+    "#ece4d2"
+   ]
+  },
+  "lights": "downlights",
+  "center": "none",
+  "seating": "none",
+  "plants": "none"
+ },
+ "desk": {
+  "where": "separate room",
+  "length": 7,
+  "form": "plain counter",
+  "colors": [
+   "#7a5236",
+   "#e4d8c0"
+  ],
+  "behind": "wood panel"
+ },
+ "casino": {
+  "carpet": {
+   "colors": [
+    "#2a1c2a",
+    "#a03a3a",
+    "#c89848",
+    "#2a5a50"
+   ],
+   "pattern": "busy floral"
+  },
+  "ceiling": {
+   "form": "low flat with coves and mirrored strips",
+   "h": 3.4,
+   "colors": [
+    "#e0d4bc",
+    "#4a3020"
+   ]
+  },
+  "columns": "square wood-clad",
+  "lights": "drum lamps, neon signs",
+  "walls": "wood",
+  "signature": "sportsbook; small bars"
+ },
+ "sights": [],
+ "corridor": {
+  "carpet": {
+   "colors": [
+    "#3a2a3a",
+    "#b08a58"
+   ],
+   "pattern": "geometric"
+  },
+  "walls": [
+   "#d9ccb4",
+   "#4a3424"
+  ],
+  "doors": "dark wood flush doors in shallow recesses, number plate beside",
+  "lights": "round wall sconces every second door, small ceiling downlights"
+ },
+ "room": {
+  "m2": 28,
+  "walls": [
+   "#e0dcd4",
+   "#4a4440"
+  ],
+  "carpet": {
+   "colors": [
+    "#54504c",
+    "#a09888"
+   ],
+   "pattern": "grey-tan"
+  },
+  "headboard": "renovated modern wall panel",
+  "bed": "king or two queens, white linen, runner in accent colour",
+  "furniture": "dark wood dresser with TV, desk, one armchair, two nightstands with lamps",
+  "curtains": [
+   "#8a6a4c",
+   "#f2ede2"
+  ],
+  "bath": "granite or stone-look vanity, white tile, walk-in shower",
+  "view": "city and mountains"
+ },
+ "lifts": "small bank",
+ "facilities": [
+  "Second Street Grill",
+  "Tony Roma's",
+  "food court",
+  "sportsbook"
+ ],
+ "sources": [
+  "https://lasvegasthenandnow.com/renovated-rooms-at-fremont-fremont-hotel-and-casino-review/",
+  "https://commons.wikimedia.org/wiki/Category:Fremont_Hotel_and_Casino (exteriors only)"
+ ],
+ "guess": [
+  "lobby.w",
+  "lobby.d",
+  "lobby.h",
+  "desk.length",
+  "casino.ceiling.h",
+  "all hex colours",
+  "no sources for interior: everything but the renovated-modern rooms is unverified"
+ ],
+ "sure": "low"
+}

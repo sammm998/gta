@@ -1,0 +1,21 @@
+{
+"id":"fashion",
+"look":"A bright, plain two-level American mall: glossy beige tile, white balconies with glass rails, skylights, and a Great Hall with a long grey fashion runway under black lighting trusses and big screens.",
+"arrive":"From the Strip entrance under the giant metal canopy you walk into long two-level galleries; the Great Hall with the runway is central.",
+"lobby":{"shape":"atrium","w":30,"d":60,"h":12,
+ "floor":{"material":"polished beige stone tile","pattern":"straight rows of tiles, dark purple/brown round or square rugs under kiosks","colors":["#c9ab82","#dcc7a0","#3a1c30","#2a2220"]},
+ "walls":{"material":"white drywall fascia, full-height glass shopfronts, some stacked stone","colors":["#eae6de","#8a7a68"]},
+ "columns":"round brushed-steel/white columns","ceiling":{"form":"flat off-white with long rectangular skylight strip down galleries","colors":["#e8e0d0","#f8f8f4"]},
+ "lights":"downlights, stem pendants in skylight, stage trusses with spotlights in Great Hall",
+ "center":"runway ~25 m long x 4 m wide x 0.8 m high, grey deck, from a lit backstage portal topped by three wide white LED screens",
+ "seating":"benches and chairs around the runway","plants":"few"},
+"sights":[
+ {"name":"Runway show","what":"see lobby.center; retractable stage (about 24 m); models; audience two sides and upper balcony"},
+ {"name":"Kiosks","what":"round wood kiosks with flat metal disc canopies on poles"},
+ {"name":"The Cloud","what":"outdoor silver elliptical canopy over the Strip plaza, not interior"}
+],
+"lifts":"escalators in the voids, glass lift","facilities":["department stores","food court","shops"],
+"sources":["commons Category:Fashion_Show_Mall - viewed gallery (c.2007) and runway (2010)","WebSearch: 80 ft retractable runway in Great Hall"],
+"guess":["lobby.w","lobby.d","lobby.h","lifts"],
+"sure":"medium"
+}

@@ -1,0 +1,22 @@
+{
+"id":"nyny",
+"look":"A miniature night-time Manhattan indoors: casino among brownstone and Art Deco storefronts with fire escapes, neon signs, street lamps, autumn-leaf trees of a 'Central Park', and a Greenwich Village food street with manhole covers.",
+"arrive":"Small-footprint, busy interior. From the Strip side (Brooklyn Bridge / Liberty entrance) you walk in past the Central Park promenade area (trees with string lights, stream) with the casino floor around you (~4600 m2); the registration desk is toward the back/side along the park corridor; Greenwich Village food court and the roller coaster station are at the rear and upper level.",
+"lobby":{"shape":"rect","w":30,"d":20,"h":6,"floor":{"material":"polished stone","pattern":"Art Deco geometric inlay","colors":["#cbb99a","#3a2a24","#8c5a3c"]},"walls":{"material":"dark burl wood panels with Art Deco metal trim, Manhattan skyline imagery","colors":["#5a2f1e","#c9a45c"]},"columns":"square Art Deco piers, dark wood with brass fluting","ceiling":{"form":"stepped Art Deco recesses","colors":["#2a2230","#d9b877"]},"lights":"Art Deco torchieres and stepped glass pendants, warm","center":"none; Big Apple motifs","seating":"minimal","plants":"planters"},
+"desk":{"where":"left","length":20,"form":"curved or straight wood counter with brass Art Deco details","colors":["#5a2f1e","#c9a45c","#1c1c1c"],"behind":"wide Manhattan skyline mural"},
+"casino":{"carpet":{"colors":["#3b1f22","#8a5a2e","#27364a","#b59a5e"],"pattern":"Art Deco fans and autumn leaves"},"ceiling":{"form":"dark painted night sky / black ceiling over 'streets', with lower soffits and exposed pipes in places","h":6,"colors":["#12131f","#3a2a24"]},"columns":"disguised as tree trunks or Deco piers","lights":"tree string lights, street lamps (~3.5 m, black iron with globe), neon signs","walls":"building facades 2-3 storeys: brownstone, brick, limestone, lit windows, awnings, fire escapes","signature":"Central Park area: trees with orange/yellow autumn foliage and fairy lights, stone bridge, pond/stream; cashier cage behind a columned stock-exchange facade"},
+"sights":[
+{"name":"Greenwich Village food court","what":"narrow twisting brownstone street, stacked neon signs, manhole covers, stoops, iron railings, street lamps"},
+{"name":"Central Park","what":"autumn trees, string lights, pond and stream near the casino centre/entrance promenade"},
+{"name":"Exchange facade","what":"neoclassical columns and pediment hiding the cashier cage"},
+{"name":"Big Apple Coaster station","what":"upper level arcade with yellow-cab themed coaster cars"},
+{"name":"Interior skyline","what":"facade models of Empire State, Chrysler and other 1940s buildings above the floor"}
+],
+"corridor":{"carpet":{"colors":["#2a2f45","#a8864a","#6b2e2a"],"pattern":"Art Deco repeat"},"walls":["#d9d1c0","#4a3426"],"doors":"wood with Deco number plaques","lights":"Deco wall sconces"},
+"room":{"m2":33,"walls":["#d8d4cc","#8a4a35"],"carpet":{"colors":["#55565c","#8b8f96"],"pattern":"subtle"},"headboard":"wide padded panel with NYC skyline/loft art","bed":"white linen with accent runner","furniture":"loft style: dark metal and wood desk, simple armchair","curtains":["#9a9690","#3a3a3e"],"bath":"compact, white tile and grey stone","view":"small windows in irregular towers"},
+"lifts":"Deco brass doors, separate lobbies per 'tower'",
+"facilities":["Village Eateries","Nine Fine Irishmen pub","Tom's Urban","Gonzalez y Gonzalez","Coyote Ugly","Hershey's Chocolate World","Big Apple Coaster","Bar at Times Square (duelling pianos)"],
+"sources":["search summaries: wikiwand (skyline, 1940s), archipedia (stock exchange cage), casinocompassapp and others (Central Park, Greenwich Village, manholes), travelweekly/travelpulse (room loft redesign 2023)","Commons exterior photos (Liberty, towers) - no interior photo could be viewed"],
+"guess":["lobby","desk","casino.carpet","casino.ceiling","casino.columns","casino.lights","corridor","room","lifts","arrive"],
+"sure":"low"
+}

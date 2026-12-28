@@ -1,0 +1,19 @@
+{
+"id":"chateau",
+"look":"Vacation-ownership tower in a light French-chateau style, no casino: cream walls, warm wood, iron scrollwork and soft carpet.",
+"arrive":"Drive off Harmon into a small lobby.",
+"lobby":{"shape":"rect","w":16,"d":14,"h":5,
+ "floor":{"material":"beige stone with rug","pattern":"diagonal tiles, border","colors":["#d8c8a6","#6a3a2a"]},
+ "walls":{"material":"cream plaster, wood wainscot","colors":["#eadfc4","#6a4628"]},
+ "columns":"round stone-look","ceiling":{"form":"tray ceiling","colors":["#f0e8d4"]},
+ "lights":"iron chandelier, sconces","center":"round flower table","seating":"armchairs","plants":"potted"},
+"desk":{"where":"left","length":7,"form":"wood counter","colors":["#6a4628","#3a2a1c"],"behind":"framed painting"},
+"casino":{"none":true},
+"sights":[],
+"corridor":{"carpet":{"colors":["#5a2e2a","#b89a64"],"pattern":"fleur-de-lis repeat"},"walls":["#e4d8bc"],"doors":"wood","lights":"sconces"},
+"room":{"m2":45,"walls":["#e8dcc0"],"carpet":{"colors":["#9a8262","#c0ac88"],"pattern":"small repeat"},"headboard":"wood","bed":"white with patterned runner","furniture":"villa: kitchen, sofa, dining table","curtains":["#8a5a3a"],"bath":"tile, tub","view":"Strip or city"},
+"lifts":"central core of the three wings","facilities":["pools","fitness","bars","market"],
+"sources":["WebSearch: 38-storey three-wing timeshare tower, 643 suites; no interior descriptions found"],
+"guess":["look","arrive","lobby","desk","corridor","room","lifts","facilities"],
+"sure":"low"
+}

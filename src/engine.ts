@@ -3,11 +3,12 @@ import { type Mesh, type Object3D, PerspectiveCamera, Quaternion, Scene, Vector2
 import { shadowFilter } from './gfx/shadowfilter'; import { CSMShadowNode } from 'three/addons/csm/CSMShadowNode.js';
 import { QUALITY, type QName, type Quality } from './core/settings'; import { createPost, createRenderer, type Post } from './gfx/renderer'; import { initRoom } from './gfx/roommat'; import { loadLibrary } from './gfx/textures'; import { G } from './gfx/globals'; import { Probe, setupProbe } from './gfx/probe'; import { Sky } from './world/sky'; import { World } from './world/world'; import { CityLights } from './world/citylights';
 export interface Weather { cloud: number; rain: number; dust: number; wet: number }
+const cardOf = (r: WebGPURenderer): { api: string; vendor: string; arch: string } => { const b = r.backend as never as { device?: { adapterInfo?: { vendor?: string; architecture?: string } }; gl?: WebGL2RenderingContext }; if (b.device) return { api: 'WebGPU', vendor: b.device.adapterInfo?.vendor ?? '', arch: b.device.adapterInfo?.architecture ?? '' }; const g = b.gl, x = g?.getExtension('WEBGL_debug_renderer_info'); return { api: 'WebGL2', vendor: g && x ? String(g.getParameter(x.UNMASKED_RENDERER_WEBGL)).slice(0, 70) : '', arch: '' }; };
 export class Engine {
   readonly scene = new Scene(); readonly camera: PerspectiveCamera; q!: Quality; r!: WebGPURenderer; sky!: Sky; post!: Post; world!: World; csm?: CSMShadowNode; probe?: Probe; /** Punkt som speglingen utgår från. */ readonly focus = new Vector3(0, -1e4, 0); hour = 17.6; weather: Weather = { cloud: .22, rain: 0, dust: .05, wet: 0 }; /** Gatlyktor på mils avstånd. */ readonly lights = new CityLights(); frames = 0; expo = 0; expoBias = 1; warmth = 0; indoor = 0;
   constructor(readonly canvas: HTMLCanvasElement) { this.camera = new PerspectiveCamera(58, innerWidth / innerHeight, .12, 120000); }
   async init(q: QName, gl: boolean, progress: (f: number, t: string) => void): Promise<void> {
-    this.q = { ...QUALITY[q] }; setupProbe(this.q.probe); progress(.02, 'Starting graphics'); this.r = await createRenderer(this.canvas, gl); initRoom(this.r); this.resize();
+    this.q = { ...QUALITY[q] }; setupProbe(this.q.probe); progress(.02, 'Starting graphics'); this.r = await createRenderer(this.canvas, gl); this.card = cardOf(this.r); initRoom(this.r); this.resize();
     await loadLibrary(this.r, f => progress(.05 + f * .35, 'Loading materials'), q === 'low' ? 1 : 0);
     this.sky = new Sky(this.r, this.scene); this.world = new World(this.scene, this.q); progress(.42, 'Loading terrain'); await this.world.init(); this.scene.add(this.lights.group);
     if (this.q.probe) this.probe = new Probe(this.r, this.sky, this.world);
@@ -19,8 +20,9 @@ export class Engine {
   setSharp(k: number): void { if (k === this.sharp) return; this.sharp = k; this.resize(); }
   resize(): void { const w = innerWidth, h = innerHeight; this.camera.aspect = w / h; this.camera.updateProjectionMatrix(); this.r.setPixelRatio(Math.min(devicePixelRatio, 1.5, 1400 / Math.min(w, h) + .2) * this.q.scale * this.sharp); this.r.setSize(w, h, false); this.csm?.updateFrustums(); }
   /** Rutor som skickats till grafikkortet men inte är klara. Är kön full hoppar spelet över en ruta, annars växer minnet. */
-  pending = 0; get full(): boolean { return this.pending > 3; }
-  private queued(): void { const q = (this.r.backend as never as { device?: { queue: { onSubmittedWorkDone(): Promise<unknown> } } }).device?.queue; if (!q) return; this.pending++; const f = () => { this.pending--; }; q.onSubmittedWorkDone().then(f, f); }
+  /** Grafikkortets sort, för fartmätaren. */ card = { api: '', vendor: '', arch: '' };
+  /** Tid från skickad till färdig ruta på grafikkortet (ms). */ gpu = 0; pending = 0; get full(): boolean { return this.pending > 3; }
+  private queued(): void { const q = (this.r.backend as never as { device?: { queue: { onSubmittedWorkDone(): Promise<unknown> } } }).device?.queue; if (!q) return; this.pending++; const t = performance.now(), f = () => { this.pending--; this.gpu += (performance.now() - t - this.gpu) * .1; }; q.onSubmittedWorkDone().then(f, f); }
   /** Skuggans marginal följer skuggbildens upplösning. För stor marginal ger ljusläckor där tak möter vägg och figurer som svävar. */
   private margins(): void { for (const l of this.csm!.lights as unknown as { shadow: { bias: number; normalBias: number; mapSize: Vector2; camera: { left: number; right: number; near: number; far: number } } }[]) { const s = l.shadow, k = s.camera, t = (k.right - k.left) / s.mapSize.x; s.normalBias = .01 + t * .85; s.bias = -(.012 + t * .3) / (k.far - k.near); } }
   /** Ritar en av varje sorts föremål bakom laddningsbilden, så att grafikkortets program är byggda innan spelet börjar. Annars hackar det första gången något nytt syns. */

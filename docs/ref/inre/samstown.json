@@ -1,0 +1,162 @@
+{
+ "id": "samstown",
+ "look": "A western locals casino wrapped around a huge glass-roofed indoor park: rock mountain with waterfall, real trees, animal figures, and tall town facades (brick and painted clapboard with windows) on all sides.",
+ "arrive": "Main doors lead into the low wood-beamed casino; Mystic Falls Park atrium is reached straight through it, at the heart of the hotel. Registration opens off the atrium side.",
+ "lobby": {
+  "shape": "atrium",
+  "w": 45,
+  "d": 55,
+  "h": 30,
+  "floor": {
+   "material": "paths of stone pavers and wooden footbridges among planting and streams",
+   "pattern": "irregular flagstones",
+   "colors": [
+    "#8a7560",
+    "#6a5a48",
+    "#3f5a32"
+   ]
+  },
+  "walls": {
+   "material": "10-storey town facades: red-brown brick, pale sage-yellow clapboard, grey stone block, white cornices, rows of double-hung windows (some lit warm), bay windows, shopfront signs",
+   "colors": [
+    "#8a4a38",
+    "#d8cf9a",
+    "#9aa0a0",
+    "#eee8da"
+   ]
+  },
+  "columns": "none",
+  "ceiling": {
+   "form": "gabled glass roof on teal-blue steel trusses with small panes",
+   "colors": [
+    "#dbe9ee",
+    "#3f7080"
+   ]
+  },
+  "lights": "daylight; black lanterns on posts; theatrical lamps on tree-shaped masts",
+  "center": "rock mountain with several thin waterfalls, pool below",
+  "seating": "benches, restaurant and bar terraces around the edge",
+  "plants": "real broadleaf trees, big tropical leaf plants, shrubs"
+ },
+ "desk": {
+  "where": "separate room",
+  "length": 12,
+  "form": "wood counter, western saloon style",
+  "colors": [
+   "#6a4228",
+   "#c9b48a"
+  ],
+  "behind": "wood panelling and western art"
+ },
+ "casino": {
+  "carpet": {
+   "colors": [
+    "#3a1a14",
+    "#8a3a24",
+    "#b89050",
+    "#24402e"
+   ],
+   "pattern": "busy western/floral"
+  },
+  "ceiling": {
+   "form": "low flat, dark timber beams and boards",
+   "h": 3.8,
+   "colors": [
+    "#3a2416",
+    "#8a6a44"
+   ]
+  },
+  "columns": "square timber posts",
+  "lights": "wagon-wheel and lantern-type fixtures, neon signs",
+  "walls": "brick and wood storefronts",
+  "signature": "western-town shopfronts and bars"
+ },
+ "sights": [
+  {
+   "name": "Mystic Falls Park",
+   "what": "~2,300 m2 atrium, about 10 storeys under glass, hotel rooms on the sides looking in. Grey-brown faceted artificial rock up to ~10 m with waterfalls, wooden rail bridge."
+  },
+  {
+   "name": "Centre facade",
+   "what": "End wall: pale grey stone block building with white classical pilasters, three tall dark glass strips (lift shafts) and a white pediment reading the house name (use own typography)."
+  },
+  {
+   "name": "Animals",
+   "what": "Animatronic wolf, bear, owl, bighorn sheep standing on a boulder by a US flag, beavers."
+  },
+  {
+   "name": "Sunset Stampede show",
+   "what": "Several times a day: lasers, water jets, howling wolf, darkened roof. In winter: 5.5 m Christmas tree and snowfall."
+  }
+ ],
+ "corridor": {
+  "carpet": {
+   "colors": [
+    "#4a1e18",
+    "#b08a50",
+    "#2c4432"
+   ],
+   "pattern": "western scroll"
+  },
+  "walls": [
+   "#d9ccb4",
+   "#4a3424"
+  ],
+  "doors": "dark wood flush doors in shallow recesses, number plate beside",
+  "lights": "round wall sconces every second door, small ceiling downlights"
+ },
+ "room": {
+  "m2": 36,
+  "walls": [
+   "#d9c9a8",
+   "#6a4228"
+  ],
+  "carpet": {
+   "colors": [
+    "#5a3a28",
+    "#a87c4a"
+   ],
+   "pattern": "warm western motif"
+  },
+  "headboard": "wooden or leather western panel",
+  "bed": "king or two queens, white linen, runner in accent colour",
+  "furniture": "dark wood dresser with TV, desk, one armchair, two nightstands with lamps",
+  "curtains": [
+   "#8a6a4c",
+   "#f2ede2"
+  ],
+  "bath": "granite or stone-look vanity, white tile, walk-in shower",
+  "view": "atrium (inner rooms) or Boulder Highway and mountains"
+ },
+ "lifts": "glass-fronted lifts in the atrium end wall",
+ "facilities": [
+  "Mystic Falls Park",
+  "Sam's Town Live venue",
+  "steakhouse",
+  "buffet/food court",
+  "bowling centre",
+  "cinema",
+  "several bars"
+ ],
+ "sources": [
+  "https://commons.wikimedia.org/wiki/Category:Interior_of_Sam%27s_Town_Hotel_and_Gambling_Hall (viewed: atrium roof and facades; waterfall rock)",
+  "https://lasvegasweekly.com/news/2024/feb/15/dont-skip-the-weird-and-wonderful-mystic-falls-par/",
+  "https://www.reviewjournal.com/?p=610125",
+  "https://www.fox5vegas.com/2026/11/17/sams-town-transform-mystic-falls-park-into-winter-wonderland-this-holiday-season/"
+ ],
+ "guess": [
+  "lobby.w",
+  "lobby.d",
+  "lobby.h",
+  "desk.length",
+  "casino.ceiling.h",
+  "all hex colours",
+  "arrive",
+  "desk",
+  "casino (not viewed)",
+  "corridor",
+  "room",
+  "lifts"
+ ],
+ "sure": "high"
+}

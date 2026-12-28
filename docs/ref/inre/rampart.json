@@ -1,0 +1,139 @@
+{
+ "id": "rampart",
+ "look": "JW Marriott and casino, rebranded The Resort at Summerlin from 1 Jan 2026: Spanish-colonial arches updated with light earth tones and jewel accents.",
+ "arrive": "Hotel entrance into a tall arched lobby with desk; casino (formerly Rampart) in the same building down a gallery; gardens and pools behind.",
+ "lobby": {
+  "shape": "rect",
+  "w": 20,
+  "d": 24,
+  "h": 8,
+  "floor": {
+   "material": "stone tile",
+   "pattern": "large with inlaid borders",
+   "colors": [
+    "#e0d4bc",
+    "#9a7a58"
+   ]
+  },
+  "walls": {
+   "material": "light plaster, grand archways",
+   "colors": [
+    "#efe6d4",
+    "#2a5a6a"
+   ]
+  },
+  "columns": "piers carrying arches",
+  "ceiling": {
+   "form": "beamed with coves",
+   "colors": [
+    "#efe6d4",
+    "#6a4428"
+   ]
+  },
+  "lights": "iron-and-glass chandeliers",
+  "center": "round table with flowers",
+  "seating": "sofas in earth and jewel tones",
+  "plants": "palms"
+ },
+ "desk": {
+  "where": "left",
+  "length": 10,
+  "form": "stone-fronted counter",
+  "colors": [
+   "#d8c8a8",
+   "#5a3820"
+  ],
+  "behind": "arched niche with art"
+ },
+ "casino": {
+  "carpet": {
+   "colors": [
+    "#d0c0a0",
+    "#1e5a68",
+    "#8a2a4a",
+    "#b8883a"
+   ],
+   "pattern": "new carpet, earth with jewel tones"
+  },
+  "ceiling": {
+   "form": "domed and coved areas with new lighting",
+   "h": 5,
+   "colors": [
+    "#e8dcc4",
+    "#b8904a"
+   ]
+  },
+  "columns": "arched piers",
+  "lights": "new chandeliers and coves",
+  "walls": "warm plaster",
+  "signature": "high-limit rooms; central bar"
+ },
+ "sights": [
+  {
+   "name": "Grand archways",
+   "what": "Repeated round arches between lobby and casino."
+  }
+ ],
+ "corridor": {
+  "carpet": {
+   "colors": [
+    "#a8987c",
+    "#2a5a68"
+   ],
+   "pattern": "tile-inspired"
+  },
+  "walls": [
+   "#efe6d4",
+   "#6a4428"
+  ],
+  "doors": "dark wood flush doors in shallow recesses, number plate beside",
+  "lights": "round wall sconces every second door, small ceiling downlights"
+ },
+ "room": {
+  "m2": 50,
+  "walls": [
+   "#efe8da",
+   "#8a6a4a"
+  ],
+  "carpet": {
+   "colors": [
+    "#c0b098",
+    "#8a7a62"
+   ],
+   "pattern": "light tonal"
+  },
+  "headboard": "upholstered panel",
+  "bed": "king or two queens, white linen, runner in accent colour",
+  "furniture": "dark wood dresser with TV, desk, one armchair, two nightstands with lamps",
+  "curtains": [
+   "#8a6a4c",
+   "#f2ede2"
+  ],
+  "bath": "marble, tub and separate shower, double sink",
+  "view": "golf, pools or Red Rock mountains"
+ },
+ "lifts": "two hotel towers",
+ "facilities": [
+  "steakhouse",
+  "casino bars",
+  "spa",
+  "pool gardens",
+  "sportsbook"
+ ],
+ "sources": [
+  "https://www.hospitalitynet.org/announcement/41013828/jw-marriott-las-vegas-and-rampart-casino-announce-property-wide-rebrand-officially-becoming-the-resort-at-summerlin",
+  "https://focusgn.com/jw-marriott-las-vegas-resort-spa-and-rampart-casino-unveils-renovation",
+  "https://commons.wikimedia.org/wiki/Category:JW_Marriott_Las_Vegas (exterior view only)"
+ ],
+ "guess": [
+  "lobby.w",
+  "lobby.d",
+  "lobby.h",
+  "desk.length",
+  "casino.ceiling.h",
+  "all hex colours",
+  "no interior photo viewed",
+  "all sizes and layout"
+ ],
+ "sure": "low"
+}

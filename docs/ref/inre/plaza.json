@@ -1,0 +1,149 @@
+{
+ "id": "plaza",
+ "look": "1971 hotel under a glass dome: cream marble lobby with mosaic inlay and chandeliers, classic bright casino; domed steakhouse looking straight down Fremont Street; outdoor carousel-horse bar at the front.",
+ "arrive": "From Main Street, past the outdoor Carousel Bar under the dome, into the casino; hotel lobby with desk off the casino.",
+ "lobby": {
+  "shape": "rect",
+  "w": 20,
+  "d": 26,
+  "h": 6,
+  "floor": {
+   "material": "Crema Marfil marble",
+   "pattern": "inlaid mosaic tile medallions and borders",
+   "colors": [
+    "#e8dcc0",
+    "#b09060",
+    "#4a3424"
+   ]
+  },
+  "walls": {
+   "material": "cream plaster and marble, gold trim",
+   "colors": [
+    "#ece0c8",
+    "#c9a45a"
+   ]
+  },
+  "columns": "square marble-clad piers",
+  "ceiling": {
+   "form": "tray with coves",
+   "colors": [
+    "#f4eee0",
+    "#c9a45a"
+   ]
+  },
+  "lights": "crystal chandeliers, 3 in a row",
+  "center": "round table with flowers",
+  "seating": "a few benches",
+  "plants": "palms"
+ },
+ "desk": {
+  "where": "right",
+  "length": 16,
+  "form": "long marble-front counter",
+  "colors": [
+   "#e8dcc0",
+   "#4a3424"
+  ],
+  "behind": "framed panels"
+ },
+ "casino": {
+  "carpet": {
+   "colors": [
+    "#3a1420",
+    "#8a2a40",
+    "#c9a45a"
+   ],
+   "pattern": "curving ribbons on dark red"
+  },
+  "ceiling": {
+   "form": "flat with coves and mirrored strips",
+   "h": 4,
+   "colors": [
+    "#e8dcc4",
+    "#3a2416"
+   ]
+  },
+  "columns": "round columns",
+  "lights": "drum chandeliers, coloured coves",
+  "walls": "cream and wood",
+  "signature": "sportsbook; bars"
+ },
+ "sights": [
+  {
+   "name": "Carousel Bar",
+   "what": "Outdoor round bar ~17 m across at street level under the dome: carousel horses on brass poles, scalloped canopy with bulbs, 4 m neon showgirl."
+  },
+  {
+   "name": "Oscar's dome",
+   "what": "Glass-domed steakhouse on the second floor facing the Fremont canopy, red leather booths."
+  }
+ ],
+ "corridor": {
+  "carpet": {
+   "colors": [
+    "#3a2430",
+    "#a88a58"
+   ],
+   "pattern": "scroll"
+  },
+  "walls": [
+   "#d9ccb4",
+   "#4a3424"
+  ],
+  "doors": "dark wood flush doors in shallow recesses, number plate beside",
+  "lights": "round wall sconces every second door, small ceiling downlights"
+ },
+ "room": {
+  "m2": 33,
+  "walls": [
+   "#e4dccc",
+   "#5a3a3a"
+  ],
+  "carpet": {
+   "colors": [
+    "#54545a",
+    "#b0a898"
+   ],
+   "pattern": "grey geometric"
+  },
+  "headboard": "wide padded white or grey panel",
+  "bed": "king or two queens, white linen, runner in accent colour",
+  "furniture": "dark wood dresser with TV, desk, one armchair, two nightstands with lamps",
+  "curtains": [
+   "#8a6a4c",
+   "#f2ede2"
+  ],
+  "bath": "granite or stone-look vanity, white tile, walk-in shower",
+  "view": "Fremont Street or rail yards and mountains"
+ },
+ "lifts": "two towers (north, south)",
+ "facilities": [
+  "Oscar's Steakhouse",
+  "Carousel Bar",
+  "Pinkbox doughnuts",
+  "showroom",
+  "sportsbook",
+  "rooftop pool"
+ ],
+ "sources": [
+  "https://vegasinc.lasvegassun.com/news/2011/sep/21/whats-new-plaza",
+  "https://casinobeats.com/2022/06/15/las-vegas-plaza-hotel-casino-details-four-part-transformation-project/",
+  "https://www.gamblinginsider.com/?p=54738"
+ ],
+ "guess": [
+  "lobby.w",
+  "lobby.d",
+  "lobby.h",
+  "desk.length",
+  "casino.ceiling.h",
+  "all hex colours",
+  "no interior photo viewed",
+  "arrive",
+  "lobby layout",
+  "desk",
+  "casino",
+  "corridor",
+  "room"
+ ],
+ "sure": "low"
+}

@@ -1,0 +1,147 @@
+{
+ "id": "mresort",
+ "look": "Sleek non-themed stone-and-glass resort: travertine piers with glowing amber onyx slits, amber stone cylinder lamps, walls of calla lilies, black carpet with red ribbons.",
+ "arrive": "Glazed entrance with view through toward the Strip; marble lobby with desk behind two big piers; casino adjacent with polished marble walkway through it; pool behind.",
+ "lobby": {
+  "shape": "rect",
+  "w": 24,
+  "d": 18,
+  "h": 8,
+  "floor": {
+   "material": "polished travertine/marble",
+   "pattern": "long bands",
+   "colors": [
+    "#d8c8a8",
+    "#b89a70"
+   ]
+  },
+  "walls": {
+   "material": "textured stacked travertine with uplights; black marble base",
+   "colors": [
+    "#c8a878",
+    "#1a1412"
+   ]
+  },
+  "columns": "big square piers ~1.6 m, tan stone blocks, black marble base, vertical backlit amber-onyx slit on the sides",
+  "ceiling": {
+   "form": "dark band over openings with row of pink-coral padded tubes printed with white swirls",
+   "colors": [
+    "#c87868",
+    "#2a1c18"
+   ]
+  },
+  "lights": "tall floor lamps: tan drum shade on black laced stem; downlights",
+  "center": "steel-and-glass shelf walls ~4 m filled with hundreds of white calla lilies",
+  "seating": "little",
+  "plants": "calla lilies"
+ },
+ "desk": {
+  "where": "ahead",
+  "length": 14,
+  "form": "long dark slatted-wood counter on glowing glass block legs",
+  "colors": [
+   "#1e1612",
+   "#cfe0c8"
+  ],
+  "behind": "textured stone wall with downlight scallops, two white lamps on the counter, small framed items"
+ },
+ "casino": {
+  "carpet": {
+   "colors": [
+    "#141012",
+    "#8a1820",
+    "#6a5a48"
+   ],
+   "pattern": "large red ribbon curves over fine tan stripes on black"
+  },
+  "ceiling": {
+   "form": "layered: dark wood slat strips and recessed planes of copper-brown with warm cove edges",
+   "h": 5.5,
+   "colors": [
+    "#8a5a38",
+    "#1c1614",
+    "#e0a860"
+   ]
+  },
+  "columns": "square stone piers with amber onyx slit",
+  "lights": "many hanging cylinders (~1 m) of banded amber onyx on thin rods; a curtain of crystal strands over one bar",
+  "walls": "dark wood, stone",
+  "signature": "polished marble walkway; illuminated cream direction signs hung from rods; dark chairs with pale back panel"
+ },
+ "sights": [
+  {
+   "name": "Lily wall",
+   "what": "Display shelves of calla lilies framed in polished steel."
+  },
+  {
+   "name": "Onyx lamps",
+   "what": "Forest of amber cylinders over the tables."
+  }
+ ],
+ "corridor": {
+  "carpet": {
+   "colors": [
+    "#3a2a22",
+    "#a87850"
+   ],
+   "pattern": "linear"
+  },
+  "walls": [
+   "#d8c8a8",
+   "#3a2418"
+  ],
+  "doors": "dark wood flush doors in shallow recesses, number plate beside",
+  "lights": "round wall sconces every second door, small ceiling downlights"
+ },
+ "room": {
+  "m2": 50,
+  "walls": [
+   "#e0d4c0",
+   "#3a2418"
+  ],
+  "carpet": {
+   "colors": [
+    "#5a4a3c",
+    "#a08a6c"
+   ],
+   "pattern": "tonal"
+  },
+  "headboard": "full-width dark wood and stone",
+  "bed": "king or two queens, white linen, runner in accent colour",
+  "furniture": "dark wood dresser with TV, desk, one armchair, two nightstands with lamps",
+  "curtains": [
+   "#8a6a4c",
+   "#f2ede2"
+  ],
+  "bath": "Italian marble, tub and separate shower",
+  "view": "floor-to-ceiling glass toward the Strip"
+ },
+ "lifts": "stone and bronze",
+ "facilities": [
+  "M Bar",
+  "beer bar",
+  "buffet",
+  "steakhouse",
+  "sportsbook",
+  "spa",
+  "pool"
+ ],
+ "sources": [
+  "https://commons.wikimedia.org/wiki/Category:M_Resort (viewed 2013: main lobby, casino floor)",
+  "https://www.stoneworld.com/articles/85758-extensive-stone-palette-defines-las-vegas-resort",
+  "https://www.metalarchitecture.com/?p=6595"
+ ],
+ "guess": [
+  "lobby.w",
+  "lobby.d",
+  "lobby.h",
+  "desk.length",
+  "casino.ceiling.h",
+  "all hex colours",
+  "photos are from 2013",
+  "arrive",
+  "corridor",
+  "room"
+ ],
+ "sure": "medium"
+}

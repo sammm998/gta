@@ -1,0 +1,117 @@
+{
+ "id": "hgv",
+ "look": "Clean, contemporary timeshare resort, non-gaming: bright high-ceilinged lobby with white columns, neutral stone and wood, clear signage.",
+ "arrive": "Porte-cochere on the north Strip into the lobby; front desk ahead; lifts, small market and pool access off it. No casino.",
+ "lobby": {
+  "shape": "rect",
+  "w": 22,
+  "d": 16,
+  "h": 7,
+  "floor": {
+   "material": "polished stone tile",
+   "pattern": "large squares with dark border",
+   "colors": [
+    "#d8ccb4",
+    "#6a5442"
+   ]
+  },
+  "walls": {
+   "material": "painted walls, wood panelling",
+   "colors": [
+    "#ece4d2",
+    "#8a623e"
+   ]
+  },
+  "columns": "4-6 white round columns",
+  "ceiling": {
+   "form": "flat with raised tray",
+   "colors": [
+    "#f4f0e8"
+   ]
+  },
+  "lights": "drum chandeliers, coves",
+  "center": "round table with flowers",
+  "seating": "sofa groups",
+  "plants": "potted palms"
+ },
+ "desk": {
+  "where": "ahead",
+  "length": 10,
+  "form": "wood counter with stone top",
+  "colors": [
+   "#8a623e",
+   "#d8ccb4"
+  ],
+  "behind": "art panel"
+ },
+ "casino": null,
+ "sights": [
+  {
+   "name": "Pool deck",
+   "what": "pool with cabanas and palms"
+  }
+ ],
+ "corridor": {
+  "carpet": {
+   "colors": [
+    "#7a5a46",
+    "#b8a482",
+    "#3a4a5a"
+   ],
+   "pattern": "geometric repeat"
+  },
+  "walls": [
+   "#e8dfcc"
+  ],
+  "doors": "wood",
+  "lights": "sconces"
+ },
+ "room": {
+  "m2": 55,
+  "walls": [
+   "#e8e0d0",
+   "#7a5a3e"
+  ],
+  "carpet": {
+   "colors": [
+    "#a8977c"
+   ],
+   "pattern": "subtle"
+  },
+  "headboard": "wood or padded headboard",
+  "bed": "white linen",
+  "furniture": "suite with kitchenette, sofa bed, dining table",
+  "curtains": [
+   "#b8a888",
+   "#4a5a6a"
+  ],
+  "bath": "stone-look, tub and shower",
+  "view": "Strip and north valley"
+ },
+ "lifts": "central tower lobby",
+ "facilities": [
+  "pool",
+  "market/cafe",
+  "bar",
+  "fitness",
+  "BBQ area"
+ ],
+ "sources": [
+  "search summaries: booking listings - modern lobby with high ceiling and white columns; oyster - average but clean decor"
+ ],
+ "guess": [
+  "lobby.w",
+  "lobby.d",
+  "lobby.h",
+  "lobby.floor",
+  "lobby.walls",
+  "lobby.ceiling",
+  "desk",
+  "corridor",
+  "room",
+  "sights",
+  "lifts",
+  "arrive"
+ ],
+ "sure": "low"
+}

@@ -1,4 +1,5 @@
 import { Camera, HalfFloatType, NoToneMapping, PCFShadowMap, RenderPipeline, Scene, SRGBColorSpace, UnsignedByteType, WebGPURenderer, PassNode, Texture } from 'three/webgpu';
+import { farView, slim } from './slim';
 import {
   builtinAOContext, builtinIndirectSpecularContext, unpackRGBToNormal, context, packNormalToRGB, float, Fn, If, mix, mrt, normalView, output, pass, roughness, metalness, sample, screenSize, screenUV, smoothstep, time, uniform, vec2, vec3, vec4, velocity, velocityViewZ, texture, renderOutput, clamp, dot, min, sin, fract, max, length, exp, depthToViewZ, cameraNear, cameraFar, cameraProjectionMatrixInverse, cameraWorldMatrix, getViewPosition, cameraPosition,
 } from 'three/tsl';
@@ -21,7 +22,7 @@ export async function createRenderer(canvas: HTMLCanvasElement, forceWebGL: bool
   await r.init();
   r.toneMapping = NoToneMapping; r.outputColorSpace = SRGBColorSpace;
   r.shadowMap.enabled = true; r.shadowMap.type = PCFShadowMap;
-  r.highPrecision = true;
+  farView(r); slim(r);
   return r;
 }
 

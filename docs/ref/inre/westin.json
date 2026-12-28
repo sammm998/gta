@@ -1,0 +1,19 @@
+{
+"id":"westin",
+"look":"Calm non-smoking business hotel with no casino: modern neutral lobby with a restaurant and lobby bar where the casino used to be.",
+"arrive":"From Flamingo Road into the lobby; bar and restaurant open alongside.",
+"lobby":{"shape":"rect","w":20,"d":18,"h":4.5,
+ "floor":{"material":"large stone tile and wood-look","pattern":"plain","colors":["#cfc6b6","#6a503a"]},
+ "walls":{"material":"pale panels, wood slats","colors":["#e8e4da","#8a6844"]},
+ "columns":"square, clad","ceiling":{"form":"flat with coves","colors":["#efece4"]},
+ "lights":"linear coves, drum pendants","center":"long communal table","seating":"sofas, lounge chairs in grey and teal","plants":"potted plants"},
+"desk":{"where":"right","length":7,"form":"2-3 pods","colors":["#8a6844","#e8e4da"],"behind":"textured wood wall"},
+"casino":{"none":true},
+"sights":[{"name":"Lobby restaurant and bar","what":"open bar with backlit shelves, on the former casino floor"}],
+"corridor":{"carpet":{"colors":["#6a6660","#9aa6a8"],"pattern":"abstract"},"walls":["#dedad0"],"doors":"wood","lights":"sconces"},
+"room":{"m2":35,"walls":["#e8e6e0"],"carpet":{"colors":["#8a8880","#b0b4ae"],"pattern":"subtle"},"headboard":"wide wood or fabric panel","bed":"all-white bedding","furniture":"desk, lounge chair","curtains":["#e8e6e0","#9a9488"],"bath":"white, walk-in shower","view":"city, Strip partial"},
+"lifts":"off lobby","facilities":["restaurant","bar","meeting rooms","pool","fitness"],
+"sources":["WebSearch: casino removed about 2018, replaced by restaurant/lobby bar and meeting rooms; non-gaming, non-smoking"],
+"guess":["lobby","desk","sights","corridor","room","lifts"],
+"sure":"low"
+}

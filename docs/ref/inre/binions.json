@@ -1,0 +1,136 @@
+{
+ "id": "binions",
+ "look": "Old-West riverboat gambling hall: low ceilings, dark wood, velvet-flocked walls, stained-glass skylight, old-time lamps.",
+ "arrive": "Fremont Street doors straight into the casino. Hotel rooms (Apache) are a small separate part.",
+ "lobby": {
+  "shape": "rect",
+  "w": 8,
+  "d": 10,
+  "h": 3.5,
+  "floor": {
+   "material": "patterned carpet and tile",
+   "pattern": "",
+   "colors": [
+    "#5a1c18",
+    "#c8b090"
+   ]
+  },
+  "walls": {
+   "material": "red velvet flock paper and dark wood",
+   "colors": [
+    "#6a141a",
+    "#3a1c10"
+   ]
+  },
+  "columns": "none",
+  "ceiling": {
+   "form": "pressed panels",
+   "colors": [
+    "#3a2416"
+   ]
+  },
+  "lights": "small brass lamps",
+  "center": "none",
+  "seating": "none",
+  "plants": "none"
+ },
+ "desk": {
+  "where": "separate room",
+  "length": 5,
+  "form": "small dark wood counter",
+  "colors": [
+   "#3a1c10",
+   "#b08d57"
+  ],
+  "behind": "vintage photos"
+ },
+ "casino": {
+  "carpet": {
+   "colors": [
+    "#4a0e12",
+    "#a03028",
+    "#c09048"
+   ],
+   "pattern": "Victorian scroll on deep red"
+  },
+  "ceiling": {
+   "form": "low flat dark, with a stained-glass skylight panel",
+   "h": 3.2,
+   "colors": [
+    "#1c100c",
+    "#c08a30"
+   ]
+  },
+  "columns": "dark wood posts",
+  "lights": "brass lamps and small chandeliers, gold bulb rows",
+  "walls": "red velvet flock, wood, framed photos of poker champions",
+  "signature": "old-fashioned bar; horseshoe motifs"
+ },
+ "sights": [
+  {
+   "name": "Stained-glass skylight",
+   "what": "Backlit coloured-glass ceiling panel."
+  }
+ ],
+ "corridor": {
+  "carpet": {
+   "colors": [
+    "#4a0e14",
+    "#a88a50"
+   ],
+   "pattern": "scroll"
+  },
+  "walls": [
+   "#d9ccb4",
+   "#4a3424"
+  ],
+  "doors": "dark wood flush doors in shallow recesses, number plate beside",
+  "lights": "round wall sconces every second door, small ceiling downlights"
+ },
+ "room": {
+  "m2": 28,
+  "walls": [
+   "#e0d0b0",
+   "#5a1c1c"
+  ],
+  "carpet": {
+   "colors": [
+    "#4a1a1a",
+    "#a08050"
+   ],
+   "pattern": "floral"
+  },
+  "headboard": "dark wood",
+  "bed": "king or two queens, white linen, runner in accent colour",
+  "furniture": "dark wood dresser with TV, desk, one armchair, two nightstands with lamps",
+  "curtains": [
+   "#8a6a4c",
+   "#f2ede2"
+  ],
+  "bath": "granite or stone-look vanity, white tile, walk-in shower",
+  "view": "city and mountains"
+ },
+ "lifts": "small vintage lift",
+ "facilities": [
+  "steakhouse in the tower",
+  "coffee shop/snack bar",
+  "bar",
+  "Hotel Apache rooms"
+ ],
+ "sources": [
+  "https://www.wikipedia.com/wiki/Binion%27s",
+  "https://special.library.unlv.edu/node/452654",
+  "https://commons.wikimedia.org/wiki/Category:Binion%27s_Gambling_Hall_and_Hotel (no interior photos)"
+ ],
+ "guess": [
+  "lobby.w",
+  "lobby.d",
+  "lobby.h",
+  "desk.length",
+  "casino.ceiling.h",
+  "all hex colours",
+  "no photo viewed",
+  "everything except riverboat style, low ceiling, velvet walls, stained-glass skylight"
+ ],
+ "sure": "low"
+}

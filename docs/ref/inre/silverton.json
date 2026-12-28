@@ -1,0 +1,152 @@
+{
+ "id": "silverton",
+ "look": "Mountain-lodge casino (stone, timber, amber light) under a black open ceiling, with a giant curved saltwater aquarium in the middle and a mermaid bar beside it.",
+ "arrive": "Lodge entrance with timber and stone leads into the casino; the aquarium stands as a large curved wall on the casino floor near the Mermaid Lounge and the buffet/restaurant row. Hotel desk is off to one side of the casino.",
+ "lobby": {
+  "shape": "rect",
+  "w": 18,
+  "d": 22,
+  "h": 7,
+  "floor": {
+   "material": "slate and stone tile",
+   "pattern": "irregular squares",
+   "colors": [
+    "#8a7a68",
+    "#5a4a3c"
+   ]
+  },
+  "walls": {
+   "material": "rough stacked stone and heavy timber",
+   "colors": [
+    "#8a7560",
+    "#5a3418"
+   ]
+  },
+  "columns": "round logs or stone-based timber posts",
+  "ceiling": {
+   "form": "timber trusses",
+   "colors": [
+    "#6a4020",
+    "#2a1c10"
+   ]
+  },
+  "lights": "antler-style and iron chandeliers",
+  "center": "stone fireplace",
+  "seating": "leather sofas, cowhide accents",
+  "plants": "a few pines"
+ },
+ "desk": {
+  "where": "separate room",
+  "length": 10,
+  "form": "timber counter on stone base",
+  "colors": [
+   "#6a4020",
+   "#8a7560"
+  ],
+  "behind": "stone wall with antlers/western art"
+ },
+ "casino": {
+  "carpet": {
+   "colors": [
+    "#c07a28",
+    "#6a2a18",
+    "#3a2414"
+   ],
+   "pattern": "gold-orange organic swirls"
+  },
+  "ceiling": {
+   "form": "open black ceiling with visible ducts; square timber frames hanging below, each with a small inverted amber glass pyramid lamp",
+   "h": 5,
+   "colors": [
+    "#0c0a0a",
+    "#5a3020",
+    "#e08a30"
+   ]
+  },
+  "columns": "stone-based posts with vertical amber light strips",
+  "lights": "amber pyramid and bowl pendants",
+  "walls": "stone and timber",
+  "signature": "Flare bar and Mermaid Lounge"
+ },
+ "sights": [
+  {
+   "name": "Aquarium",
+   "what": "117,000 gallons (440 m3). Curved acrylic face ~3.5 m tall on a low base, green-blue lit, reef, stingrays, sharks, 4,000 fish. Above it a thick rounded rust-orange drum-shaped soffit, topped by a wavy silver-violet canopy with moving water-light. Daily mermaid swimmers."
+  },
+  {
+   "name": "Mermaid Lounge",
+   "what": "Bar beside the tank: wavy violet canopy, columns of amber light on stone bases, green scallop lamps, teal sign."
+  },
+  {
+   "name": "Flare bar ceiling",
+   "what": "Dense grid of white hanging cylinders cut slanted at the bottom, each closed with a blue-violet mirrored oval; granite bar top, white-framed stools."
+  }
+ ],
+ "corridor": {
+  "carpet": {
+   "colors": [
+    "#4a2e1c",
+    "#8a5a30"
+   ],
+   "pattern": "leaf and antler lodge motif"
+  },
+  "walls": [
+   "#d9ccb4",
+   "#4a3424"
+  ],
+  "doors": "dark wood flush doors in shallow recesses, number plate beside",
+  "lights": "round wall sconces every second door, small ceiling downlights"
+ },
+ "room": {
+  "m2": 34,
+  "walls": [
+   "#d8cfc0",
+   "#6a4a30"
+  ],
+  "carpet": {
+   "colors": [
+    "#6a5038",
+    "#c0a478"
+   ],
+   "pattern": "western pattern"
+  },
+  "headboard": "Cowboy glam: leather or cowhide panel with nailheads",
+  "bed": "king or two queens, white linen, runner in accent colour",
+  "furniture": "55-inch TV, desk with executive chair, mini-fridge, rustic wood furniture",
+  "curtains": [
+   "#8a6a4c",
+   "#f2ede2"
+  ],
+  "bath": "walk-in shower, granite vanity",
+  "view": "city and mountains"
+ },
+ "lifts": "wood-framed doors in the hotel wing",
+ "facilities": [
+  "Mermaid Lounge",
+  "Flare bar",
+  "Twin Creeks steakhouse",
+  "buffet/food hall",
+  "Bass Pro Shops attached",
+  "pool deck"
+ ],
+ "sources": [
+  "https://commons.wikimedia.org/wiki/Category:Interior_of_the_Silverton_Casino_Hotel (viewed: aquarium, flare bar)",
+  "https://lasvegasweekly.com/places/silverton-aquarium/",
+  "https://www.travelweekly.com/North-America-Travel/Silverton-Casino-Hotel-Las-Vegas-renovation?ct=usa",
+  "https://www.hospitalitynet.org/announcement/41008261.html"
+ ],
+ "guess": [
+  "lobby.w",
+  "lobby.d",
+  "lobby.h",
+  "desk.length",
+  "casino.ceiling.h",
+  "all hex colours",
+  "arrive",
+  "lobby",
+  "desk",
+  "corridor",
+  "room finishes"
+ ],
+ "sure": "medium"
+}

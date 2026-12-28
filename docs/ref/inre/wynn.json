@@ -1,0 +1,29 @@
+{
+"id":"wynn",
+"look":"Garden atrium of tall trees strung with fairy lights and hung with big flower balls over mosaic-inlaid marble, then a red floral carpet with purple borders under flower-shaped white ceiling rosettes and gold tasselled chandeliers. Warm cream, gold, chocolate and saturated colour.",
+"arrive":"From the main (south) doors you walk into the glass-roofed atrium garden path (~40 m) lined with trees and flower beds; flower carousel/seasonal display in it. Casino opens ahead/around the atrium; registration is to one side off the atrium in its own room with a garden view.",
+"lobby":{"shape":"atrium (garden gallery)","w":20,"d":45,"h":14,
+ "floor":{"material":"polished white-cream marble with large glass mosaic flowers and butterflies","pattern":"winding mosaic ribbon of blooms down the path centre","colors":["#e9e4da","#b5462f","#2f7a5a","#d9a520","#2b2f7a"]},
+ "walls":{"material":"cream plaster/stone; wavy scalloped cream balconies","colors":["#e8e0d0"]},
+ "columns":"round cream columns ~0.9 m dia with gold diamond lattice, flared capitals, ~6 m spacing under scalloped canopy",
+ "ceiling":{"form":"glass skylight roof over trees; scalloped wavy-edged cream soffits around","colors":["#bcd0d8","#e8e0d0"]},
+ "lights":"thousands of warm white fairy lights wound round trunks and branches",
+ "center":"trees in two rows (~8 m, dark trunks, dense canopy) with hanging flower spheres 0.8-1.6 m in red, lime, orange, blue, yellow; flower carousel 4 m high 5 m wide","seating":"none","plants":"solid beds of chrysanthemums (orange, yellow, magenta) and tropical leaves; tall white urns on round bases ~2 m along the path"},
+"desk":{"where":"separate room off the atrium","length":15,"form":"cream stone and dark wood counter","colors":["#e8e0d0","#5a3522","#b89048"],"behind":"tall windows to a garden with water"},
+"casino":{"carpet":{"colors":["#b01f24","#4a1f8a","#d9b040","#3fa0a0","#e06a9a"],"pattern":"bright red field with fine lattice and large folk-style flowers; framed panels with broad purple border and red/yellow stripes; cream marble walkways between panels"},
+ "ceiling":{"form":"chocolate brown with layered wavy cream mouldings; large white petal rosettes (~4 m) above each chandelier; over table pits lowered scalloped canopies with pleated gold-silk valances","h":5.5,"colors":["#6e3f22","#efe6d2","#d9b668"]},
+ "columns":"few; cream piers","lights":"gold umbrella-shaped chandeliers ~2.5 m with cream shades and tassels down the aisle every ~10 m; drum pendant lamps (gold lattice, ~1 m) over each gaming table","walls":"dark wood panelled restaurant fronts, cream pilasters",
+ "signature":"white-framed chairs with red backs at tables; black oval gilt-edged hanging signs"},
+"sights":[
+ {"name":"Atrium garden","what":"see lobby"},
+ {"name":"Flower carousel","what":"4 m tall, 4.9 m wide carousel covered in flowers, rotating, in the atrium; companion flower hot-air balloon"},
+ {"name":"Lake of Dreams","what":"outside restaurants: dark pond with ~12 m waterfall wall from a forested hill","guess":true},
+ {"name":"Esplanade","what":"shopping corridor with the same red carpet, marble and wavy ceiling"}
+],
+"corridor":{"carpet":{"colors":["#6e4a2e","#c9a878","#efe6d2"],"pattern":"tone-on-tone lattice"},"walls":["#d9c3a0","#efe6d2"],"doors":"cream or dark wood flush panel doors with slim brass hardware","lights":"small shaded sconces and downlights"},
+"room":{"m2":58,"walls":["#d9b08c"],"carpet":{"colors":["#f0e6d4","#c49a6c"],"pattern":"square grid lattice, cream squares with caramel lines"},"headboard":"tall cream upholstered/leather headboard","bed":"white linen, bronze-gold satin bed skirt","furniture":"cream lacquer chest and nightstands, round white table with two tub chairs, cream sofa and round ottoman, white desk chair, large flower pop-art picture","curtains":["#c99a5a","#f4efe6"],"bath":"marble, double vanity, tub and glass shower","view":"floor-to-ceiling window wall with Strip view"},
+"lifts":"tower lift lobby off the casino behind a host desk; cream marble and dark wood","facilities":["SW Steakhouse","Wing Lei","sportsbook","Wynn Plaza/Esplanade shops","nightclubs","poker room"],
+"sources":["commons Category:Interior_of_the_Wynn_Las_Vegas, Casino_at_the_Wynn: viewed casino 2026-09-27, esplanade, indoor garden, scalloped canopy, hotel room","WebSearch: flower carousel 13 ft x 16 ft (vegas411/americajr), mosaic floor by Budri"],
+"guess":["lobby.w","lobby.d","lobby.h","desk","casino.ceiling.h","corridor","room.m2","room.bath","lifts"],
+"sure":"high"
+}

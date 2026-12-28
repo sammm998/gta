@@ -1,0 +1,128 @@
+{
+ "id": "dtgrand",
+ "look": "Former Lady Luck remade as industrial-vintage downtown: exposed brick, dark steel, Edison bulbs, warm wood.",
+ "arrive": "Doors from 3rd Street area into the compact casino with bar; desk to the side.",
+ "lobby": {
+  "shape": "rect",
+  "w": 12,
+  "d": 16,
+  "h": 4.5,
+  "floor": {
+   "material": "polished concrete and wood",
+   "pattern": "",
+   "colors": [
+    "#8a8478",
+    "#5a3c28"
+   ]
+  },
+  "walls": {
+   "material": "red brick and dark steel",
+   "colors": [
+    "#8a4a38",
+    "#242220"
+   ]
+  },
+  "columns": "black steel columns",
+  "ceiling": {
+   "form": "exposed, dark",
+   "colors": [
+    "#181616"
+   ]
+  },
+  "lights": "Edison bulb clusters",
+  "center": "none",
+  "seating": "leather club chairs",
+  "plants": "none"
+ },
+ "desk": {
+  "where": "left",
+  "length": 8,
+  "form": "reclaimed wood counter",
+  "colors": [
+   "#5a3c28",
+   "#242220"
+  ],
+  "behind": "brick wall with clock/art"
+ },
+ "casino": {
+  "carpet": {
+   "colors": [
+    "#1c1a1c",
+    "#6a2a24",
+    "#8a7a60"
+   ],
+   "pattern": "distressed vintage rug pattern"
+  },
+  "ceiling": {
+   "form": "open dark ceiling with ducts",
+   "h": 4,
+   "colors": [
+    "#151314",
+    "#5a3c28"
+   ]
+  },
+  "columns": "steel and brick",
+  "lights": "factory pendants, filament bulbs",
+  "walls": "brick, steel-frame glazing",
+  "signature": "bar with shelves in black steel"
+ },
+ "sights": [],
+ "corridor": {
+  "carpet": {
+   "colors": [
+    "#2a2a30",
+    "#8a5a40"
+   ],
+   "pattern": "muted geometric"
+  },
+  "walls": [
+   "#d0ccc4",
+   "#3a3432"
+  ],
+  "doors": "dark wood flush doors in shallow recesses, number plate beside",
+  "lights": "round wall sconces every second door, small ceiling downlights"
+ },
+ "room": {
+  "m2": 33,
+  "walls": [
+   "#d8d2c8",
+   "#3a3432"
+  ],
+  "carpet": {
+   "colors": [
+    "#6f5a44",
+    "#b59a74"
+   ],
+   "pattern": "small tonal geometric"
+  },
+  "headboard": "vintage-industrial panel with old-Vegas photo art",
+  "bed": "king or two queens, white linen, runner in accent colour",
+  "furniture": "dark wood dresser with TV, desk, one armchair, two nightstands with lamps",
+  "curtains": [
+   "#8a6a4c",
+   "#f2ede2"
+  ],
+  "bath": "granite or stone-look vanity, white tile, walk-in shower",
+  "view": "city and mountains"
+ },
+ "lifts": "dark steel",
+ "facilities": [
+  "Triple George Grill",
+  "Pizza Rock (nearby)",
+  "Citrus rooftop pool deck",
+  "sportsbook"
+ ],
+ "sources": [
+  "https://commons.wikimedia.org/wiki/Category:Downtown_Grand (no interior photos)"
+ ],
+ "guess": [
+  "lobby.w",
+  "lobby.d",
+  "lobby.h",
+  "desk.length",
+  "casino.ceiling.h",
+  "all hex colours",
+  "no sources for interior: whole file is from general knowledge and unverified"
+ ],
+ "sure": "low"
+}

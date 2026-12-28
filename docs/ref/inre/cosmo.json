@@ -1,0 +1,22 @@
+{
+"id":"cosmo",
+"look":"Dark, glossy and glittering: black speckled terrazzo floors with pale swirls, mirrored and screen-wrapped columns, blue-violet cove light, big crystal fixtures, and a three-storey bar standing inside a curtain of millions of hanging crystal bead strands.",
+"arrive":"From the porte-cochere you enter the West Lobby: tall mirrored space with 8 square columns that are video screens all round; registration desks along the sides, escalators up. From the Strip side the casino is straight ahead with the Chandelier bar in the middle, three floors high.",
+"lobby":{"shape":"rect","w":30,"d":30,"h":7,"floor":{"material":"polished black terrazzo and marble","pattern":"white geometric border bands and large swirl medallions","colors":["#14141c","#cfcabd","#6a2f45"]},"walls":{"material":"mirror panels, dark stone and bronze mirror tiles","colors":["#1b1a1f","#6b5a3a"]},"columns":"8 columns about 4.5 m high, square ~1.2 m, each face a stack of HD screens showing slow moving art, mirrors around them","ceiling":{"form":"flat mirrored/dark with recesses","colors":["#101014","#2a22a0"]},"lights":"screens are main light; blue-violet coves; small square downlights","center":"the screen column forest itself","seating":"low dark leather benches","plants":"none or few"},
+"desk":{"where":"left","length":20,"form":"dark stone counter, several stations","colors":["#1a1a1e","#8a7a58"],"behind":"mirrored wall with art and lit shelves"},
+"casino":{"carpet":{"colors":["#3a3f55","#b9b4a8","#8e2f35","#1c1c24"],"pattern":"large loose painterly swirls/brush strokes; older areas red flowers and scrolls on black"},"ceiling":{"form":"flat stepped soffits with round recesses and rectangular coffers of faceted blue-lit glass","h":4.5,"colors":["#c9c6cc","#2a2338","#2b30c8"]},"columns":"square columns clad in small mirror tiles with inset lit crystal squares; other round columns in rippled reflective cladding","lights":"long rectangular crystal-prism valances (~8 x 0.6 m) over slot banks; round chandeliers ~3 m of white glass petals ringed by black metal hoops; blue/violet coves","walls":"mirror, dark wood, gold-bronze","signature":"Chandelier bar: oval three-level bar ~20 m across wrapped from roof to near floor in swagged crystal bead curtains, warm pink-white glow, curving stairs and escalators; terrazzo walkway with swirl medallions cutting through carpet"},
+"sights":[
+{"name":"The Chandelier","what":"3 storeys, ~15 m high bead-curtain cylinder with bar floors inside, centre of casino"},
+{"name":"Screen columns","what":"West Lobby, see lobby.columns"},
+{"name":"Giant shoe","what":"oversized high-heel sculptures (~2.5 m) in solid bright colours placed around the property"},
+{"name":"Art-o-mat","what":"old cigarette vending machines selling small artworks"},
+{"name":"Block 16 food hall","what":"second-floor food hall in industrial/street style with neon"}
+],
+"corridor":{"carpet":{"colors":["#2b2a33","#6e5a6e","#b8a98a"],"pattern":"abstract bold"},"walls":["#3a3540","#d7d2c8"],"doors":"dark wood veneer, art pieces beside","lights":"low warm sconces/coves, moody"},
+"room":{"m2":57,"walls":["#e4ded2","#3c3038"],"carpet":{"colors":["#7d746c","#4a3f48"],"pattern":"subtle abstract"},"headboard":"large upholstered headboard panel with bold art above","bed":"white linen with a colour accent","furniture":"residential: kitchenette, sofa, sunken-look soaking tub in many, eclectic books and art","curtains":["#cfc8bc","#5a4a5a"],"bath":"marble, double sink, Japanese-style soaking tub","view":"PRIVATE BALCONY/terrace with sliding glass door (signature), Strip and Bellagio fountains"},
+"lifts":"mirrored lift lobbies with screen or art walls",
+"facilities":["The Chandelier bar","Vesper bar","Marquee nightclub","Wicked Spoon buffet","Jaleo","STK","Block 16 food hall","The Chelsea theatre","Boulevard Pool"],
+"sources":["Commons: Interior of the Cosmopolitan of Las Vegas 2026-09-27 1 and 2 - casino, columns, floor, crystal fixtures","Commons: Cosmopolitan Las Vegas 5 2013-06-22 - Chandelier bead curtains","architizer / planar (search summary) - 8 screen columns ~15 ft","rockwellgroup.com (search summary)"],
+"guess":["lobby.w","lobby.d","lobby.h","desk","casino.ceiling.h","corridor","room.walls","room.carpet","room.headboard","lifts"],
+"sure":"high"
+}

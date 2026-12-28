@@ -1,0 +1,125 @@
+{
+ "id": "wlv",
+ "look": "Calm non-gaming tower: desert-stone minimalism inherited from Delano (rough pale stone, a large boulder-like art piece) now mixed with W's darker warm lounge styling; same gold glass as Mandalay.",
+ "arrive": "Own porte-cochere; arrival lobby with reception, the Living Room lounge-bar just off it; passage to Mandalay Bay and its casino. No casino in the tower. Skyfall lounge on floor 64.",
+ "lobby": {
+  "shape": "rect",
+  "w": 24,
+  "d": 18,
+  "h": 7,
+  "floor": {
+   "material": "large-format stone",
+   "pattern": "plain",
+   "colors": [
+    "#cfc4b0",
+    "#4a443c"
+   ]
+  },
+  "walls": {
+   "material": "split-face desert stone, wood, glass",
+   "colors": [
+    "#b9a889",
+    "#3a2e26"
+   ]
+  },
+  "columns": "square stone-clad piers",
+  "ceiling": {
+   "form": "flat with coves",
+   "colors": [
+    "#e4ddd0",
+    "#2a2422"
+   ]
+  },
+  "lights": "warm coves, sculptural pendants",
+  "center": "large desert boulder / stone artwork",
+  "seating": "low lounge sofas, warm tones",
+  "plants": "desert plants"
+ },
+ "desk": {
+  "where": "right",
+  "length": 10,
+  "form": "stone block counter",
+  "colors": [
+   "#b9a889",
+   "#2a2422"
+  ],
+  "behind": "textured stone or art wall"
+ },
+ "casino": null,
+ "sights": [
+  {
+   "name": "Desert stone art",
+   "what": "boulder and desert artworks in the lobby (Delano legacy)"
+  },
+  {
+   "name": "Living Room lounge",
+   "what": "warm lounge bar with sofas, lamps, bar counter just off arrival lobby"
+  },
+  {
+   "name": "Skyfall lounge (64th floor)",
+   "what": "rooftop bar, redone Oct 2026, warm rich tones and metallic accents, wall of windows north up the Strip"
+  }
+ ],
+ "corridor": {
+  "carpet": {
+   "colors": [
+    "#3a3430",
+    "#8a7458"
+   ],
+   "pattern": "abstract sand lines"
+  },
+  "walls": [
+   "#cfc6b4",
+   "#3a302a"
+  ],
+  "doors": "dark wood",
+  "lights": "low warm"
+ },
+ "room": {
+  "m2": 67,
+  "walls": [
+   "#d9d0bf",
+   "#4a3a30"
+  ],
+  "carpet": {
+   "colors": [
+    "#8a7e6c"
+   ],
+   "pattern": "subtle"
+  },
+  "headboard": "full-width wood or fabric panel",
+  "bed": "white linen",
+  "furniture": "all suites: separate living room with sofa, wet bar",
+  "curtains": [
+   "#cfc4b0",
+   "#3a302a"
+  ],
+  "bath": "large stone bath with two basins",
+  "view": "floor-to-ceiling gold-tinted windows"
+ },
+ "lifts": "stone and dark wood lobby",
+ "facilities": [
+  "Living Room lounge",
+  "Skyfall lounge",
+  "spa (Bathhouse)",
+  "breakfast cafe"
+ ],
+ "sources": [
+  "search summaries: Wikipedia W Las Vegas; hauteliving Oct 2026 (Skyfall); thebulkheadseat review - lobby still reads as Delano; room refresh planned to 2028"
+ ],
+ "guess": [
+  "lobby.w",
+  "lobby.d",
+  "lobby.h",
+  "desk.length",
+  "desk.colors",
+  "casino.ceiling.h",
+  "corridor",
+  "lifts",
+  "arrive",
+  "lobby",
+  "desk",
+  "room"
+ ],
+ "sure": "low"
+}

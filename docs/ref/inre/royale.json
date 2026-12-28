@@ -1,0 +1,19 @@
+{
+"id":"royale",
+"look":"Small, busy, low-ceilinged walk-in casino right on the sidewalk, cheap drinks and bright signs; hotel part is a Best Western Plus.",
+"arrive":"Open doors straight from the Strip sidewalk into the machines.",
+"lobby":{"shape":"rect","w":8,"d":7,"h":3.2,
+ "floor":{"material":"tile","pattern":"plain","colors":["#c8bca4"]},
+ "walls":{"material":"paint","colors":["#d8ccb0","#1c2c66"]},
+ "columns":"none","ceiling":{"form":"flat","colors":["#e8e4da"]},
+ "lights":"downlights","center":"none","seating":"two chairs","plants":"none"},
+"desk":{"where":"separate room","length":4,"form":"small counter","colors":["#6a4a30"],"behind":"key and sign wall"},
+"casino":{"carpet":{"colors":["#5a1c28","#c8a040","#1c2c66"],"pattern":"busy repeat"},"ceiling":{"form":"low with mirrors and rows of bulbs","h":3.2,"colors":["#2a2028","#ffd060"]},"columns":"square mirrored","lights":"neon and bulbs","walls":"signs, screens, promo banners","signature":"tight, loud, crowded; bar with beer-pong tables"},
+"sights":[{"name":"Street frontage","what":"open front with neon and food counters"}],
+"corridor":{"carpet":{"colors":["#2a3050","#8a7a50"],"pattern":"repeat"},"walls":["#e0d8c4"],"doors":"wood","lights":"ceiling"},
+"room":{"m2":30,"walls":["#e8e2d4"],"carpet":{"colors":["#6a5c4a","#94846a"],"pattern":"subtle"},"headboard":"wood panel","bed":"white","furniture":"desk, fridge, TV","curtains":["#8a6a44"],"bath":"tile","view":"Strip or rear"},
+"lifts":"one small lift bank at the back","facilities":["casino","bar","fast food","pool"],
+"sources":["none found: no photos or descriptions of the interior"],
+"guess":["look","arrive","lobby","desk","casino","sights","corridor","room","lifts","facilities"],
+"sure":"low"
+}

@@ -1,0 +1,167 @@
+{
+ "id": "mgm",
+ "look": "The golden lion on a bed of flowers in a large lobby with gilded stars on the ceiling, a very long front desk with video screens behind it, green-and-gold Art Deco accents, and an enormous casino.",
+ "arrive": "Strip-corner entrance leads through a lion-themed rotunda/promenade into the huge casino (about 16000 m2); the hotel lobby with its gold lion statue and long registration desk is reached from the porte-cochere on the other side, with the casino beyond it. Grand Garden Arena, pool and restaurant row are far back.",
+ "lobby": {
+  "shape": "rect",
+  "w": 55,
+  "d": 30,
+  "h": 9,
+  "floor": {
+   "material": "polished marble",
+   "pattern": "large geometric Art Deco inlay with borders",
+   "colors": [
+    "#e0d3b8",
+    "#1f4a3a",
+    "#3a2a22",
+    "#b9974e"
+   ]
+  },
+  "walls": {
+   "material": "cream stone, dark wood and bronze",
+   "colors": [
+    "#d8c8a8",
+    "#4a3020",
+    "#1f4a3a"
+   ]
+  },
+  "columns": "square and round piers clad in stone and bronze, about 6-8",
+  "ceiling": {
+   "form": "shallow round dome over the lion, cream panels pricked with hundreds of tiny star lights; flat ceiling around with small gilt stars",
+   "colors": [
+    "#e8b860",
+    "#f4dc9a",
+    "#8a5a2a"
+   ]
+  },
+  "lights": "star points in dome, many small downlights, warm gold overall",
+  "center": "gold seated lion, ~2.5 m high, on a low oval black plinth on a round platform (flowers or event displays around it)",
+  "seating": "check-in kiosks along one wall, few benches",
+  "plants": "large flower beds around the lion"
+ },
+ "desk": {
+  "where": "right",
+  "length": 45,
+  "form": "very long marble and wood counter with many stations",
+  "colors": [
+   "#4a3020",
+   "#c9a45c",
+   "#e0d3b8"
+  ],
+  "behind": "long wall of large video screens; rope queue lines in front"
+ },
+ "casino": {
+  "carpet": {
+   "colors": [
+    "#3a1f2a",
+    "#1f4a48",
+    "#b0894a",
+    "#6a2a30"
+   ],
+   "pattern": "large swirling Art Deco scrolls and fans"
+  },
+  "ceiling": {
+   "form": "low flat with stepped circular and rectangular coves",
+   "h": 5,
+   "colors": [
+    "#2a2224",
+    "#c9b48a"
+   ]
+  },
+  "columns": "square columns with mirror/bronze cladding",
+  "lights": "chandeliers, coves, colour-lit recesses",
+  "walls": "mostly open to restaurants and lounges",
+  "signature": "central circular lounge bar (lobby bar/Centrifuge style) with tiered lit canopy; themed zones"
+ },
+ "sights": [
+  {
+   "name": "Lobby lion",
+   "what": "see lobby.center"
+  },
+  {
+   "name": "Strip lion",
+   "what": "13.7 m gilded bronze seated lion on a round fountain pedestal at the Strip corner, gold torch bowls on tall cream pylons; use for entrance facade"
+  },
+  {
+   "name": "Lion habitat",
+   "what": "glass enclosure with rocks and trees inside the casino; REMOVED in 2012, do not build for 2026"
+  },
+  {
+   "name": "Restaurant/entertainment district",
+   "what": "broad promenade with storefront facades toward the arena"
+  }
+ ],
+ "corridor": {
+  "carpet": {
+   "colors": [
+    "#3b3440",
+    "#b08a5a",
+    "#6a2f4a"
+   ],
+   "pattern": "vivid modern repeat"
+  },
+  "walls": [
+   "#d8d2c8",
+   "#8a8688"
+  ],
+  "doors": "walnut-tone doors, original art and LED art pieces between them",
+  "lights": "vertical sconces"
+ },
+ "room": {
+  "m2": 36,
+  "walls": [
+   "#b9b4ad",
+   "#5a3a26"
+  ],
+  "carpet": {
+   "colors": [
+    "#4a3a5a",
+    "#a0704a",
+    "#2a6a70"
+   ],
+   "pattern": "vivid disco-era pattern"
+  },
+  "headboard": "tailored upholstered headboard, walnut or soft grey stone surround",
+  "bed": "white linen, one king or two queens",
+  "furniture": "walnut finishes, lit integrated closet, wall TV, fridge, custom art",
+  "curtains": [
+   "#b8b0a4"
+  ],
+  "bath": "walk-in glass shower, porcelain finishes",
+  "view": "Strip or mountains, green-tinted glass"
+ },
+ "lifts": "several tower lift banks off the casino/lobby, bronze-gold doors",
+ "facilities": [
+  "Grand Garden Arena",
+  "David Copperfield theatre",
+  "KA theatre",
+  "Hakkasan",
+  "Netflix Bites",
+  "Palm Tree Beach Club",
+  "Morimoto",
+  "Joel Robuchon",
+  "pool complex"
+ ],
+ "sources": [
+  "Commons: Lion statue in MGM Las Vegas.jpg (c. 2013) - lion, starry dome, screen wall, check-in",
+  "search summaries: reviewers (gold lion on flower dais, gilded ceiling stars, kiosks and staffed desks); yogonet/hotelbusiness Nov 2025 - $300M Gensler room remodel (walnut, vivid carpet, grey stone, sconces)",
+  "Commons: MGM Lion in Las Vegas.JPG, LasVegas Casino MGM Grand.jpg (exterior lion); MGM Grand Casino Lion Habitat.JPG (old habitat). No current lobby or casino photo could be viewed"
+ ],
+ "guess": [
+  "lobby.w",
+  "lobby.d",
+  "lobby.h",
+  "desk.length",
+  "desk.colors",
+  "casino.ceiling.h",
+  "corridor",
+  "lifts",
+  "arrive",
+  "lobby.floor",
+  "lobby.walls",
+  "lobby.columns",
+  "casino",
+  "room.carpet.colors"
+ ],
+ "sure": "medium"
+}
