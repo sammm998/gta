@@ -1,0 +1,4 @@
+/** Vapnens siffror på servern, så att ingen kan hitta på sin egen skada. Måste stämma med src/game/gundefs.ts (kontrolleras i tests/net.test.ts). [skada, full skada till meter, räckvidd, sekunder mellan skott, hagel] */
+export const ARMS = { '': [.13, 1.6, 2.2, .3, 1], kniv: [.44, 1.4, 2.4, .46, 1], bat: [.5, 1.75, 2.8, .74, 1], kofot: [.46, 1.65, 2.7, .66, 1], pistol: [.36, 35, 160, .15, 1], revolver: [.72, 45, 190, .4, 1], kpist: [.25, 40, 170, .074, 1], hagel: [.17, 12, 60, .86, 9], gevar: [.5, 170, 500, .12, 1], prick: [1.3, 600, 1000, 1.3, 1], elpistol: [.12, 7.5, 7.5, .5, 1] };
+/** Skadan på ett avstånd. head = träff i huvudet. */
+export const damage = (id, d, head) => { const a = ARMS[id]; if (!a || d > a[2] + 3) return 0; return a[0] * (d <= a[1] ? 1 : Math.max(.3, 1 - (d - a[1]) / Math.max(.01, a[2] - a[1]) * .7)) * (head ? 2.6 : 1); };

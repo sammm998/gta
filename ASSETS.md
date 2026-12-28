@@ -13,6 +13,6 @@
 | Palmer och träd | Egna, `src/world/plants.ts` | Eget arbete | gator, parker, öken |
 | Typsnitt i spelet | Barlow Condensed (Jeremy Tribby), via @fontsource | SIL OFL 1.1 | `node_modules`, byggs in |
 | KTX2-avkodare | Basis Universal (Binomial) | Apache 2.0 | `public/basis` |
-| Bibliotek | three (MIT), Rapier (Apache 2.0), earcut (ISC), clipper2-ts (BSL-1.0) | | |
+| Bibliotek | three (MIT), Rapier (Apache 2.0), earcut (ISC), clipper2-ts (BSL-1.0), ws (MIT, onlinespelets server) | | |
 
 ambientCG gick inte att nå från byggmiljön; alla material kommer därför från Poly Haven. Hotellnamn tillhör sina ägare och används för platsernas verkliga namn; inga logotyper har kopierats.

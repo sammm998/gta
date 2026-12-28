@@ -23,6 +23,7 @@
 - Spela ett manus: `node tools/test/play.cjs "q=low&still" tools/test/hotell.cjs` (se `PLAN.md`).
 
 - F3 i spelet visar bilder/s och vad som orsakade senaste hacken. Samma siffror skickas anonymt till `/perf` på vår server och syns i Railways logg som rader med `PERF` (kan stängas av i menyn).
+- Online med två webbläsare: `npm run build`, `PORT=5188 npm start`, `URL=http://localhost:5188 node tools/test/online.cjs utmapp` (`DEL=chatt,rum,bil,tom,skott`). Ändras vapnens siffror i `gundefs.ts` ska `server/arms.mjs` ändras likadant (testas).
 - Bilder inne i många hotell: `node tools/test/insida.cjs utmapp luxor,paris lobby,standard` (`W=640`, `VY=`).
 - Gå in genom dörrar: `tools/test/dorr.cjs` (`HOTELL=venetian,luxor`, `INIT=tools/test/pipehook.js` visar vilka grafikprogram som byggs under spel, `BILD=1`).
 - Fart: `tools/test/prestanda.cjs` (`DEL=still,kor,profil,hack,resa`), `skrivet.cjs` (vad som skickas till grafikkortet per bild), `pass.cjs` (ritanrop per pass). `game.blind = true` (i `step`) hoppar över ritningen.
