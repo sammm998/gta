@@ -1,5 +1,5 @@
 # PLAN – NEON MIRAGE
-Senast uppdaterad: fas A–E klara, fas F (alla färdsätt) är nästa steg.
+Senast uppdaterad: fas A–F klara, fas G (resten av staden) pågår.
 
 ## Läge
 - [x] **A** Projekt, kartimport, testverktyg
@@ -7,7 +7,8 @@ Senast uppdaterad: fas A–E klara, fas F (alla färdsätt) är nästa steg.
 - [x] **C** Komplett hotell. Alla 42 går att gå in i, 39 har rum
 - [x] **D** Butiker, pengar, väska, karta med GPS och taxi, sparning
 - [x] **E** Trafik i filer med signaler, folk på trottoarerna, polis
-- [ ] F Alla färdsätt · [ ] G Resten av staden · [ ] H Uppdrag, ljud, väder, menyer · [ ] I Slutpass
+- [x] **F** Motorcyklar, båtar, vattenskoter, flygplan, helikopter, jetpack, fallskärm, polishelikopter
+- [ ] G Resten av staden (hotell i Downtown och förorterna klara) · [ ] H Uppdrag, ljud, väder, menyer · [ ] I Slutpass
 
 ## Byggt och testat
 - Kartdata: 13 230 block à 500 m (hela dalen, Lake Mead, Red Rock), vägnät `nav.bin`, 42 hotell + 5 landmärken i `hotels.json`. Kontrollerat mot satellitbild med `tools/map/satview.py`.
@@ -27,6 +28,11 @@ Senast uppdaterad: fas A–E klara, fas F (alla färdsätt) är nästa steg.
 - `game.eye = [x, y, z, målx, måly, målz]` ger fast testkamera i spelet. `game.wait(s)` väntar i speltid.
 - Ljus: `game.meter()` öppnar bländaren i skugga. Himlen som belyser marken = `envSky` i `globals.ts`; speglingar i `probe.ts` måste dra bort exakt samma himmel.
 - Grafikkedja i WebGPU och WebGL2 (`src/gfx/renderer.ts`): förpass → AO/SSR → bild → TRAA → glöd → filmisk ton.
+
+- Farkoster: `src/game/craft.ts` (fysik för mc, båt, plan, helikopter), `rider.ts`/`src/anim/ride.ts` (hur man sitter), `fleet.ts` (hyra, köpa, stjäla, tanka vid baser), `effects.ts` + `src/gfx/fx.ts` (rök, eld, stänk, spår, explosion), `airunit.ts` (polishelikopter från nivå 4), `src/world/aero.ts` (flygplatser, plattor, bryggor; data från `tools/map/aero.py`).
+- Testat genom att spela: `DEL=mc,bat,plan,heli,hopp,jet,polis,kop node tools/test/play.cjs "q=medium&still" tools/test/fordon.cjs`. Allt OK.
+- `game.goto` laddar bara kvarteren vid målet och lämnar huset man var i. Två `goto` samtidigt: den senaste gäller.
+- 78 hotell går att gå in i (42 på Strip-listan + 36 i Downtown, vid Strip och i förorterna, `tools/map/hotels.py`). Efter ändring: `python hotels.py; python build.py hotell id1,id2` (bygger om blocken där husen står).
 
 ## Bygga om kartdata (behövs normalt inte, resultatet ligger i public/world)
 `cd tools/map; python fetch_osm.py; fetch_dem.py; fetch_sat.py; build.py; hotels.py` (behöver duckdb, shapely, numpy, scipy, rasterio, pillow). Rådata hamnar i `data/raw` (ej i Git).

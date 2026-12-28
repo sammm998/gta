@@ -535,12 +535,15 @@ def run(a):
 if __name__ == '__main__':
     cmd = sys.argv[1]
     if cmd == 'prep': prep()
-    elif cmd == 'chunks':
+    elif cmd in ('chunks', 'hotell'):   # hotell = bara blocken där hotellen står
         t = time.time(); init(); foot_heights(); cluster_id(0); near_nodes((0, 0), 1); print('init', round(time.time() - t), flush=True)
         ix = json.load(open(f'{OUT}/index.json'))
-        if len(sys.argv) > 2: x0, z0, x1, z1 = [round(float(v) * 1000 / CHUNK) for v in sys.argv[2:6]]
+        if cmd == 'chunks' and len(sys.argv) > 2: x0, z0, x1, z1 = [round(float(v) * 1000 / CHUNK) for v in sys.argv[2:6]]
         else: x0, z0, x1, z1 = round(ix['x0'] / CHUNK), round(ix['z0'] / CHUNK), round(ix['x1'] / CHUNK), round(ix['z1'] / CHUNK)
         jobs = [(x, z) for x in range(x0, x1) for z in range(z0, z1)]
+        if cmd == 'hotell':
+            hs = json.load(open(f'{OUT}/hotels.json'))['hotels']; only = set(sys.argv[2].split(',')) if len(sys.argv) > 2 else None; V = [v for h in hs if not only or h['id'] in only for q in h['pod'] + [t['p'] for t in h['tow']] for v in q]
+            jobs = sorted({(math.floor(x / CHUNK), math.floor(z / CHUNK)) for x, z in V})
         jobs.sort(key=lambda a: math.hypot(a[0] + .5, a[1] + .5))
         import multiprocessing as mp; mp.set_start_method('fork'); k = 0; tot = 0
         with mp.Pool(int(os.environ.get('NP', 3))) as p:

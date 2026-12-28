@@ -12,7 +12,7 @@ export const GENERIC: Style[] = [
   S({ bay: 3.4, fh: 3.8, w: .56, h: .5, sill: .28, gf: 0, layer: TEX.brick, wall: 'b98a6c', pal: .3, lit: .15 }), S({ bay: 6, fh: 3, w: 0, h: 0, lit: 0 }), S({ bay: 4.2, fh: 7, w: .28, h: .62, sill: .22, wall: 'e4d8c2', pal: .4, lit: .3 }), S({ bay: 6, fh: 6, w: 0, h: 0, wall: 'dcdcd8', pal: 0, layer: TEX.corr, lit: 0 }),
 ];
 export const STYLES: Style[] = [...GENERIC];
-export const MAXSTY = 240;
+export const MAXSTY = 480;
 const PALETTE = ['d9c7ab', 'cdb798', 'e3d6c0', 'c4a988', 'd6bca0', 'e8dfcf', 'b99c7e', 'cfae94', 'ddcdb8', 'd2b48f', 'c9bda9', 'ead9bd', 'bfa48c', 'd8c4b0', 'e0cbb0', 'cbb59d'];
 const tab = uniformArray(Array.from({ length: MAXSTY * 6 }, () => new Vector4()));
 export function uploadStyles(): void { const a = tab.array as Vector4[]; STYLES.forEach((s, i) => { a[i * 6]!.set(s.bay, s.fh, s.w, s.h); a[i * 6 + 1]!.set(s.sill, s.gf, s.mode, s.layer); a[i * 6 + 2]!.set(...lin(s.wall), s.pal); a[i * 6 + 3]!.set(...lin(s.glass), s.mirror); a[i * 6 + 4]!.set(...lin(s.acc), s.lit); a[i * 6 + 5]!.set(...lin(s.wash ?? 'ffc98a'), s.washI ?? 0); }); }

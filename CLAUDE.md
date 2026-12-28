@@ -16,6 +16,7 @@
 - Kartdata byggs om med `tools/map/*.py` (se `PLAN.md`). Modeller: `tools/assets/*`.
 
 - Fas E-prov (trafik, folk, polis): `tools/test/gata.cjs`, välj delar med `DEL=`.
+- Fas F-prov (farkoster): `tools/test/fordon.cjs`, `DEL=mc,bat,plan,heli,hopp,jet,polis,kop`.
 - Spela ett manus: `node tools/test/play.cjs "q=low&still" tools/test/hotell.cjs` (se `PLAN.md`).
 
 ## Teknik att känna till

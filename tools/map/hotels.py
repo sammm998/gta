@@ -56,15 +56,66 @@ H = [
  ('plaza', 'PLAZA', 'Hotel & Casino', 'välvd ljusport vid Main Street', 'grid', 'flat', ['e8dfcc', '46525a', 'd8a63c', 'ffcf5a'], ['49fbff88'], [], dict(feature='plaza', at=[2360, -6275], gen=[[2290, -6330, 24, 84, .5, 76]], hp=11)),
  ('nugget', 'GOLDEN NUGGET', 'Las Vegas', 'vitt och guld', 'classic', 'cornice', ['f0ebe0', '5a5a4a', 'd1a443', 'ffcf40'], ['f43918ec'], [], dict(gen=[[2430, -6100, 70, 20, .6, 82], [2510, -6165, 20, 56, .6, 68]], hp=12)),
  ('fremont', 'FREMONT', 'Hotel & Casino', '50-tal', 'grid', 'flat', ['d9d2c4', '3c4a56', 'c2362f', 'ff4a3a'], ['c748c3d2'], [], dict(gen=[[2680, -6250, 60, 20, .6, 58]], hp=12)),
+ # --- Downtown
+ ('fourq', 'FOUR QUEENS', 'Hotel & Casino', 'guldgul fasad med ljusband längs Fremont', 'grid', 'flat', ['dcc48e', '4c4a44', 'b03a3a', 'ffcf4a'], ['d6aafcdc'], [], dict(parts=[('3f8c26', 52)], hp=12, fre=1)),
+ ('binions', "BINION'S", 'Gambling Hall', 'neonklädd kasinofasad från 50-talet', 'grid', 'flat', ['d8c9a8', '4a4a4a', 'c8902c', 'ffb52e'], ['1637d5c6', 'fe2ed949', 'b4e96c2f', 'e76226f5'], [], dict(gen=[[2553, -6330, 22, 46, .5, 84]], hp=12, fre=1)),
+ ('ggate', 'GOLDEN GATE', 'Hotel & Casino', 'stadens äldsta hotell, 1906', 'classic', 'cornice', ['e4d8bf', '4e5458', 'c49a3e', 'ffcf5a'], ['36e06d77'], [], dict(gen=[[2388, -6262, 26, 40, .5, 19]], hp=9, fre=1)),
+ ('thed', 'THE D', 'Las Vegas', 'brunrött torn, 34 våningar', 'bands', 'flat', ['cbb9a0', '4a4440', 'c8202a', 'ff3038'], ['0b94f536'], [], dict(parts=[('9585e5', 104), ('24a462', 40)], hp=11, fre=1)),
+ ('mainst', 'MAIN STREET STATION', 'Casino, Brewery & Hotel', 'tegel i viktoriansk stil', 'classic', 'cornice', ['b98562', '4c5458', 'e6d6b4', 'ffcf86'], ['2aff6cda'], [], dict(parts=[('d13e7b', 51)], hp=10)),
+ ('calif', 'THE CALIFORNIA', 'Hotel & Casino', 'vitt med orange, Hawaiis andra hem', 'bands', 'flat', ['ece4d4', '4c5a62', 'e07a2c', 'ff9a3a'], ['9dc738f6'], [], dict(parts=[('b18a25', 47), ('fb163e', 38)], hp=9)),
+ ('dtgrand', 'DOWNTOWN GRAND', 'Hotel & Casino', 'tegel och svart stål', 'grid', 'flat', ['a9745a', '3a4650', '26282c', 'ffd9a0'], ['b3dd01e0'], [], dict(parts=[('71cbab', 48), ('fa0273', 27)], hp=9)),
+ ('elcortez', 'EL CORTEZ', 'Hotel & Casino', 'spansk stil från 1941', 'grid', 'mansard', ['c98a66', '4c5458', '8c3a2a', 'ff5a3a'], ['8e2a3d8c'], [], dict(parts=[('20ef57', 45)], hp=8)),
+ # --- vid the Strip
+ ('cromwell', 'THE CROMWELL', 'Las Vegas', 'parisiskt boutiquehotell', 'classic', 'cornice', ['e2d8c4', '4c545c', 'b08a4a', 'ffcf86'], ['63d3fc14'], [], dict(gen=[[104, -36, 152, 26, 0, 42]], hp=13)),
+ ('royale', 'CASINO ROYALE', 'Best Western Plus', 'kasino i Strips mitt', 'grid', 'cornice', ['e6d5b4', '4e5860', 'b8322c', 'ff4a3a'], ['21ed3629'], [], dict(gen=[[112, -640, 62, 24, 0, 21]], hp=11)),
+ ('vdara', 'VDARA', 'Hotel & Spa', 'tre glasbågar i olika höjd', 'glass', 'flat', ['b9c2c8', '46586a', 'dfe6ea', 'cfe6ff'], [], [], dict(use=['2cb6c4f9'], parts=[('27c2e8', 174), ('701f0e', 165), ('116e5f', 140)], hp=12)),
+ ('hgv', 'HILTON GRAND VACATIONS', 'on the Las Vegas Strip', 'beige torn', 'grid', 'cornice', ['dccbb0', '4f5a62', 'b99e76', 'ffe0b0'], [], ['7c04313f'], dict(ht=123, hp=10)),
+ ('chateau', 'GRAND CHATEAU', 'Marriott', 'franskt slottstorn', 'classic', 'mansard', ['e4d8c4', '50606a', '4a5a66', 'ffe0b0'], ['5dc2e95c'], [], dict(parts=[('5c62ad', 124)], hp=13)),
+ ('westin', 'THE WESTIN', 'Las Vegas', 'ljust torn på Flamingo Road', 'bands', 'flat', ['e8e4da', '46586a', '9aa6ae', 'ffffff'], ['70d6286e'], [], dict(parts=[('2e8165', 56)], hp=10)),
+ ('platinum', 'PLATINUM', 'Hotel & Spa', 'sandfärgat svittorn', 'terrace', 'flat', ['d8c9ae', '4a5a66', 'b49a70', 'ffe6c0'], ['dcaa244e'], [], dict(parts=[('db7d18', 57)], hp=9)),
+ ('ellis', 'ELLIS ISLAND', 'Casino & Brewery', 'tegel och neon', 'grid', 'flat', ['a8694e', '46505a', 'e2c27a', 'ffb04a'], ['570f6c47', '6fc6235f'], [], dict(hp=10)),
+ ('tuscany', 'TUSCANY', 'Suites & Casino', 'toskanskt med tegeltak', 'grid', 'cornice', ['e0c89c', '4e565a', 'b4643c', 'ffc98a'], ['0ad71829'], [], dict(hp=10)),
+ ('silver7', 'SILVER SEVENS', 'Hotel & Casino', 'silvergrått', 'grid', 'flat', ['cfd2d2', '46525e', '3a5fa8', '7ab0ff'], ['518f2454'], ['cf0e6f77'], dict(ht=32, hp=8)),
+ ('virgin', 'VIRGIN HOTELS', 'Las Vegas', 'vita torn och röd text', 'bands', 'flat', ['efece4', '4a5a64', 'c8202a', 'ff3038'], ['49bb716c'], [], dict(parts=[('fbbde9', 49), ('f6ff57', 49), ('4df095', 36)], hp=12)),
+ ('westgate', 'WESTGATE', 'Las Vegas Resort & Casino', 'vit trearmad jätte från 1969', 'bands', 'flat', ['efeade', '4a5660', 'c9b48a', 'ff5a4a'], ['cc75f365'], [], dict(parts=[('8dc827', 114)], hp=12)),
+ # --- förorterna
+ ('palacest', 'PALACE STATION', 'Hotel & Casino', 'vitt och rött vid I-15', 'grid', 'flat', ['ece6da', '46525e', 'b8322c', 'ff4a3a'], ['1c773f4b'], [], dict(gen=[[-208, -3176, 88, 24, -.24, 74]], hp=11)),
+ ('orleans', 'THE ORLEANS', 'Hotel & Casino', 'New Orleans i pastell', 'classic', 'cornice', ['ead6ae', '54606a', '5a8a6a', 'c07aff'], ['7dacb6cc'], [], dict(gen=[[-2565, 1165, 22, 165, 0, 76], [-2580, 1246, 160, 20, 0, 76]], hp=11)),
+ ('southpoint', 'SOUTH POINT', 'Hotel, Casino & Spa', 'krämvitt söder om stan', 'grid', 'cornice', ['e8dcc2', '4c5a64', 'c49a5a', 'ffc06a'], ['783376c9'], [], dict(gen=[[-302, 11420, 22, 110, 0, 88], [-302, 11560, 22, 104, 0, 88], [-300, 11490, 32, 42, 0, 94]], hp=12)),
+ ('mresort', 'M RESORT', 'Spa & Casino', 'bronsglas på kullen', 'glass', 'flat', ['c9ae88', '6a4e34', 'e6d2ae', 'ffd8a0'], ['dd9f08f0'], [], dict(gen=[[236, 16683, 176, 21, .05, 58]], hp=13)),
+ ('gvr', 'GREEN VALLEY RANCH', 'Resort, Spa & Casino', 'medelhavsstil i Henderson', 'classic', 'cornice', ['e2cda6', '54605c', 'b06a44', 'ffc98a'], ['79015639'], ['ae979c9d', 'a07e2d5a'], dict(ht=31, hp=12)),
+ ('samstown', "SAM'S TOWN", 'Hotel & Gambling Hall', 'västernstad med glasatrium', 'grid', 'flat', ['c89a72', '4e5a5e', '8a3a2a', 'ff8a3a'], ['fbc1cd51'], [], dict(parts=[('a5a749', 32)], hp=11)),
+ ('boulderst', 'BOULDER STATION', 'Hotel & Casino', 'järnvägstema', 'grid', 'cornice', ['e2cda8', '4c565e', 'a8402c', 'ff6a3a'], ['f5351256'], [], dict(gen=[[7936, -2192, 26, 74, .12, 51]], hp=10)),
+ ('redrock', 'RED ROCK', 'Casino, Resort & Spa', 'röd sandsten och svept glas', 'bands', 'flat', ['c98a62', '4a4440', '8a4a34', 'ff9a5a'], ['75f38563', '761c6afa'], [], dict(path=[[20, 64, [(-14410, -4556), (-14414, -4520), (-14424, -4478), (-14442, -4436), (-14470, -4398)]]], hp=13)),
+ ('durango', 'DURANGO', 'Casino & Resort', 'mjuka ökenbågar', 'terrace', 'flat', ['e6d8c2', '5a5648', 'c49a6a', 'ffd8a0'], ['d182ee9f'], [], dict(gen=[[-9946, 5695, 23, 156, 0, 62]], hp=12)),
+ ('suncoast', 'SUNCOAST', 'Hotel & Casino', 'spansk mission i Summerlin', 'grid', 'cornice', ['ddc090', '4e5a5e', 'a85a3a', 'ffb05a'], ['149e5a51'], [], dict(gen=[[-10672, -6094, 190, 21, 0, 39]], hp=12)),
+ ('rampart', 'RAMPART CASINO', 'at the Resort', 'spanskt med tegeltak', 'classic', 'mansard', ['e8d6b4', '50605c', 'a8553a', 'ffc07a'], ['07fd16cd'], [], dict(hp=13)),
+ ('santafe', 'SANTA FE STATION', 'Hotel & Casino', 'sydvästern', 'grid', 'flat', ['d8b48a', '4c5a62', '3a8a8a', '4ad8d0'], ['855304d1'], [], dict(gen=[[-6540, -14848, 112, 24, .05, 21]], hp=11)),
+ ('aliante', 'ALIANTE', 'Casino + Hotel + Spa', 'sten och glas i norr', 'bands', 'flat', ['d2bd9a', '4a5a64', '8a6a4a', 'ffd09a'], ['849bfefa'], [], dict(path=[[22, 52, [(-768, -19770), (-640, -19838)]]], hp=12)),
+ ('cannery', 'CANNERY', 'Casino & Hotel', '40-talets konservfabrik', 'grid', 'step', ['c8a078', '46525a', 'b8402c', 'ff5a3a'], ['5430ee6e'], [], dict(gen=[[4796, -13690, 34, 62, 0, 40]], hp=11)),
+ ('silverton', 'SILVERTON', 'Casino Lodge', 'bergslodge i timmer och sten', 'grid', 'step', ['a8845e', '4a5650', '5a3a26', 'ffa85a'], ['7c72a7c0'], [], dict(hp=13)),
+ ('azdec', "ARIZONA CHARLIE'S", 'Decatur', 'vilda västern', 'grid', 'flat', ['dcc098', '4c565c', 'b8322c', 'ff4a3a'], ['7dd6a416'], [], dict(parts=[('44a91c', 27)], hp=9)),
 ]
 
 
+FRE = {'circa', 'plaza', 'nugget', 'fremont'} | {h[0] for h in H if h[-1].get('fre')}
 DOOR = dict(luxor=(-172.5, 2112, 1, 0, 20))          # egen entrébyggnad: x, z, riktning, bredd
 ENT = dict(mirage=(-60, -740), bellagio=(-234, 265), caesars=(-130, -150), venetian=(205, -760), mgm=(60, 1300), circus=(890, -2480), aria=(-330, 770), mandalay=(-226, 2410), plaza=(2375, -6270), cosmo=(-60, 540), excalibur=(-170, 1790), wynn=(500, -1320), encore=(640, -1640), ti=(150, -1000), harrahs=(60, -500), paris=(40, 330), luxor=(-190, 2143))
 
 # Landmärken som inte är hotell: id, namn, x, z, OSM-byggnader som ersätts
 LM = [('sphere', 'SPHERE', 965, -717, ['579c1e8d']), ('allegiant', 'ALLEGIANT STADIUM', -949, 2668, ['d8257eab']), ('roller', 'HIGH ROLLER', *map(round, ll2xz(-115.16815, 36.11741)), []),
       ('welcome', 'WELCOME', *map(round, ll2xz(-115.17278, 36.08206)), []), ('canopy', 'FREMONT STREET EXPERIENCE', 2585, -6205, ['29dd6642'])]
+
+
+_parts = {}
+def part(k):
+    """Byggnadsdel (torn) ur Overture, i spelets koordinater."""
+    if not _parts:
+        import pyarrow.parquet as pq
+        from shapely import wkb
+        for b in pq.read_table(f'{ROOT}/data/raw/ov_building_part.parquet').to_pylist():
+            g = wkb.loads(b['wkb']); _parts[b['id'][:6]] = shapely.transform(g, lambda c: np.array([ll2xz(*q) for q in c]))
+    return _parts[k]
 
 
 def main():
@@ -90,7 +141,9 @@ def main():
             if b[0] not in ids: ids.append(b[0])
             for p in polys(b[10]):
                 if p.area > 60: T.append((p.simplify(.35), float(ex.get('ht') or b[4] or 60)))
-        for k in ex.get('skip', []): ids.append(pre[k][0])
+        for k, h in ex.get('parts', []): T += [(p.simplify(.35), h) for p in polys(part(k)) if p.area > 60]
+        for w, h, q in ex.get('path', []): T.append((LineString(q).buffer(w / 2, cap_style='flat', join_style='mitre').simplify(.2), h))
+        for k in ex.get('skip', []) + ex.get('use', []): ids.append(pre[k][0])
         # mindre byggnader inne på podiet (påbyggnader) ersätts också
         U = shapely.unary_union([p for p in P] + [t for t, _ in T]) if P or T else Point(*ex['at']).buffer(95)
         for b in bl:
@@ -106,8 +159,8 @@ def main():
         def fri(m, n, d=17):                      # inget annat av hotellet i vägen framför dörren
             m = np.asarray(m); n = np.asarray(n); return not LineString([m + n * 5.2, m + n * d]).buffer(3.6).intersects(alla)
         near = [l for l, (e, w) in zip(ml, major) if 'Las Vegas Boulevard' in w['nm'] and l.distance(base) < 300]
-        if hid in ('circa', 'plaza', 'nugget', 'fremont'): near = []; fre = LineString([ll2xz(-115.1465, 36.1720), ll2xz(-115.1405, 36.1690)])
-        blv = shapely.unary_union(near) if near else fre if hid in ('circa', 'plaza', 'nugget', 'fremont') else None
+        if hid in FRE: near = []; fre = LineString([ll2xz(-115.1465, 36.1720), ll2xz(-115.1405, 36.1690)])
+        blv = shapely.unary_union(near) if near else fre if hid in FRE else None
         for a, b in zip(q[:-1], q[1:]):
             L = math.hypot(*(b - a))
             if L < 9: continue
@@ -130,7 +183,7 @@ def main():
         gy = float(dem(m[0], m[1]))
         # pylonskylt vid the Strip: 25 m från gatans mitt, mot hotellet
         pyl = None
-        if blv is not None and blv.distance(base) < 260 and hid not in ('circa', 'plaza', 'nugget', 'fremont'):
+        if blv is not None and blv.distance(base) < 260 and hid not in FRE:
             c = shapely.ops.nearest_points(blv, Point(m))[0]; vx, vz = m[0] - c.x, m[1] - c.y; vl = math.hypot(vx, vz) or 1; pyl = [round(c.x + vx / vl * 27, 1), round(c.y + vz / vl * 27, 1), round(math.atan2(-vx, -vz), 3)]
         out.append(dict(id=hid, name=name, sub=sub, theme=theme, fac=fac, crown=crown, col=col, hp=ex.get('hp', 14), pod=[pts(p) for p in P], tow=[dict(p=pts(t), h=round(h, 1)) for t, h in T], door=[round(float(m[0]), 2), round(float(m[1]), 2), round(nn[0], 4), round(nn[1], 4), round(L, 1)],
                         y=round(gy, 2), pyl=pyl, feature=ex.get('feature'), at=ex.get('at'), dome=ex.get('dome'), shop=ex.get('shop', 0)))
