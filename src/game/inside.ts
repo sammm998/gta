@@ -38,7 +38,7 @@ export class Inside {
     else if (s.kind === 'roof') { const c = s.inCab(l, .05) >= 0 && Math.abs(l.y) < 2.5; if (c !== this.inside) c ? this.enter() : this.leave(); if (!this.inside && (l.y < -6 || Math.hypot(l.x, l.z) > 260) && !this.ride) { this.off(); return; } }
     this.lifts(dt, s, l); s.tickDoors(dt, g.col); this.folk(dt, l); const Z = this.zone(s, l); g.cam.indoor = this.inside; g.cam.ceil = this.inside && Z ? s.y + Z.h - .16 : 1e9; g.eng.indoor += ((this.inside ? 1 : 0) - g.eng.indoor) * Math.min(1, dt * 3);
     if (this.seat) { g.ask = ['E', 'Res dig']; if (g.input.pressed('use') || Math.hypot(g.input.mx, g.input.my) > .4) { g.input.eat('use'); this.rise(); } return; }
-    if (g.panel.open || this.ride || p.mode !== 'foot') return; if (!this.inside && s.kind !== 'roof') return; const c = s.inCab(l); if (c >= 0) { g.ask = ['E', 'Välj våning']; if (g.input.pressed('use')) { g.input.eat('use'); this.pick(s, c); } return; }
+    if (g.panel.open || this.ride || p.mode !== 'foot' || g.missions?.grab) return; if (!this.inside && s.kind !== 'roof') return; const c = s.inCab(l); if (c >= 0) { g.ask = ['E', 'Välj våning']; if (g.input.pressed('use')) { g.input.eat('use'); this.pick(s, c); } return; }
     const a = this.liftNear(s, l); if (a >= 0) { if (s.doors[a]!.want === 0) { g.ask = ['E', this.call.has(a) ? 'Hissen är på väg' : 'Ring efter hissen']; if (g.input.pressed('use') && !this.call.has(a)) { g.input.eat('use'); this.call.set(a, .7 + Math.random() * 2.4); } } return; }
     if (!this.inside) return; const it = s.item(l); if (it) { const t = this.label(it); if (t) { g.ask = ['E', t]; if (g.input.pressed('use')) { g.input.eat('use'); this.act(it); } } }
   }
