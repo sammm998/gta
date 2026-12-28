@@ -4,7 +4,7 @@ Senast uppdaterad: fas A–F klara, fas G och H byggda och i slutprov.
 ## Läge
 - [x] **A** Projekt, kartimport, testverktyg
 - [x] **B** Strip-sträcka: gator, hotell, ljus, figur, bil, HUD
-- [x] **C** Komplett hotell. Alla 42 går att gå in i, 39 har rum
+- [x] **C** Komplett hotell. Alla går att gå in i, nästan alla har rum
 - [x] **D** Butiker, pengar, väska, karta med GPS och taxi, sparning
 - [x] **E** Trafik i filer med signaler, folk på trottoarerna, polis
 - [x] **F** Motorcyklar, båtar, vattenskoter, flygplan, helikopter, jetpack, fallskärm, polishelikopter
@@ -43,7 +43,8 @@ Senast uppdaterad: fas A–F klara, fas G och H byggda och i slutprov.
 - Tävlingar: `src/game/races.ts` (listan `RACES`, samma motor med `side: true`). Telefon, vinka och siren: `src/game/phone.ts`. Prov: `DEL=telefon,vinka,siren,strip,mead,damm,tak node tools/test/play.cjs "q=low&still" tools/test/lopp.cjs`.
 
 - Fart (efter ägarens rapport om lagg): himlens speglingar byggde om alla grafikprogram var 20:e sekund (2,4 s stopp, nu 0,06 s), rum byggs i en bakgrundstråd (stopp i lobbyn 430 → 5–17 ms), stillastående saker skickas inte om till grafikkortet (`gfx/slim.ts`: 1 600 → 300 skrivningar per bild), 191 grafikprogram byggs bakom laddningsbilden och bara 4 små i spelet. Autokvaliteten prövar en sänkning i 3 s och tar tillbaka den om den inte hjälper, så bilden blir inte dålig i onödan. Mätt utan riktig grafikprocessor: verklig fps hos spelaren läses i `PERF`-raderna i Railways logg.
-- Research om hotellens insidor: `docs/ref/inre/<id>.json` (form, golv, väggar, tak, sevärdheter, hur säkra uppgifterna är) och `BRIEF.md`. Ska byggas in i `lobby.ts`.
+- Fart, omgång 2: `src/gfx/live.ts` bygger grafikprogram vid sidan av spelet och skickar nya kvarter och rum i små portioner per bildruta (högst 2,5 MB). Efter en snabbresa skickas allt medan skärmen är svart. Autokvaliteten höjs igen vid nästa start om datorn hade tid över. F3 visar grafikkortets tid. Prov: gå in i Venetian (`dorr.cjs`), inga nya program under gången.
+- Hotellens insidor efter de verkliga: `src/world/inre.ts` (byggaren: lobby, reception, hisshall, kasino), `inrelook.ts` (34 hotell mitt på the Strip, skrivna för hand), `inrerest.ts` (47 till, skapas av `python3 tools/assets/inre_gen.py` ur `docs/ref/inre/<id>.json`), `inresee.ts` + `inresee2.ts` (sevärdheter), `inrebits.ts` (tak, pelare, lampor, träd), mönstren i `src/gfx/art.ts`. Korridorer och rum läser samma lista (`hall`, `room`). Prov: `tests/inre.test.ts` bygger alla 81 hotell; bilder: `node tools/test/insida.cjs utmapp luxor,paris lobby,standard`.
 
 ## Bygga om kartdata (behövs normalt inte, resultatet ligger i public/world)
 `cd tools/map; python fetch_osm.py; fetch_dem.py; fetch_sat.py; build.py; hotels.py; rail.py; extra.py stad; streets.py; airport.py` (behöver duckdb, shapely, numpy, scipy, rasterio, pillow). Rådata hamnar i `data/raw` (ej i Git).

@@ -23,6 +23,7 @@
 - Spela ett manus: `node tools/test/play.cjs "q=low&still" tools/test/hotell.cjs` (se `PLAN.md`).
 
 - F3 i spelet visar bilder/s och vad som orsakade senaste hacken. Samma siffror skickas anonymt till `/perf` på vår server och syns i Railways logg som rader med `PERF` (kan stängas av i menyn).
+- Bilder inne i många hotell: `node tools/test/insida.cjs utmapp luxor,paris lobby,standard` (`W=640`, `VY=`).
 - Gå in genom dörrar: `tools/test/dorr.cjs` (`HOTELL=venetian,luxor`, `INIT=tools/test/pipehook.js` visar vilka grafikprogram som byggs under spel, `BILD=1`).
 - Fart: `tools/test/prestanda.cjs` (`DEL=still,kor,profil,hack,resa`), `skrivet.cjs` (vad som skickas till grafikkortet per bild), `pass.cjs` (ritanrop per pass). `game.blind = true` (i `step`) hoppar över ritningen.
 
@@ -31,6 +32,9 @@
 - `DynamicDrawUsage` skickas om vid varje ritning: använd aldrig den, sätt `needsUpdate` i stället. Tabeller som sällan ändras ligger i gruppen `TABS` (`gfx/globals.ts`) och kräver `TABS.needsUpdate = true`.
 - `gfx/slim.ts` hoppar över föremål som inte ändrats. Därför måste varje eget `uniform()` i ett MeshStandardNodeMaterial ligga i `renderGroup` (`.setGroup(renderGroup)`) eller i `TABS`; annars syns ändringen inte. Undantag: `material.userData.live = true`.
 - Rum byggs i `world/roomWorker.ts` (ritning i `roomplan.ts`, packning i `roombake.ts`). Ritningen körs två gånger, i tråden och "torrt" på huvudtråden (`DRY.on`): den måste ge samma svar varje gång (inget `Math.random`, inget som läser sidan). Halvflyttal: använd `asHalf`, aldrig `Float16BufferAttribute`.
+- `gfx/live.ts`: grafikprogram byggs asynkront, nya former skickas i portioner (`stage`, `feed`). Engångsbilder (speglar, PMREM) måste köras med `now()` eller `whole()`. Bakom svart skärm: `sendAll` + `LIVE.limit = false`.
+- Rummens mönster (`gfx/art.ts`, nummer i `gfx/pat.ts`) ligger i äkta if-grenar med fyra färger per rad (`ib.art`, högst 15 rader per rum, `setPals`). Hotellens utseende ändras i `inrelook.ts` eller i `tools/assets/inre_gen.py` (skapar `inrerest.ts`). Ytor skrivs `"mönster:färger:råhet:ljus:skala:metall"`.
+- SwiftShader (testmiljön) räknar alla grenar i en if-sats; därför lindar `branch()` dem i slingor när `SOFT.on`.
 - Byt aldrig ut `scene.environment` mot en ny textur (alla program byggs om, flera sekunders stopp): återanvänd samma.
 - Tungt arbete per kvarter görs i `chunkWorker.ts`, inte på huvudtråden. `Engine.warm()` bygger grafikprogrammen bakom laddningsbilden.
 - Slumpfrön i shaders måste avrundas (`round(at.y * 16) / 16`): interpolerade tal skiljer sig mellan pixlar och ger flimmer.

@@ -1,4 +1,5 @@
 import { BackSide, Color, DirectionalLight, Mesh, MeshBasicNodeMaterial, PMREMGenerator, Scene, SphereGeometry, Vector3, WebGPURenderer, type RenderTarget } from 'three/webgpu';
+import { now as atOnce } from '../gfx/live';
 import { renderGroup, Fn, clamp, dot, exp, float, floor, fract, fog, max, mix, mx_noise_float, normalize, positionLocal, pow, sin, smoothstep, step, uniform, vec2, vec3 } from 'three/tsl';
 import { sunPosition, sunVector } from '../core/geo';
 import { type Air, DRY, sampleLut, skyLut, sunLight } from './atmosphere';
@@ -112,6 +113,6 @@ export class Sky {
     const wall = (.2126 * sl[0] + .7152 * sl[1] + .0722 * sl[2]) * Math.cos(this.elevation) * .55; /* solbelysta fasader när solen står lågt */ const card = .18 * (Math.max(lux, lux * .45 + wall) + .011 + .010 * night) / Math.PI, key = Math.sqrt(card * Math.max(hz * .3, card * .45));
     const was = this.exposure; this.exposure = (.128 - .013 * night) / Math.max(key, .00140) * (1 - .5 * night); G.lamp.value = Math.min(.12, 1 / (this.exposure * 1.75));
     /* Ett stort hopp i ljus (man har sovit): gamla moln och speglingar skulle blända. */ this.jump = Math.max(was / this.exposure, this.exposure / was) > 2.5; this.clouds.rebuild(cloud, this.first || this.jump); this.first = false;
-    this.rt = this.pmrem.fromScene(this.envScene, 0, .1, 100, { renderTarget: (this.rt ?? null) as never }) as RenderTarget; /* samma bild återanvänds: en ny skulle tvinga fram nya kopplingar för varje föremål i staden */ this.scene.environment = this.rt.texture;
+    this.rt = atOnce(() => this.pmrem.fromScene(this.envScene, 0, .1, 100, { renderTarget: (this.rt ?? null) as never }) as RenderTarget); /* samma bild återanvänds: en ny skulle tvinga fram nya kopplingar för varje föremål i staden */ this.scene.environment = this.rt.texture;
   }
 }
