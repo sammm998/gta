@@ -1,0 +1,24 @@
+/** Motorn: renderare, himmel, skuggor, efterbehandling och strömmad värld. Delas av spelet och testverktygen. */
+import { PerspectiveCamera, Scene, Vector3, type WebGPURenderer } from 'three/webgpu';
+import { CSMShadowNode } from 'three/addons/csm/CSMShadowNode.js';
+import { QUALITY, type QName, type Quality } from './core/settings'; import { createPost, createRenderer, type Post } from './gfx/renderer'; import { loadLibrary } from './gfx/textures'; import { G } from './gfx/globals'; import { Sky } from './world/sky'; import { World } from './world/world';
+export interface Weather { cloud: number; rain: number; dust: number; wet: number }
+export class Engine {
+  readonly scene = new Scene(); readonly camera: PerspectiveCamera; q!: Quality; r!: WebGPURenderer; sky!: Sky; post!: Post; world!: World; csm?: CSMShadowNode; hour = 17.6; weather: Weather = { cloud: .22, rain: 0, dust: .05, wet: 0 }; frames = 0; expo = 0; expoBias = 1; warmth = 0; indoor = 0;
+  constructor(readonly canvas: HTMLCanvasElement) { this.camera = new PerspectiveCamera(58, innerWidth / innerHeight, .12, 120000); }
+  async init(q: QName, gl: boolean, progress: (f: number, t: string) => void): Promise<void> {
+    this.q = { ...QUALITY[q] }; progress(.02, 'Startar grafik'); this.r = await createRenderer(this.canvas, gl); this.resize();
+    await loadLibrary(this.r, f => progress(.05 + f * .35, 'Laddar material'), q === 'low' ? 1 : 0);
+    this.sky = new Sky(this.r, this.scene); this.world = new World(this.scene, this.q); progress(.42, 'Laddar terräng'); await this.world.init();
+    const s = this.sky.sun; s.shadow.mapSize.set(this.q.shadowMap, this.q.shadowMap); s.shadow.camera.near = 1; s.shadow.camera.far = 1600; s.shadow.bias = -.0002; s.shadow.normalBias = .06; s.shadow.radius = 1.6;
+    this.csm = new CSMShadowNode(s, { cascades: this.q.cascades, maxFar: this.q.shadowFar, mode: 'practical', lightMargin: 260 }); this.csm.fade = true; (s.shadow as unknown as { shadowNode: unknown }).shadowNode = this.csm;
+    this.post = createPost(this.r, this.scene, this.camera, this.q); addEventListener('resize', () => this.resize());
+  }
+  resize(): void { const w = innerWidth, h = innerHeight; this.camera.aspect = w / h; this.camera.updateProjectionMatrix(); this.r.setPixelRatio(Math.min(devicePixelRatio, 1.5) * this.q.scale); this.r.setSize(w, h, false); this.csm?.updateFrustums(); }
+  render(dt: number): void {
+    const w = this.weather, c = this.camera.position; G.time.value += dt; G.rain.value = w.rain; G.wet.value = w.wet; this.sky.update(this.hour, c, w.cloud, w.dust, this.frames === 0);
+    const d = this.sky.sun.userData.dir as Vector3; this.sky.sun.target.position.copy(c); this.sky.sun.position.copy(c).addScaledVector(d, 600); this.sky.sun.target.updateMatrixWorld();
+    const e = this.sky.exposure * this.expoBias; this.expo = this.expo ? this.expo + (e - this.expo) * Math.min(1, dt * 1.6) : e; if (this.frames < 3) this.expo = e; this.post.exposure.value = this.expo;
+    this.post.haze.value = Math.max(0, Math.min(1, (this.sky.elevation - .35) * 1.6)) * (1 - w.rain) * (1 - this.indoor); this.post.warmth.value = this.warmth; this.post.pipeline.render(); this.frames++;
+  }
+}

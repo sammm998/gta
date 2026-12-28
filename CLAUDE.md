@@ -1,0 +1,25 @@
+# NEON MIRAGE – regler och arkitektur
+
+Öppet 3D-spel i webbläsaren, i ett Las Vegas byggt på verklig kartdata. Ägaren är nybörjare: **skriv till ägaren på enkel svenska**, arbeta självständigt, fråga bara om något kostar pengar, kräver konto eller raderar ägarens filer. Läs `PLAN.md` först: den säger vad som är klart, vad som är testat och vad som är nästa steg. Hela kravlistan finns i `docs/KRAV.md`, bildriktmärken i `docs/ref/RIKTMARKEN.md`.
+
+## Fasta regler
+- **Hotellen ska se ut som de verkliga** (ägarens beslut, ersätter det ursprungliga kravet på påhittade hotell). Inga kopierade logotyper: namn skrivs med egen typografi och finns i `tools/map/hotels.py`. Om spelet publiceras eller säljs är namnen varumärken – de kan bytas i den filen.
+- Allt annat är eget: figurer, bilmärken, butiker, HUD, radio, uppdrag, musik. Kopiera inget från andra spel. Inget spel om riktiga pengar.
+- "© OpenStreetMap contributors" ska synas i spelet. Varje ny resurs skrivs in i `ASSETS.md` med källa och licens (helst CC0).
+- Säg aldrig att något fungerar utan att ha testat det. Inga döda knappar, dörrar eller platshållare i områden som kallas klara.
+- Efter varje fas: `npm run typecheck`, `npm test`, `npm run build`, spela i riktig webbläsare med Playwright, bilder i gyllene timme/middag/natt/regn, lista fem värsta realismfel, rätta, uppdatera `PLAN.md`, commit.
+
+## Kommandon
+- `npm install`, sedan `npm run dev` (utveckling, port 5173) eller `npm run build && npm start`.
+- `node tools/test/lab.cjs "x=-20&z=150&y=2&yaw=200&pitch=2&h=18&q=medium" ut.png 960 540 5` – bild från kontrollvyn `view.html`. Lägg till `&gl` för WebGL2. Env: `PAGE`, `WAIT`.
+- `node tools/test/ev.cjs "<query>" "<js>"` – kör JS i kontrollvyn och skriver ut svaret.
+- Kartdata byggs om med `tools/map/*.py` (se `PLAN.md`). Modeller: `tools/assets/*`.
+
+## Teknik att känna till
+- Koordinater: origo LV Blvd/Flamingo (36.11478, −115.17279). x = öster, z = **söder**, y = upp, 1 enhet = 1 m, y0 = 630 m. Block om 500 m. `src/core/geo.ts`.
+- Ljusenheter: 1 = 1 klux / 1 knit. Självlysande ytor på natten skalas med `G.lamp` (1 = vitt på skärmen vid nattexponering), på dagen med verkliga knit. Reflekterat stadsljus kommer från ljusfältet (`cityLight`, 2×2 km fönster runt spelaren).
+- Ytor: `at = (stil, frö, höjd, del)` för fasader, `at = (råhet, metall, natt-ljus, dag-ljus)` för `Kit`. Väggars uv.x räknas från A till E så att T = (n.z, 0, −n.x).
+- TSL: skriv delade uttryck, inte `Fn` med `assign`, så att färg/råhet/normal/ljus delar beräkning. `N = any` i `gfx/worldmat.ts`.
+- Vite cachar listan över filer i `public/` vid start: **starta om dev-servern när nya filer läggs där.**
+- I testmiljön finns ingen riktig grafikprocessor. fps kan inte mätas där; mät ritanrop, trianglar och CPU-tid och säg det ärligt. `tools/test/gpu-canvas.js` gör att WebGPU-bilder kan läsas ut.
+- Skriv inga e-postadresser eller andra personuppgifter i kod, commit eller nätanrop.

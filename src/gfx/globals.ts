@@ -1,0 +1,56 @@
+import { DataTexture, FloatType, HalfFloatType, LinearFilter, RepeatWrapping, RGBAFormat, Vector2, Vector3, Color, ClampToEdgeWrapping } from 'three/webgpu';
+import { Fn, atan, cameraPosition, exp, float, max, mix, positionWorld, positionWorldDirection, pow, sign, smoothstep, sqrt, abs, texture, uniform, vec2, vec3, acos, clamp, dot, asin } from 'three/tsl';
+import { LUT_H, LUT_W } from '../world/atmosphere';
+
+/** Uniformer som delas av alla material. */
+export const G = {
+  sunDir: uniform(new Vector3(0, 1, 0)), sunCol: uniform(new Color(1, 1, 1)), sunAz: uniform(new Vector2(1, 0)),
+  night: uniform(0),                 // 0 dag .. 1 natt: tänder lampor, neon och fönster
+  wet: uniform(0), rain: uniform(0), dust: uniform(0), time: uniform(0), wind: uniform(new Vector2(1, .3)),
+  lamp: uniform(.01),                // självlysande ytors skala: 1 = vitt på skärmen vid aktuell nattexponering
+  lfc: uniform(new Vector2(0, 0)),   // ljusfältets mitt
+  fog: uniform(4.5e-5), cloud: uniform(.25), glow: uniform(new Color(0, 0, 0)), hour: uniform(12), indoor: uniform(0),
+};
+export const lutData = new Float32Array(LUT_W * LUT_H * 4);
+export const lutTex = new DataTexture(lutData, LUT_W, LUT_H, RGBAFormat, FloatType);
+lutTex.minFilter = lutTex.magFilter = LinearFilter; lutTex.wrapS = lutTex.wrapT = ClampToEdgeWrapping; lutTex.needsUpdate = true;
+
+/** Ljusfält: gatlyktor, skyltar och butiker upplyser omgivningen. 1024 x 1024 texlar à 2 m, toroidalt. */
+export const LF = 1024, LF_M = 2;
+export const lfData = new Uint16Array(LF * LF * 4);
+export const lfTex = new DataTexture(lfData, LF, LF, RGBAFormat, HalfFloatType);
+lfTex.wrapS = lfTex.wrapT = RepeatWrapping; lfTex.minFilter = lfTex.magFilter = LinearFilter; lfTex.needsUpdate = true;
+
+/* eslint-disable @typescript-eslint/no-explicit-any */
+type N = any;
+/** Himlens strålning i en riktning (world-space). */
+export const skyRadiance = Fn(([d]: [N]) => {
+  const h = vec2(d.x, d.z), l = max(sqrt(dot(h, h)), 1e-5);
+  const ang = acos(clamp(dot(h.div(l), G.sunAz as N), -1, 1));
+  const u = pow(ang.div(Math.PI), 1 / 1.5).mul((LUT_W - 1) / LUT_W).add(.5 / LUT_W);
+  const el = asin(clamp(d.y, -1, 1)).div(Math.PI / 2);
+  const v = (sign(el) as N).mul(sqrt(abs(el))).add(1).mul(.5);
+  return texture(lutTex, vec2(u, v)).rgb;
+}) as unknown as (d: N) => N;
+
+/** Upplysning (klux) från stadens lampor vid en världspunkt. */
+export const cityLight = Fn(([p]: [N]) => {
+  const t = texture(lfTex, vec2(p.x, p.z).div(LF * LF_M));
+  const h = max(p.y.sub(t.a), 0);
+  const d = max(abs(p.x.sub((G.lfc as N).x)), abs(p.z.sub((G.lfc as N).y))), k = smoothstep(1015, 960, d);
+  return mix(vec3(.0050, .0036, .0020), t.rgb.mul(exp(h.mul(-.11))), k).mul(G.night).mul(4.2);
+}) as unknown as (p: N) => N;
+
+export const fogColor = Fn(() => {
+  const d = positionWorldDirection.toVar();
+  const dir = vec3(d.x, max(d.y, .0).mul(.6).add(.012), d.z).normalize();
+  const c = skyRadiance(dir);
+  return c.add(vec3(G.glow as N).mul(1.4)).add(vec3(.55, .40, .26).mul(G.dust).mul(max(G.sunDir.y, 0).mul(9).add(.02)));
+});
+export const fogFactor = Fn(() => {
+  const H = 1100; const p = positionWorld, c = cameraPosition; const v = p.sub(c); const dist = sqrt(dot(v, v));
+  const y0 = max(c.y, -100), dy = max(p.y, -300).sub(y0);
+  const k = exp(y0.div(-H)); const t = dy.div(H); const m = mix(float(1).sub(exp(t.negate())).div(t), float(1).sub(t.mul(.5)), smoothstep(.02, .001, abs(t)));
+  return float(1).sub(exp((G.fog as N).mul(G.dust.mul(9).add(G.rain.mul(14)).add(1)).mul(dist).mul(k).mul(m).negate()));
+});
+void [atan];

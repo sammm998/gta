@@ -1,0 +1,14 @@
+# Källor och licenser
+| Resurs | Källa | Licens | Används till |
+|---|---|---|---|
+| Vägar, byggnader, vatten, spår, gatunamn | OpenStreetMap via Daylight v1.58 och Overture Maps 2026-12-16.0 (AWS Open Data) | ODbL – "© OpenStreetMap contributors" visas i spelet | `public/world/c`, `nav.bin`, `hotels.json` |
+| Terräng | USGS 3DEP 1/3" | Public domain | `terrain.bin`, blockens höjder |
+| Satellitbild (fjärrterräng) | Sentinel-2 L2A 2024-06-28 (AWS Open Data) | "Contains modified Copernicus Sentinel data 2024" | `public/world/sat` |
+| Material (asfalt, betong, puts, mattor …) | Poly Haven, namnen finns i `tools/assets/layers.json` | CC0 | `public/tex` |
+| Modeller (möbler, växter, gatusaker …) | Poly Haven, namnen finns i `tools/assets/fetch_models.py` | CC0 | `public/models` |
+| Lejon, frihetsgudinna, sfinx | Egna, skulpterade av `tools/assets/sculpt.py` | Eget arbete | `public/models` |
+| Människokropp, hår, kläder, hud | MakeHuman/MPFB2 grundpaket | CC0 | `public/models/human` |
+| KTX2-avkodare | Basis Universal (Binomial) | Apache 2.0 | `public/basis` |
+| Bibliotek | three (MIT), Rapier (Apache 2.0), earcut (ISC), clipper2-ts (BSL-1.0) | | |
+
+ambientCG gick inte att nå från byggmiljön; alla material kommer därför från Poly Haven. Hotellnamn tillhör sina ägare och används för platsernas verkliga namn; inga logotyper har kopierats.
