@@ -4,10 +4,10 @@ import type { WebGPURenderer } from 'three/webgpu'; import { Matrix4, Vector3 } 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type N = any;
 const NONE = 0, SHARED = 1, FULL = 2;
-export const SLIM = { on: true, full: 0, shared: 0, none: 0, /** För felsökning: sätts till en funktion som får veta varför ett föremål uppdateras. */ why: null as null | ((ro: any, r: string) => void) };
+export const SLIM = { on: true, full: 0, shared: 0, none: 0, /** För felsökning: sätts till en funktion som får veta varför ett föremål uppdateras. */ why: null as null | ((ro: any, r: string) => void), age: 0, /** Efter ett fel: allt räknas om från början nästa gång. */ forget(): void { SLIM.age++; } };
 // Gäller bara stadens egna ytor (MeshStandardNodeMaterial) och skuggor. Helskärmsbilder, speglingarnas suddning och liknande har egna värden som ändras hela tiden och går den vanliga vägen, liksom material märkta userData.live.
 // Egna uniform-värden i stadens material måste ligga i renderGroup (setGroup) eller TABS, annars når ändringar inte fram.
-interface Mem { /** bilder sedan något ändrades */ n: number; m: Float64Array; tex: N[]; val: N[]; ver: Int32Array; at: N[]; av: Int32Array; frame: number }
+interface Mem { /** bilder sedan något ändrades */ n: number; /** formen som gällde. Byts den måste den nya skickas till grafikkortet, annars finns inget att rita och hela bilden kraschar. */ geo: N; ix: N; age: number; m: Float64Array; tex: N[]; val: N[]; ver: Int32Array; at: N[]; av: Int32Array; frame: number }
 const read = (a: N): number => a.isInterleavedBufferAttribute ? a.data.version : a.version;
 export function slim(r: WebGPURenderer): void {
   /* three skickar varje ändrat värde för sig. Grupperna är små: ett enda anrop med hela gruppen är mycket billigare. */
@@ -17,8 +17,9 @@ export function slim(r: WebGPURenderer): void {
     const tex: N[] = []; for (const g of ro.getBindings() ?? []) for (const b of g.bindings) if (b.textureNode) tex.push(b.textureNode); s.tex = tex; s.val = tex.map(t => t.value); s.ver = Int32Array.from(tex, t => t.value?.version ?? 0); const at: N[] = [...ro.getAttributes()], ix = ro.getIndex?.(), o = ro.object; if (ix) at.push(ix); if (o.instanceMatrix) at.push(o.instanceMatrix); if (o.instanceColor) at.push(o.instanceColor); s.at = at; s.av = Int32Array.from(at, read); };
   nodes.needsRefresh = (ro: N): number => {
     const M = ro.material; if (!SLIM.on || !(M.isMeshStandardNodeMaterial || M.isShadowPassMaterial) || M.userData.live) return old(ro); const f = nodes.getNodeFrameForRender(ro), e = ro.object.matrixWorld.elements as number[]; let s = mem.get(ro);
-    if (!s) { s = { n: 0, m: new Float64Array(16), tex: [], val: [], ver: new Int32Array(0), at: [], av: new Int32Array(0), frame: 0 }; mem.set(ro, s); s.m.set(e); SLIM.full++; old(ro); return FULL; }
-    let same = true; for (let i = 0; i < 16; i++) if (s.m[i] !== e[i]) { same = false; s.m.set(e); SLIM.why?.(ro, 'flyttad'); break; }
+    if (!s) { s = { n: 0, geo: ro.geometry, ix: ro.geometry.index, age: SLIM.age, m: new Float64Array(16), tex: [], val: [], ver: new Int32Array(0), at: [], av: new Int32Array(0), frame: 0 }; mem.set(ro, s); s.m.set(e); SLIM.full++; old(ro); return FULL; }
+    let same = true; if (s.geo !== ro.geometry || s.ix !== ro.geometry.index || ro.attributes === null || s.age !== SLIM.age) { same = false; s.geo = ro.geometry; s.ix = ro.geometry.index; s.age = SLIM.age; s.m.set(e); SLIM.why?.(ro, 'ny form'); }
+    if (same) for (let i = 0; i < 16; i++) if (s.m[i] !== e[i]) { same = false; s.m.set(e); SLIM.why?.(ro, 'flyttad'); break; }
     if (same) for (let i = 0; i < s.tex.length; i++) { const v = s.tex[i].value; if (v !== s.val[i] || (v?.version ?? 0) !== s.ver[i]) { same = false; SLIM.why?.(ro, 'textur ' + (v?.name || v?.constructor?.name)); break; } }
     if (same) for (let i = 0; i < s.at.length; i++) if (read(s.at[i]) !== s.av[i]) { same = false; SLIM.why?.(ro, 'data'); break; }
     if (!same) s.n = 0; if (s.n < 4) { s.n++; learn(ro, s); SLIM.full++; old(ro); return FULL; }
