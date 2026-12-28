@@ -59,6 +59,7 @@ H = [
 ]
 
 
+DOOR = dict(luxor=(-172.5, 2112, 1, 0, 20))          # egen entrébyggnad: x, z, riktning, bredd
 ENT = dict(mirage=(-60, -740), bellagio=(-234, 265), caesars=(-130, -150), venetian=(205, -760), mgm=(60, 1300), circus=(890, -2480), aria=(-330, 770), mandalay=(-226, 2410), plaza=(2375, -6270), cosmo=(-60, 540), excalibur=(-170, 1790), wynn=(500, -1320), encore=(640, -1640), ti=(150, -1000), harrahs=(60, -500), paris=(40, 330), luxor=(-190, 2143))
 
 # Landmärken som inte är hotell: id, namn, x, z, OSM-byggnader som ersätts
@@ -125,6 +126,7 @@ def main():
                 if L > 7: c.append((math.hypot(*((a + b) / 2 - ent)), (a + b) / 2, ((b - a)[1] / L, -(b - a)[0] / L), L))
             best = min([t for t in c if fri(t[1], t[2])] or c, key=lambda t: t[0])
         _, m, nn, L = best
+        if hid in DOOR: m, nn, L = np.array(DOOR[hid][:2]), DOOR[hid][2:4], DOOR[hid][4]
         gy = float(dem(m[0], m[1]))
         # pylonskylt vid the Strip: 25 m från gatans mitt, mot hotellet
         pyl = None

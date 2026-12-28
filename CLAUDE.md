@@ -15,7 +15,11 @@
 - `node tools/test/ev.cjs "<query>" "<js>"` – kör JS i kontrollvyn och skriver ut svaret.
 - Kartdata byggs om med `tools/map/*.py` (se `PLAN.md`). Modeller: `tools/assets/*`.
 
+- Spela ett manus: `node tools/test/play.cjs "q=low&still" tools/test/hotell.cjs` (se `PLAN.md`).
+
 ## Teknik att känna till
+- Slumpfrön i shaders måste avrundas (`round(at.y * 16) / 16`): interpolerade tal skiljer sig mellan pixlar och ger flimmer.
+- Bara ett inomhusrum (`Space`) är aktivt åt gången. Yttre material klipps med `cutInside`, inre med `throughDoor`.
 - Koordinater: origo LV Blvd/Flamingo (36.11478, −115.17279). x = öster, z = **söder**, y = upp, 1 enhet = 1 m, y0 = 630 m. Block om 500 m. `src/core/geo.ts`.
 - Ljusenheter: 1 = 1 klux / 1 knit. Självlysande ytor på natten skalas med `G.lamp` (1 = vitt på skärmen vid nattexponering), på dagen med verkliga knit. Reflekterat stadsljus kommer från ljusfältet (`cityLight`, 2×2 km fönster runt spelaren).
 - Ytor: `at = (stil, frö, höjd, del)` för fasader, `at = (råhet, metall, natt-ljus, dag-ljus)` för `Kit`. Väggars uv.x räknas från A till E så att T = (n.z, 0, −n.x).
