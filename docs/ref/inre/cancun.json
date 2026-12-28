@@ -1,0 +1,109 @@
+{
+ "id": "cancun",
+ "look": "Mayan-themed family resort whose landmark is outdoors: a stepped stone pyramid between two free-form pools, water running down the steps on one side and four water slides on the other. No interior photo could be seen. No casino.",
+ "arrive": "Five long hotel buildings with Mexican names enclose a garden; the pyramid is in the western half, toward Las Vegas Boulevard. Where the lobby and desk are was not found.",
+ "lobby": {
+  "shape": null,
+  "w": null,
+  "d": null,
+  "h": null,
+  "floor": {
+   "material": null,
+   "pattern": null,
+   "colors": []
+  },
+  "walls": {
+   "material": null,
+   "colors": []
+  },
+  "columns": null,
+  "ceiling": {
+   "form": null,
+   "colors": []
+  },
+  "lights": null,
+  "center": null,
+  "seating": null,
+  "plants": null
+ },
+ "desk": {
+  "where": null,
+  "length": null,
+  "form": null,
+  "colors": [],
+  "behind": null
+ },
+ "casino": null,
+ "sights": [
+  {
+   "name": "Mayan pyramid",
+   "what": "Centre of the pool garden, footprint 38 x 37 m, turned about 30 degrees to the buildings: stepped pyramid with steep stairs. One side: a cascade runs down the steps into the busy family pool. Opposite side: four water slides into a quieter pool. Hot tubs around it and in openings underneath (five in all)."
+  },
+  {
+   "name": "Caribe Lounge",
+   "what": "Separate low building 22 x 19 m, about 6 m high, 55 m south-east of the pyramid, beside the pools."
+  },
+  {
+   "name": "Palapa and hammocks",
+   "what": "Shady thatched palapa and poolside hammocks in the garden."
+  }
+ ],
+ "corridor": {
+  "carpet": {
+   "colors": [],
+   "pattern": null
+  },
+  "walls": [],
+  "doors": "rooms open to indoor hallways (HotelPlanner)",
+  "lights": null
+ },
+ "room": {
+  "m2": null,
+  "walls": [],
+  "carpet": {
+   "colors": [],
+   "pattern": null
+  },
+  "headboard": null,
+  "bed": "one-bedroom villa: king in a private bedroom",
+  "furniture": "one- and two-bedroom villas have kitchens; also penthouse suites",
+  "curtains": [],
+  "bath": null,
+  "view": null
+ },
+ "lifts": null,
+ "facilities": [
+  "two pools",
+  "four water slides",
+  "five hot tubs",
+  "Caribe Lounge",
+  "fitness centre",
+  "no casino"
+ ],
+ "outside": {
+  "floors": 8,
+  "height_m": 24,
+  "walls": null,
+  "glass": null,
+  "accent": null,
+  "roof": "grey, seen from above (#92908a); Yucatán building lighter (#d8c8b8)",
+  "shape": "Five slab buildings round a garden of about 140 x 95 m. North side: Tulum (82 x 25 m) and Yucatán (82 x 24 m) end to end; south side: Merida (82 x 23 m) and Tikal (81 x 22 m) end to end; east side: Cancún, a C-shaped block 102 x 52 m with both ends bent toward the garden. Open to the west.",
+  "sign": null
+ },
+ "sources": [
+  "project map data data/raw (Overture/OpenStreetMap footprints, floors, names) — building names, sizes, pyramid and Caribe Lounge",
+  "project satellite image data/raw/sat.png (10 m per pixel) — two blue pools west and south-east of the pyramid",
+  "https://oyster.com/las-vegas/hotels/cancun-resort — pyramid between two pools, cascade, four slides, hot tubs around and under it, no casino (read only as a search summary; the page itself could not be opened)",
+  "https://hotelplanner.com/Hotels/177004 — 8 floors, interior hallways, 446 rooms (read only as a search summary; the page itself could not be opened)",
+  "https://www.hiltongrandvacations.com/en/resorts-and-destinations/las-vegas/cancun-las-vegas-a-hilton-vacation-club — Mayan-inspired (read only as a search summary; the page itself could not be opened)",
+  "https://www.redweek.com (Cancun Resort) — palapa, hammocks, villas (read only as a search summary; the page itself could not be opened)"
+ ],
+ "guess": [
+  "outside.floors (one listing says 8; map heights of 13-23 m suggest some buildings are lower)",
+  "outside.height_m",
+  "outside.roof (blurred satellite pixels)",
+  "pyramid height not found",
+  "EMPTY = not found: facade colours, sign, whole lobby, desk, corridor colours, room size and colours"
+ ],
+ "sure": "low"
+}

@@ -1,0 +1,136 @@
+{
+ "id": "renaissance",
+ "look": "Convention hotel with a playful cocktail-lounge lobby: earlier candy-coloured furniture, geometric shapes and shiny surfaces; now rebuilt with a custom mural in Valley of Fire colours and stacked river-stone sculptures at check-in. No casino.",
+ "arrive": "From the drive on Paradise Road straight into the lobby; reception desks in the redesigned check-in area with mural and sculptures, communal seating in the middle, a grab-and-go market and the restaurant Zio's Italian Steakhouse with its lounge off the lobby. Left/right not found.",
+ "lobby": {
+  "shape": "rect",
+  "w": 20,
+  "d": 24,
+  "h": 5.5,
+  "floor": {
+   "material": "polished stone",
+   "pattern": "NOT FOUND",
+   "colors": [
+    "#d8d0c4",
+    "#6a625a"
+   ]
+  },
+  "walls": {
+   "material": "smooth plaster with new architectural features, large mural",
+   "colors": [
+    "#ece6dc",
+    "#b8502c",
+    "#e0a060"
+   ]
+  },
+  "columns": "not found",
+  "ceiling": {
+   "form": "flat with coves",
+   "colors": [
+    "#f0ebe2"
+   ]
+  },
+  "lights": "not found",
+  "center": "abstract sculptures of stacked rounded forms like river stones (2025), in front of a large painting in red-rock colours",
+  "seating": "communal tables and refreshed lounge seating; before the renovation candy-coloured pieces",
+  "plants": "not found"
+ },
+ "desk": {
+  "where": "ahead",
+  "length": 8,
+  "form": "several separate reception desks, refinished; exact form not found",
+  "colors": [
+   "#4a382c",
+   "#d8d0c4"
+  ],
+  "behind": "custom mural and sculptural elements; red, orange, sand and violet-grey rock layers"
+ },
+ "casino": null,
+ "sights": [
+  {
+   "name": "River-stone sculptures and mural",
+   "what": "Groups of smooth rounded blocks stacked on each other, suggested 1-2.5 m high, in front of a wide abstract painting (rust #a8442a, orange #d98048, sand #e6c79a, mauve #8a6a78)."
+  },
+  {
+   "name": "Zio's Italian Steakhouse",
+   "what": "Replaced ENVY Steakhouse; restaurant with a spacious lounge beside it. Colours not found."
+  }
+ ],
+ "corridor": {
+  "carpet": {
+   "colors": [
+    "#4a3a52",
+    "#8a7a88",
+    "#c8b8a0"
+   ],
+   "pattern": "NOT FOUND"
+  },
+  "walls": [
+   "#e6dfd2"
+  ],
+  "doors": "NOT FOUND",
+  "lights": "NOT FOUND"
+ },
+ "room": {
+  "m2": 37,
+  "walls": [
+   "#ece4d4",
+   "#6a4a72"
+  ],
+  "carpet": {
+   "colors": [
+    "#6a5a5e",
+    "#a89a90"
+   ],
+   "pattern": "not found"
+  },
+  "headboard": "not found",
+  "bed": "king or two queens, white linen",
+  "furniture": "older description: purple and cream with some odd-shaped furniture; reviewers otherwise call the rooms standard",
+  "curtains": [
+   "#6a4a72",
+   "#f2ede2"
+  ],
+  "bath": "not found",
+  "view": "convention centre, Strip or mountains"
+ },
+ "lifts": "not found",
+ "facilities": [
+  "Zio's Italian Steakhouse and lounge",
+  "grab-and-go market",
+  "club lounge",
+  "pool",
+  "gym with murals",
+  "meeting rooms"
+ ],
+ "outside": {
+  "floors": 14,
+  "height_m": 50,
+  "walls": "#d8ccb4 light beige (NOT CONFIRMED)",
+  "glass": "#3f5a66 (NOT CONFIRMED)",
+  "accent": "#8a2a3a (NOT CONFIRMED)",
+  "roof": "flat",
+  "shape": "Only the storey count (14, 548 rooms) was found. Build as one plain slab tower with a low podium and a porte-cochere until a photo has been seen.",
+  "sign": "NOT FOUND"
+ },
+ "sources": [
+  "No photo could be viewed: nothing found on Wikimedia Commons and other sites were blocked in this session",
+  "Search extracts only: pwiconstruction.com — new lobby features, check-in with mural and sculptures, refinished desks, market, Zio's",
+  "Search extracts only: an artist's page (2025) — stacked river-stone forms, painting after Valley of Fire (link not kept by the search tool)",
+  "Search extracts only: oyster.com — candy-coloured furniture, geometric shapes, reflective surfaces (before renovation)",
+  "Search extracts only: nabhood.net and marriott.com — 14 storeys, 548 rooms; chiccompass.com — Zio's replaced ENVY"
+ ],
+ "guess": [
+  "lobby (size, floor, walls, ceiling)",
+  "desk.where",
+  "desk.length",
+  "sculpture sizes",
+  "corridor",
+  "room.m2",
+  "room colours",
+  "outside (all except floors)",
+  "all hex colours",
+  "from memory, not confirmed: pool, club lounge still open"
+ ],
+ "sure": "low"
+}

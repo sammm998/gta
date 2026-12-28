@@ -1,0 +1,141 @@
+{
+ "id": "fourseasons",
+ "look": "Quiet, residential luxury with no slot machine in sight: polished inlaid marble in grey, gold and beige, wood panelling, a circular chandelier and a very large flower arrangement. Feels like a spa next to the noisy Mandalay Bay.",
+ "arrive": "Own driveway past small fountains and gardens to a separate porte-cochere, off Four Seasons Drive and Las Vegas Boulevard. Street-level lobby: big floral arrangement at the entrance near a staircase, reception desk, coffee bar, then the PRESS lobby bar opening to a terrace. Own lifts go to floors 35-39 of the Mandalay Bay tower. The casino is reached only through a discreet corridor and a door that needs a room key.",
+ "lobby": {
+  "shape": "rect",
+  "w": 18,
+  "d": 24,
+  "h": 6,
+  "floor": {
+   "material": "polished marble with inlaid pattern",
+   "pattern": "inlaid bands/medallion; exact pattern not found",
+   "colors": [
+    "#e6dfd2",
+    "#b8b2a8",
+    "#b8965a"
+   ]
+  },
+  "walls": {
+   "material": "wood panelling and warm plaster, art deco touches",
+   "colors": [
+    "#6a4a32",
+    "#e8e0d2",
+    "#c8b08a"
+   ]
+  },
+  "columns": "not found",
+  "ceiling": {
+   "form": "flat with a recess for the chandelier",
+   "colors": [
+    "#f2ece0"
+   ]
+  },
+  "lights": "one circular chandelier; one listing describes a multi-tier sculptural chandelier of thin rods tipped with dark discs",
+  "center": "large flower arrangement on a table, changed monthly; also a sculpture inspired by the hotel's tree emblem (use an abstract tree, no logo)",
+  "seating": "several cosy sofa groups in warm natural tones",
+  "plants": "flowers and large potted plants"
+ },
+ "desk": {
+  "where": "left",
+  "length": 7,
+  "form": "low reception desk; form not found",
+  "colors": [
+   "#6a4a32",
+   "#e6dfd2"
+  ],
+  "behind": "not found"
+ },
+ "casino": null,
+ "sights": [
+  {
+   "name": "PRESS",
+   "what": "Indoor/outdoor lobby coffee and cocktail bar (since 2013) with one dramatic modern artwork as centrepiece and soft lounge furniture, terrace with fire pits not confirmed."
+  },
+  {
+   "name": "Flower table",
+   "what": "Very large arrangement near the entrance and stair, the photo spot of the lobby."
+  }
+ ],
+ "corridor": {
+  "carpet": {
+   "colors": [
+    "#8a8070",
+    "#c8b890",
+    "#5a5650"
+   ],
+   "pattern": "NOT FOUND"
+  },
+  "walls": [
+   "#e8e0d2"
+  ],
+  "doors": "NOT FOUND; suggest dark wood",
+  "lights": "NOT FOUND"
+ },
+ "room": {
+  "m2": 46,
+  "walls": [
+   "#e6dccb",
+   "#b89a78"
+  ],
+  "carpet": {
+   "colors": [
+    "#b0a088",
+    "#d8ccb4"
+   ],
+   "pattern": "new floor coverings 2023, earth tones; pattern not found"
+  },
+  "headboard": "upholstered, with built-in reading lights and power sockets",
+  "bed": "king or two queens, white linen",
+  "furniture": "natural materials, private bar cabinet, new art; palette after morning light over the Mojave",
+  "curtains": [
+   "#c8b496",
+   "#f4efe6"
+  ],
+  "bath": "marble, large mirror lit around the edge (2013 review)",
+  "view": "floor-to-ceiling windows on floors 35-39: Strip, airport or mountains, through Mandalay Bay's gold glass"
+ },
+ "lifts": "private lifts in the lobby direct to floors 35-39",
+ "facilities": [
+  "PRESS",
+  "Veranda restaurant",
+  "steakhouse",
+  "spa",
+  "own pool",
+  "ballrooms"
+ ],
+ "outside": {
+  "floors": 2,
+  "height_m": null,
+  "walls": "#dccba6 warm beige stucco/stone (lobby building)",
+  "glass": "#b58a3c gold (tower, shared with Mandalay Bay); lobby building #3a3c3a",
+  "accent": "#8a6a3c",
+  "roof": "flat",
+  "shape": "Low lobby, spa and ballroom building south of the Mandalay Bay tower with its own porte-cochere, small fountains, trimmed gardens and palms. The guest rooms are only floors 35-39 of the gold-glass Mandalay Bay tower, so build no tower here.",
+  "sign": "NOT FOUND; suggest small discreet warm-white letters on a low wall at the driveway."
+ },
+ "sources": [
+  "No photo could be viewed: Wikimedia Commons has no category for this hotel and other sites were blocked in this session",
+  "Search extracts only: press.fourseasons.com and meetingspotlight.com — 2023 rooms, KES Studio, headboards, earth tones, 409 of 424 rooms",
+  "Search extracts only: forbes.com (porte-cochere position, PRESS 2013), bizbash.com 2023 (art deco-inspired lobby)",
+  "Search extracts only: vegastraveltips.com (floors 35-39, own lifts), wanderlux.com (fountains, gardens), theluxurytravelatlas.com 2026 (floral bouquet, desk and coffee bar), tripadvisor.com (key door to casino)",
+  "Search extracts only: worthyourwallet.com or similar guide — marble, grey/gold/beige"
+ ],
+ "guess": [
+  "lobby.w",
+  "lobby.d",
+  "lobby.h",
+  "lobby.floor.pattern",
+  "lobby.ceiling",
+  "desk.where",
+  "desk.length",
+  "corridor",
+  "room.m2 (46 from memory, not confirmed)",
+  "outside.floors",
+  "outside.walls",
+  "outside.shape (position of the low building)",
+  "all hex colours",
+  "from memory, not confirmed: steakhouse, own pool position, lobby building south of the tower"
+ ],
+ "sure": "low"
+}

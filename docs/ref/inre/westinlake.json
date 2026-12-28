@@ -1,0 +1,151 @@
+{
+ "id": "westinlake",
+ "look": "Moroccan kasbah by the lake: cream arches and square piers with blue-and-white zellige feet, white plank ceilings, carved burgundy lattice screens, pyramid lanterns, and a giant white vase with cobalt zigzags that water runs down. The lobby steps down in levels towards big windows over the lake.",
+ "arrive": "You enter at street level, but this is the building's 4th floor: the house continues down the slope to the lake. The multi-level lobby opens ahead towards very large windows with the lake and mountains; bar and lounge are on the lower lobby level with a terraced veranda with fireplaces outside. Different lifts serve different wings. No casino.",
+ "lobby": {
+  "shape": "rect, stepped in 2-3 levels",
+  "w": 24,
+  "d": 30,
+  "h": 9,
+  "floor": {
+   "material": "honed beige limestone or sandstone on walkways, terracotta-rust carpet in the lounges",
+   "pattern": "large rectangular stone tiles; carpet with a small ribbed grid",
+   "colors": [
+    "#c9b89c",
+    "#9a5a34"
+   ]
+  },
+  "walls": {
+   "material": "smooth cream plaster with round arches and niches",
+   "colors": [
+    "#ece4d0",
+    "#d8ccb0"
+   ]
+  },
+  "columns": "square piers about 1.2 m wide in cream plaster, carrying wide round arches; at the foot a 0.6 m skirting of blue-white star tiles under a rounded moulding",
+  "ceiling": {
+   "form": "shallow barrel vaults and flat fields with white painted planks",
+   "colors": [
+    "#f0ece0",
+    "#ddd4c0"
+   ]
+  },
+  "lights": "hammered-metal wall sconces shaped like open flowers/crowns in pairs on each pier (warm up-light); pyramid lanterns about 1 m high in pierced metal standing on the floor; wrought-iron branched candelabra with many small lamps",
+  "center": "fountain vase: see sights",
+  "seating": "black lattice-back armchairs with taupe cushions, round pale stone tables on scrolled iron feet, drum poufs in taupe weave; a curved leather sofa (recent listing caption)",
+  "plants": "raised planter beds with palms, snake plants and ferns behind iron railings; a living green wall in the lobby today"
+ },
+ "desk": {
+  "where": "left",
+  "length": 9,
+  "form": "long counter or balustrade in cream plaster with inset terracotta panels, seen at the back of the lobby",
+  "colors": [
+   "#ece4d0",
+   "#8a4a30"
+  ],
+  "behind": "arched niche with a lamp in a plain cream wall"
+ },
+ "casino": null,
+ "sights": [
+  {
+   "name": "Zigzag vase fountain",
+   "what": "Glazed vase about 2.5-3 m high and 1.6 m wide, narrow neck, broad shoulders, tapering to the foot; white with 3-4 thick cobalt zigzag bands (#1f5fa0 on #f0ece4). Water films down the outside into a basin lined with dark blue square tiles (#1c2f55) with a wide beige stone rim, by the steps between two lobby levels. Seen in Hyatt-era photos; recent guests say fountains are switched off, so it may be dry or gone."
+  },
+  {
+   "name": "Lounge stage",
+   "what": "Low platform about 6 x 3 m with rust carpet; back wall of four burgundy wooden doors (#5a2030) with fine lattice and diamond shapes, moss-green frame (#5a7048), a pyramid lantern on each side."
+  },
+  {
+   "name": "Living wall",
+   "what": "Wall of live plants in the lobby; size not found."
+  },
+  {
+   "name": "Marssa",
+   "what": "Restaurant with floor-to-ceiling windows and palms outside."
+  },
+  {
+   "name": "Lake pool",
+   "what": "Outdoor: turquoise pool with an arc-shaped edge, water jets, slide, rust-coloured walls with arches, red artificial rocks, palms and cypresses."
+  }
+ ],
+ "corridor": {
+  "carpet": {
+   "colors": [
+    "#8a4a30",
+    "#c08a50",
+    "#3a2a24"
+   ],
+   "pattern": "NOT FOUND"
+  },
+  "walls": [
+   "#ece4d0"
+  ],
+  "doors": "NOT FOUND; suggest dark wood",
+  "lights": "NOT FOUND; suggest pierced metal sconces"
+ },
+ "room": {
+  "m2": 38,
+  "walls": [
+   "#ece2cc",
+   "#c8a878"
+  ],
+  "carpet": {
+   "colors": [
+    "#a8875a",
+    "#7a3428"
+   ],
+   "pattern": "not found; palette described as soft gold and deep red, later as desert tones"
+  },
+  "headboard": "not found",
+  "bed": "white bed, king or two queens",
+  "furniture": "new 2019",
+  "curtains": [
+   "#c8a878",
+   "#f2ede2"
+  ],
+  "bath": "new showers, stone counters and floors 2019",
+  "view": "lake, golf or mountains; many with a balcony"
+ },
+ "lifts": "several banks, each for its own wing; lobby is floor 4",
+ "facilities": [
+  "lobby bar with tiered veranda and fire pits",
+  "Marssa",
+  "spa",
+  "two pools",
+  "marina and paddle boats"
+ ],
+ "outside": {
+  "floors": 6,
+  "height_m": 24,
+  "walls": "#a85a40 rust-terracotta stucco, upper bays cream #e2cfa8",
+  "glass": "#3a3c3e",
+  "accent": "#7a3a2a",
+  "roof": "tile",
+  "shape": "Wide low kasbah on a slope: 3-4 storeys to the street, more to the lake. Centre block with large round arches at the bottom and two square lookout towers with pyramid roofs; long wings step down in terraces with small hipped tile roofs (#8a4632) and balconies. Palm rows, lawn and rocks to the water. Large car park and a flat-roofed ballroom on the land side.",
+  "sign": "NOT FOUND; not visible in photos. Suggest a low stucco wall by the road with warm-white letters."
+ },
+ "sources": [
+  "https://commons.wikimedia.org/wiki/Category:Hyatt_Regency_Lake_Las_Vegas_Resort,_Spa_and_Casino — viewed 3 photos (same building before Westin): lobby with vase, lounge with lattice doors, lake front",
+  "https://commons.wikimedia.org/wiki/Category:Lake_Las_Vegas — viewed pool photo, the distant hotel photo LCCN2011631873 and the aerial view",
+  "Search extracts only (pages blocked in this session): tripadvisor.co.uk (lobby on 4th floor, large windows, mosaics, veranda), aaa.com (multi-level lobby), expedia.com (curved leather sofa, staircase, high ceiling)",
+  "Search extracts only: marriott.com photo gallery title 'Living Wall Lobby Feature'; prnewswire.com 2019 redesign, 493 rooms"
+ ],
+ "guess": [
+  "lobby.w",
+  "lobby.d",
+  "lobby.h",
+  "desk.where",
+  "desk.length",
+  "desk (identified from the background of one photo)",
+  "vase size",
+  "corridor",
+  "room.m2",
+  "room colours",
+  "outside.floors",
+  "outside.height_m",
+  "how much of the Hyatt-era decor remains in 2026",
+  "all hex colours (by eye from old photos)",
+  "from memory, not confirmed: two pools, marina and paddle boats"
+ ],
+ "sure": "medium"
+}

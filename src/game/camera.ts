@@ -6,6 +6,8 @@ export class Cam {
   constructor(readonly cam: PerspectiveCamera, readonly col: Collide) { }
   get dir(): Vector3 { return new Vector3(Math.sin(this.yaw) * Math.cos(this.pitch), Math.sin(this.pitch), Math.cos(this.yaw) * Math.cos(this.pitch)); }
   snap(): void { this.init = false; }
+  /** Rättar ogiltiga tal. Ett enda NaN här gör hela bilden svart tills spelet startas om. */
+  reset(): void { const f = (v: number, d: number): number => Number.isFinite(v) ? v : d; this.yaw = f(this.yaw, 0); this.pitch = f(this.pitch, -.1); this.zoom = f(this.zoom, 1) || 1; this.sf = f(this.sf, 58); this.fov = f(this.fov, 58); this.shake = f(this.shake, 0); this.mouse = f(this.mouse, 9); this.scope = f(this.scope, 0); this.init = false; }
   update(dt: number, inp: Input, p: Player, figs: Figures): void {
     if (this.override?.(this.cam, dt)) { this.cam.updateMatrixWorld(); return; } const s = .0021 * inp.sens * (this.scope ? this.scope / 58 : 1), px = inp.dx * s + inp.rx * dt * 2.9, py = (inp.dy * s + inp.ry * dt * 2.0) * (inp.invert ? -1 : 1); if (Math.abs(px) + Math.abs(py) > 1e-4) this.mouse = 0; else this.mouse += dt; this.yaw = wrap(this.yaw - px); this.pitch = Math.max(-1.25, Math.min(1.05, this.pitch - py)); if (inp.wheel && !this.scope) this.zoom = Math.max(.55, Math.min(2.4, this.zoom * (1 + inp.wheel * .12))); if (inp.pressed('view')) this.first = !this.first;
     const c = p.car, car = p.mode === 'car' && c; let want = 58, dist: number, h: number, side = .40; const P = this.piv;

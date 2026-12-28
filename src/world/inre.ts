@@ -2,7 +2,7 @@
  *  Lokalt: dörren i origo, z inåt, +x är vänster hand när man går in. */
 import { IB, mt, type Mt } from './ib'; import { PAT, type Zone } from '../gfx/roommat'; import { TEX } from '../gfx/textures'; import { Kit, type V3 } from './kit'; import { cssFont, type HotelDef } from './hotelkit'; import { mulberry, type Pt } from './meshbuild';
 import { NO_CASINO, bar, cards, lift, liftOpen, lounge, plant, roulette, slot, stool, theme, type Lift, type Plan, type Theme } from './lobby';
-import { barrel, coffers, dome, frame, glow, gold, hole, lamp, pane, pillar, pl, rings, sf, tray, turn, type ColKind, type LampKind, type Surf } from './inrebits'; import { lookOf } from './inrelook'; import { SEE as SEE1 } from './inresee'; import { MORE } from './inresee2';
+import { barrel, coffers, dome, frame, glow, gold, hole, lamp, pane, pillar, pl, rings, sf, tray, turn, type ColKind, type LampKind, type Surf } from './inrebits'; import { lookOf } from './inrelook'; import { SEE as SEE1 } from './inresee'; import { MORE } from './inresee2'; import { MORE3 } from './inresee3';
 /** Tak: sort, nedre yta, övre yta, ljusslinga (färg), två mått. */
 export type Ceil = [kind: 'flat' | 'coffer' | 'tray' | 'trays' | 'dome' | 'domes' | 'oval' | 'rings' | 'barrel' | 'glass' | 'beams' | 'none', low: Surf, up?: Surf, light?: string, a?: number, b?: number];
 /** Pelare: sort, yta, metall, halv bredd, uppställning, avstånd från mitten, steg, bild. */
@@ -50,7 +50,7 @@ export function dress(c: Ctx, x0: number, z0: number, x1: number, z1: number, H:
 }
 /** Lägen för lampor eller pelare i ett rum. */
 function spots(lay: string, x0: number, x1: number, z0: number, z1: number, a?: number, step = 7): Pt[] { const cx = (x0 + x1) / 2, cz = (z0 + z1) / 2, w = (x1 - x0) / 2, n = Math.max(1, Math.round((z1 - z0) / step)), zs = Array.from({ length: n }, (_, i) => z0 + (i + .5) * (z1 - z0) / n), A = a ?? w * .55; if (lay === 'mid') return [[cx, cz]]; if (lay === 'row') return zs.map(z => [cx, z] as Pt); if (lay === 'sides') return zs.flatMap(z => [[cx - A, z], [cx + A, z]] as Pt[]); if (lay === 'pairs') return zs.flatMap(z => [[cx - A, z - .75], [cx - A, z + .75], [cx + A, z - .75], [cx + A, z + .75]] as Pt[]); if (lay === 'ring') { const m = Math.round(step); return Array.from({ length: m }, (_, i) => { const t = (i + .5) / m * Math.PI * 2; return [cx + Math.sin(t) * A, cz + Math.cos(t) * A] as Pt; }); } const nx = Math.max(1, Math.round((x1 - x0) / step)); return zs.flatMap(z => Array.from({ length: nx }, (_, i) => [x0 + (i + .5) * (x1 - x0) / nx, z] as Pt)); }
-const SEE = { ...SEE1, ...MORE };
+const SEE = { ...SEE1, ...MORE, ...MORE3 };
 const hit = (K: [number, number, number, number][], x: number, z: number, m = 0): boolean => K.some(k => x > k[0] - m && x < k[2] + m && z > k[1] - m && z < k[3] + m);
 function columns(c: Ctx, q: Cols | undefined, x0: number, x1: number, z0: number, z1: number, H: number, ok: (x: number, z: number) => boolean = () => true): void { if (!q) return; const Q = c.S(q[1]), m = c.S(q[2]); let i = 0; for (const [x, z] of spots(q[4], x0, x1, z0, z1, q[5], q[6])) { i++; if (hit(c.keep, x, z, q[3]) || !ok(x, z)) continue; pillar(c.b, q[0], x, z, H, q[3], Q, m, { ...(q[7] ? { face: c.S(q[7]) } : {}), dir: x > 0 ? -1 : 1 }); } void i; }
 const lights = (c: Ctx, q: Lamps | undefined, x0: number, x1: number, z0: number, z1: number, H: number): void => { if (q) for (const [x, z] of spots(q[3], x0, x1, z0, z1, q[4], q[5])) lamp(c.b, q[0], x, H, z, q[1], q[2]); };

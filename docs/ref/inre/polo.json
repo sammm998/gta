@@ -1,0 +1,114 @@
+{
+ "id": "polo",
+ "look": "No interior photo could be seen. Listings describe a marble lobby with a reception desk, a seating area and one distinctive sculpture. The hotel's real signature is on the roof: a sun deck with pool, whirlpool and blue cabanas above the Strip. Suites are apartments with kitchenette and balcony.",
+ "arrive": "The tower stands about 125 m east of Las Vegas Boulevard, behind the shops on the Strip. The west wing is partly open at ground level: cars drive in under the building, and a grey tent canopy stands at the inner corner of the north courtyard. No casino. Position of desk and lifts not found.",
+ "lobby": {
+  "shape": "rect",
+  "w": 16,
+  "d": 14,
+  "h": 4,
+  "floor": {
+   "material": "marble (listing says marble lobby)",
+   "pattern": null,
+   "colors": []
+  },
+  "walls": {
+   "material": null,
+   "colors": []
+  },
+  "columns": null,
+  "ceiling": {
+   "form": null,
+   "colors": []
+  },
+  "lights": null,
+  "center": "one distinctive sculpture (listing; form unknown)",
+  "seating": "comfortable seating area (listing)",
+  "plants": null
+ },
+ "desk": {
+  "where": null,
+  "length": null,
+  "form": "staffed reception desk (listing), form unknown",
+  "colors": [],
+  "behind": null
+ },
+ "casino": null,
+ "sights": [
+  {
+   "name": "Rooftop pool deck",
+   "what": "On the roof of the middle bar of the H, about 45 x 22 m, behind a 1.5-2 m stucco parapet: rectangular light-blue pool about 18 x 8 m near the centre, small round whirlpool at the west end, about 10 square cabanas with flat bright-blue canvas roofs (#2f5fa8) around the edge, rows of blue loungers, planters with shrubs and small palms, one pavilion with brown hipped metal roof. View over the Strip."
+  },
+  {
+   "name": "Kids splash court",
+   "what": "Ground level in the north courtyard: round soft-surface splash pad about 14 m across with red, yellow, blue and green flower pattern, spray hoops and tipping buckets; a small four-leaf clover-shaped wading pool with a blue mushroom fountain; a play tower with blue roof; a long white pergola along the driveway."
+  },
+  {
+   "name": "Bowed window under the sign",
+   "what": "Top of the west facade: a curved projecting glass box, about 10 m wide and 3 m high, dark glass, outlined with violet light, directly under the big white name."
+  }
+ ],
+ "corridor": {
+  "carpet": {
+   "colors": [],
+   "pattern": null
+  },
+  "walls": [],
+  "doors": null,
+  "lights": null
+ },
+ "room": {
+  "m2": 84,
+  "walls": [],
+  "carpet": {
+   "colors": [],
+   "pattern": null
+  },
+  "headboard": null,
+  "bed": "one-bedroom suite: king, queen and sofa bed (Priceline listing, 905 sq ft); studios have king plus sofa bed",
+  "furniture": "kitchenette or full kitchen, table, sofa bed",
+  "curtains": [],
+  "bath": null,
+  "view": "Strip to the west or mountains to the east; every room has a balcony"
+ },
+ "lifts": "Position not found. A tall lift/plant block rises above the roof beside the pool deck.",
+ "facilities": [
+  "rooftop pool, whirlpool and barbecue area",
+  "kids splash court",
+  "spa",
+  "fitness centre",
+  "kitchenettes",
+  "no casino"
+ ],
+ "outside": {
+  "floors": 18,
+  "height_m": 60,
+  "walls": "#cdc2b8 light greige painted stucco; rounded vertical bays in #9a8578 brown",
+  "glass": "#3a4148",
+  "accent": "#6a4cff violet-blue LED lines at night",
+  "roof": "flat, with small sloped metal caps #cbbab0 on the end walls and mechanical boxes",
+  "shape": "H-shaped plan 86 x 63 m: two north-south slabs joined by an east-west bar. 16 rows of windows and balconies above a 2-level base. Facades are vertical stripes: flat pale strips with windows, half-round brown bays the full height, and recessed balconies with a small scalloped bracket below each. End walls are blank stucco. The middle of the west facade steps up into a curved-shoulder parapet that carries the name.",
+  "sign": "'POLO TOWERS' in tall narrow white-lit letters on the raised parapet of the west facade (toward the Strip) and dark letters on the east one. On blank north end walls: a white tilted-square panel with a horse-and-P emblem above the name. Violet LED lines run down the bay edges and along the roof line at night. The name on site may now follow the Hilton Vacation Club branding."
+ },
+ "sources": [
+  "https://commons.wikimedia.org/wiki/File:Polo_Towers.jpg — viewed: 2015 daytime aerial, facades, rooftop pool, splash court, canopy",
+  "https://commons.wikimedia.org/wiki/File:Polo_Towers_(54668711109).jpg — viewed: July 2025 night photo, violet LED lines, white sign, 16 window rows",
+  "https://commons.wikimedia.org/wiki/File:Polo_Towers_-_December_2019.jpg — viewed: night view from the Strip",
+  "project map data data/raw (Overture/OpenStreetMap footprints, floors, names) — H plan 86 x 63 m, 18 floors",
+  "https://skyscraperpage.com/b1536 — three joined towers, 1991-2000, says 21 floors (read only as a search summary; the page itself could not be opened)",
+  "https://oyster.com/las-vegas/hotels/polo-towers — balconies, kitchenettes, rooftop pool (read only as a search summary; the page itself could not be opened)",
+  "https://www.priceline.com (Polo Towers listing) — 905 sq ft suite (read only as a search summary; the page itself could not be opened)",
+  "hotel listing — lobby with desk, seating and sculpture; villas with marble lobby (read only as a search summary; the page itself could not be opened)"
+ ],
+ "guess": [
+  "outside.height_m (18 floors x about 2.9 m plus crown)",
+  "outside colours (read by eye from photos)",
+  "lobby.shape",
+  "lobby.w",
+  "lobby.d",
+  "lobby.h",
+  "sights sizes (measured by eye from the aerial)",
+  "EMPTY = not found: lobby walls, ceiling, lights, plants; desk position; whole corridor; room colours, headboard, curtains, bath"
+ ],
+ "sure": "low"
+}

@@ -1,0 +1,45 @@
+{
+ "id": "palmsplace",
+ "look": "Dark, calm, late-2000s designer condo hotel: Madagascar wood panels, dark slate floor and sunken leather seating in a glass-walled lobby, with the red-lit Rojo Lounge beside it. Connected to the Palms by the SkyTube moving walkway.",
+ "arrive": "Drive in at the foot of the tower to a glass-walled lobby. Lifts stand centrally, seating with leather benches beside them, Rojo Lounge opens off the lobby. The SkyTube to the Palms casino leaves from the second floor and takes about 3 minutes. No casino here.",
+ "lobby": {
+  "shape": "rect",
+  "w": 16, "d": 22, "h": 6,
+  "floor": {"material": "dark slate", "pattern": "large rectangular slabs", "colors": ["#2e3032", "#3c3e40"]},
+  "walls": {"material": "Madagascar wood panelling and full-height glass", "colors": ["#5a2e1c", "#7a4428", "#9fb0b4"]},
+  "columns": "not found",
+  "ceiling": {"form": "flat", "colors": ["#e8e4dc", "#2a2624"]},
+  "lights": "not found; suggest recessed spots and hidden LED lines",
+  "center": "central lift block; sunken seating pit beside it",
+  "seating": "sunken leather seating and leather benches, dark or cream leather",
+  "plants": "not found"
+ },
+ "desk": {"where": "right", "length": 6, "form": "NOT FOUND; suggest plain dark block with lit front", "colors": ["#3a2218", "#2e3032"], "behind": "not found"},
+ "casino": null,
+ "sights": [
+  {"name": "Rojo Lounge", "what": "Lobby bar with red lighting and vinyl booths; colours red #b01820 and near-black."},
+  {"name": "SkyTube", "what": "Enclosed bridge on the 2nd floor, long straight tube with two moving walkways between Palms Place and the Palms."}
+ ],
+ "corridor": {"carpet": {"colors": ["#2e2a2c", "#5a4a42"], "pattern": "NOT FOUND"}, "walls": ["#cfc6b8", "#4a2e20"], "doors": "NOT FOUND; suggest dark wood", "lights": "NOT FOUND"},
+ "room": {"m2": 56, "walls": ["#e4ded2", "#4a3020"], "carpet": {"colors": ["#3a2a20", "#b8ac98"], "pattern": "dark hardwood floor with an inset carpet in the living part (2011 account)"}, "headboard": "not found", "bed": "king, white linen; in some suites a deep soaking tub stands right beside the bed", "furniture": "open studio with full stainless-steel kitchen, island or counter, sofa, electric fireplace in some", "curtains": ["#6a5a4c", "#f0ece4"], "bath": "marble, double vanity, rain shower, large tub", "view": "Strip or mountains from floor-to-ceiling windows; many suites have a balcony"},
+ "lifts": "central lift block in the lobby, dark wood around",
+ "facilities": ["Rojo Lounge", "spa", "pool deck", "restaurant space by the pool", "SkyTube to the Palms"],
+ "outside": {
+  "floors": 47,
+  "height_m": 157.8,
+  "walls": "#c9ccd0 pale grey concrete slabs and glass balustrades",
+  "glass": "#1f3f6e deep blue at the corner and side; #3f7f80 teal in one recessed field",
+  "accent": "#f0ede4",
+  "roof": "flat, with a crown of open white posts",
+  "shape": "One tall slab with a rounded-off corner. Broad side is a dense grid of balconies like an egg-box. Low on that side a large stepped cut-out shows smooth teal glass; its edge climbs diagonally like stairs. Over the top third a darker band of balconies is hung on about a dozen slim cream vertical fins that run past the roof as a comb; some balconies jut out as boxes. The narrow side is smooth blue curtain wall with single projecting balconies in two rows. At the foot a planted podium clad in upright slats of lime, olive, white and grey glass.",
+  "sign": "Large free-standing white block letters PALMS PLACE along the podium edge, lit white."
+ },
+ "sources": [
+  "https://commons.wikimedia.org/wiki/File:Palms_Place_Las_Vegas.jpg — viewed: tower, podium and sign",
+  "Search extracts only (pages blocked in this session): thestreet.com — Madagascar wood walls, dark slate floor, sunken leather seating",
+  "Search extracts only: skyscrapercenter.com (157.8 m), en.wikipedia.org Palms Place (47 storeys, SkyTube); another list says 50 or 58 floors",
+  "Search extracts only: hotels.com caption (central lift, glass walls, leather benches), tripadvisor.com (SkyTube, jacuzzi tubs), m2jlstudio.blogspot.com 2011 (hardwood with carpet inlay), roomertravel.com (steel kitchen, tub beside bed), palms.com (Rojo Lounge)"
+ ],
+ "guess": ["lobby.w", "lobby.d", "lobby.h", "lobby.ceiling", "desk", "corridor", "room colours", "second word of the sign (only PALMS is in the photo)", "whether the 2008 lobby finishes remain in 2026", "all hex colours except outside, which are by eye from the photo"],
+ "sure": "medium"
+}

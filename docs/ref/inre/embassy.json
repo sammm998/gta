@@ -1,0 +1,114 @@
+{
+ "id": "embassy",
+ "look": "All rooms wrap around one tall garden atrium: a sunlit hall the full height of the building with lush planting and a fish pond, where guests check in, eat breakfast and sit. Older sources describe white swans in the pond. No interior photo could be seen, so finishes are unknown.",
+ "arrive": "You walk from the parking into the atrium; check-in, breakfast and seating all take place in it (Gayot). No casino. Side of the desk not found.",
+ "lobby": {
+  "shape": "atrium",
+  "w": 28,
+  "d": 40,
+  "h": 18,
+  "floor": {
+   "material": null,
+   "pattern": null,
+   "colors": []
+  },
+  "walls": {
+   "material": "open gallery corridors on every floor around the hall (typical of the chain, not confirmed here)",
+   "colors": []
+  },
+  "columns": null,
+  "ceiling": {
+   "form": "glass",
+   "colors": []
+  },
+  "lights": "daylight from above",
+  "center": "water garden/fish pond in the planting",
+  "seating": "dining tables for the free breakfast and lounge seating among the plants",
+  "plants": "lush garden beds"
+ },
+ "desk": {
+  "where": null,
+  "length": null,
+  "form": null,
+  "colors": [],
+  "behind": null
+ },
+ "casino": null,
+ "sights": [
+  {
+   "name": "Garden atrium",
+   "what": "The hall fills the middle of the 65 x 50 m block and is five to six storeys high. Planting and a fish pond on the floor, once home to two white swans; whether swans are still there is not known."
+  },
+  {
+   "name": "Rock-wall pool",
+   "what": "Outside the west facade: heated pool of about 186 m2 (2,000 sq ft) with waterfall and two whirlpools behind a 3 m high wall of artificial reddish sandstone rock (#b98a78) and dark grey masonry, ringed by fan palms."
+  }
+ ],
+ "corridor": {
+  "carpet": {
+   "colors": [],
+   "pattern": null
+  },
+  "walls": [],
+  "doors": null,
+  "lights": null
+ },
+ "room": {
+  "m2": 42,
+  "walls": [],
+  "carpet": {
+   "colors": [],
+   "pattern": null
+  },
+  "headboard": null,
+  "bed": "two-room suite: living room with sofa bed plus bedroom with king or two beds",
+  "furniture": "sofa, desk, fridge and microwave",
+  "curtains": [],
+  "bath": null,
+  "view": null
+ },
+ "lifts": "Not confirmed. Glass lifts in the atrium are typical of the chain but no source confirmed them here.",
+ "facilities": [
+  "atrium breakfast",
+  "Three Palms restaurant",
+  "Coconuts Lounge",
+  "outdoor pool with waterfall and two whirlpools",
+  "fitness",
+  "8,000 sq ft of meeting rooms",
+  "no casino"
+ ],
+ "outside": {
+  "floors": 6,
+  "height_m": 24,
+  "walls": "#ededea white stucco with fine horizontal grooves; #524e4d charcoal vertical bays, base and cornices",
+  "glass": "#35383a",
+  "accent": "#524e4d charcoal",
+  "roof": "mansard: steep dark grey-brown standing-seam metal #5b565d, with small white gabled dormers on the corner pavilions and thin railings on top",
+  "shape": "One almost square block about 65 x 50 m, hollow around the atrium. French-manor look: corner pavilions project and rise higher with their own mansard roofs, narrow charcoal bays beside them, small rectangular windows in a regular grid of six rows on white walls, dark ground-floor plinth, heavy dark cornice below the roof.",
+  "sign": "'EMBASSY SUITES' in large grey-brown serif capitals on a white rectangular parapet panel in the middle of the west facade, about 18 m wide; smaller white letters on the dark bay at the far end of the south side."
+ },
+ "sources": [
+  "https://commons.wikimedia.org/wiki/File:Embassy_Suites_by_Hilton_-_Las_Vegas.jpg — viewed: facade and roof in daylight (2019)",
+  "https://commons.wikimedia.org/wiki/File:Embassy_Suites_by_Hilton_Las_Vegas_2022-04-01.jpg — viewed: sign facade, pool rock wall (2022)",
+  "https://www.gayot.com/hotel/review/embassy-suites-hotel-las-vegas-las-vegas-nv-89119_4lvhot03251.html — five-story landscaped atrium, fish pond, swans, check-in and dining there (read only as a search summary; the page itself could not be opened)",
+  "https://www.hotelplanner.com/Hotels/2107 — 6 stories, 220 suites, water garden (read only as a search summary; the page itself could not be opened)",
+  "https://www.meetings-conventions.com (Embassy Suites Las Vegas) — sunlit atrium, 2,000 sq ft pool with waterfall and twin whirlpools, renovated 2017 (read only as a search summary; the page itself could not be opened)",
+  "project map data data/raw (Overture/OpenStreetMap footprints, floors, names) — block 65 x 51 m",
+  "project satellite image data/raw/sat.png (10 m per pixel) — pool on the west side",
+  "Not used: photos of the other Embassy Suites at 3600 Paradise Road"
+ ],
+ "guess": [
+  "lobby.w",
+  "lobby.d",
+  "lobby.h (from footprint and floor count)",
+  "lobby.walls (galleries)",
+  "lobby.ceiling.form (source says sunlit)",
+  "lobby.seating",
+  "room.m2",
+  "room.furniture",
+  "outside.height_m",
+  "which facades carry the signs (from pool position)",
+  "EMPTY = not found: atrium colours, floor, desk, corridor, room colours"
+ ],
+ "sure": "medium"
+}

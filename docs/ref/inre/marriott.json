@@ -1,0 +1,131 @@
+{
+ "id": "marriott",
+ "look": "Straightforward business hotel by the Convention Center, fully renovated (finished about February 2026): sleek modern lobby and Greatroom for work and meetings, minimalist open king suites. No casino, no theme.",
+ "arrive": "From the drive on Convention Center Drive into the lobby, which runs into the open Greatroom with sofas and work tables; the restaurant and bar Sagebrush - American Public House belongs to it. Desk side not found.",
+ "lobby": {
+  "shape": "rect",
+  "w": 16,
+  "d": 20,
+  "h": 4.5,
+  "floor": {
+   "material": "NOT FOUND; suggest light large-format stone tile with rugs",
+   "pattern": "plain",
+   "colors": [
+    "#d6cfc4",
+    "#8a8378"
+   ]
+  },
+  "walls": {
+   "material": "NOT FOUND; suggest light plaster with wood slats",
+   "colors": [
+    "#ebe6dc",
+    "#9a7a56"
+   ]
+  },
+  "columns": "not found",
+  "ceiling": {
+   "form": "flat",
+   "colors": [
+    "#f2efe8"
+   ]
+  },
+  "lights": "not found",
+  "center": "none found",
+  "seating": "comfortable lounge seating plus shared work tables",
+  "plants": "not found"
+ },
+ "desk": {
+  "where": "right",
+  "length": 6,
+  "form": "not found",
+  "colors": [
+   "#9a7a56",
+   "#d6cfc4"
+  ],
+  "behind": "not found"
+ },
+ "casino": null,
+ "sights": [
+  {
+   "name": "Greatroom",
+   "what": "Open lounge and work area as the centre of the ground floor."
+  },
+  {
+   "name": "Sagebrush - American Public House",
+   "what": "New restaurant and bar (2026); decor not found, suggest sage green, leather and wood after the name."
+  }
+ ],
+ "corridor": {
+  "carpet": {
+   "colors": [
+    "#6a6a66",
+    "#a89c88",
+    "#3a3c3e"
+   ],
+   "pattern": "NOT FOUND"
+  },
+  "walls": [
+   "#e8e3d8"
+  ],
+  "doors": "NOT FOUND",
+  "lights": "NOT FOUND"
+ },
+ "room": {
+  "m2": 46,
+  "walls": [
+   "#ece7dd",
+   "#b8a68c"
+  ],
+  "carpet": {
+   "colors": [
+    "#8a8478",
+    "#c0b6a4"
+   ],
+   "pattern": "not found"
+  },
+  "headboard": "not found",
+  "bed": "king or two queens, white linen",
+  "furniture": "minimalist; built-in dry bar, thought-out lighting; king suites are open: the former bedroom glass doors were replaced by a wide opening to the sitting part",
+  "curtains": [
+   "#a89c88",
+   "#f4f1ea"
+  ],
+  "bath": "not found",
+  "view": "Convention Center West Hall, Strip"
+ },
+ "lifts": "not found",
+ "facilities": [
+  "Sagebrush restaurant and bar",
+  "Greatroom",
+  "pool",
+  "gym",
+  "meeting rooms"
+ ],
+ "outside": {
+  "floors": 16,
+  "height_m": 53,
+  "walls": "#d9cdb8 (NOT CONFIRMED)",
+  "glass": "#3a4248 (NOT CONFIRMED)",
+  "accent": "#9a2a2a (NOT CONFIRMED)",
+  "roof": "flat",
+  "shape": "Only the storey count was found (16 in the 2026 press release, 17 in older listings; 274 rooms, older 278). Build as one plain compact tower with a small porte-cochere until a photo has been seen.",
+  "sign": "NOT FOUND"
+ },
+ "sources": [
+  "No photo could be viewed: nothing found on Wikimedia Commons and other sites were blocked in this session",
+  "Search extracts only: hospitalitynet.org, hotelmanagement.net, hotelnewsresource.com — $25M renovation, 16 storeys, 274 rooms, Greatroom, Sagebrush",
+  "Search extracts only: fabulousnevada.com — minimalist rooms, dry bars, lighting",
+  "Search extracts only: helloaxel.com — open king layout; travelweekly.com — 17 storeys, all-suite"
+ ],
+ "guess": [
+  "lobby (all sizes, materials)",
+  "desk",
+  "corridor",
+  "room.m2",
+  "room colours",
+  "outside (all except floors)",
+  "all hex colours",
+  "from memory, not confirmed: pool, gym"
+ ],
+ "sure": "low"
+}

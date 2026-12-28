@@ -1,0 +1,144 @@
+{
+ "id": "hiltonlake",
+ "look": "Tuscan palace hotel on the inner harbour of Lake Las Vegas: ochre stucco, tile roofs, high lobby with chandeliers and polished marble. Its trademark is a Ponte Vecchio-like bridge building across the water with three levels and hotel rooms inside. Built 2003 as the Ritz-Carlton.",
+ "arrive": "Drive around a round fountain to a tiled-roof porte-cochere with arches on the land side of the middle block. The lobby lies straight inside and the building is one room deep towards the lake, so garden or water is on the far side. There is no casino in the hotel; an unconnected former casino building stands on the other side of the village.",
+ "lobby": {
+  "shape": "rect",
+  "w": 18,
+  "d": 22,
+  "h": 8,
+  "floor": {
+   "material": "polished marble with loose or inlaid carpets (new in the latest renovation)",
+   "pattern": "large squares with darker border",
+   "colors": [
+    "#e2d6c0",
+    "#b89a72"
+   ]
+  },
+  "walls": {
+   "material": "warm plaster",
+   "colors": [
+    "#e8d6b0",
+    "#d9bd88"
+   ]
+  },
+  "columns": "NOT FOUND; suggest square plaster piers with simple stone capitals",
+  "ceiling": {
+   "form": "high; form NOT FOUND, suggest dark timber beams or coffers",
+   "colors": [
+    "#efe4cc",
+    "#5a3c26"
+   ]
+  },
+  "lights": "chandeliers (several, mentioned by guests); form not found, suggest wrought iron with candle lamps",
+  "center": "not found",
+  "seating": "new furniture; colours not found",
+  "plants": "not found"
+ },
+ "desk": {
+  "where": "left",
+  "length": 8,
+  "form": "NOT FOUND; suggest dark wood counter with stone top",
+  "colors": [
+   "#5a3c26",
+   "#e2d6c0"
+  ],
+  "behind": "not found"
+ },
+ "casino": null,
+ "sights": [
+  {
+   "name": "Pontevecchio bridge wing",
+   "what": "Building-bridge about 114 m (375 ft) long across the inner harbour, three levels, 67-75 hotel rooms inside. Seen from the air: one long pitched roof in salmon tile broken into three parts, a raised projecting pavilion in the middle on both sides, small square towers with pyramid tile roofs at the four corners; at the village end a gabled front three storeys high with a dark round-arched gate in the middle and arched windows beside it. Yellow stucco."
+  },
+  {
+   "name": "Florentine Garden",
+   "what": "About 2,200 m2 (24,000 sq ft) formal garden in the courtyard between the hotel wings and the village, at garden level, three steps below the village; Medici Cafe and Terrace looks out on it."
+  },
+  {
+   "name": "Firenze Lobby Lounge",
+   "what": "Open-air bar joined to the lobby."
+  }
+ ],
+ "corridor": {
+  "carpet": {
+   "colors": [
+    "#7a5a38",
+    "#b8945a",
+    "#5a2a22"
+   ],
+   "pattern": "NOT FOUND"
+  },
+  "walls": [
+   "#ecdcb8"
+  ],
+  "doors": "NOT FOUND; suggest dark wood panel doors",
+  "lights": "NOT FOUND; suggest sconces"
+ },
+ "room": {
+  "m2": 42,
+  "walls": [
+   "#eee2c8"
+  ],
+  "carpet": {
+   "colors": [
+    "#9a8260",
+    "#c8b48c"
+   ],
+   "pattern": "not found; rooms were being renewed floor by floor from the top in 2026"
+  },
+  "headboard": "not found",
+  "bed": "king or two queens, white linen",
+  "furniture": "older rooms: dark, antique-looking Italian furniture",
+  "curtains": [
+   "#b8945a",
+   "#f2ede2"
+  ],
+  "bath": "marble; layout not found",
+  "view": "lake, garden or mountains"
+ },
+ "lifts": "not found",
+ "facilities": [
+  "Firenze Lobby Lounge",
+  "Medici Cafe and Terrace",
+  "spa",
+  "pool on the lake side",
+  "chapel",
+  "ballrooms",
+  "village with shops and restaurants next door"
+ ],
+ "outside": {
+  "floors": 6,
+  "height_m": 24,
+  "walls": "#e3bd78 ochre-yellow stucco, some bays paler #ecd9ae, end walls orange #dc9a48",
+  "glass": "#33383a",
+  "accent": "#8a4a34",
+  "roof": "tile",
+  "shape": "Long zigzag block along the water, 5-6 visible storeys, in 6-7 shifted parts with hipped tile roofs (#c98f70) and flat white roofs between; four or five square towers one storey higher with pyramid roofs. A wing turns towards the land with the porte-cochere (hipped tile roof on wide arches). The bridge wing continues from the east end at an angle across the lake. Large flat-roofed ballroom and a parking deck on the land side. Oval pool on the west lake side.",
+  "sign": "NOT FOUND; no sign visible in the aerial photo. Suggest small warm-white letters by the drive."
+ },
+ "sources": [
+  "https://commons.wikimedia.org/wiki/File:Lake_Las_Vegas_aerial_view.jpg — viewed at 3840 px and enlarged: whole hotel, bridge, porte-cochere, roofs, colours",
+  "Search extracts only (pages blocked in this session): hospitalitynet.org and hotelmanagement-network.com — 375 ft bridge, three levels, 67 rooms, architect and Tuscan brief",
+  "Search extracts only: oyster.com, tripadvisor.com (owner reply on lobby renovation: carpets, polished marble, furniture), cvent.com (renovated 2026)",
+  "Search extracts only: travelyalla.com lists 8 floors (the photo shows 5-6 above ground); lakelasvegas.com Florentine Garden"
+ ],
+ "guess": [
+  "arrive (from the aerial photo)",
+  "lobby.w",
+  "lobby.d",
+  "lobby.h",
+  "lobby.floor.pattern",
+  "lobby.columns",
+  "lobby.ceiling",
+  "desk",
+  "corridor",
+  "room.m2",
+  "room colours",
+  "outside.floors (counted in photo; a listing says 8)",
+  "outside.height_m",
+  "all hex colours",
+  "from memory, not confirmed: former casino building beyond the village (seen in the aerial photo, use from memory)"
+ ],
+ "sure": "low"
+}

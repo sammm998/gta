@@ -1,0 +1,144 @@
+{
+ "id": "ahern",
+ "look": "Small ruby-red glass hotel, built 2016 as the Chinese-themed Lucky Dragon casino and turned into a smoke-free event and boutique hotel without gambling. Show cars outside, art and motorcycles inside; the interior was changed from Asian red and gold to a modern neutral look.",
+ "arrive": "Past a display of sports cars in front of the hotel, through a white faceted entrance canopy with glass doors into the low podium. The former casino hall is now lobby, art display and event/meeting space; the tower with the rooms is beside it. No casino.",
+ "lobby": {
+  "shape": "rect",
+  "w": 20,
+  "d": 26,
+  "h": 7,
+  "floor": {
+   "material": "NOT FOUND; suggest light polished stone tile",
+   "pattern": "NOT FOUND",
+   "colors": [
+    "#dcd8d0",
+    "#8a8680"
+   ]
+  },
+  "walls": {
+   "material": "modern, conventional finish (contractor's words); suggest white and grey panels",
+   "colors": [
+    "#eceae6",
+    "#a8a49e"
+   ]
+  },
+  "columns": "not found",
+  "ceiling": {
+   "form": "flat, high in the middle where the old casino centre was",
+   "colors": [
+    "#efede8"
+   ]
+  },
+  "lights": "not found; the glass dragon chandelier was sold and is gone",
+  "center": "art objects and motorcycles on display; the original centre was an octagonal golden pagoda bar, its present state is not found",
+  "seating": "not found",
+  "plants": "not found"
+ },
+ "desk": {
+  "where": "right",
+  "length": 6,
+  "form": "not found",
+  "colors": [
+   "#eceae6",
+   "#3a3634"
+  ],
+  "behind": "not found"
+ },
+ "casino": null,
+ "sights": [
+  {
+   "name": "Car and motorcycle display",
+   "what": "Several sports or classic cars parked as exhibits in front of the entrance, motorcycles and art inside."
+  },
+  {
+   "name": "Art gallery",
+   "what": "Listed as a hotel facility; content not found."
+  },
+  {
+   "name": "Ottimo",
+   "what": "Italian restaurant in the hotel; decor not found."
+  },
+  {
+   "name": "Gone since 2020: dragon chandelier and pagoda bar",
+   "what": "Do not build for today: octagonal golden pagoda bar under a 1.25-ton glass dragon with 288 blown orbs; dragon now in a casino near Seattle."
+  }
+ ],
+ "corridor": {
+  "carpet": {
+   "colors": [
+    "#4a4442",
+    "#8a807a",
+    "#7a1c2c"
+   ],
+   "pattern": "NOT FOUND"
+  },
+  "walls": [
+   "#e6e2da"
+  ],
+  "doors": "NOT FOUND",
+  "lights": "NOT FOUND"
+ },
+ "room": {
+  "m2": 35,
+  "walls": [
+   "#eae6de",
+   "#8a8078"
+  ],
+  "carpet": {
+   "colors": [
+    "#6a625c",
+    "#a89e94"
+   ],
+   "pattern": "not found"
+  },
+  "headboard": "not found",
+  "bed": "king or two queens, white linen",
+  "furniture": "redecorated about 2020; style not found",
+  "curtains": [
+   "#8a8078",
+   "#f2efe8"
+  ],
+  "bath": "not found",
+  "view": "through red-tinted glass: Strat tower, Strip, mountains"
+ },
+ "lifts": "not found",
+ "facilities": [
+  "Ottimo Italian restaurant",
+  "art gallery",
+  "conference centre about 1,860 m2 with 10 meeting rooms",
+  "showroom/events",
+  "small gym",
+  "pool",
+  "parking house"
+ ],
+ "outside": {
+  "floors": 9,
+  "height_m": 38,
+  "walls": "#c9ccd0 pale grey metal panels (crown), #7a3028 dark red metal panels (podium), pale stone #cfc8ba at the foot",
+  "glass": "#6e1f3a ruby/wine-red reflective glass with thin dark grey horizontal lines at every floor",
+  "accent": "#ffffff LED lines and #c8a04a gold fins",
+  "roof": "flat",
+  "shape": "Slab tower with one long, slightly concave side, seven full red glass storeys visible, topped by a pale metal crown that rises like a sail to a sharp corner on the Sahara side; mast on top. In front a two-storey podium with overlapping slanted bands of dark-red perforated metal, gold edge, zigzag white LED lines, a row of vertical gold fins below, and a curved wall of staggered horizontal pale stone blocks. Entrance is a white faceted portal. In 2016-18 there was a brown granite ball about 2 m wide on round lit steps and two grey stone lions by the door; statues were later removed. At night the tower is flooded red with a white top storey.",
+  "sign": "Lucky Dragon had a red square with a white dragon high on the crown corner and white letters on the podium; the hotel now carries the name AHERN, colour not found, suggest white letters in the same places."
+ },
+ "sources": [
+  "https://commons.wikimedia.org/wiki/File:Lucky_Dragon_casino.jpg — viewed: tower and podium by day (as Lucky Dragon)",
+  "https://commons.wikimedia.org/wiki/File:Lucky_Dragon_Las_Vegas.jpg — viewed: entrance at night (as Lucky Dragon)",
+  "Search extracts only (pages blocked in this session): martinharris.com — Asian look replaced by a modern one, red exterior kept",
+  "Search extracts only: enr.com (nine storeys, red glass, stone base, pagoda bar), lightswitch.net (ten storeys, red light, white top)",
+  "Search extracts only: reviewjournal.com and shelterrealty.com — dragon sold, statues removed; tripadvisor.com, trip.com, yelp.com — cars, motorcycles and art, no casino, Ottimo"
+ ],
+ "guess": [
+  "arrive (partly)",
+  "lobby (sizes, floor, walls)",
+  "desk",
+  "corridor",
+  "room.m2",
+  "room colours",
+  "outside.height_m",
+  "outside.sign (today)",
+  "all interior hex colours",
+  "from memory, not confirmed: pool; that the lobby fills the former casino hall"
+ ],
+ "sure": "low"
+}

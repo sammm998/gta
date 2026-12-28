@@ -1,0 +1,113 @@
+{
+ "id": "club36",
+ "look": "Art Deco resort: decor inspired by Parisian Art Deco with bright, playful colours, black-and-white photos of early aviators and Cessna planes, a pool café named after Amelia Earhart and retro clock radios in the rooms. The pool is indoors. No photo could be seen, so exact colours are unknown. No casino.",
+ "arrive": "One large seven-storey building bent around a triangular parking court, about 115 m north of East Tropicana Avenue. Where the main door, lobby and desk are was not found.",
+ "lobby": {
+  "shape": null,
+  "w": null,
+  "d": null,
+  "h": null,
+  "floor": {
+   "material": null,
+   "pattern": null,
+   "colors": []
+  },
+  "walls": {
+   "material": "large framed black-and-white aviation photos (small Cessna planes, early Air Force pilots) somewhere in the public areas",
+   "colors": [
+    "#f2f2f0",
+    "#1c1c1c"
+   ]
+  },
+  "columns": null,
+  "ceiling": {
+   "form": null,
+   "colors": []
+  },
+  "lights": null,
+  "center": null,
+  "seating": null,
+  "plants": null
+ },
+ "desk": {
+  "where": null,
+  "length": null,
+  "form": null,
+  "colors": [],
+  "behind": null
+ },
+ "casino": null,
+ "sights": [
+  {
+   "name": "Indoor pool",
+   "what": "Indoor swimming pool with an outdoor sun deck next to it (Booking)."
+  },
+  {
+   "name": "Amelia Earhart pool café",
+   "what": "Small café by the pool named after the pilot; aviation theme (Oyster)."
+  },
+  {
+   "name": "Aviator photo walls",
+   "what": "Black-and-white photos of Cessna planes and early Air Force pilots (Oyster)."
+  }
+ ],
+ "corridor": {
+  "carpet": {
+   "colors": [],
+   "pattern": null
+  },
+  "walls": [],
+  "doors": null,
+  "lights": null
+ },
+ "room": {
+  "m2": null,
+  "walls": [],
+  "carpet": {
+   "colors": [],
+   "pattern": null
+  },
+  "headboard": null,
+  "bed": "one-, two- and three-bedroom suites and a presidential suite",
+  "furniture": "full kitchen with dishwasher, washer and dryer, retro clock radio; clean, modern suites (Oyster)",
+  "curtains": [],
+  "bath": null,
+  "view": null
+ },
+ "lifts": null,
+ "facilities": [
+  "indoor pool and outdoor sun deck",
+  "pool café",
+  "spa",
+  "fitness centre",
+  "full kitchens",
+  "no casino"
+ ],
+ "outside": {
+  "floors": 7,
+  "height_m": 24,
+  "walls": null,
+  "glass": null,
+  "accent": null,
+  "roof": "flat, cream-beige (#c8bca8 seen from above)",
+  "shape": "One connected building, 156 x 149 m overall, in the shape of a lopsided A open to the south-east: a long slab along the north side about 150 m, a long wing down the west side that narrows to a point at the south end, and a free-standing-looking slanted wing on the east side. Parts step between 2, 3, 4, 6 and 7 floors.",
+  "sign": null
+ },
+ "sources": [
+  "project map data data/raw (Overture/OpenStreetMap footprints, floors, names) — plan and floor counts of the parts (2 to 7)",
+  "project satellite image data/raw/sat.png (10 m per pixel) — cream roofs, dark parking court",
+  "https://www.oyster.com/las-vegas/hotels/bluegreen-club-36/ — aviation photos, Amelia Earhart café, retro clock radios, opened 2008 (read only as a search summary; the page itself could not be opened)",
+  "https://teetimesusa.com/las-vegas-hotels/bluegreen-club-36 — inspired by Parisian Art Deco, fun and funky colours (read only as a search summary; the page itself could not be opened)",
+  "https://www.choicehotels.com/nevada/las-vegas/ascend-hotels/nv105 — Art Deco accommodations (read only as a search summary; the page itself could not be opened)",
+  "https://m.booking.com/hotel/us/bluegreen-club-36.html — indoor pool, outdoor sundeck (read only as a search summary; the page itself could not be opened)",
+  "https://www.pgal.com/node/530 — phase II, seven stories, 220 units (read only as a search summary; the page itself could not be opened)"
+ ],
+ "guess": [
+  "outside.height_m",
+  "outside.roof (blurred satellite pixels)",
+  "lobby.walls (photos confirmed, place and size not)",
+  "one listing says renovated 2025: theme may have changed",
+  "EMPTY = not found: facade colours, sign, lobby shape and finishes, desk, corridor, room size and colours"
+ ],
+ "sure": "low"
+}

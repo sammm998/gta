@@ -1,6 +1,6 @@
 import { BackSide, Color, DirectionalLight, Mesh, MeshBasicNodeMaterial, PMREMGenerator, Scene, SphereGeometry, Vector3, WebGPURenderer, type RenderTarget } from 'three/webgpu';
-import { now as atOnce } from '../gfx/live';
-import { renderGroup, Fn, clamp, dot, exp, float, floor, fract, fog, max, mix, mx_noise_float, normalize, positionLocal, pow, sin, smoothstep, step, uniform, vec2, vec3 } from 'three/tsl';
+import { clean } from '../gfx/clean'; import { now as atOnce } from '../gfx/live';
+import { renderGroup, Fn, clamp, dot, exp, float, floor, fract, fog, max, mix, mx_noise_float, normalize, positionLocal, pow, sin, smoothstep, step, uniform, vec2, vec3, vec4 } from 'three/tsl';
 import { sunPosition, sunVector } from '../core/geo';
 import { type Air, DRY, sampleLut, skyLut, sunLight } from './atmosphere';
 import { Clouds } from './clouds'; import { G, fogColor, fogFactor, lutData, lutTex, envSky, skyRadiance } from '../gfx/globals';
@@ -58,7 +58,7 @@ export class Sky {
           c.assign(envSky(c, d.y, this.ground as N));
           c.assign(mix(c, vec3(this.ground as N), smoothstep(.0, -.06, d.y)));
         }
-        return c;
+        return clean(vec4(c, 1)).rgb;
       })();
       const s = new Mesh(new SphereGeometry(1, 48, 32), m); s.frustumCulled = false; s.renderOrder = -1000; return s;
     };

@@ -1,0 +1,113 @@
+{
+ "id": "hampton",
+ "look": "Ordinary six-storey roadside business hotel by the freeway, fully renovated April 2024. Lobby with a sitting area and an evening bar, no casino. No photo could be seen; the post-2024 colours are unknown.",
+ "arrive": "Lobby on the ground floor with sitting area and bar (Oyster). Side of the desk not found.",
+ "lobby": {
+  "shape": "rect",
+  "w": 18,
+  "d": 14,
+  "h": 4,
+  "floor": {
+   "material": null,
+   "pattern": null,
+   "colors": []
+  },
+  "walls": {
+   "material": null,
+   "colors": []
+  },
+  "columns": null,
+  "ceiling": {
+   "form": null,
+   "colors": []
+  },
+  "lights": null,
+  "center": null,
+  "seating": "lobby sitting area (photo caption)",
+  "plants": null
+ },
+ "desk": {
+  "where": null,
+  "length": null,
+  "form": null,
+  "colors": [],
+  "behind": null
+ },
+ "casino": null,
+ "sights": [
+  {
+   "name": "Lobby bar",
+   "what": "Bar in the lobby, open every evening; form not known."
+  },
+  {
+   "name": "Pool court",
+   "what": "Outdoor pool about 13 x 12 m in the angle on the south-west side of the building, heated, with waterfall, fire pit, misters and hot tub."
+  }
+ ],
+ "corridor": {
+  "carpet": {
+   "colors": [],
+   "pattern": null
+  },
+  "walls": [],
+  "doors": "rooms open to indoor corridors (AAA)",
+  "lights": null
+ },
+ "room": {
+  "m2": 30,
+  "walls": [],
+  "carpet": {
+   "colors": [],
+   "pattern": null
+  },
+  "headboard": null,
+  "bed": "king or two queens",
+  "furniture": "work desk, 51-inch TV, microwave, coffee maker, safe",
+  "curtains": [],
+  "bath": null,
+  "view": "freeway and Strip to the east"
+ },
+ "lifts": null,
+ "facilities": [
+  "lobby bar",
+  "breakfast area (chain standard)",
+  "heated outdoor pool with waterfall and fire pit",
+  "hot tub",
+  "24-hour fitness",
+  "10,000-12,000 sq ft event space",
+  "no casino"
+ ],
+ "outside": {
+  "floors": 6,
+  "height_m": 20,
+  "walls": null,
+  "glass": null,
+  "accent": null,
+  "roof": "flat or low-pitched, beige-grey (#a59a8f seen from above)",
+  "shape": "One six-storey building about 74 x 56 m, set diagonally to the street at roughly 45 degrees: a thick main slab with a shorter wing that makes an L around the pool. Separate low halls beside it: 61 x 37 m to the west and 43 x 29 m to the south-east, the second joined by small canopies.",
+  "sign": null
+ },
+ "sources": [
+  "project map data data/raw (Overture/OpenStreetMap footprints, floors, names) — footprints, pool labelled Hampton Inn Tropicana",
+  "project satellite image data/raw/sat.png (10 m per pixel) — beige roof",
+  "https://www.aaa.com/tripcanvas/hotel/hampton-inn-by-hilton-tropicana-113144 — 6 stories, interior corridors, 325 units (read only as a search summary; the page itself could not be opened)",
+  "https://oyster.com/las-vegas/hotels/hampton-inn-tropicana — built 1996, lobby bar every evening, no full restaurant (read only as a search summary; the page itself could not be opened)",
+  "https://www.travelocity.com (Hampton Inn Tropicana) — renovated April 2024, 322 rooms, 51-inch TVs (read only as a search summary; the page itself could not be opened)",
+  "hotel listing — pool with waterfall, fire pit and misters (read only as a search summary; the page itself could not be opened)"
+ ],
+ "guess": [
+  "outside.height_m",
+  "outside.roof (blurred satellite pixels)",
+  "lobby.shape",
+  "lobby.w",
+  "lobby.d",
+  "lobby.h",
+  "room.m2",
+  "room.bed",
+  "room.view",
+  "which low hall is the event centre",
+  "breakfast area (not confirmed)",
+  "EMPTY = not found: facade colours, sign, lobby finishes, desk, corridor and room colours"
+ ],
+ "sure": "low"
+}

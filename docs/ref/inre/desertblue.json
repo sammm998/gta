@@ -1,0 +1,104 @@
+{
+ "id": "desertblue",
+ "look": "No photo could be seen, inside or outside. Modern single-tower timeshare resort beside the Rio, with very large guest rooms in blue and grey (AAA). Part of the suites belong to Margaritaville Vacation Club and have a nautical theme. No casino.",
+ "arrive": "One curved tower with a small separate building of about 24 x 22 m at its west end and the pools south-west of it. Where the main door and desk are was not found.",
+ "lobby": {
+  "shape": null,
+  "w": null,
+  "d": null,
+  "h": null,
+  "floor": {
+   "material": null,
+   "pattern": null,
+   "colors": []
+  },
+  "walls": {
+   "material": null,
+   "colors": []
+  },
+  "columns": null,
+  "ceiling": {
+   "form": null,
+   "colors": []
+  },
+  "lights": null,
+  "center": null,
+  "seating": null,
+  "plants": null
+ },
+ "desk": {
+  "where": null,
+  "length": null,
+  "form": null,
+  "colors": [],
+  "behind": null
+ },
+ "casino": null,
+ "sights": [
+  {
+   "name": "Pool terrace",
+   "what": "South-west of the tower: two outdoor pools, poolside bar, children's splash pad, whirlpools, cabanas and fire pits."
+  }
+ ],
+ "corridor": {
+  "carpet": {
+   "colors": [],
+   "pattern": null
+  },
+  "walls": [],
+  "doors": null,
+  "lights": null
+ },
+ "room": {
+  "m2": 52,
+  "walls": [],
+  "carpet": {
+   "colors": [],
+   "pattern": null
+  },
+  "headboard": null,
+  "bed": "one-bedroom: king plus queen sofa bed; studios (about 41 m2) king plus queen sofa bed or two double beds",
+  "furniture": "full kitchen or kitchenette, dining area, washer and dryer in larger units; colour scheme blue and grey (AAA), nautical in the Margaritaville suites",
+  "curtains": [],
+  "bath": "jetted tub in larger units",
+  "view": "Rio to the south-west, the Strip to the east"
+ },
+ "lifts": null,
+ "facilities": [
+  "two outdoor pools",
+  "poolside bar",
+  "children's splash pad",
+  "whirlpools",
+  "cabanas and fire pits",
+  "arcade/game room",
+  "gym",
+  "shuttle to the Strip",
+  "no casino"
+ ],
+ "outside": {
+  "floors": 18,
+  "height_m": 60,
+  "walls": null,
+  "glass": null,
+  "accent": null,
+  "roof": "flat, pale (#c4bcb5 at 10 m resolution)",
+  "shape": "One tower on a gently curved, banana-shaped plan about 100 x 46 m, convex to the north-east, with a short stub wing on the inner (south-west) side near the middle. A separate low building of 24 x 22 m stands at the west end and three small canopies about 5 m high by the entrance side.",
+  "sign": null
+ },
+ "sources": [
+  "project map data data/raw (Overture/OpenStreetMap footprints, floors, names) — curved plan 100 x 46 m, 17 floors for the main part, flat roof, low side building",
+  "project satellite image data/raw/sat.png (10 m per pixel) — pale roof, pools south-west",
+  "https://www.aaa.com/tripcanvas/hotel/club-wyndham-desert-blue-AA126440 — 18 stories, 281 units, very large blue and gray guest rooms, two pools, splash pad (read only as a search summary; the page itself could not be opened)",
+  "https://lasvegassun.com/news/2009/feb/17/company-puts-desert-blue-timeshare-project-hold/ — planned 19 stories, 281 units (read only as a search summary; the page itself could not be opened)",
+  "https://suiteness.com (Club Wyndham Desert Blue) — one-bedroom 560 sq ft (read only as a search summary; the page itself could not be opened)",
+  "https://www.redweek.com/resort/P6733-margaritaville-vacation-club-by-wyndham-desert-blue — shared site, cabanas, fire pits (read only as a search summary; the page itself could not be opened)",
+  "https://resorttrades.com/?p=9935 — nautical theme in the Margaritaville suites (read only as a search summary; the page itself could not be opened)"
+ ],
+ "guess": [
+  "outside.floors (sources say 17, 18 and 19)",
+  "outside.height_m",
+  "room.view",
+  "EMPTY = not found: facade colours, glass, sign, whole lobby, desk, corridor, lifts"
+ ],
+ "sure": "low"
+}

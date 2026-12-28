@@ -1,0 +1,111 @@
+{
+ "id": "desertrose",
+ "look": "No photo could be seen, inside or outside. Low, quiet, Spanish-style condo resort (Wanderlog) with no casino: four three-storey blocks around a palm-lined pool. Suites are apartments with full kitchens and a balcony or patio.",
+ "arrive": "Two small low buildings stand between the four blocks; the larger one, 28 x 15 m, faces Duke Ellington Way on the east side and is probably the lobby. The lobby is next to the pool, with a small bar between lobby and pool (AAA). No casino. Which side the desk is on was not found.",
+ "lobby": {
+  "shape": "rect",
+  "w": 14,
+  "d": 12,
+  "h": 4,
+  "floor": {
+   "material": null,
+   "pattern": null,
+   "colors": []
+  },
+  "walls": {
+   "material": null,
+   "colors": []
+  },
+  "columns": null,
+  "ceiling": {
+   "form": null,
+   "colors": []
+  },
+  "lights": null,
+  "center": null,
+  "seating": null,
+  "plants": null
+ },
+ "desk": {
+  "where": null,
+  "length": null,
+  "form": null,
+  "colors": [],
+  "behind": null
+ },
+ "casino": null,
+ "sights": [
+  {
+   "name": "Pool court",
+   "what": "Middle of the site, right behind the lobby: large heated outdoor pool ringed by palms, with fire pit, barbecue grills and cornhole lawn (AAA, Booking)."
+  },
+  {
+   "name": "Small lobby bar",
+   "what": "Sits between the lobby and the pool, light food menu (AAA)."
+  },
+  {
+   "name": "Four inner courtyards",
+   "what": "Each of the four blocks is hollow, with a C-shaped open court about 14 x 25 m in its middle (footprint data)."
+  }
+ ],
+ "corridor": {
+  "carpet": {
+   "colors": [],
+   "pattern": null
+  },
+  "walls": [],
+  "doors": "rooms are reached from open-air walkways (AAA says exterior corridors; HotelPlanner says both open and indoor)",
+  "lights": null
+ },
+ "room": {
+  "m2": 60,
+  "walls": [],
+  "carpet": {
+   "colors": [],
+   "pattern": null
+  },
+  "headboard": null,
+  "bed": "one or two bedrooms plus living room",
+  "furniture": "full kitchen, dining area, living room, 50-inch TV",
+  "curtains": [],
+  "bath": null,
+  "view": "often the suite across the court; balcony or patio just large enough for two chairs and a table (Oyster)"
+ },
+ "lifts": null,
+ "facilities": [
+  "small bar with light food",
+  "heated outdoor pool",
+  "fire pit and grills",
+  "full kitchens",
+  "no casino"
+ ],
+ "outside": {
+  "floors": 3,
+  "height_m": 11,
+  "walls": null,
+  "glass": null,
+  "accent": null,
+  "roof": "light grey-white roofs seen from above (#beb8b0 at 10 m resolution); exact roof type not known",
+  "shape": "Four equal rectangular blocks, each about 36 x 62 m with an open court inside, placed two by two in a 146 x 99 m group. A low 28 x 15 m building stands between the two eastern blocks and an 18 x 14 m one on the centre line, with the pool beside them. No tower.",
+  "sign": null
+ },
+ "sources": [
+  "project map data data/raw (Overture/OpenStreetMap footprints, floors, names) — four 36 x 62 m courtyard blocks and two small centre buildings",
+  "project satellite image data/raw/sat.png (10 m per pixel) — pale roofs, pool in the middle",
+  "https://www.aaa.com/tripcanvas/hotel/desert-rose-resort-AA115332 — 3 stories, exterior corridors, 284 units, bar between lobby and pool (read only as a search summary; the page itself could not be opened)",
+  "https://oyster.com/las-vegas/hotels/desert-rose-resort — balconies and patios (read only as a search summary; the page itself could not be opened)",
+  "https://m.booking.com/hotel/us/desert-rose-resort.html — palm-lined heated pool, no casino (read only as a search summary; the page itself could not be opened)",
+  "https://wanderlog.com/place/details/764854/desert-rose-resort — Spanish-style (read only as a search summary; the page itself could not be opened)",
+  "hotel listing — one-bedroom suite 650 sq ft (read only as a search summary; the page itself could not be opened)"
+ ],
+ "guess": [
+  "outside.height_m (3 floors)",
+  "lobby.shape",
+  "lobby.w",
+  "lobby.d",
+  "lobby.h",
+  "which small building is the lobby",
+  "EMPTY = not found: all facade colours, sign, lobby finishes, desk, corridor and room colours"
+ ],
+ "sure": "low"
+}

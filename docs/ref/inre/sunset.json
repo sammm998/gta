@@ -1,0 +1,183 @@
+{
+ "id": "sunset",
+ "look": "Spanish/Mediterranean locals casino whose heart is the Gaudi Bar: a cave-like, melted-plaster canopy with no straight lines, filled with huge backlit stained-glass fields of red and yellow flames, suns and blue swirls. Around it an ordinary dark casino floor with cream Spanish facades along the walls. Renovated 2023-2026: the round bar and table pit under the glass are new, the glass itself was kept.",
+ "arrive": "Main hotel porte-cochere under/beside a Spanish clock tower. Hotel registration, bell desk, gift shop and the small Sunset Bar (former Rosalita's Cantina) sit together at the entrance (new, about May 2026). The casino floor follows directly; the Gaudi Bar and the table pit are in the centre of the casino floor. Distances and left/right not found.",
+ "lobby": {
+  "shape": "rect",
+  "w": 22,
+  "d": 16,
+  "h": 5,
+  "floor": {
+   "material": "polished stone or large porcelain slabs",
+   "pattern": "plain large format",
+   "colors": [
+    "#d9cfbf",
+    "#b9a88f"
+   ]
+  },
+  "walls": {
+   "material": "warm light plaster, millwork, metallic trims (2026)",
+   "colors": [
+    "#e9dfcd",
+    "#8a6a48",
+    "#b8945a"
+   ]
+  },
+  "columns": "none found",
+  "ceiling": {
+   "form": "flat with coves",
+   "colors": [
+    "#efe8da"
+   ]
+  },
+  "lights": "NOT FOUND; suggest warm coves and a few modern pendants",
+  "center": "no centrepiece found; the desk is the anchor of the room",
+  "seating": "Sunset Bar next to the desk",
+  "plants": "not found"
+ },
+ "desk": {
+  "where": "ahead",
+  "length": 9,
+  "form": "custom long desk with a thick natural quartzite top; front made of pearl (mother-of-pearl look) panels framed in warm metal; separate bell desk beside it in the same style",
+  "colors": [
+   "#e6ded0",
+   "#f1ece2",
+   "#b8945a"
+  ],
+  "behind": "not found"
+ },
+ "casino": {
+  "carpet": {
+   "colors": [
+    "#2b2030",
+    "#7a2a22",
+    "#b98a3c",
+    "#24465a"
+   ],
+   "pattern": "new carpet laid 2024-2026; pattern and colours NOT FOUND, suggest large flowing curves on a dark ground"
+  },
+  "ceiling": {
+   "form": "low dark flat ceiling over slots; over the central pit and bar the sculpted Gaudi canopy",
+   "h": 4.5,
+   "colors": [
+    "#2a2622",
+    "#a88a66"
+   ]
+  },
+  "columns": "Gaudi canopy stands on fat hand-modelled plaster trunks, sand/ochre, twisted or bone-like, widening at foot and top into the ceiling ribs without any edge",
+  "lights": "small brass-coloured downlights set along the plaster ribs about every 1 m; glass panels backlit; wrought-iron chain lanterns with round globe lamps on the trunks",
+  "walls": "outer walls dressed as cream Spanish buildings: arched windows with grilles, cornice, wall lanterns",
+  "signature": "Gaudi Bar and table pit in the middle of the floor under about 560 m2 (6,000 sq ft, 12 tons) of stained glass"
+ },
+ "sights": [
+  {
+   "name": "Gaudi stained-glass canopy",
+   "what": "About 560 m2 of backlit leaded glass in 6-8 long eye- or leaf-shaped fields separated by flowing smooth plaster ribs 0.8-1.2 m wide (sand brown #8a6a48, in shade #4a3424). Each field is slightly vaulted, height rising from about 4 m at the edge to 6-7 m in the middle, and divided by a thin black steel grid of roughly 1 x 1 m panes. Motifs: a big sun with 16-20 wavy yellow rays edged in white with a string of red beads down the middle (#f2b61c, #b3160f, #7a0d0d); long wind-blown flame bands in red, orange and yellow; edges in cobalt, turquoise and moss green (#1d4fa0, #2a8fb0, #2f5a34) with concentric circle 'eyes' in blue, white and pink. Pieces are cobble-like cells 5-15 cm."
+  },
+  {
+   "name": "Gaudi Bar (reopened May 2026)",
+   "what": "Round sculptural bar with stonework in mirrored (bookmatched) slabs; above it a circular ceiling of rippled polished metal and a hand-blown crystal chandelier about 3.0 m wide and 2.4 m high; backlit stained-glass skylights around; lounge seating in jewel tones (emerald, sapphire, ruby), communal tables, hanging TVs."
+  },
+  {
+   "name": "Glass-disc panels",
+   "what": "On the plaster trunks and over the old bar: irregular rounded frames of brown plaster holding blown glass plates 10-60 cm across (green #3f6a1e, cobalt #1a2f9a, red #b02a20, orange, lilac) between slate-like brown strips. Seen in 2019, not confirmed after 2026."
+  },
+  {
+   "name": "Casino bar in former Club Madrid",
+   "what": "28 seats, red-veined white marble (Calacatta Rosso) with gold details (January 2026)."
+  },
+  {
+   "name": "STN Sportsbook",
+   "what": "Curved LED wall 46 m (152 ft) long, lounge chairs, own bar (May 2024)."
+  }
+ ],
+ "corridor": {
+  "carpet": {
+   "colors": [
+    "#6a5a48",
+    "#a08a68",
+    "#3a3430"
+   ],
+   "pattern": "NOT FOUND"
+  },
+  "walls": [
+   "#e4d9c4"
+  ],
+  "doors": "NOT FOUND; suggest dark wood flush doors",
+  "lights": "NOT FOUND; suggest wall sconces"
+ },
+ "room": {
+  "m2": 33,
+  "walls": [
+   "#e8e0d0",
+   "#b7a68c"
+  ],
+  "carpet": {
+   "colors": [
+    "#7a6c5a",
+    "#a8977c"
+   ],
+   "pattern": "neutral"
+  },
+  "headboard": "not found",
+  "bed": "king or two queens, white linen",
+  "furniture": "neutral palette",
+  "curtains": [
+   "#a8977c",
+   "#f2ede2"
+  ],
+  "bath": "small bathroom, vanity separate in the room",
+  "view": "Las Vegas valley and mountains"
+ },
+ "lifts": "one tower bank off the casino; details not found",
+ "facilities": [
+  "Gaudi Bar",
+  "Sunset Bar",
+  "casino bar",
+  "STN Sportsbook",
+  "bingo",
+  "cinema",
+  "bowling",
+  "pool",
+  "food court and restaurants"
+ ],
+ "outside": {
+  "floors": 21,
+  "height_m": 75,
+  "walls": "#cdbf9f painted stucco, cream trims #efe6d2, brown cornices #6b4632",
+  "glass": "#2c3238",
+  "accent": "#f08a1e",
+  "roof": "tile",
+  "shape": "One 21-storey slab tower with pilasters, heavy cornice and a big sun relief on the short end; stepped lower wings beside it. In front a long low Spanish village casino with several small towers with red-brown domes. By the entrance a square clock tower about 25-28 m: arched drive-through at the bottom, big sign panel, brown cornice with balustrade and urns, open two-arch belvedere, white clock face, corner Corinthian columns, small brown-red dome with finial. Cast-iron candelabra lamps and palms on the drive. At night the tower is floodlit deep orange-red and the low casino green and warm white.",
+  "sign": "Half sun with flame rays in yellow-orange bulbs above SUNSET / STATION in red-orange channel letters filled with bulbs, on the clock tower and again on the facade; tall road pylon with a red neon fan-shaped sunburst, white/blue name line and LED screen."
+ },
+ "sources": [
+  "https://commons.wikimedia.org/wiki/Category:Gaudi_Bar — two photos viewed (Dec 2019): glass canopy, ribs, trunks, glass discs, casino around it",
+  "https://commons.wikimedia.org/wiki/File:Sunset_Station,_Henderson_NV.jpg — viewed: clock tower and sign by day (2012)",
+  "https://commons.wikimedia.org/wiki/File:Sunset_Station_in_Henderson_Nevada_25MAR19.jpg — viewed: night lighting, tower, pylon",
+  "Search extracts only (pages blocked in this session): en.wikipedia.org Sunset Station (6,000 sq ft, 12 tons, 140 seats, 21 storeys)",
+  "Search extracts only: whatnow.com, yogonet.com, vegas24seven.com, casinocitytimes.com — 2026 Gaudi Bar, desk, Sunset Bar",
+  "Search extracts only: reviewjournal.com — 152 ft sportsbook wall; hotels.com/trivago.com — deluxe room 33 m2 / 350 sq ft"
+ ],
+ "guess": [
+  "lobby.w",
+  "lobby.d",
+  "lobby.h",
+  "lobby.floor",
+  "lobby.walls",
+  "lobby.ceiling",
+  "desk.where",
+  "desk.length",
+  "casino.carpet",
+  "casino.ceiling.h",
+  "canopy heights and rib widths (read from photos)",
+  "corridor",
+  "room colours",
+  "lifts",
+  "outside.height_m",
+  "clock tower height",
+  "all hex colours (by eye from photos or text)",
+  "from memory, not confirmed: bowling, pool; left/right of rooms"
+ ],
+ "sure": "medium"
+}

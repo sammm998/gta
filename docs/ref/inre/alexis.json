@@ -1,0 +1,116 @@
+{
+ "id": "alexis",
+ "look": "Low white Mediterranean villas in a palm garden instead of a hotel tower. Rooms are entered from open-air walkways between white stucco walls and round columns, not from indoor corridors. Main building has red tile roofs. No casino. Renovated January 2020; the new lobby could not be seen.",
+ "arrive": "The main building with the lobby is at the north end, toward Harmon Avenue, followed southward by the conference centre with a pool beside it, then two rows of two-storey villas along a central garden. The lobby has a spacious seating area, large windows and a modern reception desk (Expedia). Side of the desk not found.",
+ "lobby": {
+  "shape": "rect",
+  "w": 20,
+  "d": 16,
+  "h": 5,
+  "floor": {
+   "material": null,
+   "pattern": null,
+   "colors": []
+  },
+  "walls": {
+   "material": "large windows on at least one side",
+   "colors": []
+  },
+  "columns": null,
+  "ceiling": {
+   "form": "an older listing describes a tile-covered ceiling; not known if it survived the 2020 renovation",
+   "colors": []
+  },
+  "lights": null,
+  "center": null,
+  "seating": "spacious seating area; an older listing says overstuffed sofas",
+  "plants": null
+ },
+ "desk": {
+  "where": null,
+  "length": null,
+  "form": "modern reception desk (Expedia)",
+  "colors": [],
+  "behind": null
+ },
+ "casino": null,
+ "sights": [
+  {
+   "name": "Villa garden",
+   "what": "South of the main building: about 20 two-storey blocks, most 65 x 33 m, in two north-south rows with a central strip of lawn, Mexican fan palms 12-18 m high, shrubs, and small square pavilions 10 x 10 m on the axis. Total length about 280 m."
+  },
+  {
+   "name": "Free-form pools",
+   "what": "Pools with rounded, kidney-like outline, turquoise water, dark green tile band, pinkish-beige deck, low beige metal fence; small pool house with white round columns and red barrel-tile roof."
+  },
+  {
+   "name": "Conference centre pool front",
+   "what": "Two-storey wall in patchy sponge-painted orange (#d9713f) and brick red (#c4504a), arched windows, arcade of round tan columns, roof terrace with black railings and white columns, white stair tower with red tile roof (2004 photo; may have been repainted)."
+  }
+ ],
+ "corridor": {
+  "carpet": {
+   "colors": [
+    "#5a5452"
+   ],
+   "pattern": "none: outdoor walkway of sealed dark grey-brown concrete"
+  },
+  "walls": [
+   "#e9e6df"
+  ],
+  "doors": "recessed door niches in rough white stucco beside tall narrow bronze-framed windows",
+  "lights": "small ceiling lights under the upper gallery; planted gravel strip with palms and grasses between the two facing walkways; round white columns with a square glass-block insert at eye height; black iron railings above (2004 photo)"
+ },
+ "room": {
+  "m2": 46,
+  "walls": [],
+  "carpet": {
+   "colors": [],
+   "pattern": null
+  },
+  "headboard": null,
+  "bed": "separate bedroom and living room in the villa type",
+  "furniture": "older villas: wet bar with small fridge and two-stool counter; fridge and microwave in all rooms",
+  "curtains": [],
+  "bath": null,
+  "view": "garden, palms and pools"
+ },
+ "lifts": "None known in the villas: outdoor stairs to the upper floor.",
+ "facilities": [
+  "outdoor pools with cabanas",
+  "Pantheon conference centre",
+  "20 acres of gardens",
+  "no casino"
+ ],
+ "outside": {
+  "floors": 2,
+  "height_m": 8,
+  "walls": "#eeebe3 white stucco, slightly rough",
+  "glass": "#3c3a36 with dark bronze frames",
+  "accent": "#c4602f orange-red accents",
+  "roof": "tile: red-brown barrel tile #a8563c on the main building, stair towers and pool house; villa blocks mostly flat with low parapets",
+  "shape": "No tower. Irregular main building 108 x 69 m, 8-9 m high, at the north end; conference centre 56 x 53 m behind it; about 20 two-storey villa blocks in two rows behind that. Some villa ends rise half a floor with a sloped tile roof and chimney.",
+  "sign": null
+ },
+ "sources": [
+  "https://commons.wikimedia.org/wiki/File:Alexis_Park_pool_and_hotel_buildings.jpg — viewed: villas, pool, palms (2006)",
+  "https://commons.wikimedia.org/wiki/File:Alexis_Park_hotel_hallway.jpg — viewed: open-air walkway (2004)",
+  "https://commons.wikimedia.org/wiki/File:Alexis_Park_hotel_renovations.jpg — viewed: orange conference centre front (2004)",
+  "project map data data/raw (Overture/OpenStreetMap footprints, floors, names) — main building, Pantheon Conference Center, about 20 two-floor blocks",
+  "project satellite image data/raw/sat.png (10 m per pixel) — red main roof, pools",
+  "https://www.expedia.com (Alexis Park All Suite Resort) — newer lobby, large windows, modern desk, Mediterranean style, renovated 2020 (read only as a search summary; the page itself could not be opened)",
+  "https://www.lasvegasdirect.com/hotels/alexis.html — tile-covered lobby ceiling, wet bars, 500 villas in 20 two-story stucco buildings (read only as a search summary; the page itself could not be opened)"
+ ],
+ "guess": [
+  "lobby.shape",
+  "lobby.w",
+  "lobby.d",
+  "lobby.h",
+  "room.m2",
+  "lifts",
+  "palm heights",
+  "colours (read by eye from photos of 2004-2006, before the 2020 renovation)",
+  "EMPTY = not found: lobby floor, colours, lights, desk length, room colours, sign"
+ ],
+ "sure": "low"
+}

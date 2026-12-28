@@ -1,5 +1,5 @@
 import { Camera, HalfFloatType, NoToneMapping, PCFShadowMap, RenderPipeline, Scene, SRGBColorSpace, UnsignedByteType, WebGPURenderer, PassNode, Texture } from 'three/webgpu';
-import { farView, slim } from './slim'; import { live } from './live';
+import { clean, cleanMove, patchClean } from './clean'; import { farView, slim } from './slim'; import { live } from './live';
 import {
   builtinAOContext, builtinIndirectSpecularContext, unpackRGBToNormal, context, packNormalToRGB, float, Fn, If, mix, mrt, normalView, output, pass, roughness, metalness, sample, screenSize, screenUV, smoothstep, time, uniform, vec2, vec3, vec4, velocity, velocityViewZ, texture, renderOutput, clamp, dot, min, sin, fract, max, length, exp, depthToViewZ, cameraNear, cameraFar, cameraProjectionMatrixInverse, cameraWorldMatrix, getViewPosition, cameraPosition,
 } from 'three/tsl';
@@ -22,7 +22,7 @@ export async function createRenderer(canvas: HTMLCanvasElement, forceWebGL: bool
   await r.init();
   r.toneMapping = NoToneMapping; r.outputColorSpace = SRGBColorSpace;
   r.shadowMap.enabled = true; r.shadowMap.type = PCFShadowMap;
-  farView(r); slim(r); live(r);
+  farView(r); slim(r); live(r); patchClean();
   return r;
 }
 
@@ -43,7 +43,7 @@ export function createPost(renderer: WebGPURenderer, scene: Scene, camera: Camer
   let depthNode = beauty.getTextureNode('depth');
   let color: any, aoTex: any = null;
   if (!q.pre && (q.ao || q.taa)) { // utan förpass: rörelser skrivs samtidigt som färgen, kontaktskuggan räknas ur djupet och läggs på efteråt
-    beauty.setMRT(mrt({ output, velocity } as never)); const vel = beauty.getTextureNode('velocity'); (beauty.getTexture('velocity') as Texture).type = HalfFloatType; depthNode = beauty.getTextureNode('depth'); color = beauty.getTextureNode('output');
+    beauty.setMRT(mrt({ output: clean(output), velocity: cleanMove(velocity) } as never)); const vel = beauty.getTextureNode('velocity'); (beauty.getTexture('velocity') as Texture).type = HalfFloatType; depthNode = beauty.getTextureNode('depth'); color = beauty.getTextureNode('output');
     if (q.taa) color = (traa(color, depthNode as never, vel as never, camera) as any).getTextureNode();
     if (q.ao) { const g = ao(depthNode, null as never, camera); g.resolutionScale = q.aoScale; g.radius.value = 1.2; g.thickness.value = 1.5; g.distanceExponent.value = 1.4; g.scale.value = 1.15; g.samples.value = 8; aoTex = g.getTextureNode(); }
   } else if (q.ao || q.ssr || q.taa) {
@@ -81,7 +81,7 @@ export function createPost(renderer: WebGPURenderer, scene: Scene, camera: Camer
   })();
   // skärpa: lyfter fram fina detaljer utan att ge glorior (samma idé som RCAS). Räknas i ett sammanpressat ljusomfång.
   const col: any = Fn(() => {
-    const at = (q.haze ? uvw : screenUV) as any, px = vec2(1, 1).div(screenSize) as any, k = exposure.mul(1.75) as any, tm = (c: any): any => { const x = max(c.rgb, vec3(0)).mul(k); return x.div(max(max(x.r, x.g), x.b).add(1)); };
+    const at = (q.haze ? uvw : screenUV) as any, px = vec2(1, 1).div(screenSize) as any, k = exposure.mul(1.75) as any, tm = (c: any): any => { const x = clean(c).rgb.mul(k); return x.div(max(max(x.r, x.g), x.b).add(1)); };
     const e = tm(color.sample(at)).toVar(), b = tm(color.sample(at.add(px.mul(vec2(0, -1))))).toVar(), d = tm(color.sample(at.add(px.mul(vec2(-1, 0))))).toVar(), f = tm(color.sample(at.add(px.mul(vec2(1, 0))))).toVar(), h = tm(color.sample(at.add(px.mul(vec2(0, 1))))).toVar();
     const mn = min(min(b, d), min(f, h)) as any, mx = max(max(b, d), max(f, h)) as any, lo = min(mn, e).div(mx.mul(4).add(1e-4)) as any, hi = float(1).sub(max(mx, e)).div(mn.mul(4).sub(4)) as any, lb = max(lo.negate(), hi) as any, lobe = max(float(-.1875), min(max(max(lb.r, lb.g), lb.b), 0)).mul(sharp) as any;
     const s = clamp(b.add(d).add(f).add(h).mul(lobe).add(e).div(lobe.mul(4).add(1)), 0, .9995).toVar() as any; return vec4(s.div(max(max(s.r, s.g), s.b).oneMinus()).div(k), 1);

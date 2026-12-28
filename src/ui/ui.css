@@ -45,6 +45,9 @@ kbd{font:600 15px/1 var(--typ);min-width:26px;padding:6px 7px 5px;text-align:cen
 .sikte.pa{opacity:.85}
 .svart{position:absolute;inset:0;background:#070506;opacity:0;transition:opacity .45s}
 .svart.pa{opacity:1}
+.svart{display:grid;place-items:center;color:rgba(255,240,225,.82);font-size:19px}
+.svart::after{content:'Loading';position:absolute;right:34px;bottom:30px;font-size:16px;letter-spacing:.02em;opacity:0}.svart.pa:not(.text)::after{animation:tona .5s 2.2s forwards}
+@keyframes tona{to{opacity:.7}}
 /* start och paus */
 .meny{position:absolute;inset:0;pointer-events:auto;display:none;background:linear-gradient(90deg,rgba(9,6,8,.92),rgba(9,6,8,.72) 38%,rgba(9,6,8,.18) 72%,rgba(9,6,8,0));font-size:20px}
 .meny.pa{display:block}

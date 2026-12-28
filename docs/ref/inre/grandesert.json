@@ -1,0 +1,102 @@
+{
+ "id": "grandesert",
+ "look": "No interior photo could be seen. Large Mediterranean-style timeshare resort (Allegiant listing) of three towers around a pool garden: cream and ochre walls under terracotta hipped roofs. Suites with full kitchen, washer and dryer. No casino.",
+ "arrive": "The three towers form a ring around an inner garden with the pools. Where the main door, lobby and desk are was not found.",
+ "lobby": {
+  "shape": null,
+  "w": null,
+  "d": null,
+  "h": null,
+  "floor": {
+   "material": null,
+   "pattern": null,
+   "colors": []
+  },
+  "walls": {
+   "material": null,
+   "colors": []
+  },
+  "columns": null,
+  "ceiling": {
+   "form": null,
+   "colors": []
+  },
+  "lights": null,
+  "center": null,
+  "seating": null,
+  "plants": null
+ },
+ "desk": {
+  "where": null,
+  "length": null,
+  "form": null,
+  "colors": [],
+  "behind": null
+ },
+ "casino": null,
+ "sights": [
+  {
+   "name": "Pool garden",
+   "what": "Inner court about 70 x 80 m closed in by the three towers: three outdoor pools and a children's pool, poolside bar, palms."
+  }
+ ],
+ "corridor": {
+  "carpet": {
+   "colors": [],
+   "pattern": null
+  },
+  "walls": [],
+  "doors": null,
+  "lights": null
+ },
+ "room": {
+  "m2": 52,
+  "walls": [],
+  "carpet": {
+   "colors": [],
+   "pattern": null
+  },
+  "headboard": null,
+  "bed": "one-bedroom: king in the bedroom, queen sofa bed in the living room",
+  "furniture": "full kitchen, dining area, washer and dryer",
+  "curtains": [],
+  "bath": "some deluxe suites have a whirlpool tub",
+  "view": null
+ },
+ "lifts": null,
+ "facilities": [
+  "three outdoor pools and children's pool",
+  "bar by the pool",
+  "restaurant",
+  "spa",
+  "fitness centre",
+  "no casino"
+ ],
+ "outside": {
+  "floors": 15,
+  "height_m": 50,
+  "walls": "#dcc9ae cream EIFS in the middle floors; #c08a50 ochre on the top two or three floors and the base; thin white bands between",
+  "glass": "#4a4a48",
+  "accent": "#ffffff white trim bands and square medallions above the base",
+  "roof": "terracotta tile, hipped: #a65a3c, wide overhang, pyramid caps on the corner towers with flat roof between them",
+  "shape": "Three towers around a court, whole group 129 x 117 m: one of 12 floors and two of 15. The north-west building bends 45 degrees round the corner; the east slab and the south slab meet at a chamfered south-east corner. Long plain slabs with a regular grid of small paired windows; corner bays project slightly and rise into hipped tile roofs.",
+  "sign": "Square blue lit panel with a small logo high on the end wall of Tower II (Bella Torre). No large name letters visible in the photo."
+ },
+ "sources": [
+  "https://commons.wikimedia.org/wiki/File:Club_Wyndham_Grand_Desert,_Tower_II_Bella_Torre_2022-04-01.jpg — viewed: walls, bands, roofs, blue sign",
+  "https://www.mjdeanconstruction.com/project/wyndham-grand-desert-resort/ — one 12-story and two 15-story towers, 790 units (read only as a search summary; the page itself could not be opened)",
+  "https://www.thebluebook.com (Club Wyndham Grand Desert project) — EIFS and glass, mansard roofs, built 2001-2005 (read only as a search summary; the page itself could not be opened)",
+  "project map data data/raw (Overture/OpenStreetMap footprints, floors, names) — three towers around a court",
+  "project satellite image data/raw/sat.png (10 m per pixel) — orange roofs, pools in the court",
+  "https://www.expedia.com (Grand Desert one-bedroom deluxe) — 565 sq ft (read only as a search summary; the page itself could not be opened)",
+  "https://www.oyster.com/las-vegas/hotels/wyndham-grand-desert/rooms/ — one-bedroom 612-855 sq ft (read only as a search summary; the page itself could not be opened)"
+ ],
+ "guess": [
+  "outside.height_m (15 floors x about 3 m plus roof)",
+  "outside colours (photo taken at sunset, corrected by eye)",
+  "which of the three towers has 12 floors",
+  "sights court size (from footprint)",
+  "EMPTY = not found: whole lobby, desk, corridor, lifts, room colours"
+ ],
+ "sure": "low"
+}

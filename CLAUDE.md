@@ -36,6 +36,8 @@
 - Rum byggs i `world/roomWorker.ts` (ritning i `roomplan.ts`, packning i `roombake.ts`). Ritningen körs två gånger, i tråden och "torrt" på huvudtråden (`DRY.on`): den måste ge samma svar varje gång (inget `Math.random`, inget som läser sidan). Halvflyttal: använd `asHalf`, aldrig `Float16BufferAttribute`.
 - `gfx/live.ts`: grafikprogram byggs asynkront, nya former skickas i portioner (`stage`, `feed`). Engångsbilder (speglar, PMREM) måste köras med `now()` eller `whole()`. Bakom svart skärm: `sendAll` + `LIVE.limit = false`.
 - Rummens mönster (`gfx/art.ts`, nummer i `gfx/pat.ts`) ligger i äkta if-grenar med fyra färger per rad (`ib.art`, högst 15 rader per rum, `setPals`). Hotellens utseende ändras i `inrelook.ts` eller i `tools/assets/inre_gen.py` (skapar `inrerest.ts`). Ytor skrivs `"mönster:färger:råhet:ljus:skala:metall"`.
+- `sheet()` i `inrebits.ts`: framsidan är du × dv, `flip` vänder. En vägg som börjar på y ≤ 0 går av sig själv ner till lägsta marken (`HB.low`), en som börjar på podietaket (`onPod`) gör det där den hänger utanför podiet.
+- Ogiltiga tal (NaN) måste stoppas med `clean()` i `gfx/clean.ts` (läser bitarna; vanliga jämförelser räknas bort på Apple).
 - SwiftShader (testmiljön) räknar alla grenar i en if-sats; därför lindar `branch()` dem i slingor när `SOFT.on`.
 - Byt aldrig ut `scene.environment` mot en ny textur (alla program byggs om, flera sekunders stopp): återanvänd samma.
 - Tungt arbete per kvarter görs i `chunkWorker.ts`, inte på huvudtråden. `Engine.warm()` bygger grafikprogrammen bakom laddningsbilden.

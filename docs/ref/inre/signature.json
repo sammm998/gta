@@ -1,0 +1,130 @@
+{
+ "id": "signature",
+ "look": "Three identical cream condo-hotel towers, smoke-free and without a casino. Each has its own small, elegant, flower-scented lobby; it feels like an apartment house, not a resort. Suites with balcony, kitchenette and jetted tub.",
+ "arrive": "Own drive beside the MGM Grand. Each tower has its own porte-cochere, small lobby and registration desk; you go straight from door to desk to lifts. A covered walkway with moving pavements links the towers to the MGM Grand (about 5 minutes).",
+ "lobby": {
+  "shape": "rect",
+  "w": 14,
+  "d": 16,
+  "h": 6,
+  "floor": {
+   "material": "polished stone",
+   "pattern": "NOT FOUND; suggest cream marble with darker border",
+   "colors": [
+    "#e4d8c2",
+    "#8a6a48"
+   ]
+  },
+  "walls": {
+   "material": "NOT FOUND; suggest cream plaster and warm wood",
+   "colors": [
+    "#ece2d0",
+    "#7a5638"
+   ]
+  },
+  "columns": "not found",
+  "ceiling": {
+   "form": "flat with coves",
+   "colors": [
+    "#f2ebdc"
+   ]
+  },
+  "lights": "not found",
+  "center": "fresh flowers",
+  "seating": "very little, reviewers say there is no real place to sit",
+  "plants": "flowers"
+ },
+ "desk": {
+  "where": "ahead",
+  "length": 5,
+  "form": "small registration desk in each tower; form not found",
+  "colors": [
+   "#7a5638",
+   "#e4d8c2"
+  ],
+  "behind": "not found"
+ },
+ "casino": null,
+ "sights": [
+  {
+   "name": "Walkway to MGM Grand",
+   "what": "Long enclosed corridor with moving pavements between the towers and the MGM Grand; decor not found."
+  },
+  {
+   "name": "Lobby shops",
+   "what": "Small shop, bar and a coffee shop by the lobby; gym in towers 1 and 3."
+  }
+ ],
+ "corridor": {
+  "carpet": {
+   "colors": [
+    "#7a6248",
+    "#b89a6c",
+    "#3a3028"
+   ],
+   "pattern": "NOT FOUND"
+  },
+  "walls": [
+   "#e8dcc6"
+  ],
+  "doors": "NOT FOUND; suggest dark wood",
+  "lights": "NOT FOUND"
+ },
+ "room": {
+  "m2": 51,
+  "walls": [
+   "#e8dec8",
+   "#b8a07a"
+  ],
+  "carpet": {
+   "colors": [
+    "#9a845f",
+    "#c8b48e"
+   ],
+   "pattern": "not found"
+  },
+  "headboard": "not found",
+  "bed": "king in the main part of an open junior suite",
+  "furniture": "separate sitting area with TV cabinet and queen sofa bed; kitchenette with built-in high-end appliances",
+  "curtains": [
+   "#a88c62",
+   "#f2ede2"
+  ],
+  "bath": "granite and marble, jetted tub, separate shower, double basin, small TV",
+  "view": "Strip, airport or mountains; most suites have a balcony with rounded ends and railing"
+ },
+ "lifts": "own bank in each tower lobby",
+ "facilities": [
+  "lobby bar and coffee shop",
+  "small shop",
+  "private pools",
+  "gym",
+  "walkway to MGM Grand"
+ ],
+ "outside": {
+  "floors": 38,
+  "height_m": 144.8,
+  "walls": "#e8e0d0 cream precast/stucco",
+  "glass": "#3a352c dark bronze in the middle, gold-tinted #c89a3c strips near the corners",
+  "accent": "#c89a3c",
+  "roof": "flat behind an arched crown",
+  "shape": "Three equal slab towers in a row, each about 65 m wide on the front. Broad front from left to right: glass strip, balcony column, glass strip, wide balcony bay with rounded slab ends, central bay, then mirrored. Central bay is flat dark glass for the lower two thirds; the top 10-11 storeys project as a cream frame with balconies between three vertical fins that rise through the roof, the middle one highest, with a mast. Behind the fins a wide low segmental arch forms the crown. The upper part of the end sections steps out slightly over the top 9 storeys. Short ends are blank cream-grey walls with one gold glass strip on each side of a fluted middle groove.",
+  "sign": "No name sign is visible on the towers in the photos viewed; keep them unlit apart from warm window light. Entrance sign not found."
+ },
+ "sources": [
+  "https://commons.wikimedia.org/wiki/File:The_Signature_at_MGM_Grand_Tower_I.jpg — viewed: full front of tower 1",
+  "https://commons.wikimedia.org/wiki/File:The_Signature_at_MGM_Grand_2022-04-01.jpg — viewed: short ends of all three towers",
+  "Search extracts only (pages blocked in this session): skyscrapercenter.com (144.8 m / 475 ft), en.wikipedia.org (38 storeys, 576 units per tower)",
+  "Search extracts only: webwire.com fact sheet (own lobby and desk per tower, moving walkway), oyster.com and tripadvisor.com (junior suite 550 sq ft, jetted tub, simple flower-scented lobby)"
+ ],
+ "guess": [
+  "lobby (size, floor, walls, ceiling)",
+  "desk",
+  "corridor",
+  "room colours",
+  "front width 65 m (measured in photo)",
+  "all hex colours except outside, which are by eye from photos",
+  "from memory, not confirmed: private pools"
+ ],
+ "sure": "medium"
+}

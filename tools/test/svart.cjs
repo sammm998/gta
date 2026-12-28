@@ -1,0 +1,11 @@
+// Blir skärmen ljus igen? Utslagen till fots och i bil, gripen, laddning av sparat spel, taxi. DEL=fot,bil,gripen,ladda,taxi. Kör med spelets egen slinga i verklig tid.
+module.exports = async ({ page, ev, step, shot, log }) => {
+  const DEL = (process.env.DEL || 'fot,bil,gripen,ladda,taxi').split(','); await ev('game.menu.hide?.(), game.play?.()'); await step(20); await ev('game.manual = false; window.oops = []; addEventListener("unhandledrejection", e => oops.push(String(e.reason?.stack || e.reason).slice(0, 500)))'); let bad = 0;
+  const ljus = async (n, lim = 90) => { const t = Date.now(); let on = false; while (Date.now() - t < lim * 1000) { const q = await ev('({ b: game.hud.black.classList.contains("pa"), c: game.cutscene, s: game.state, m: game.player.mode, h: game.player.health, o: oops.splice(0), f: game.frames, w: game.eng.pending, p: game.player.pos.toArray().map(v => Math.round(v)) })'); if (q.o.length) { bad++; log('LÖFTE', n, q.o.join(' | ')); } if (q.b) on = true; if (on && !q.b && !q.c) { log('OK', n, ((Date.now() - t) / 1000).toFixed(1), 's', JSON.stringify(q)); return; } await new Promise(r => setTimeout(r, 400)); } bad++; log('FEL', n, on ? 'skärmen blev aldrig ljus' : 'skärmen blev aldrig svart', JSON.stringify(await ev('({ m: game.player.mode, h: game.player.health, f: game.frames, going: !!game.going, load: game.eng.world.loading })'))); };
+  if (DEL.includes('fot')) { await ev('game.player.damage(5)'); await ljus('fot'); }
+  if (DEL.includes('bil')) { await ev(`(() => { const g = game, p = g.player, c = [...g.garage.cars].filter(c => c.meta.kind !== 'mc' && !c.occupied).sort((a, b) => a.veh.pos.distanceTo(p.pos) - b.veh.pos.distanceTo(p.pos))[0]; p.sit(c); })()`); await new Promise(r => setTimeout(r, 2500)); await ev('game.player.damage(5)'); await ljus('bil'); }
+  if (DEL.includes('gripen')) { await ev('void game.police.arrest(null)'); await ljus('gripen'); }
+  if (DEL.includes('ladda')) { await ev('game.save(3); void game.load(3)'); await ljus('ladda'); }
+  if (DEL.includes('taxi')) { await ev('void game.taxi({ id: "x", name: "Fremont", x: 2700, z: -6700, kind: "omrade" })'); await ljus('taxi'); }
+  await shot('svart'); log(bad ? 'FEL TOTALT ' + bad : 'ALLT OK'); if (bad) throw new Error('svart');
+};

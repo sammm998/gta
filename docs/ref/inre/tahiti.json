@@ -1,0 +1,120 @@
+{
+ "id": "tahiti",
+ "look": "South Seas theme: a lobby with bamboo floors, tropical greenery and Tahitian art, scented with coconut (Oyster). Outside, cream buildings with sea-green roofs and carved wood panels around a palm garden with a lazy river. No casino. Suites were redone 2024-2025 in a more modern tropical style; the lobby was to follow, so it may have changed.",
+ "arrive": "The lobby is in its own three-storey building (lobby plus sales centre, 42,000 sq ft) facing Las Vegas Boulevard, with the pool garden behind it to the east. The restaurant 17° South is inside the main lobby. Side of the desk not found.",
+ "lobby": {
+  "shape": "rect",
+  "w": 24,
+  "d": 20,
+  "h": 8,
+  "floor": {
+   "material": "bamboo boards",
+   "pattern": "long planks",
+   "colors": [
+    "#c9a066"
+   ]
+  },
+  "walls": {
+   "material": "Tahitian artwork on the walls",
+   "colors": []
+  },
+  "columns": null,
+  "ceiling": {
+   "form": null,
+   "colors": []
+  },
+  "lights": null,
+  "center": null,
+  "seating": null,
+  "plants": "lots of tropical greenery"
+ },
+ "desk": {
+  "where": null,
+  "length": null,
+  "form": null,
+  "colors": [],
+  "behind": null
+ },
+ "casino": null,
+ "sights": [
+  {
+   "name": "Lazy river garden",
+   "what": "East of the lobby building between the hotel wings: long winding river with four waterfalls along the route, heated in season; pool with sloping sand-beach entry; several hot tubs; shaded cabanas; dense palms."
+  },
+  {
+   "name": "Lobby restaurant 17° South",
+   "what": "Bar and restaurant inside the main lobby with Tahitian theme and live entertainment."
+  },
+  {
+   "name": "Carved facade panels",
+   "what": "Tall narrow dark-brown wood panels with cut-out leaf and tiki-like patterns set between the windows, two per bay, running up three floors (viewed)."
+  }
+ ],
+ "corridor": {
+  "carpet": {
+   "colors": [],
+   "pattern": null
+  },
+  "walls": [],
+  "doors": null,
+  "lights": null
+ },
+ "room": {
+  "m2": 144,
+  "walls": [],
+  "carpet": {
+   "colors": [],
+   "pattern": null
+  },
+  "headboard": null,
+  "bed": "value is for a two-bedroom suite (1,551 sq ft, up to eight guests); one-bedroom size not found",
+  "furniture": "since 2024-2025: larger couches, built-in ledges for drinks and devices instead of floor lamps and side tables, kitchen or kitchenette; before that dark rich wood, granite and plantation-style furniture",
+  "curtains": [],
+  "bath": null,
+  "view": "pool garden or boulevard"
+ },
+ "lifts": null,
+ "facilities": [
+  "17° South Booze & Bites",
+  "lazy river",
+  "sand-entry pool",
+  "hot tubs and cabanas",
+  "spa",
+  "fitness centre (third floor, Tower Five)",
+  "no casino"
+ ],
+ "outside": {
+  "floors": 8,
+  "height_m": 28,
+  "walls": "#d9cfba cream stucco",
+  "glass": "#5f7078",
+  "accent": "#4a3024 dark brown carved wood panels and brackets",
+  "roof": "hipped, sea-green #a9c8c0 ribbed tile or metal, with small gables showing dark wooden trusses",
+  "shape": "Several separate buildings on 27 acres around a garden, five to eight storeys. Straight 126 x 34 m block at the north-west; lobby building 62 x 36 m with a pointed south end; bent 100 x 42 m block south of it; Y-shaped 152 x 111 m block at the south-east. The boulevard side is five storeys, with recessed balconies, dark railings and small awnings. Low thatch-like roofs by the entrance.",
+  "sign": "Roadside pylon on Las Vegas Boulevard: turquoise six-sided board (#3fa3ab) with coral-red script-like letters 'tahiti village' and an orange thatched parasol, under a small dark wooden gable; a large video screen below."
+ },
+ "sources": [
+  "https://commons.wikimedia.org/wiki/File:Tahiti_Village.jpg — viewed: boulevard facade, roof, carved panels, sign (2010, through a car window)",
+  "https://oyster.com/las-vegas/hotels/tahiti-village — bamboo floors, greenery, Tahitian art, coconut scent, heavy theming (read only as a search summary; the page itself could not be opened)",
+  "https://www.cvent.com (Tahiti Village) — three towers around a courtyard, 3-story 42,000 sq ft lobby and sales building (read only as a search summary; the page itself could not be opened)",
+  "https://www.allegiantair.com/hotel/tahiti-village-resort-spa — food and entertainment in the main lobby (read only as a search summary; the page itself could not be opened)",
+  "https://www.hospitalitynet.org/announcement/41013077.html — suite renovation 2024-2025, lobby and hallways next (read only as a search summary; the page itself could not be opened)",
+  "https://www.reviewjournal.com/?p=3426152 — larger couches, built-in ledges (read only as a search summary; the page itself could not be opened)",
+  "https://www.expedia.com (Tahiti Village) — lazy river with four waterfalls, sand entry, cabanas (read only as a search summary; the page itself could not be opened)",
+  "project map data data/raw (Overture/OpenStreetMap footprints, floors, names) — four main buildings (not named in the data; matched by address and layout)",
+  "project satellite image data/raw/sat.png (10 m per pixel) — blue-grey roofs in the west, white roof on the Y-shaped block"
+ ],
+ "guess": [
+  "outside.floors (sources say 5-8, 6-10 and 5-12)",
+  "outside.height_m",
+  "outside colours (hazy photo, corrected by eye)",
+  "which footprints belong to the resort, and which one is the lobby building",
+  "lobby.shape",
+  "lobby.w",
+  "lobby.d",
+  "lobby.h",
+  "lobby.floor.colors",
+  "EMPTY = not found: desk, lobby ceiling and lights, corridor, current room colours"
+ ],
+ "sure": "medium"
+}
