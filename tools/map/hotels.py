@@ -59,7 +59,7 @@ H = [
 ]
 
 
-ENT = dict(mirage=(-60, -740), bellagio=(-234, 265), caesars=(-130, -150), venetian=(205, -760), mgm=(60, 1300), circus=(890, -2480), aria=(-330, 770), mandalay=(-200, 2430), plaza=(2375, -6270), cosmo=(-60, 540), excalibur=(-170, 1790), wynn=(500, -1320), encore=(640, -1640), ti=(150, -1000), harrahs=(60, -500), paris=(40, 330), luxor=(-190, 2143))
+ENT = dict(mirage=(-60, -740), bellagio=(-234, 265), caesars=(-130, -150), venetian=(205, -760), mgm=(60, 1300), circus=(890, -2480), aria=(-330, 770), mandalay=(-226, 2410), plaza=(2375, -6270), cosmo=(-60, 540), excalibur=(-170, 1790), wynn=(500, -1320), encore=(640, -1640), ti=(150, -1000), harrahs=(60, -500), paris=(40, 330), luxor=(-190, 2143))
 
 # Landmärken som inte är hotell: id, namn, x, z, OSM-byggnader som ersätts
 LM = [('sphere', 'SPHERE', 965, -717, ['579c1e8d']), ('allegiant', 'ALLEGIANT STADIUM', -949, 2668, ['d8257eab']), ('roller', 'HIGH ROLLER', *map(round, ll2xz(-115.16815, 36.11741)), []),
@@ -101,7 +101,9 @@ def main():
             x, z, w, d, r, h = g; T.append((affinity.rotate(box(x - w / 2, z - d / 2, x + w / 2, z + d / 2), math.degrees(r)), h))
         # entré: längsta fasad mot närmaste huvudgata
         base = max(P, key=lambda p: p.area) if P else (T[0][0] if T else Point(*ex['at']).buffer(80)); best = None
-        q = np.asarray(orient(base.simplify(1.2), 1.0).exterior.coords)
+        q = np.asarray(orient(base.simplify(1.2), 1.0).exterior.coords); alla = shapely.unary_union([p.buffer(.01) for p in P] + [t.buffer(.01) for t, _ in T])
+        def fri(m, n, d=17):                      # inget annat av hotellet i vägen framför dörren
+            m = np.asarray(m); n = np.asarray(n); return not LineString([m + n * 5.2, m + n * d]).buffer(3.6).intersects(alla)
         near = [l for l, (e, w) in zip(ml, major) if 'Las Vegas Boulevard' in w['nm'] and l.distance(base) < 300]
         if hid in ('circa', 'plaza', 'nugget', 'fremont'): near = []; fre = LineString([ll2xz(-115.1465, 36.1720), ll2xz(-115.1405, 36.1690)])
         blv = shapely.unary_union(near) if near else fre if hid in ('circa', 'plaza', 'nugget', 'fremont') else None
@@ -113,6 +115,7 @@ def main():
             if blv is not None:
                 d = blv.distance(Point(m + np.array([nx, nz]) * 3)); face = blv.distance(Point(m)) - d; s = d - min(L, 45) * .9 - face * 16
             if base.buffer(-.5).intersects(Point(m + np.array([nx, nz]) * 9)): s += 400
+            if not fri(m, (nx, nz)): s += 300
             if best is None or s < best[0]: best = (s, m, (nx, nz), L)
         ent = ENT.get(hid)
         if ent:                                   # verkliga huvudentréer
@@ -120,7 +123,7 @@ def main():
             for a, b in zip(q[:-1], q[1:]):
                 L = math.hypot(*(b - a))
                 if L > 7: c.append((math.hypot(*((a + b) / 2 - ent)), (a + b) / 2, ((b - a)[1] / L, -(b - a)[0] / L), L))
-            best = min(c, key=lambda t: t[0])
+            best = min([t for t in c if fri(t[1], t[2])] or c, key=lambda t: t[0])
         _, m, nn, L = best
         gy = float(dem(m[0], m[1]))
         # pylonskylt vid the Strip: 25 m från gatans mitt, mot hotellet

@@ -1,0 +1,9 @@
+/** Priser och uppgifter om hotellen. Priser per natt för enklaste rummet, skatt och avgifter inräknade. */
+export const RATE: Record<string, number> = { bellagio: 289, wynn: 329, encore: 349, caesars: 229, venetian: 249, palazzo: 259, cosmo: 279, aria: 239, paris: 159, planet: 139, mgm: 139, nyny: 109, parkmgm: 149, excalibur: 59, luxor: 69, mandalay: 129, circus: 45, strat: 55, sahara: 89, fontainebleau: 299, resorts: 239, trump: 149, ti: 119, mirage: 159, harrahs: 99, linq: 109, flamingo: 95, horseshoe: 89, elara: 169, waldorf: 379, wlv: 129, rio: 79, palms: 119, goldcoast: 55, oyo: 49, circa: 199, plaza: 49, nugget: 89, fremont: 59 };
+/** Byggnader på hotellistan utan hotellrum. */
+export const NO_ROOMS = new Set(['fashion', 'crystals', 'expo']);
+/** Hotell utan platt tak att gå på: pyramiden och skylinen. */
+export const NO_ROOF = new Set(['luxor', 'nyny']);
+export interface Food { id: string; name: string; info: string; price: number; health: number }
+export const BAR: Food[] = [{ id: 'kaffe', name: 'Kaffe', info: 'Svart, stor kopp', price: 6, health: .05 }, { id: 'lager', name: 'Fatöl', info: 'Lager, 4,7 dl', price: 11, health: .03 }, { id: 'oldf', name: 'Old Fashioned', info: 'Bourbon, socker, bitter, apelsin', price: 19, health: .03 }, { id: 'pina', name: 'Alkoholfri ananasdrink', info: 'Ananas, kokos, is', price: 13, health: .08 }, { id: 'club', name: 'Klubbsmörgås', info: 'Kalkon, bacon, tomat, pommes', price: 24, health: .4 }, { id: 'burg', name: 'Hamburgare', info: '180 g, cheddar, picklad lök', price: 27, health: .5 }];
+export const MINI: Food[] = [{ id: 'vatten', name: 'Mineralvatten', info: '33 cl', price: 7, health: .06 }, { id: 'notter', name: 'Rostade nötter', info: '80 g', price: 12, health: .12 }, { id: 'choklad', name: 'Mörk choklad', info: '100 g', price: 11, health: .12 }, { id: 'vin', name: 'Rödvin, halvflaska', info: 'Zinfandel', price: 32, health: .05 }];

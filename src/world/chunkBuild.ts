@@ -1,7 +1,7 @@
 /** Bygger all geometri för ett 500 m-block. Körs i en arbetartråd (och i testerna). */
 import earcut from 'earcut';
 import { M, P, TREE, type Packed } from './format';
-import { Geo, type GeoData, type Pt, area2, inRing, mulberry } from './meshbuild';
+import { CHUNK } from '../core/geo'; import { Geo, type GeoData, type Pt, area2, inRing, mulberry } from './meshbuild';
 
 export interface ChunkOut {
   key: string; lo: number; hi: number; h: Float32Array; urban: boolean; strip: boolean; dt: boolean;
@@ -14,7 +14,7 @@ const LOW = new Set<number>([M.ROAD, M.LOT, M.RUNWAY]);
 export const SN = 1000;
 export const LFN = 250; // ljusfält per block
 
-export function buildChunk(key: string, d: Packed, lod = 0): ChunkOut {
+export function buildChunk(key: string, d: Packed, lod = 0, doors: number[][] = []): ChunkOut {
   const a = d.a, lo = d.meta.lo as number, urban = !!d.meta.urban, strip = !!d.meta.strip, dt = !!d.meta.dt;
   const [cx, cz] = key.split('_').map(Number) as [number, number]; const rnd = mulberry(cx * 73856093 ^ cz * 19349663);
   const H = new Float32Array(NG * NG); const hq = a.h!; for (let i = 0; i < H.length; i++) H[i] = lo + hq[i]! * S;
@@ -167,11 +167,15 @@ export function buildChunk(key: string, d: Packed, lod = 0): ChunkOut {
   }
 
   // ------------------------------------------------------------ byggnader
+  const D0 = doors.map(d => [d[0]! - cx * CHUNK, d[1]! - cz * CHUNK, d[2]!, d[3]!, d[4]!, d[5]!]).filter(d => d[0]! > -80 && d[0]! < CHUNK + 80 && d[1]! > -80 && d[1]! < CHUNK + 80);
+  /** Ligger punkten framför en hotellentré? */
+  const front = (x: number, z: number, g = 0): boolean => D0.some(d => { const X = (x - d[0]!) * d[3]! - (z - d[1]!) * d[2]!, Z = (x - d[0]!) * d[2]! + (z - d[1]!) * d[3]!; return Math.abs(X) < d[4]! + g && Z > -1 && Z < d[5]! + g; });
+  const blocks = (r: Pt[]): boolean => { if (!D0.length || Math.abs(area2(r)) / 2 > 2600) return false; if (r.some(p => front(p[0], p[1], -1))) return true; for (const d of D0) for (const a of [-.8, 0, .8]) for (const b of [1, 7, 14]) if (inRing(d[0]! + d[3]! * a * d[4]! + d[2]! * b, d[1]! - d[2]! * a * d[4]! + d[3]! * b, r)) return true; return false; };
   const infos: BInfo[] = []; const bb = a.bb as Int32Array | undefined, bv = a.bv as Int16Array | undefined; let bo = 0;
   if (bb && bv) for (let i = 0; i < bb.length; i += 10) {
     const ty = bb[i]!, h = bb[i + 1]! / 10, mh = bb[i + 2]! / 10, seed = bb[i + 3]!, nr = bb[i + 4]!; const rings: Pt[][] = [];
     for (let k = 0; k < nr; k++) { const r: Pt[] = []; for (let j = 0; j < bb[i + 5 + k]!; j++, bo++) r.push([bv[bo * 2]! * S, bv[bo * 2 + 1]! * S]); if (r.length > 2) rings.push(r); }
-    if (!rings.length) continue; let mn = 1e9, mx = -1e9; for (const p of rings[0]!) { const y = hAt(p[0], p[1]); mn = Math.min(mn, y); mx = Math.max(mx, y); }
+    if (!rings.length || blocks(rings[0]!)) continue; let mn = 1e9, mx = -1e9; for (const p of rings[0]!) { const y = hAt(p[0], p[1]); mn = Math.min(mn, y); mx = Math.max(mx, y); }
     const base = mx + CAP, y0 = mh > 0 ? base + mh : mn - .4, y1 = base + h; infos.push({ t: ty, h, y: base, r: rings[0]! }); if (!lod && ty !== 11) for (const r of rings) for (let j = 0; j < r.length; j++) { const A = r[j]!, E = r[(j + 1) % r.length]!; solids.push(A[0], A[1], E[0], E[1], mh > 0 ? y0 : y0 - 1, y1); }
     building(B, rings, ty, seed, base, y0, y1, h, mh, lod);
     if (ty === 2 || ty === 3) { const r = rings[0]!; let bl = 0, bj = 0; for (let j = 0; j < r.length; j++) { const A = r[j]!, E = r[(j + 1) % r.length]!, L = Math.hypot(E[0] - A[0], E[1] - A[1]); if (L > bl) { bl = L; bj = j; } } const A = r[bj]!, E = r[(bj + 1) % r.length]!, nx = (E[1] - A[1]) / bl, nz = -(E[0] - A[0]) / bl; for (let d = 6; d < bl; d += 14) lamp(A[0] + (E[0] - A[0]) * d / bl + nx * 4, A[1] + (E[1] - A[1]) * d / bl + nz * 4, 15, [.022, .019, .014], 0, 4); }
@@ -179,12 +183,12 @@ export function buildChunk(key: string, d: Packed, lod = 0): ChunkOut {
 
   // ------------------------------------------------------------ rekvisita och träd
   const pp = a.pp as Int32Array | undefined, props: number[] = [];
-  if (pp) for (let i = 0; i < pp.length; i += 5) { const t = pp[i]!, x = pp[i + 1]! * S, z = pp[i + 2]! * S, r = pp[i + 3]! / 65535 * Math.PI * 2, v = pp[i + 4]!; props.push(t, x, hAt(x, z) + (t === P.PARKED ? 0 : CAP), z, r, v);
+  if (pp) for (let i = 0; i < pp.length; i += 5) { const t = pp[i]!, x = pp[i + 1]! * S, z = pp[i + 2]! * S, r = pp[i + 3]! / 65535 * Math.PI * 2, v = pp[i + 4]!; if (front(x, z)) continue; props.push(t, x, hAt(x, z) + (t === P.PARKED ? 0 : CAP), z, r, v);
     if (t === P.LAMP || t === P.LAMP2) { const c: [number, number, number] = v === 1 || strip ? [.034, .027, .017] : (cx * 7 + cz * 13 & 3) === 0 ? [.030, .018, .007] : [.026, .024, .021]; const reach = t === P.LAMP2 ? 3.4 : 2.3; lamp(x + Math.sin(r) * reach, z + Math.cos(r) * reach, t === P.LAMP2 ? 38 : 30, c, 0, t === P.LAMP2 ? 11 : 8.5); }
     if (t === P.BUS) lamp(x, z, 9, [.03, .032, .036], 0, 3); }
-  const tr = a.tr as Int32Array | undefined, trees = new Float32Array(tr ? tr.length / 5 * 5 : 0);
-  if (tr) for (let i = 0; i < tr.length; i += 5) { const x = tr[i + 1]! * S, z = tr[i + 2]! * S; trees.set([tr[i]!, x, hAt(x, z) + CAP - .04, z, tr[i + 3]! / 100 + Math.floor(tr[i + 4]! / 64) * 10], i); if (strip && tr[i] === TREE.PALM) lamp(x, z, 7, [.012, .010, .006], 0, 2.2); }
-  let hi = -1e9; for (const y of H) hi = Math.max(hi, y); for (let i = 3; i < light.length; i += 4) { const k = (i - 3) / 4; light[i] = hAt((k % LFN) * 2 + 1, Math.floor(k / LFN) * 2 + 1); }
+  const tr = a.tr as Int32Array | undefined, tl: number[] = [];
+  if (tr) for (let i = 0; i < tr.length; i += 5) { const x = tr[i + 1]! * S, z = tr[i + 2]! * S; if (front(x, z, .5)) continue; tl.push(tr[i]!, x, hAt(x, z) + CAP - .04, z, tr[i + 3]! / 100 + Math.floor(tr[i + 4]! / 64) * 10); if (strip && tr[i] === TREE.PALM) lamp(x, z, 7, [.012, .010, .006], 0, 2.2); }
+  const trees = new Float32Array(tl); let hi = -1e9; for (const y of H) hi = Math.max(hi, y); for (let i = 3; i < light.length; i += 4) { const k = (i - 3) / 4; light[i] = hAt((k % LFN) * 2 + 1, Math.floor(k / LFN) * 2 + 1); }
   return { key, lo, hi, h: H, urban, strip, dt, ground: G.out(), decal: D.n && !lod ? D.out() : undefined, build: B.n ? B.out() : undefined, water: W.n ? W.out() : undefined, props: new Float32Array(props), trees, light, buildings: infos, solids: new Float32Array(solids), surf, decks: new Float32Array(decks), waters };
 }
 

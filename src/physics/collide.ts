@@ -27,14 +27,14 @@ export class Collide {
     const ox = s.ox ?? 0, oy = s.oy ?? 0, oz = s.oz ?? 0, L = this.lay.get(layer) ?? new Map<number, Bin>(); this.lay.set(layer, L); const cell = (x: number, z: number): Bin => { const k = this.key(x, z); let b = L.get(k); if (!b) L.set(k, b = new Bin()); return b; };
     for (let i = 0, S = s.solids ?? []; i < S.length; i += 6) this.segment(S[i]!, S[i + 1]!, S[i + 2]!, S[i + 3]!, S[i + 4]! + oy, S[i + 5]! + oy, ox, oz, cell); for (let i = 0, S = s.circles ?? []; i < S.length; i += 5) { const x = S[i]! + ox, z = S[i + 1]! + oz; cell(x, z).cir.push(x, z, S[i + 2]!, S[i + 3]! + oy, S[i + 4]! + oy); }
     for (const f of s.floors ?? []) { const r = f.r.map(p => [p[0] + ox, p[1] + oz] as Pt), xs = r.map(p => p[0]), zs = r.map(p => p[1]), q = { r, y: f.y + oy, x0: Math.min(...xs), x1: Math.max(...xs), z0: Math.min(...zs), z1: Math.max(...zs), hole: f.hole?.map(p => [p[0] + ox, p[1] + oz] as Pt) }; for (let z = Math.floor(q.z0 / C); z <= Math.floor(q.z1 / C); z++) for (let x = Math.floor(q.x0 / C); x <= Math.floor(q.x1 / C); x++) cell(x * C + 1, z * C + 1).floor.push(q); }
-    this.version++;
+    if (!Collide.IN.includes(layer)) this.version++;
   }
   /** Tar bort ett helt lager (t.ex. ett rum man lämnat). */
-  dropStatic(layer: string): void { if (this.lay.delete(layer)) this.version++; }
+  dropStatic(layer: string): void { if (this.lay.delete(layer) && !Collide.IN.includes(layer)) this.version++; }
   addHotel(b: Built): void { this.hot.push(b); this.addStatic('bas', { solids: b.solids, floors: b.floors, ox: b.ox, oy: b.oy, oz: b.oz }); }
   private key(x: number, z: number): number { return (Math.floor(x / C) + 40000) * 80000 + Math.floor(z / C) + 40000; }
-  dynAt(x: number, z: number): Bin[] { const k = this.key(x, z), o: Bin[] = []; for (const l of this.lay.values()) { const b = l.get(k); if (b) o.push(b); } return o; }
-  bins(x: number, z: number, out: Bin[], y = 1e9): Bin[] { out.length = 0; if (this.inner && this.isIn(x, y, z)) { const k = this.key(x, z); for (const n of Collide.IN) { const d = this.lay.get(n)?.get(k); if (d) out.push(d); } return out; } const cx = Math.floor(x / CHUNK), cz = Math.floor(z / CHUNK), c = this.cells.get(`${cx}_${cz}`); if (c) { const b = c.bins[Math.min(N - 1, Math.floor((z - cz * CHUNK) / C)) * N + Math.min(N - 1, Math.floor((x - cx * CHUNK) / C))]; if (b) out.push(b); } const k = this.key(x, z); for (const l of this.lay.values()) { const d = l.get(k); if (d) out.push(d); } return out; }
+  dynAt(x: number, z: number): Bin[] { const k = this.key(x, z), o: Bin[] = []; for (const [n, l] of this.lay) { if (Collide.IN.includes(n)) continue; const b = l.get(k); if (b) o.push(b); } return o; }
+  bins(x: number, z: number, out: Bin[], y = 1e9): Bin[] { out.length = 0; if (this.inner && this.isIn(x, y, z)) { const k = this.key(x, z); for (const n of Collide.IN) { const d = this.lay.get(n)?.get(k); if (d) out.push(d); } return out; } const cx = Math.floor(x / CHUNK), cz = Math.floor(z / CHUNK), c = this.cells.get(`${cx}_${cz}`); if (c) { const b = c.bins[Math.min(N - 1, Math.floor((z - cz * CHUNK) / C)) * N + Math.min(N - 1, Math.floor((x - cx * CHUNK) / C))]; if (b) out.push(b); } const k = this.key(x, z); for (const [n, l] of this.lay) { if (n === 'bil' || n === 'inne' && !this.inner) continue; const d = l.get(k); if (d) out.push(d); } return out; }
   private tmp: Bin[] = []; private cc: Cells | undefined; private ck = '';
   /** Vad man står på vid (x, z) om man är på höjden y. up = hur högt man kan kliva. */
   ground(x: number, z: number, y: number, up = .5): Ground {

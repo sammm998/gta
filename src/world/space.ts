@@ -4,7 +4,7 @@ interface Leaf { o: Object3D; x: number; z: number; dx: number; dz: number } exp
 /** Liten skärm med våningsnummer. */
 class Display { readonly mesh: Mesh; private t: CanvasTexture; private c = document.createElement('canvas'); private s = ''; constructor() { this.c.width = 128; this.c.height = 64; this.t = new CanvasTexture(this.c); const m = new MeshBasicNodeMaterial({ fog: false }); m.colorNode = (texture(this.t, uv()) as never as { mul(o: unknown): never }).mul((G.inl as never as { mul(k: number): unknown }).mul(1.1)); this.mesh = new Mesh(new PlaneGeometry(1, 1), m); this.set('L'); } set(s: string): void { if (s === this.s) return; this.s = s; const g = this.c.getContext('2d')!; g.fillStyle = '#0a0806'; g.fillRect(0, 0, 128, 64); g.fillStyle = '#ff9a3c'; g.font = '600 50px "Barlow Condensed",Arial,sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(s, 64, 35); this.t.needsUpdate = true; } }
 export class Space {
-  group = new Group(); inv = new Matrix4(); doors: Door[] = []; slide: Door | null = null; swing = 0; swingWant = 0; parts = new Map<string, Group>(); disp: Display[] = []; mirror: Mirror | null = null; ready = false; private rt: RenderTarget | null = null; private swingO: Object3D | null = null; private ver = -1; private c: number; private s: number; lit = 1; private env = false;
+  group = new Group(); inv = new Matrix4(); doors: Door[] = []; slide: Door | null = null; swing = 0; swingWant = 0; parts = new Map<string, Group>(); disp: Display[] = []; mirror: Mirror | null = null; inside = false; ready = false; private rt: RenderTarget | null = null; private swingO: Object3D | null = null; private ver = -1; private c: number; private s: number; lit = 1; private env = false;
   constructor(readonly kind: 'lobby' | 'floor' | 'roof', readonly plan: Plan, readonly h: HotelDef, readonly x: number, readonly y: number, readonly z: number, readonly yaw: number, readonly level: number) { this.c = Math.cos(yaw); this.s = Math.sin(yaw); this.group.position.set(x, y, z); this.group.rotation.y = yaw; this.group.updateMatrixWorld(true); this.inv.copy(this.group.matrixWorld).invert(); this.group.visible = false; }
   get floor(): Floor { return this.plan as Floor; }
   world(x: number, y: number, z: number, o = new Vector3()): Vector3 { return o.set(this.x + x * this.c + z * this.s, this.y + y, this.z - x * this.s + z * this.c); }
@@ -21,13 +21,15 @@ export class Space {
     initRoom(r); const P = this.plan; ROOM.inv.value.copy(this.inv); (ROOM.lo.value as Vector4).set(...P.lo, 0); (ROOM.hi.value as Vector4).set(...P.hi, 0); ROOM.on.value = 1; setZones(P.ib.zones); setProbeBox(P.probe, ...P.pbox); this.group.visible = true; if (col) this.solid(col); if (this.rt) setRoomEnv(this.rt.texture); else if (!this.env) { this.env = true; try { this.rt = await captureRoom(r, this.group, P.probe); setRoomEnv(this.rt.texture); } catch (e) { console.warn('rumsspegling', e); } }
   }
   /** Talar om för ljuset var kameran är: utifrån syns rummet bara genom dörren. */
-  look(cam: Vector3): void { const e = this.local(cam, ROOM.eye.value as Vector3); (ROOM.por.value as Vector4).w = this.kind === 'lobby' && e.z < .13 ? 1 : 0; }
+  look(cam: Vector3): void { const e = this.local(cam, ROOM.eye.value as Vector3); (ROOM.por.value as Vector4).w = this.kind === 'lobby' && (!this.inside || e.z < .13) ? 1 : 0; }
   /** Spegeln ritar rummet en gång till, så den är bara på när man står i badrummet. */
   reflect(r: WebGPURenderer, scene: Scene, cam: PerspectiveCamera): void { const M = this.mirror; let on = false; if (M) { const q = this.floor.mirror, z = this.plan.ib.zones[q.zone]!, p = this.local(cam.position); on = p.x > z.x0 - .3 && p.x < z.x1 + .3 && p.z > z.z0 - 1.6 && p.z < z.z1; ROOM.mir.value = on ? q.z + .01 : 1e6; M.mesh.visible = on; if (on) M.render(r, scene, cam); } else ROOM.mir.value = 1e6; }
   relight(): void { setZones(this.plan.ib.zones); }
-  private solid(col: Collide): void { const P = this.plan, S = P.ib.solids, o: number[] = []; for (let i = 0; i < S.length; i += 6) o.push(...this.rot(S[i]!, S[i + 1]!), ...this.rot(S[i + 2]!, S[i + 3]!), S[i + 4]!, S[i + 5]!); const C = P.ib.circles, c: number[] = []; for (let i = 0; i < C.length; i += 5) c.push(...this.rot(C[i]!, C[i + 1]!), C[i + 2]!, C[i + 3]!, C[i + 4]!); for (const n of ['inne', 'dorr']) col.dropStatic(n); const { lo, hi } = P; if (this.kind !== 'roof') { o.push(...this.rot(lo[0] + .3, hi[2] - .05), ...this.rot(hi[0] - .02, hi[2] - .05), 0, 3); } const f = this.kind === 'lobby' ? 0 : lo[2]; col.addStatic('inne', { solids: o, circles: c, floors: [{ r: [this.rot(lo[0], f), this.rot(hi[0], f), this.rot(hi[0], hi[2]), this.rot(lo[0], hi[2])], y: 0 }], ox: this.x, oy: this.y, oz: this.z }); col.inner = { yaw: this.yaw, x: this.x, y: this.y, z: this.z, lo: P.lo, hi: P.hi }; this.ver = -1; this.tickDoors(0, col); }
+  private solid(col: Collide): void { const P = this.plan, S = P.ib.solids, o: number[] = []; for (let i = 0; i < S.length; i += 6) o.push(...this.rot(S[i]!, S[i + 1]!), ...this.rot(S[i + 2]!, S[i + 3]!), S[i + 4]!, S[i + 5]!); const C = [...P.ib.circles], c: number[] = []; for (const q of P.ib.people) C.push(q.x, q.z, .24, q.y ?? 0, (q.y ?? 0) + 1.6); for (let i = 0; i < C.length; i += 5) c.push(...this.rot(C[i]!, C[i + 1]!), C[i + 2]!, C[i + 3]!, C[i + 4]!); for (const n of ['inne', 'dorr']) col.dropStatic(n); const { lo, hi } = P; if (this.kind !== 'roof') { o.push(...this.rot(lo[0] + .3, hi[2] - .05), ...this.rot(hi[0] - .02, hi[2] - .05), 0, 3); } const f = this.kind === 'lobby' ? 0 : lo[2]; col.addStatic('inne', { solids: o, circles: c, floors: [{ r: [this.rot(lo[0], f), this.rot(hi[0], f), this.rot(hi[0], hi[2]), this.rot(lo[0], hi[2])], y: 0 }], ox: this.x, oy: this.y, oz: this.z }); this.ver = -1; this.tickDoors(0, col); }
+  /** Spelaren går in genom dörren (eller åker hiss hit): från och med nu gäller rummets väggar. */
+  enter(col: Collide): void { this.inside = true; col.inner = { yaw: this.yaw, x: this.x, y: this.y, z: this.z, lo: this.plan.lo, hi: this.plan.hi }; } leave(col: Collide): void { this.inside = false; if (col.inner) col.inner = null; }
   private rot(x: number, z: number): Pt { return [x * this.c + z * this.s, -x * this.s + z * this.c]; }
-  static off(col?: Collide): void { ROOM.on.value = 0; if (col) { col.inner = null; col.dropStatic('inne'); col.dropStatic('dorr'); } }
+  static off(col?: Collide): void { ROOM.on.value = 0; ROOM.mir.value = 1e6; if (col) { col.inner = null; col.dropStatic('inne'); col.dropStatic('dorr'); } }
   hide(): void { this.group.visible = false; }
   /** Rör dörrarna; stängda dörrar är väggar. */
   tickDoors(dt: number, col?: Collide): void {
@@ -44,10 +46,15 @@ export class Space {
   dispose(): void { this.group.removeFromParent(); this.mirror?.dispose(); this.rt?.dispose(); this.rt = null; this.group.traverse(o => { const g = (o as Mesh).geometry; g?.dispose?.(); }); }
 }
 const PAD = .16;
-/** Högsta tornet och våningarna i det. */
-export function tower(h: HotelDef): { q: Pt[]; top: number; e: ReturnType<typeof longest>[number] } { const t = [...h.tow].sort((a, b) => b.h - a.h)[0]!; const e = longest(t.p, 1, 0)[0]!; return { q: t.p, top: t.h, e }; }
-export const FLH = 3.5; export const floorsOf = (h: HotelDef): number => Math.max(4, Math.floor((tower(h).top - h.hp - 3) / FLH));
+/** Högsta tornet och våningarna i det. Hotell utan torn i kartdatan får sin verkliga höjd här. */
+const TOP: Record<string, number> = { nyny: 160, luxor: 107, oyo: 21 }; type Edge = ReturnType<typeof longest>[number];
+export function tower(h: HotelDef): { top: number; e: Edge } { const t = [...h.tow].sort((a, b) => b.h - a.h)[0]; if (t) return { top: t.h, e: longest(t.p, 1, 0)[0]! }; const p = [...h.pod].sort((a, b) => b.length - a.length)[0], [x, z, nx, nz, L] = h.door; return { top: TOP[h.id] ?? h.hp + 14, e: p ? longest(p, 1, 0)[0]! : { x, z, nx, nz, L } }; }
+export const FLH = 3.5; export const floorsOf = (h: HotelDef): number => Math.max(3, Math.floor((tower(h).top - h.hp - 3) / FLH));
 export function lobbySpace(h: HotelDef): Space { const [x, z, nx, nz] = h.door; return new Space('lobby', lobby(h), h, x, h.y + PAD, z, Math.atan2(-nx, -nz), 0); }
+/** Högsta våningens nummer. Första rumsvåningen är 2. */
+export const topFloor = (h: HotelDef): number => floorsOf(h) + 1;
 /** Våningens läge: mitt på tornets längsta fasad. */
 export function floorSpace(h: HotelDef, kind: RoomKind, floor: number): Space { const { e } = tower(h), yaw = Math.atan2(-e.nx, -e.nz); return new Space('floor', floorPlan(h, kind, floor, e.L), h, e.x, h.y + h.hp + 1.2 + (floor - 2) * FLH, e.z, yaw, floor); }
-export function roofSpace(h: HotelDef, y: number): Space { const { e } = tower(h), yaw = Math.atan2(-e.nx, -e.nz); return new Space('roof', roofPlan(h), h, e.x, y, e.z, yaw, 99); }
+/** Hur långt in från kanten taket börjar (brutet tak lutar de första metrarna). */
+export const roofIn = (h: HotelDef): number => h.crown === 'mansard' ? 3.6 : 0;
+export function roofSpace(h: HotelDef, y: number): Space { const { e } = tower(h), yaw = Math.atan2(-e.nx, -e.nz), k = roofIn(h); return new Space('roof', roofPlan(h), h, e.x - e.nx * k, y, e.z - e.nz * k, yaw, 99); }

@@ -1,6 +1,6 @@
 /** Tangentbord, mus och handkontroll -> handlingar. */
-export type Act = 'jump' | 'sprint' | 'crouch' | 'enter' | 'use' | 'attack' | 'aim' | 'hand' | 'horn' | 'lights' | 'map' | 'bag' | 'view' | 'pause' | 'radio' | 'next' | 'prev' | 'up' | 'down' | 'left' | 'right' | 'back' | 'phone' | 'wave' | 'siren' | 'flip' | 'slow';
-export const KEYS: Record<Act, string[]> = { jump: ['Space'], sprint: ['ShiftLeft', 'ShiftRight'], crouch: ['KeyC', 'ControlLeft'], enter: ['KeyF'], use: ['KeyE', 'Enter'], attack: ['Mouse0'], aim: ['Mouse2'], hand: ['Space'], horn: ['KeyH'], lights: ['KeyL'], map: ['KeyM'], bag: ['KeyI', 'Tab'], view: ['KeyV'], pause: ['Escape', 'KeyP'], radio: ['KeyR'], next: ['KeyX'], prev: ['KeyZ'], up: ['ArrowUp'], down: ['ArrowDown'], left: ['ArrowLeft'], right: ['ArrowRight'], back: ['Backspace'], phone: ['KeyT'], wave: ['KeyG'], siren: ['KeyJ'], flip: ['KeyB'], slow: ['AltLeft', 'CapsLock'] };
+export type Act = 'jump' | 'sprint' | 'crouch' | 'enter' | 'use' | 'attack' | 'aim' | 'hand' | 'horn' | 'lights' | 'map' | 'bag' | 'view' | 'pause' | 'radio' | 'next' | 'prev' | 'up' | 'down' | 'left' | 'right' | 'back' | 'phone' | 'wave' | 'siren' | 'flip' | 'slow' | 'fwd' | 'bak';
+export const KEYS: Record<Act, string[]> = { jump: ['Space'], sprint: ['ShiftLeft', 'ShiftRight'], crouch: ['KeyC', 'ControlLeft'], enter: ['KeyF'], use: ['KeyE', 'Enter'], attack: ['Mouse0'], aim: ['Mouse2'], hand: ['Space'], horn: ['KeyH'], lights: ['KeyL'], map: ['KeyM'], bag: ['KeyI', 'Tab'], view: ['KeyV'], pause: ['Escape', 'KeyP'], radio: ['KeyR'], next: ['KeyX'], prev: ['KeyZ'], up: ['ArrowUp'], down: ['ArrowDown'], left: ['ArrowLeft'], right: ['ArrowRight'], back: ['Backspace'], phone: ['KeyT'], wave: ['KeyG'], siren: ['KeyJ'], flip: ['KeyB'], slow: ['AltLeft', 'CapsLock'], fwd: ['KeyW'], bak: ['KeyS'] };
 const PAD: Partial<Record<Act, number[]>> = { jump: [0], sprint: [10], crouch: [1], enter: [3], use: [2], attack: [7], aim: [6], hand: [5], horn: [10], lights: [13], map: [8], bag: [12], view: [11], pause: [9], radio: [4], next: [15], prev: [14], up: [12], down: [13], left: [14], right: [15], back: [1], flip: [0] };
 export class Input {
   private down = new Set<string>(); private hit = new Set<string>(); private pad = new Set<number>(); private padHit = new Set<number>(); dx = 0; dy = 0; wheel = 0; mx = 0; my = 0; lx = 0; ly = 0; rx = 0; ry = 0; lt = 0; rt = 0; locked = false; usingPad = false; enabled = true; sens = 1; invert = false; private eaten = new Set<Act>(); constructor(readonly el: HTMLElement) {
@@ -16,7 +16,7 @@ export class Input {
   }
   held(a: Act): boolean { return this.enabled && (KEYS[a].some(k => this.down.has(k)) || (PAD[a] ?? []).some(b => this.pad.has(b))); }
   pressed(a: Act, ui = false): boolean { return (this.enabled || ui) && !this.eaten.has(a) && (KEYS[a].some(k => this.hit.has(k)) || (PAD[a] ?? []).some(b => this.padHit.has(b))); }
-  eat(a: Act): void { this.eaten.add(a); }
+  eat(a: Act): void { this.eaten.add(a); for (const k of KEYS[a]) this.hit.delete(k); for (const b of PAD[a] ?? []) this.padHit.delete(b); }
   end(): void { this.hit.clear(); this.dx = this.dy = 0; this.wheel = 0; }
   /** För tester: håll en tangent. */
   fake(code: string, on: boolean): void { if (on) { this.down.add(code); this.hit.add(code); } else this.down.delete(code); }

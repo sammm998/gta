@@ -1,0 +1,15 @@
+/** Valruta i spelet: reception, hiss, bar, butik. Styrs med mus, piltangenter eller handkontroll. */
+import { el, esc } from './hud';
+export interface Choice { label: string; info?: string; right?: string; off?: boolean; tone?: string; run: () => void } export interface PanelDef { title: string; sub?: string; text?: string; list?: Choice[]; grid?: Choice[]; cols?: number; foot?: string; onClose?: () => void; keep?: boolean; icon?: string }
+export class Panel {
+  readonly e = el('div', 'panel', '', document.getElementById('ui')!); private box = el('div', 'panelruta', '', this.e); private def: PanelDef | null = null; private i = 0; private b: HTMLButtonElement[] = []; private cols = 1; private split = 0; onOpen?: () => void; onClose?: () => void;
+  get open(): boolean { return !!this.def; }
+  show(d: PanelDef): void {
+    const was = this.open, keep = was && this.def?.title === d.title ? this.i : 0; this.def = d; const B = this.box; B.innerHTML = ''; this.b = []; el('h2', '', esc(d.title), B); if (d.sub) el('div', 'under', esc(d.sub), B); if (d.text) el('p', '', esc(d.text), B); const mk = (c: Choice, p: HTMLElement, cls: string) => { const n = el('button', cls, `<span class="n">${c.tone ? `<i style="background:${c.tone}"></i>` : ''}${esc(c.label)}${c.info ? `<small>${esc(c.info)}</small>` : ''}</span>${c.right ? `<span class="p">${esc(c.right)}</span>` : ''}`, p); n.disabled = !!c.off; n.onclick = () => { if (this.def === d) c.run(); }; n.onmouseenter = () => { if (!c.off) this.focus(this.b.indexOf(n)); }; this.b.push(n); };
+    if (d.grid) { const g = el('div', 'rutnat', '', B); this.cols = d.cols ?? 5; g.style.gridTemplateColumns = `repeat(${this.cols},1fr)`; for (const c of d.grid) mk(c, g, 'cell'); } else this.cols = 1; this.split = this.b.length; const L = el('div', 'lista', '', B); for (const c of d.list ?? []) mk(c, L, 'rad2'); if (!d.keep) mk({ label: 'Stäng', run: () => this.close() }, L, 'rad2 bort'); el('div', 'fot', d.foot ? esc(d.foot) : '', B); this.e.classList.add('pa'); if (!was) this.onOpen?.(); this.focus(Math.min(keep, this.b.length - 1)); if (this.b[this.i]?.disabled) this.move(1);
+  }
+  private focus(i: number): void { if (i < 0) return; this.b[this.i]?.classList.remove('vald'); this.i = i; const b = this.b[i]; if (b) { b.classList.add('vald'); b.scrollIntoView({ block: 'nearest' }); } }
+  private move(d: number): void { let i = this.i; for (let k = 0; k < this.b.length; k++) { i = (i + d + this.b.length) % this.b.length; if (!this.b[i]!.disabled) break; } this.focus(i); }
+  close(): void { const d = this.def; if (!d) return; this.def = null; this.e.classList.remove('pa'); d.onClose?.(); if (!this.def) this.onClose?.(); }
+  nav(k: { up: boolean; down: boolean; left: boolean; right: boolean; ok: boolean; back: boolean }): void { if (!this.open) return; const g = this.i < this.split && this.cols > 1; if (k.up) this.move(g && this.i >= this.cols ? -this.cols : -1); if (k.down) this.move(g && this.i + this.cols < this.split ? this.cols : 1); if (k.left && g) this.move(-1); if (k.right && g) this.move(1); if (k.ok) this.b[this.i]?.click(); else if (k.back) this.close(); }
+}

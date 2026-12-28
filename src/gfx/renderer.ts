@@ -1,6 +1,6 @@
 import { Camera, HalfFloatType, NoToneMapping, PCFShadowMap, RenderPipeline, Scene, SRGBColorSpace, UnsignedByteType, WebGPURenderer, PassNode, Texture } from 'three/webgpu';
 import {
-  builtinAOContext, builtinIndirectSpecularContext, unpackRGBToNormal, context, packNormalToRGB, float, Fn, If, mix, mrt, normalView, output, pass, roughness, metalness, sample, screenUV, smoothstep, time, uniform, vec2, vec3, vec4, velocity, velocityViewZ, texture, renderOutput, clamp, dot, sin, fract, max, length, exp, depthToViewZ, cameraNear, cameraFar, cameraProjectionMatrixInverse, cameraWorldMatrix, getViewPosition, cameraPosition,
+  builtinAOContext, builtinIndirectSpecularContext, unpackRGBToNormal, context, packNormalToRGB, float, Fn, If, mix, mrt, normalView, output, pass, roughness, metalness, sample, screenSize, screenUV, smoothstep, time, uniform, vec2, vec3, vec4, velocity, velocityViewZ, texture, renderOutput, clamp, dot, sin, fract, max, length, exp, depthToViewZ, cameraNear, cameraFar, cameraProjectionMatrixInverse, cameraWorldMatrix, getViewPosition, cameraPosition,
 } from 'three/tsl';
 import { ao } from 'three/addons/tsl/display/GTAONode.js';
 import { ssr } from 'three/addons/tsl/display/SSRNode.js';
@@ -50,7 +50,8 @@ export function createPost(renderer: WebGPURenderer, scene: Scene, camera: Camer
       const ctx: any[] = [];
     if (q.ao) {
       const g = ao(depthNode, N, camera); g.resolutionScale = q.aoScale; g.radius.value = 1.2; g.thickness.value = 1.5; g.distanceExponent.value = 1.4; g.scale.value = 1.15; g.samples.value = q.ssr ? 12 : 8;
-      ctx.push(builtinAOContext(g.getTextureNode().sample(screenUV).r));
+      const at = g.getTextureNode() as any, px = vec2(1, 1).div(screenSize).mul(1 / q.aoScale) as any, tap = (x: number, y: number): any => at.sample(screenUV.add(px.mul(vec2(x, y)))).r, soft = tap(-1.5, -.5).add(tap(.5, -1.5)).add(tap(1.5, .5)).add(tap(-.5, 1.5)).add(tap(0, 0)).div(5), vz0 = (depthToViewZ as any)(depthNode.sample(screenUV).r, cameraNear, cameraFar, camera).negate();
+      ctx.push(builtinAOContext(mix(float(1), soft, smoothstep(.45, 1.9, vz0).mul(.7).add(.3)) as never));
     }
     if (q.ssr) {
       const prev = reprojectedBeauty(beauty, pre);

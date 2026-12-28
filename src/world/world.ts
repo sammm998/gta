@@ -8,9 +8,11 @@ export class World {
   readonly root = new Group(); readonly terrain = new Terrain(); readonly chunks = new Map<string, Chunk>(); private have = new Set<string>(); private workers: Worker[] = []; private busy: number[] = []; private pend = new Map<string, number>(); private ready: { key: string; lod: number; o: ChunkOut }[] = [];
   readonly mat: { ground: MeshStandardNodeMaterial; decal: MeshStandardNodeMaterial; build: MeshStandardNodeMaterial; water: MeshStandardNodeMaterial };
   onAdd: ((c: Chunk) => void)[] = []; onRemove: ((c: Chunk) => void)[] = []; errors = 0; private bad = new Set<string>();
+  /** Området framför varje hotellentré: [x, z, nx, nz, halva bredden, djup]. Hålls fritt från hus, träd och stolpar. */
+  private doors: number[][] = [];
   constructor(scene: Scene, readonly q: Quality) { this.mat = { ground: groundMaterial(), decal: decalMaterial(), build: facadeMaterial(), water: waterMaterial() }; for (const m of [this.mat.ground, this.mat.decal, this.mat.build, this.mat.water]) cutInside(m); uploadStyles(); scene.add(this.root, this.terrain.group); this.root.name = 'värld'; }
   async init(): Promise<void> {
-    const ix = await (await fetch('/world/index.json')).json() as { chunks?: string[] }; for (const k of ix.chunks ?? []) this.have.add(k); await this.terrain.load();
+    const ix = await (await fetch('/world/index.json')).json() as { chunks?: string[] }; for (const k of ix.chunks ?? []) this.have.add(k); await this.terrain.load(); const H = await (await fetch('/world/hotels.json')).json() as { hotels: { door: number[]; fac: string }[] }; this.doors = H.hotels.map(({ door: [x, z, nx, nz, L] }) => [x!, z!, nx!, nz!, Math.max(16, Math.min(46, L! * .95 + 6)) / 2 + .5, 18]);
     for (let i = 0; i < Math.max(2, Math.min(4, (navigator.hardwareConcurrency || 4) - 1)); i++) { const w = new Worker(new URL('./chunkWorker.ts', import.meta.url), { type: 'module' }); this.busy.push(0); w.onmessage = (e: MessageEvent<{ key: string; lod: number; o?: ChunkOut; error?: string }>) => { this.busy[i]!--; const { key, lod, o, error } = e.data; if (error || !o) { this.pend.delete(key); this.bad.add(key); this.errors++; console.warn('block', key, error); return; } this.ready.push({ key, lod, o }); }; this.workers.push(w); }
   }
   get loading(): number { return this.pend.size + this.ready.length; }
@@ -18,7 +20,7 @@ export class World {
   update(p: Vector3, budget = 1): void {
     const R = Math.ceil(this.q.mid / CHUNK) + 1, c0 = Math.floor(p.x / CHUNK), z0 = Math.floor(p.z / CHUNK); const list: { k: string; lod: number; d: number }[] = [];
     for (let i = -R; i <= R; i++) for (let j = -R; j <= R; j++) { const cx = c0 + i, cz = z0 + j, k = `${cx}_${cz}`; if (!this.have.has(k) || this.bad.has(k)) continue; const { lod, d } = this.want(cx, cz, p); if (lod > 1) continue; const c = this.chunks.get(k); if (this.pend.has(k) || c && (c.lod === lod || c.lod < lod && d < this.q.near + 180)) continue; list.push({ k, lod, d }); }
-    list.sort((a, b) => a.d - b.d); for (const { k, lod } of list) { let bi = -1; for (let i = 0; i < this.workers.length; i++) if (this.busy[i]! < 2 && (bi < 0 || this.busy[i]! < this.busy[bi]!)) bi = i; if (bi < 0) break; this.busy[bi]!++; this.pend.set(k, lod); this.workers[bi]!.postMessage({ key: k, url: `/world/c/${k}.bin`, lod }); }
+    list.sort((a, b) => a.d - b.d); for (const { k, lod } of list) { let bi = -1; for (let i = 0; i < this.workers.length; i++) if (this.busy[i]! < 2 && (bi < 0 || this.busy[i]! < this.busy[bi]!)) bi = i; if (bi < 0) break; this.busy[bi]!++; this.pend.set(k, lod); this.workers[bi]!.postMessage({ key: k, url: `/world/c/${k}.bin`, lod, doors: this.doors }); }
     for (let n = 0; n < budget && this.ready.length; n++) { this.ready.sort((a, b) => a.lod - b.lod); const r = this.ready.shift()!; this.pend.delete(r.key); this.add(r.key, r.lod, r.o); }
     for (const c of this.chunks.values()) { const { d } = this.want(c.cx, c.cz, p); if (d > this.q.mid + 350) this.remove(c); }
     this.window(p); this.terrain.update(p);
