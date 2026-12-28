@@ -1,11 +1,13 @@
 /** Bilfysik: fyra (eller fler) fjädrade hjul mot marken, däckgrepp, motor med växellåda, bromsar, skador. */
 import { Quaternion, Vector3 } from 'three/webgpu'; import { LIGHT, type Veh, type Vehicles } from '../gfx/vehicles'; import { M } from '../world/format'; import { type Physics, RAPIER, H } from '../physics/physics'; import type { Collide } from '../physics/collide';
 const GRIP: Partial<Record<number, number>> = { [M.ROAD]: 1.02, [M.LOT]: 1, [M.WALK]: .95, [M.PLAZA]: .92, [M.CONC]: .95, [M.GRASS]: .62, [M.GREEN]: .6, [M.GRAVEL]: .66, [M.DESERT]: .64, [M.DIRT]: .66, [M.SAND]: .5, [M.WATER]: .4, [M.POOL]: .5, [M.MEDIAN]: .8, [M.RUNWAY]: 1.05 };
-const up = new Vector3(), fw = new Vector3(), lf = new Vector3(), p = new Vector3(), v = new Vector3(), r = new Vector3(), w = new Vector3(), f = new Vector3(), s = new Vector3(), n = new Vector3(), im = new Vector3(), qq = new Quaternion();
-export interface Drive { throttle: number; brake: number; steer: number; hand: boolean }
+export const GRIPS = GRIP; const up = new Vector3(), fw = new Vector3(), lf = new Vector3(), p = new Vector3(), v = new Vector3(), r = new Vector3(), w = new Vector3(), f = new Vector3(), s = new Vector3(), n = new Vector3(), im = new Vector3(), qq = new Quaternion();
+export interface Drive { throttle: number; brake: number; steer: number; hand: boolean; /** Flygning: höjd (upp/ner), sida, och riktning att sikta mot. */ lift?: number; side?: number; aim?: Vector3 | null; fast?: boolean }
+/** Egna fysikklasser för annat än bilar, registreras i craft.ts. */
+export const MAKE: Record<string, (v: Veh) => Car> = {};
 let ids = 1;
 export class Car {
-  readonly id = ids++; body: RAPIER.RigidBody | null = null; in: Drive = { throttle: 0, brake: 0, steer: 0, hand: true }; steer = 0; speed = 0; rpm = 800; gear = 1; health = 1; fuel = .55 + Math.random() * .45; engine = false; slip = 0; load = [0, 0, 0, 0]; skid: number[] = []; mats: number[] = []; grounded = 0; locked = false; owned = false; owner: 'player' | 'npc' | null = null; siren = false; lightsOn = false; blink = 0; impact = 0; upside = 0; sunk = 0; private pp = new Vector3(); private pq = new Quaternion(); private cp = new Vector3(); private cq = new Quaternion(); private lv = new Vector3(); wreck = false; occupied = false; tag = ''; vel = new Vector3(); idle = 0;
+  readonly id = ids++; body: RAPIER.RigidBody | null = null; in: Drive = { throttle: 0, brake: 0, steer: 0, hand: true }; steer = 0; speed = 0; rpm = 800; gear = 1; health = 1; fuel = .55 + Math.random() * .45; engine = false; slip = 0; load = [0, 0, 0, 0]; skid: number[] = []; mats: number[] = []; grounded = 0; locked = false; owned = false; owner: 'player' | 'npc' | null = null; siren = false; lightsOn = false; blink = 0; impact = 0; upside = 0; sunk = 0; /** Åkaren har fått nog av smällen: 0 = nej. */ thrown = 0; protected pp = new Vector3(); protected pq = new Quaternion(); protected cp = new Vector3(); protected cq = new Quaternion(); protected lv = new Vector3(); wreck = false; occupied = false; tag = ''; vel = new Vector3(); idle = 0;
   constructor(readonly veh: Veh) { this.cp.copy(veh.pos); this.cq.copy(veh.q); this.pp.copy(this.cp); this.pq.copy(this.cq); }
   get meta() { return this.veh.meta; }
   /** Skapar den stela kroppen. */
@@ -43,7 +45,7 @@ export class Car {
 export class Garage {
   readonly cars = new Set<Car>(); constructor(readonly v: Vehicles, readonly ph: Physics, readonly col: Collide) { ph.pre.push(() => { for (const c of this.cars) if (c.body) c.step(col, this.wet); }); ph.post.push(() => { for (const c of this.cars) c.after(); }); }
   wet = 0;
-  spawn(kind: string, x: number, z: number, yaw: number, o: Partial<Veh> = {}, y?: number): Car | null { const w = this.v.add(kind, o); if (!w) return null; const c = new Car(w); c.set(x, y ?? this.col.ground(x, z, 1e4, 0).y, z, yaw); this.cars.add(c); return c; }
+  spawn(kind: string, x: number, z: number, yaw: number, o: Partial<Veh> = {}, y?: number): Car | null { const w = this.v.add(kind, o); if (!w) return null; const c = MAKE[w.meta.kind]?.(w) ?? new Car(w); c.set(x, y ?? this.col.ground(x, z, 1e4, 0).y, z, yaw); this.cars.add(c); return c; }
   remove(c: Car): void { c.sleep(this.ph); this.v.remove(c.veh); this.cars.delete(c); }
   /** Väcker bilar nära spelaren och låter avlägsna sova. */
   update(x: number, z: number, k: number, night: number): void { for (const c of this.cars) { const d = Math.hypot(c.veh.pos.x - x, c.veh.pos.z - z); if (c.tag !== 'ai') { if (d < 45 && !c.body && this.ph.w.bodies.len() < 160) c.wake(this.ph); else if (d > 70 && c.body && c.owner !== 'player') c.sleep(this.ph); } c.show(k); c.lamps(night); } }

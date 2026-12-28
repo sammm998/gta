@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'; import { Walk, WK, type WEdge, type WNode } from '../src/game/walk'; import { G } from '../src/gfx/globals'; import { CYCLE, GREEN, YELLOW, signalState } from '../src/world/kit';
-const net = () => { const w = new Walk() as unknown as Walk & { join(a: WNode, b: WNode, k: number, hw: number, ctl: number): WEdge }; let id = 0; const n = (x: number, z: number): WNode => { const q = { id: id++, x, y: 0, z, out: [], n: 0 }; w.nodes.set(q.id, q); return q; }; return { w, n }; };
+type Net = Pick<Walk, 'nodes' | 'path' | 'nearest' | 'go'> & { join(a: WNode, b: WNode, k: number, hw: number, ctl: number): WEdge };
+const net = () => { const w = new Walk() as unknown as Net; let id = 0; const n = (x: number, z: number): WNode => { const q = { id: id++, x, y: 0, z, out: [], n: 0 }; w.nodes.set(q.id, q); return q; }; return { w, n }; };
 describe('gångnätet', () => {
   it('hittar kortaste vägen men undviker övergångsställen när det går', () => { const { w, n } = net(), a = n(0, 0), b = n(20, 0), c = n(0, 8), d = n(20, 8); w.join(a, b, WK.CROSS, 2, -1); w.join(a, c, WK.WALK, 1, -1); w.join(c, d, WK.WALK, 1, -1); w.join(d, b, WK.WALK, 1, -1); const r = w.path(a, b)!; expect(r.length).toBe(3); expect(w.path(a, n(99, 99))).toBeNull(); });
   it('hittar närmaste gångväg på rätt höjd', () => { const { w, n } = net(), a = n(0, 0), b = n(40, 0); w.join(a, b, WK.WALK, 1, -1); const q = w.nearest(10, 3, 20, 0)!; expect(q.d).toBeCloseTo(3); expect(q.x).toBeCloseTo(10); expect(w.nearest(10, 3, 20, 9)).toBeNull(); });

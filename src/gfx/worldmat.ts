@@ -47,7 +47,8 @@ export function groundMaterial(mirror = true): MeshStandardNodeMaterial {
   const w = smoothstep(-.18, .18, noise(p.mul(.071))), u1 = p.mul(gb.x), u2 = vec2(p.y.negate(), p.x).mul(gb.x.mul(.83)).add(.37);
   const ta: N = mix(libA(u1, layer), libA(u2, layer), w); const b2 = libB(u2, layer), tb = mix(libB(u1, layer), vec4(b2.y, b2.x.oneMinus(), b2.z, b2.w), w);
   const road = step(id, 1.5), curb = within(id, 16.5, 17.5), walk = within(id, 1.5, 2.5).add(within(id, 13.5, 14.5)).add(within(id, 17.5, 18.5).mul(wall.oneMinus())), bar = within(id, 18.5, 19.5), metal = within(id, 19.5, 20.5);
-  let c: N = ta.rgb.mul(ga.rgb), r: N = ta.a.mul(gb.y);
+  const far = smoothstep(45, 210, length((cameraPosition as N).sub(positionWorld))) as N, loose = step(4.5, id).mul(step(id, 7.5)).add(within(id, 8.5, 9.5)).add(within(id, 14.5, 16.5)).min(1) as N; // på håll syns inte plattans mönster, bara stora fläckar
+  let c: N = mix(ta.rgb, vec3(1), far.mul(.86)).mul(ga.rgb), r: N = ta.a.mul(gb.y); { const big = noise(q.mul(.0062)).mul(.20).add(noise(q.mul(.029).add(7)).mul(.12)).add(noise(q.mul(vec2(.004, .013)).add(3)).mul(.10)) as N; c = c.mul(big.mul(loose.mul(.85).add(.25)).mul(far.mul(.6).add(.4)).add(1)); c = mix(c, c.mul(vec3(1.05, .97, .88)), loose.mul(noise(q.mul(.0035).add(11)).mul(.5).add(.5))); }
   c = c.mul(noise(q.mul(.021)).mul(.13).add(noise(q.mul(.13)).mul(.11)).add(1));
   // vägar: tjärlagade sprickor, fina sprickor
   const cr = abs(noise(q.mul(.19)).add(noise(q.mul(1.1)).mul(.12))); const crk = smoothstep(.012, .004, cr).mul(smoothstep(-.05, .3, noise(q.mul(.033).add(9)))).mul(road);

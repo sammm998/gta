@@ -57,6 +57,7 @@ export function buildChunk(key: string, d: Packed, lod = 0, doors: number[][] = 
     }
   };
   const pm = a.pm as Uint8Array, pr = a.pr as Uint16Array, pc = a.pc as Uint16Array, pv = a.pv as Int16Array; let ri = 0, vi = 0;
+  const edge0 = (p: Pt, q: Pt) => (p[0] < .03 && q[0] < .03) || (p[1] < .03 && q[1] < .03) || (p[0] > 499.97 && q[0] > 499.97) || (p[1] > 499.97 && q[1] > 499.97);
   const lows: { m: number; rings: Pt[][] }[] = []; const lotPolys: Pt[][][] = [], roadPolys: Pt[][][] = [];
   const ek = (p: Pt, q: Pt) => `${Math.round(p[0] * 50)},${Math.round(p[1] * 50)},${Math.round(q[0] * 50)},${Math.round(q[1] * 50)}`; const lowEdges = new Set<string>();
   for (let i = 0; i < pm.length; i++) {
@@ -66,18 +67,17 @@ export function buildChunk(key: string, d: Packed, lod = 0, doors: number[][] = 
     if (m === M.POOL || m === M.WATER) {
       let mn = 1e9; for (const p of rings[0]!) mn = Math.min(mn, hAt(p[0], p[1])); const big = Math.abs(area2(rings[0]!)) > 3e6; const wy = mn + (m === M.POOL ? -.02 : big ? .05 : -.35), by = wy - (m === M.POOL ? 1.6 : 2.5);
       waters.push({ y: wy, b: by, r: rings[0]! }); surface(W, rings, () => wy, m, 50, true); surface(G, rings, () => by, m === M.POOL ? M.POOL : M.DIRT, 50, true);
-      for (const r of rings) skirt(r, (x, z) => hAt(x, z) + CAP, () => by, m === M.POOL ? M.CONC : M.CURB); continue;
+      const lake = m === M.WATER && Math.abs(area2(rings[0]!)) > 6e4; for (const r of rings) skirt(r, (x, z) => hAt(x, z) + CAP, () => by, m === M.POOL ? M.CONC : lake ? M.DIRT : M.CURB); continue;
     }
     const low = LOW.has(m) || m === M.BALLAST; surface(G, rings, (x, z) => hAt(x, z) + (low ? 0 : CAP), m, lod ? 50 : 10);
     if (low) { lows.push({ m, rings }); for (const r of rings) for (let j = 0; j < r.length; j++) lowEdges.add(ek(r[j]!, r[(j + 1) % r.length]!)); }
     if (m === M.LOT) lotPolys.push(rings); if (m === M.ROAD) roadPolys.push(rings);
   }
   function skirt(r: Pt[], top: (x: number, z: number) => number, bot: (x: number, z: number) => number, mat: number): void {
-    for (let j = 0; j < r.length; j++) { const A = r[j]!, E = r[(j + 1) % r.length]!, dx = E[0] - A[0], dz = E[1] - A[1], L = Math.hypot(dx, dz); if (L < .02) continue; const nx = dz / L, nz = -dx / L;
+    for (let j = 0; j < r.length; j++) { const A = r[j]!, E = r[(j + 1) % r.length]!, dx = E[0] - A[0], dz = E[1] - A[1], L = Math.hypot(dx, dz); if (L < .02 || edge0(A, E)) continue; const nx = dz / L, nz = -dx / L;
       const i = G.v(A[0], bot(A[0], A[1]), A[1], nx, 0, nz, 0, 0, mat); G.v(E[0], bot(E[0], E[1]), E[1], nx, 0, nz, L, 0, mat); G.v(E[0], top(E[0], E[1]), E[1], nx, 0, nz, L, 1, mat); G.v(A[0], top(A[0], A[1]), A[1], nx, 0, nz, 0, 1, mat); G.q(i + 3, i + 2, i + 1, i); }
   }
   // ------------------------------------------------------------ kantsten + ränndal
-  const edge0 = (p: Pt, q: Pt) => (p[0] < .03 && q[0] < .03) || (p[1] < .03 && q[1] < .03) || (p[0] > 499.97 && q[0] > 499.97) || (p[1] > 499.97 && q[1] > 499.97);
   const curbMat = urban ? M.CURB : M.DIRT;
   if (!lod) for (const { m, rings } of lows) for (const r of rings) {
     const n = r.length; const off: Pt[] = []; // ytan ligger alltid till höger om kanten, även runt hål

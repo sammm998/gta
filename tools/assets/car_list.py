@@ -23,7 +23,7 @@ def wheel(R=.335, Rr=.238, w=.225, n=5, hw=(.036, .024), split_=0, dish=.02, mat
             rs = []
             for t in np.linspace(0, 1, 6): r = .045 + (Ri - .045) * t; a = k / n * 2 * np.pi + s * split_ * (t ** .8); x = xo - dish * (1 - t) ** 1.4 - .004; q = (hw[0] * (1 - t) + hw[1] * t) * (1 + .35 * max(0, t - .85) / .15); c, z = np.cos(a), np.sin(a); f = lambda o, xx: [xx, r * c - o * z, r * z + o * c]; rs.append([f(-q, x - .012), f(-q * .62, x), f(q * .62, x), f(q, x - .012), f(q * .8, x - .045), f(-q * .8, x - .045)])
             ms.append(prism(rs, mat))
-    x = xo - dish; ms += [lathe([(.001, x + .004), (.03, x + .004), (.034, x), (.062, x - .003), (.07, x - .012), (.07, x - .05)], 24, mat)] + [lathe([(.001, x + .010), (.0075, x + .010), (.009, x + .007), (.009, x - .01)], 6, 'chrome', (0, .049 * np.cos(a), .049 * np.sin(a))) for a in np.arange(5) / 5 * 2 * np.pi]
+    x = xo - dish; ms += [lathe([(.001, x + .004), (.03, x + .004), (.034, x), (.062, x - .003), (.07, x - .012), (.07, x - .05)][::-1], 24, mat)] + [lathe([(.001, x + .010), (.0075, x + .010), (.009, x + .007), (.009, x - .01)][::-1], 6, 'chrome', (0, .049 * np.cos(a), .049 * np.sin(a))) for a in np.arange(5) / 5 * 2 * np.pi]
     if disc: ms += [lathe([(disc, -.012), (disc, .006), (.055, .006), (.055, .02)], 30, 'chrome'), lathe([(Ri, -h * .55), (.03, -h * .5)], 24, 'under')]
     if disc and cal: C = rbox((.0, disc * .82, 0), (.07, .085, .19), .02, 'brake', 2, rot('x', .9)); C.P = np.stack([C.P[:, 0], C.P[:, 1], C.P[:, 2]], 1); ms.append(C)
     return join(ms)
