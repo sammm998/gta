@@ -4,6 +4,10 @@ import { LUT_H, LUT_W } from '../world/atmosphere';
 
 /** Uniformer som delas av alla material. */
 export const G = {
+  /** Markens reflekterade ljus (undersidan av miljökartan). */
+  groundRad: uniform(new Color(0, 0, 0)),
+  /** Inomhusljusets skala: 1 = vitt på skärmen vid aktuell exponering. winLum = ljuset som kommer in genom fönster. */
+  inl: uniform(1), winLum: uniform(new Color(0, 0, 0)),
   sunDir: uniform(new Vector3(0, 1, 0)), sunCol: uniform(new Color(1, 1, 1)), sunAz: uniform(new Vector2(1, 0)),
   night: uniform(0),                 // 0 dag .. 1 natt: tänder lampor, neon och fönster
   wet: uniform(0), rain: uniform(0), dust: uniform(0), time: uniform(0), wind: uniform(new Vector2(1, .3)),
@@ -38,7 +42,7 @@ export const cityLight = Fn(([p]: [N]) => {
   const t = texture(lfTex, vec2(p.x, p.z).div(LF * LF_M));
   const h = max(p.y.sub(t.a), 0);
   const d = max(abs(p.x.sub((G.lfc as N).x)), abs(p.z.sub((G.lfc as N).y))), k = smoothstep(1015, 960, d);
-  return mix(vec3(.0050, .0036, .0020), t.rgb.mul(exp(h.mul(-.11))), k).mul(G.night).mul(4.2);
+  const c = mix(vec3(.0050, .0036, .0020), t.rgb.mul(exp(h.mul(-.11))), k) as N; return mix(vec3(dot(c, vec3(.2126, .7152, .0722))).mul(vec3(1.02, 1, .96)), c, .62).mul(G.night).mul(4.2);
 }) as unknown as (p: N) => N;
 
 export const fogColor = Fn(() => {

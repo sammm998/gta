@@ -1,0 +1,23 @@
+/** Tangentbord, mus och handkontroll -> handlingar. */
+export type Act = 'jump' | 'sprint' | 'crouch' | 'enter' | 'use' | 'attack' | 'aim' | 'hand' | 'horn' | 'lights' | 'map' | 'bag' | 'view' | 'pause' | 'radio' | 'next' | 'prev' | 'up' | 'down' | 'left' | 'right' | 'back' | 'phone' | 'wave' | 'siren' | 'flip' | 'slow';
+export const KEYS: Record<Act, string[]> = { jump: ['Space'], sprint: ['ShiftLeft', 'ShiftRight'], crouch: ['KeyC', 'ControlLeft'], enter: ['KeyF'], use: ['KeyE', 'Enter'], attack: ['Mouse0'], aim: ['Mouse2'], hand: ['Space'], horn: ['KeyH'], lights: ['KeyL'], map: ['KeyM'], bag: ['KeyI', 'Tab'], view: ['KeyV'], pause: ['Escape', 'KeyP'], radio: ['KeyR'], next: ['KeyX'], prev: ['KeyZ'], up: ['ArrowUp'], down: ['ArrowDown'], left: ['ArrowLeft'], right: ['ArrowRight'], back: ['Backspace'], phone: ['KeyT'], wave: ['KeyG'], siren: ['KeyJ'], flip: ['KeyB'], slow: ['AltLeft', 'CapsLock'] };
+const PAD: Partial<Record<Act, number[]>> = { jump: [0], sprint: [10], crouch: [1], enter: [3], use: [2], attack: [7], aim: [6], hand: [5], horn: [10], lights: [13], map: [8], bag: [12], view: [11], pause: [9], radio: [4], next: [15], prev: [14], up: [12], down: [13], left: [14], right: [15], back: [1], flip: [0] };
+export class Input {
+  private down = new Set<string>(); private hit = new Set<string>(); private pad = new Set<number>(); private padHit = new Set<number>(); dx = 0; dy = 0; wheel = 0; mx = 0; my = 0; lx = 0; ly = 0; rx = 0; ry = 0; lt = 0; rt = 0; locked = false; usingPad = false; enabled = true; sens = 1; invert = false; private eaten = new Set<Act>(); constructor(readonly el: HTMLElement) {
+    window.addEventListener('keydown', e => { if ((e.target as HTMLElement)?.tagName === 'INPUT') return; if (['Tab', 'Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'AltLeft', 'Backspace'].includes(e.code)) e.preventDefault(); if (!e.repeat) { this.hit.add(e.code); } this.down.add(e.code); this.usingPad = false; });
+    window.addEventListener('keyup', e => this.down.delete(e.code)); window.addEventListener('blur', () => { this.down.clear(); }); el.addEventListener('mousedown', e => { if (this.enabled && !this.locked) this.lock(); else { this.down.add('Mouse' + e.button); this.hit.add('Mouse' + e.button); } }); window.addEventListener('mouseup', e => this.down.delete('Mouse' + e.button)); el.addEventListener('contextmenu', e => e.preventDefault());
+    window.addEventListener('mousemove', e => { if (this.locked) { this.dx += e.movementX; this.dy += e.movementY; } }); el.addEventListener('wheel', e => { this.wheel += Math.sign(e.deltaY); }, { passive: true }); document.addEventListener('pointerlockchange', () => { this.locked = document.pointerLockElement === el; if (!this.locked) { this.down.clear(); this.onUnlock?.(); } });
+  }
+  onUnlock?: () => void; lock(): void { try { const p = this.el.requestPointerLock() as unknown as Promise<void> | undefined; p?.catch?.(() => {}); } catch { /* webbläsaren kan neka */ } } unlock(): void { if (this.locked) document.exitPointerLock(); }
+  /** Läses en gång per bildruta. */
+  poll(): void {
+    const g = [...(navigator.getGamepads?.() ?? [])].find(p => p && p.connected); this.padHit.clear(); if (g) { g.buttons.forEach((b, i) => { if (b.pressed) { if (!this.pad.has(i)) this.padHit.add(i); this.pad.add(i); this.usingPad = true; } else this.pad.delete(i); }); const z = (v: number) => Math.abs(v) < .14 ? 0 : (v - Math.sign(v) * .14) / .86; this.lx = z(g.axes[0] ?? 0); this.ly = z(g.axes[1] ?? 0); this.rx = z(g.axes[2] ?? 0); this.ry = z(g.axes[3] ?? 0); this.lt = g.buttons[6]?.value ?? 0; this.rt = g.buttons[7]?.value ?? 0; if (this.lx || this.ly || this.rx || this.ry) this.usingPad = true; } else this.lx = this.ly = this.rx = this.ry = this.lt = this.rt = 0;
+    const k = (a: string) => this.down.has(a) ? 1 : 0; this.mx = this.enabled ? Math.max(-1, Math.min(1, k('KeyD') - k('KeyA') + this.lx)) : 0; this.my = this.enabled ? Math.max(-1, Math.min(1, k('KeyW') - k('KeyS') - this.ly)) : 0; this.eaten.clear();
+  }
+  held(a: Act): boolean { return this.enabled && (KEYS[a].some(k => this.down.has(k)) || (PAD[a] ?? []).some(b => this.pad.has(b))); }
+  pressed(a: Act, ui = false): boolean { return (this.enabled || ui) && !this.eaten.has(a) && (KEYS[a].some(k => this.hit.has(k)) || (PAD[a] ?? []).some(b => this.padHit.has(b))); }
+  eat(a: Act): void { this.eaten.add(a); }
+  end(): void { this.hit.clear(); this.dx = this.dy = 0; this.wheel = 0; }
+  /** För tester: håll en tangent. */
+  fake(code: string, on: boolean): void { if (on) { this.down.add(code); this.hit.add(code); } else this.down.delete(code); }
+}

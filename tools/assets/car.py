@@ -165,6 +165,7 @@ def build(S):
     if S.get('clad'): k = split(M, M.P[:, 1] - S['clad'], (M.m == 0) & (M.mean(M.A[:, 0]) < 3.2)); M.m[k & (M.m == 0)] = trim
     if S.get('two'): t = S['two']; k = split(M, t['f'](M), M.m == 0); M.m[k & (M.m == 0)] = MAT['paint2']
     if S.get('bed'): M, q = bed(S, M, c); parts += q
+    for f in S.get('cuts', []): split(M, f(M))
     if S.get('open'): k = S['open'](M); M = M.sub(~k)
     # insida: karossens baksida i kupén
     if S.get('cab'): z0, z1 = S['cab']; k = (M.m != glass) & (M.mean(M.P[:, 2]) < z0) & (M.mean(M.P[:, 2]) > z1) & (M.mean(M.A[:, 0]) > 1.6) & (M.m != MAT['under']); I = M.sub(k); I.P = I.P - I.N * S.get('wall', .045); I.N = -I.N; I.F = I.F[:, ::-1]; I.m[:] = MAT['inner']; hi_ = I.mean(I.P[:, 1]) > S['yb0'] + .05; I.m[hi_] = MAT['seat']; parts.append(I)

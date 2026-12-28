@@ -1,0 +1,20 @@
+/** Lokal spegelbild av kvarteret runt spelaren: en kub där en sida ritas om per bildruta. Används i billack, glas och blanka ytor. */
+import { AgXToneMapping, Color, CubeCamera, CubeRenderTarget, DirectionalLight, HalfFloatType, LinearFilter, LinearMipmapLinearFilter, Mesh, NoToneMapping, Scene, type Object3D, type PerspectiveCamera, type Vector3, type WebGPURenderer } from 'three/webgpu'; import { cubeTexture, float, mix, smoothstep, uniform, vec3 } from 'three/tsl'; import { G, skyRadiance } from './globals'; import type { Sky } from '../world/sky'; import type { World, Chunk } from '../world/world';
+/* eslint-disable @typescript-eslint/no-explicit-any */
+type N = any; void AgXToneMapping;
+export const PROBE = { size: 0, rt: null as CubeRenderTarget | null, on: uniform(0) };
+export function setupProbe(size: number): void { PROBE.size = size; if (!size) return; const rt = PROBE.rt = new CubeRenderTarget(size, { type: HalfFloatType, generateMipmaps: true, minFilter: LinearMipmapLinearFilter, magFilter: LinearFilter }); rt.texture.name = 'kvartersspegel'; }
+/** Ljus från husen i riktningen R, med himlen bakom bortdragen (den finns redan i miljökartan). */
+export const probeLight = (R: N, rough: N): N => { if (!PROBE.rt) return vec3(0); const t = (cubeTexture as N)(PROBE.rt.texture, R, float(rough).mul(5)) as N; const sky = mix(vec3(G.groundRad as N), skyRadiance(R), smoothstep(-.03, .03, R.y)); /* Skyltar är hundratals gånger ljusare än gatan i verkligheten; i bilden är de nedskalade, så speglingen får tillbaka en del av den skillnaden. */ return t.rgb.sub(sky.mul(t.a)).mul(mix(float(1), smoothstep(.55, 1.5, t.rgb.length().div(G.lamp)).mul(4.5).add(1.25), G.night as N)).mul(PROBE.on); };
+export class Probe {
+  readonly scene = new Scene(); private cam: CubeCamera; private face = 0; private sun = new DirectionalLight(); private own = new Map<object, Object3D[]>(); private n = 0; private clear = new Color(0);
+  constructor(readonly r: WebGPURenderer, readonly sky: Sky, world: World) { this.cam = new CubeCamera(.4, 1400, PROBE.rt!); this.scene.add(this.sun, this.sun.target, this.cam); world.onAdd.push(c => this.chunk(c)); world.onRemove.push(c => this.drop(c)); for (const c of world.chunks.values()) this.chunk(c); }
+  private chunk(c: Chunk): void { if (c.lod) return; this.add(c, c.group); }
+  /** Lägger till ett objekts nät (delar geometri och material). */
+  add(key: object, o: Object3D, skip?: (m: Mesh) => boolean): void { const l: Object3D[] = []; o.updateMatrixWorld(true); o.traverse(q => { const m = q as Mesh; if (!m.isMesh || skip?.(m) || m.userData.move) return; const e = new Mesh(m.geometry, m.material); e.matrixAutoUpdate = false; e.matrix.copy(m.matrixWorld); e.renderOrder = m.renderOrder; this.scene.add(e); l.push(e); }); this.own.set(key, l); }
+  drop(key: object): void { for (const o of this.own.get(key) ?? []) this.scene.remove(o); this.own.delete(key); }
+  update(p: Vector3): void {
+    const r = this.r, rt = PROBE.rt!, s = this.sky.sun; if (this.face === 0) { this.cam.position.copy(p); this.cam.updateMatrixWorld(true); this.sun.color.copy(s.color); this.sun.intensity = s.intensity; const d = s.userData.dir as Vector3; this.sun.target.position.copy(p); this.sun.position.copy(p).addScaledVector(d, 500); this.sun.updateMatrixWorld(); this.sun.target.updateMatrixWorld(); this.scene.environment = this.sky.scene.environment; } const cam = this.cam as CubeCamera & { coordinateSystem: number; updateCoordinateSystem(): void }; if (cam.coordinateSystem !== r.coordinateSystem) { cam.coordinateSystem = r.coordinateSystem; cam.updateCoordinateSystem(); cam.updateMatrixWorld(true); }
+    const old = r.getRenderTarget(), tm = r.toneMapping, a = r.getClearAlpha(); r.getClearColor(this.clear as never); const cc = this.clear.clone(); r.toneMapping = NoToneMapping; r.setClearColor(0, 0); rt.texture.generateMipmaps = this.face === 5; r.setRenderTarget(rt, this.face); r.render(this.scene, this.cam.children[this.face] as PerspectiveCamera); r.setRenderTarget(old); r.toneMapping = tm; r.setClearColor(cc, a); this.face = (this.face + 1) % 6; if (++this.n >= 6) PROBE.on.value = 1;
+  }
+}

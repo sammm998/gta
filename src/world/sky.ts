@@ -16,7 +16,7 @@ export class Sky {
   elevation = 1; azimuth = 0; exposure = .03; skyLux = 10; env = 1;
   readonly date = { y: 2026, m: 10, d: 9 };
 
-  constructor(private renderer: WebGPURenderer, private scene: Scene) {
+  constructor(private renderer: WebGPURenderer, readonly scene: Scene) {
     this.pmrem = new PMREMGenerator(renderer);
     const mk = (forEnv: boolean): Mesh => {
       const m = new MeshBasicNodeMaterial({ side: BackSide, depthWrite: false, fog: false, toneMapped: false });
@@ -96,6 +96,8 @@ export class Sky {
     for (let a = 0; a < 8; a++) for (let e = 0; e < 5; e++) { const el = (e + .5) / 5 * Math.PI / 2, c = sampleLut(lutData, (a + .5) / 8 * Math.PI, el); for (let k = 0; k < 3; k++) E[k]! += c[k]! * Math.sin(el) * Math.cos(el) * (Math.PI / 10) * (2 * Math.PI / 8); }
     const sy = Math.max(0, Math.sin(this.elevation)); const alb = [.30, .235, .18];
     (this.ground.value as Color).setRGB(...([0, 1, 2].map(k => alb[k]! * (sl[k]! * sy * .8 + E[k]!) / Math.PI + (G.glow.value as Color).toArray()[k]! * 3) as [number, number, number]));
+    { const w = [0, 0, 0]; for (const a of [.3, 1.2, 2.2, 2.9]) for (const e of [.08, .35, .7]) { const c = sampleLut(lutData, a, e); for (let k = 0; k < 3; k++) w[k]! += c[k]! / 12; } const gr = (this.ground.value as Color).toArray(), gl = (G.glow.value as Color).toArray(); (G.winLum.value as Color).setRGB(...([0, 1, 2].map(k => w[k]! * .62 + gr[k]! * .38 + gl[k]! * 2) as [number, number, number])); }
+    (G.groundRad.value as Color).copy(this.ground.value as Color);
     const lux = .2126 * (sl[0] * sy + E[0]!) + .7152 * (sl[1] * sy + E[1]!) + .0722 * (sl[2] * sy + E[2]!); this.skyLux = lux;
     // automatisk exponering: väger mellan ett gråkort på marken och himlen vid horisonten, natten hålls medvetet mörkare
     const hz = [0.3, 1.2, 2.4].reduce((q, a) => q + sampleLut(lutData, a, .12)[1] / 3, 0);

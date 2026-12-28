@@ -5,11 +5,13 @@ import { Geo, type GeoData, type Pt, area2, inRing, mulberry } from './meshbuild
 
 export interface ChunkOut {
   key: string; lo: number; hi: number; h: Float32Array; urban: boolean; strip: boolean; dt: boolean;
-  ground: GeoData; decal?: GeoData; build?: GeoData; water?: GeoData; props: Float32Array; trees: Float32Array; light: Float32Array; buildings: BInfo[]; solids: Float32Array;
+  ground: GeoData; decal?: GeoData; build?: GeoData; water?: GeoData; props: Float32Array; trees: Float32Array; light: Float32Array; buildings: BInfo[]; solids: Float32Array; surf?: Uint8Array | undefined; decks: Float32Array; waters: { y: number; b: number; r: Pt[] }[];
 }
 export interface BInfo { t: number; h: number; y: number; r: Pt[] }
 const CAP = 0.15, S = 1 / 50, NG = 51;
 const LOW = new Set<number>([M.ROAD, M.LOT, M.RUNWAY]);
+/** Kollisionsraster: material per 0,5 m. */
+export const SN = 1000;
 export const LFN = 250; // ljusfält per block
 
 export function buildChunk(key: string, d: Packed, lod = 0): ChunkOut {
@@ -30,6 +32,9 @@ export function buildChunk(key: string, d: Packed, lod = 0): ChunkOut {
     } void y;
   };
 
+  // ------------------------------------------------------------ kollisionsdata
+  const surf = lod ? undefined : new Uint8Array(SN * SN).fill(255), decks: number[] = [], solids: number[] = [], waters: { y: number; b: number; r: Pt[] }[] = [];
+  const raster = (rings: Pt[][], m: number): void => { if (!surf) return; let z0 = 1e9, z1 = -1e9; for (const p of rings[0]!) { z0 = Math.min(z0, p[1]); z1 = Math.max(z1, p[1]); } const xs: number[] = []; for (let j = Math.max(0, Math.floor(z0 * 2)); j <= Math.min(SN - 1, Math.ceil(z1 * 2)); j++) { const z = (j + .5) / 2; xs.length = 0; for (const r of rings) for (let i = 0, k = r.length - 1; i < r.length; k = i++) { const A = r[i]!, E = r[k]!; if ((A[1] > z) !== (E[1] > z)) xs.push(A[0] + (E[0] - A[0]) * (z - A[1]) / (E[1] - A[1])); } xs.sort((p, q) => p - q); for (let i = 0; i + 1 < xs.length; i += 2) { const a0 = Math.max(0, Math.round(xs[i]! * 2)), a1 = Math.min(SN, Math.round(xs[i + 1]! * 2)); if (a1 > a0) surf.fill(m, j * SN + a0, j * SN + a1); } } };
   // ------------------------------------------------------------ mark
   /** Triangulerar en yta och klipper mot 10 m-nätet så att den följer terrängen exakt. */
   const surface = (g: Geo, rings: Pt[][], f: (x: number, z: number) => number, mat: number, cell: number, ny = false) => {
@@ -57,9 +62,10 @@ export function buildChunk(key: string, d: Packed, lod = 0): ChunkOut {
   for (let i = 0; i < pm.length; i++) {
     const m = pm[i]!, rings: Pt[][] = [];
     for (let k = 0; k < pr[i]!; k++) { const n = pc[ri++]!, r: Pt[] = []; for (let j = 0; j < n; j++, vi++) r.push([pv[vi * 2]! * S, pv[vi * 2 + 1]! * S]); rings.push(r); }
+    raster(rings, m);
     if (m === M.POOL || m === M.WATER) {
       let mn = 1e9; for (const p of rings[0]!) mn = Math.min(mn, hAt(p[0], p[1])); const big = Math.abs(area2(rings[0]!)) > 3e6; const wy = mn + (m === M.POOL ? -.02 : big ? .05 : -.35), by = wy - (m === M.POOL ? 1.6 : 2.5);
-      surface(W, rings, () => wy, m, 50, true); surface(G, rings, () => by, m === M.POOL ? M.POOL : M.DIRT, 50, true);
+      waters.push({ y: wy, b: by, r: rings[0]! }); surface(W, rings, () => wy, m, 50, true); surface(G, rings, () => by, m === M.POOL ? M.POOL : M.DIRT, 50, true);
       for (const r of rings) skirt(r, (x, z) => hAt(x, z) + CAP, () => by, m === M.POOL ? M.CONC : M.CURB); continue;
     }
     const low = LOW.has(m) || m === M.BALLAST; surface(G, rings, (x, z) => hAt(x, z) + (low ? 0 : CAP), m, lod ? 50 : 10);
@@ -138,7 +144,7 @@ export function buildChunk(key: string, d: Packed, lod = 0): ChunkOut {
     const Q = q, hw = w / 2, th = kind === 0 ? 1.35 : .55, top = kind === 0 ? M.ROAD : M.CONC; const L: Pt[] = [], R: Pt[] = [], Y: number[] = [], V: number[] = [];
     strips(Q, hw, (l, r, y, v) => { L.push(l); R.push(r); Y.push(y + (kind ? .15 : 0)); V.push(v); });
     for (let i = 1; i < Q.length; i++) {
-      const l0 = L[i - 1]!, l1 = L[i]!, r0 = R[i - 1]!, r1 = R[i]!, y0 = Y[i - 1]!, y1 = Y[i]!, v0 = V[i - 1]!, v1 = V[i]!; const g0 = inside(l0[0], l0[1]) ? hAt(l0[0], l0[1]) : y0 - 6; const rise = y0 - g0;
+      const l0 = L[i - 1]!, l1 = L[i]!, r0 = R[i - 1]!, r1 = R[i]!, y0 = Y[i - 1]!, y1 = Y[i]!, v0 = V[i - 1]!, v1 = V[i]!; const g0 = inside(l0[0], l0[1]) ? hAt(l0[0], l0[1]) : y0 - 6; const rise = y0 - g0; if (!lod) { decks.push(l0[0], l0[1], y0, r0[0], r0[1], l1[0], l1[1], y1, r1[0], r1[1], kind); if (rise > .5 || kind) for (const [A, E] of [[l0, l1], [r0, r1]] as const) solids.push(A[0], A[1], E[0], E[1], Math.min(y0, y1) + .3, Math.max(y0, y1) + (kind ? 1.1 : .86)); }
       if (kind === 2) { const n = Math.max(1, Math.round(Math.abs(y1 - y0) / .17)); for (let k = 0; k < n; k++) { const t0 = k / n, t1 = (k + 1) / n, yy = y0 + (y1 - y0) * (y1 > y0 ? t1 : t0), lx = (t: number, A: Pt, E: Pt): Pt => [A[0] + (E[0] - A[0]) * t, A[1] + (E[1] - A[1]) * t]; const p = [lx(t0, l0, l1), lx(t1, l0, l1), lx(t1, r0, r1), lx(t0, r0, r1)]; const i0 = G.n; for (const c of p) G.v(c[0], yy, c[1], 0, 1, 0, c[0], c[1], M.CONC); G.q(i0, i0 + 3, i0 + 2, i0 + 1); const up = y1 > y0, A = up ? p[0]! : p[1]!, E = up ? p[3]! : p[2]!, sg = up ? 1 : -1, tx = (l1[0] - l0[0]), tz = (l1[1] - l0[1]), tl = Math.hypot(tx, tz) || 1, j = G.n; for (const [c, y] of [[A, yy - .19], [E, yy - .19], [E, yy], [A, yy]] as const) G.v(c[0], y, c[1], -tx / tl * sg, 0, -tz / tl * sg, 0, y, M.CONC); if (up) G.q(j, j + 1, j + 2, j + 3); else G.q(j, j + 3, j + 2, j + 1); } }
       else { const i0 = G.n; const nn = [0, 1, 0]; for (const [p, y] of [[l0, y0], [l1, y1], [r1, y1], [r0, y0]] as const) G.v(p[0], y, p[1], nn[0]!, nn[1]!, nn[2]!, p[0], p[1], kind === 3 ? M.METAL : top); G.q(i0, i0 + 3, i0 + 2, i0 + 1); }
       // sidor och undersida
@@ -161,12 +167,12 @@ export function buildChunk(key: string, d: Packed, lod = 0): ChunkOut {
   }
 
   // ------------------------------------------------------------ byggnader
-  const infos: BInfo[] = []; const bb = a.bb as Int32Array | undefined, bv = a.bv as Int16Array | undefined; let bo = 0; const solids: number[] = [];
+  const infos: BInfo[] = []; const bb = a.bb as Int32Array | undefined, bv = a.bv as Int16Array | undefined; let bo = 0;
   if (bb && bv) for (let i = 0; i < bb.length; i += 10) {
     const ty = bb[i]!, h = bb[i + 1]! / 10, mh = bb[i + 2]! / 10, seed = bb[i + 3]!, nr = bb[i + 4]!; const rings: Pt[][] = [];
     for (let k = 0; k < nr; k++) { const r: Pt[] = []; for (let j = 0; j < bb[i + 5 + k]!; j++, bo++) r.push([bv[bo * 2]! * S, bv[bo * 2 + 1]! * S]); if (r.length > 2) rings.push(r); }
     if (!rings.length) continue; let mn = 1e9, mx = -1e9; for (const p of rings[0]!) { const y = hAt(p[0], p[1]); mn = Math.min(mn, y); mx = Math.max(mx, y); }
-    const base = mx + CAP, y0 = mh > 0 ? base + mh : mn - .4, y1 = base + h; infos.push({ t: ty, h, y: base, r: rings[0]! });
+    const base = mx + CAP, y0 = mh > 0 ? base + mh : mn - .4, y1 = base + h; infos.push({ t: ty, h, y: base, r: rings[0]! }); if (!lod && ty !== 11) for (const r of rings) for (let j = 0; j < r.length; j++) { const A = r[j]!, E = r[(j + 1) % r.length]!; solids.push(A[0], A[1], E[0], E[1], mh > 0 ? y0 : y0 - 1, y1); }
     building(B, rings, ty, seed, base, y0, y1, h, mh, lod);
     if (ty === 2 || ty === 3) { const r = rings[0]!; let bl = 0, bj = 0; for (let j = 0; j < r.length; j++) { const A = r[j]!, E = r[(j + 1) % r.length]!, L = Math.hypot(E[0] - A[0], E[1] - A[1]); if (L > bl) { bl = L; bj = j; } } const A = r[bj]!, E = r[(bj + 1) % r.length]!, nx = (E[1] - A[1]) / bl, nz = -(E[0] - A[0]) / bl; for (let d = 6; d < bl; d += 14) lamp(A[0] + (E[0] - A[0]) * d / bl + nx * 4, A[1] + (E[1] - A[1]) * d / bl + nz * 4, 15, [.022, .019, .014], 0, 4); }
   }
@@ -179,7 +185,7 @@ export function buildChunk(key: string, d: Packed, lod = 0): ChunkOut {
   const tr = a.tr as Int32Array | undefined, trees = new Float32Array(tr ? tr.length / 5 * 5 : 0);
   if (tr) for (let i = 0; i < tr.length; i += 5) { const x = tr[i + 1]! * S, z = tr[i + 2]! * S; trees.set([tr[i]!, x, hAt(x, z) + CAP - .04, z, tr[i + 3]! / 100 + Math.floor(tr[i + 4]! / 64) * 10], i); if (strip && tr[i] === TREE.PALM) lamp(x, z, 7, [.012, .010, .006], 0, 2.2); }
   let hi = -1e9; for (const y of H) hi = Math.max(hi, y); for (let i = 3; i < light.length; i += 4) { const k = (i - 3) / 4; light[i] = hAt((k % LFN) * 2 + 1, Math.floor(k / LFN) * 2 + 1); }
-  return { key, lo, hi, h: H, urban, strip, dt, ground: G.out(), decal: D.n && !lod ? D.out() : undefined, build: B.n ? B.out() : undefined, water: W.n ? W.out() : undefined, props: new Float32Array(props), trees, light, buildings: infos, solids: new Float32Array(solids) };
+  return { key, lo, hi, h: H, urban, strip, dt, ground: G.out(), decal: D.n && !lod ? D.out() : undefined, build: B.n ? B.out() : undefined, water: W.n ? W.out() : undefined, props: new Float32Array(props), trees, light, buildings: infos, solids: new Float32Array(solids), surf, decks: new Float32Array(decks), waters };
 }
 
 /** En byggnad: väggar, tak, taksargar och takutrustning. at = (stil, frö, höjd, del) del: 0 vägg 1 tak 2 sarg 3 utrustning. ex = (vägglängd, avstånd i omkrets, tak-lutning, okänd). */
