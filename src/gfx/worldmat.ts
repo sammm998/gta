@@ -1,6 +1,6 @@
 /** Material för mark, vägmarkeringar och vatten. Allt räknas i världsmeter så att skalan alltid stämmer. */
 import { Color, DataTexture, MeshStandardNodeMaterial, Vector4 } from 'three/webgpu';
-import { abs, atan, attribute, cameraPosition, clamp, dot, exp, float, floor, fract, fwidth, int, length, max, min, mix, mod, mx_noise_float, normalize, normalWorldGeometry, positionWorld, pow, reflect, sin, smoothstep, sqrt, step, texture, transformNormalToView, uniform, uniformArray, uv, vec2, vec3, vec4 } from 'three/tsl';
+import { abs, atan, attribute, cameraPosition, clamp, dot, exp, float, floor, fract, fwidth, int, length, max, min, mix, mod, mx_noise_float, normalize, normalWorldGeometry, positionWorld, pow, reflect, roughness, sin, smoothstep, specularF90, sqrt, step, texture, transformNormalToView, uniform, uniformArray, uv, vec2, vec3, vec4 } from 'three/tsl';
 import { skyRadiance, G, cityLight, cityDir } from './globals'; import { PROBE, envF, probeLight, probeFull } from './probe';
 import { LIB, MEAN, TEX } from './textures';
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -41,8 +41,10 @@ const wetMirror = (n: N, r: N, flat: N): N => { if (!PROBE.size) return vec3(0);
 /** mirror = speglar kvarteret när det är blött. Varianten utan används när själva spegelbilden ritas. */
 /** Satellitens markfärg över hela kartan. Ger öknen och bergen rätt ton: brunt vid Hoover Dam, rött vid Red Rock. Bilden sätts av Terrain.load. */
 export const satMap = texture(new DataTexture(new Uint8Array([184, 160, 130, 255]), 1, 1)) as N, satBox = uniform(new Vector4(0, 0, 1, 1)) as N;
+/** Grova ytor (sand, grus, torr asfalt) har skrovliga korn som skuggar varandra: utan detta blänker öknen som en våt spegel i motljus. */
+export const matte = <T extends MeshStandardNodeMaterial>(m: T): T => { const o = m.setupSpecular.bind(m); (m as N).setupSpecular = () => { o(); const k = mix(float(1), float(.12), smoothstep(.5, .92, roughness)) as N; (specularF90 as N).assign(k); }; return m; };
 export function groundMaterial(mirror = true): MeshStandardNodeMaterial {
-  const m = new MeshStandardNodeMaterial(); m.name = 'mark'; const at = attribute('at', 'vec4') as N, id = at.x, mi = int(id.add(.5));
+  const m = matte(new MeshStandardNodeMaterial()); m.name = 'mark'; const at = attribute('at', 'vec4') as N, id = at.x, mi = int(id.add(.5));
   const ga = gA.element(mi) as N, gb = gB.element(mi) as N, layer = int(ga.w.add(.5)); const nw = normalize(normalWorldGeometry), wall = step(abs(nw.y), .6), q = positionWorld.xz;
   const p = mix(q, uv(), wall);
   // två förskjutna samplingar vägs med brus så att mönstret inte upprepas

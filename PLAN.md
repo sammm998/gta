@@ -1,5 +1,5 @@
 # PLAN – NEON MIRAGE
-Senast uppdaterad: fas A–F klara, fas G (resten av staden) pågår.
+Senast uppdaterad: fas A–F klara, fas G och H byggda och i slutprov.
 
 ## Läge
 - [x] **A** Projekt, kartimport, testverktyg
@@ -8,7 +8,9 @@ Senast uppdaterad: fas A–F klara, fas G (resten av staden) pågår.
 - [x] **D** Butiker, pengar, väska, karta med GPS och taxi, sparning
 - [x] **E** Trafik i filer med signaler, folk på trottoarerna, polis
 - [x] **F** Motorcyklar, båtar, vattenskoter, flygplan, helikopter, jetpack, fallskärm, polishelikopter
-- [ ] G Resten av staden (hotell i Downtown och förorterna klara) · [ ] H Uppdrag, ljud, väder, menyer · [ ] I Slutpass
+- [ ] **G** Resten av staden: byggd, slutkontroll pågår
+- [ ] **H** Tio uppdrag, sex tävlingar, telefon, ljud, väder, menyer: byggt, slutkontroll pågår
+- [ ] **I** Slutpass
 
 ## Byggt och testat
 - Kartdata: 13 230 block à 500 m (hela dalen, Lake Mead, Red Rock), vägnät `nav.bin`, 42 hotell + 5 landmärken i `hotels.json`. Kontrollerat mot satellitbild med `tools/map/satview.py`.
@@ -34,8 +36,13 @@ Senast uppdaterad: fas A–F klara, fas G (resten av staden) pågår.
 - `game.goto` laddar bara kvarteren vid målet och lämnar huset man var i. Två `goto` samtidigt: den senaste gäller.
 - 78 hotell går att gå in i (42 på Strip-listan + 36 i Downtown, vid Strip och i förorterna, `tools/map/hotels.py`). Efter ändring: `python hotels.py; python build.py hotell id1,id2` (bygger om blocken där husen står).
 
+- Platser (fas G): `src/world/places.ts` (Fremont-taket, skyltar, portaler, dammen m.m.), `airport.ts` (Harry Reid: banor, gater, flyg som landar och startar), `trains.ts` (monorail och spårvagnar som går att åka), `wires.ts` (kraftledningar), `names.ts` (husnamn). Data: `tools/map/extra.py` (platser och gatuskyltar), `airport.py`, `rail.py`, `streets.py`. `src/game/rides.ts` = helikopterturer, tåg, linor. Prov: `tools/test/turer.cjs`.
+- Ljud (fas H): `src/audio/*` räknar fram allt ljud och all musik själv (32 kHz), `src/game/sound.ts` kopplar ihop det med spelet. Prov: `tools/test/ljud.cjs` (mäter nivåer; ingen har lyssnat). Väder: `src/game/weather.ts` (klart, moln, regn, sandstorm), `src/gfx/rain.ts`.
+- Uppdrag: `src/game/missions.ts` (motorn: `Run` med `until`, `fail`, `lines`, `talk`, `shot`, `use`, `rings`, `enemy` …), `story.ts` (rollista och tio uppdrag), `wheelman.ts` (förare som följer en väg), `src/gfx/marker.ts` (ljuspelare, ringar, saker). Prov: `UPPDRAG=spar,leverans node tools/test/play.cjs "q=low&still" tools/test/uppdrag.cjs`.
+- Tävlingar: `src/game/races.ts` (listan `RACES`, samma motor med `side: true`). Telefon, vinka och siren: `src/game/phone.ts`. Prov: `DEL=telefon,vinka,siren,strip,mead,damm,tak node tools/test/play.cjs "q=low&still" tools/test/lopp.cjs`.
+
 ## Bygga om kartdata (behövs normalt inte, resultatet ligger i public/world)
-`cd tools/map; python fetch_osm.py; fetch_dem.py; fetch_sat.py; build.py; hotels.py` (behöver duckdb, shapely, numpy, scipy, rasterio, pillow). Rådata hamnar i `data/raw` (ej i Git).
+`cd tools/map; python fetch_osm.py; fetch_dem.py; fetch_sat.py; build.py; hotels.py; rail.py; extra.py stad; streets.py; airport.py` (behöver duckdb, shapely, numpy, scipy, rasterio, pillow). Rådata hamnar i `data/raw` (ej i Git).
 
 ## Testa på bygget
 `npm run build`, `npx vite preview --port 5174`, sedan `URL=http://localhost:5174`. Högst två testwebbläsare samtidigt (minne). Starta dev-servern med `NOHMR=1 npm run dev` när kod ändras medan tester går. För bilder med speglingar (`q=medium` och upp): `RUTOR=9`, annars är spegelkuben inte klar. Kontrollvyn `view.html` tar `inn=<hotell>&rum=lobby|standard|svit|penthouse|tak&ix=&iz=&iyaw=&tom`.

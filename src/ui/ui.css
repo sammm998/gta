@@ -127,7 +127,7 @@ kbd{font:600 15px/1 var(--typ);min-width:26px;padding:6px 7px 5px;text-align:cen
 /* kikare och kamera */
 .optik{position:absolute;inset:0;opacity:0;visibility:hidden}.optik.pa{opacity:1;visibility:visible}
 .optik.kikare{background:radial-gradient(circle at 50% 50%,transparent 0,transparent 41vh,rgba(3,3,4,.96) 43.5vh)}
-.optik.kamera i{position:absolute;inset:7vh 9vw;border:1px solid rgba(255,255,255,.35);background:linear-gradient(#fff,#fff) 0 0/34px 2px no-repeat,linear-gradient(#fff,#fff) 0 0/2px 34px no-repeat,linear-gradient(#fff,#fff) 100% 0/34px 2px no-repeat,linear-gradient(#fff,#fff) 100% 0/2px 34px no-repeat,linear-gradient(#fff,#fff) 0 100%/34px 2px no-repeat,linear-gradient(#fff,#fff) 0 100%/2px 34px no-repeat,linear-gradient(#fff,#fff) 100% 100%/34px 2px no-repeat,linear-gradient(#fff,#fff) 100% 100%/2px 34px no-repeat;border-color:transparent}
+.optik.kamera i{position:absolute;inset:17vh 14vw 13vh;border:1px solid rgba(255,255,255,.35);background:linear-gradient(#fff,#fff) 0 0/34px 2px no-repeat,linear-gradient(#fff,#fff) 0 0/2px 34px no-repeat,linear-gradient(#fff,#fff) 100% 0/34px 2px no-repeat,linear-gradient(#fff,#fff) 100% 0/2px 34px no-repeat,linear-gradient(#fff,#fff) 0 100%/34px 2px no-repeat,linear-gradient(#fff,#fff) 0 100%/2px 34px no-repeat,linear-gradient(#fff,#fff) 100% 100%/34px 2px no-repeat,linear-gradient(#fff,#fff) 100% 100%/2px 34px no-repeat;border-color:transparent}
 .optik.blixt{background:rgba(255,255,255,.75)}
 
 .besked{position:absolute;left:0;right:0;top:36%;text-align:center;opacity:0;transform:translateY(8px);transition:opacity .5s,transform .7s;pointer-events:none;font-family:'Barlow Condensed',sans-serif}

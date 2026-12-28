@@ -8,6 +8,9 @@
 | Modeller (möbler, växter, gatusaker …) | Poly Haven, namnen finns i `tools/assets/fetch_models.py` | CC0 | `public/models` |
 | Lejon, frihetsgudinna, sfinx | Egna, skulpterade av `tools/assets/sculpt.py` | Eget arbete | `public/models` |
 | Människokropp, hår, kläder, hud | MakeHuman/MPFB2 grundpaket | CC0 | `public/models/human` |
+| Ljud och musik | Egna, räknas fram i spelet av `src/audio` | Eget arbete | motorer, steg, väder, radio, uppdragsljud |
+| Bilar, båtar, flygplan, helikopter, jetpack | Egna, byggda av `tools/assets` | Eget arbete | `public/models` |
+| Palmer och träd | Egna, `src/world/plants.ts` | Eget arbete | gator, parker, öken |
 | Typsnitt i spelet | Barlow Condensed (Jeremy Tribby), via @fontsource | SIL OFL 1.1 | `node_modules`, byggs in |
 | KTX2-avkodare | Basis Universal (Binomial) | Apache 2.0 | `public/basis` |
 | Bibliotek | three (MIT), Rapier (Apache 2.0), earcut (ISC), clipper2-ts (BSL-1.0) | | |

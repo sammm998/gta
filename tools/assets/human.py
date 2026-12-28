@@ -1,7 +1,7 @@
 """Bygger människor ur MakeHuman/MPFB:s grundpaket (CC0): kropp ur formmål, kläder, hår, skelett och en gemensam texturatlas.
 python tools/assets/human.py <sökväg till paketen> [namn ...]  ->  data/cache/human/{namn}.bin + _c.png (färg+alfa) + _n.png (normal xy, råhet).
 Sedan: node tools/assets/pack_humans.mjs  ->  public/models/human/"""
-import sys, os, json, gzip, re, colorsys, numpy as np; from PIL import Image, ImageFilter
+import sys, os, json, gzip, re, colorsys, numpy as np; from PIL import Image, ImageDraw, ImageFilter
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '../map')); from build_bin import Bin
 PK = sys.argv[1]; MP = PK + '/anny/anny/data/mpfb2'; MH = PK + '/mh/package/public/data'; OUT = 'data/cache/human'; os.makedirs(OUT, exist_ok=True); Image.MAX_IMAGE_PIXELS = None
 V, VT, F, FT, G, g = [], [], [], [], {}, None
@@ -75,7 +75,11 @@ def recolor(a, col, k=1.0, con=1.0, M=None):
     """Byter färg men behåller veck och slitage. col None = grå (färgas i spelet)."""
     rgb = a[..., :3]; L = lum(rgb); m = (a[..., 3] > .3 if a.shape[2] > 3 else np.ones(L.shape, bool)) & (True if M is None else M[..., 0] > .5); mu = np.median(L[m & (L > .02)]) if (m & (L > .02)).any() else .3; d = np.clip((L / max(mu, .02)), 0, 2.4) ** con
     c = np.array([.72] * 3 if col is None else [int(col[i:i + 2], 16) / 255 for i in (0, 2, 4)]); o = a.copy(); o[..., :3] = np.clip(c * d[..., None], 0, 1) * k + rgb * (1 - k); return o
-def img(p, s, mode='RGBA'): return np.asarray(Image.open(p).convert(mode).resize((s, s), Image.LANCZOS), np.float32) / 255
+LOGO = {'male_casualsuit04_diffuse': (335, 100, 105, 100, 42), 'female_casualsuit02_diffuse': (481, 140, 140, 140, 60)}  # märke på tröjan: mitt, ren tygbit att kopiera, radie (delar av 600)
+def img(p, s, mode='RGBA'):
+    im = Image.open(p).convert(mode); q = LOGO.get(os.path.basename(p)[:-4])
+    if q: k = im.size[0] / 600; x, y, u, v, r = [round(c * k) for c in q]; m = Image.new('L', (2 * r, 2 * r), 0); ImageDraw.Draw(m).ellipse((3, 3, 2 * r - 4, 2 * r - 4), fill=255); im.paste(im.crop((u - r, v - r, u + r, v + r)), (x - r, y - r), m.filter(ImageFilter.GaussianBlur(2)))
+    return np.asarray(im.resize((s, s), Image.LANCZOS), np.float32) / 255
 def mask(uv, ft, faces, s):
     from PIL import ImageDraw; im = Image.new('L', (s, s)); d = ImageDraw.Draw(im)
     for i in faces: d.polygon([(uv[k][0] * s, (1 - uv[k][1]) * s) for k in ft[i]], fill=255)

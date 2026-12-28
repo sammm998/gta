@@ -17,6 +17,8 @@
 
 - Fas E-prov (trafik, folk, polis): `tools/test/gata.cjs`, välj delar med `DEL=`.
 - Fas F-prov (farkoster): `tools/test/fordon.cjs`, `DEL=mc,bat,plan,heli,hopp,jet,polis,kop`.
+- Fas G och H: `tools/test/turer.cjs` (turer, tåg), `ljud.cjs` (ljudnivåer), `uppdrag.cjs` (`UPPDRAG=id,id`), `lopp.cjs` (`DEL=telefon,vinka,siren,strip,centrum,redrock,mead,damm,tak`).
+- Starta aldrig om dev-servern medan ett prov kör. Tunga delar körs var för sig, högst två webbläsare åt gången.
 - Spela ett manus: `node tools/test/play.cjs "q=low&still" tools/test/hotell.cjs` (se `PLAN.md`).
 
 ## Teknik att känna till

@@ -2,7 +2,7 @@
 import { cutInside } from '../gfx/roommat';
 import { BufferAttribute, BufferGeometry, ClampToEdgeWrapping, DataTexture, Group, LinearFilter, LinearMipmapLinearFilter, Mesh, MeshStandardNodeMaterial, NearestFilter, RedFormat, SRGBColorSpace, Texture, TextureLoader, UnsignedByteType, Vector3 } from 'three/webgpu';
 import { Discard, Fn, cameraPosition, float, length, mix, normalWorldGeometry, normalize, positionWorld, smoothstep, texture, transformNormalToView, uv, vec2, vec3 } from 'three/tsl';
-import { loadPacked } from './format'; import { G } from '../gfx/globals'; import { libA, libB, noise, satBox, satMap, tn, type N } from '../gfx/worldmat'; import { TEX } from '../gfx/textures'; import { CHUNK } from '../core/geo';
+import { loadPacked } from './format'; import { G } from '../gfx/globals'; import { libA, libB, matte, noise, satBox, satMap, tn, type N } from '../gfx/worldmat'; import { TEX } from '../gfx/textures'; import { CHUNK } from '../core/geo';
 export const CX0 = -62, CZ0 = -49, CNX = 147, CNZ = 90; // block-index för världens nordvästra hörn
 const TS = 1024 * 9; void TS;
 export class Terrain {
@@ -16,7 +16,7 @@ export class Terrain {
   get bounds(): { x0: number; z0: number; w: number; d: number } { return { x0: this.x0, z0: this.z0, w: this.W, d: this.D }; }
   height(x: number, z: number): number { const fx = Math.min(this.nx - 1.001, Math.max(0, (x - this.x0) / 40)), fz = Math.min(this.nz - 1.001, Math.max(0, (z - this.z0) / 40)), i = fx | 0, j = fz | 0, u = fx - i, v = fz - j, q = (a: number, b: number) => this.lo + this.h[b * this.nx + a]! * this.st; return (q(i, j) * (1 - u) + q(i + 1, j) * u) * (1 - v) + (q(i, j + 1) * (1 - u) + q(i + 1, j + 1) * u) * v; }
   private material(t: Texture, whole: boolean, i: number, j: number): MeshStandardNodeMaterial {
-    const m = new MeshStandardNodeMaterial({ roughness: 1 }); m.name = 'fjärr'; const g = vec2(positionWorld.x.sub(this.x0).div(this.W), positionWorld.z.sub(this.z0).div(this.D)); const u: N = whole ? vec2(g.x, g.y.oneMinus()) : vec2(g.x.mul(8).sub(i), g.y.mul(5).sub(j).oneMinus()); void uv;
+    const m = matte(new MeshStandardNodeMaterial({ roughness: 1 })); m.name = 'fjärr'; const g = vec2(positionWorld.x.sub(this.x0).div(this.W), positionWorld.z.sub(this.z0).div(this.D)); const u: N = whole ? vec2(g.x, g.y.oneMinus()) : vec2(g.x.mul(8).sub(i), g.y.mul(5).sub(j).oneMinus()); void uv;
     const sat = (texture(t, u) as N).rgb, q = positionWorld.xz, nw = normalize(normalWorldGeometry), steep = smoothstep(.9, .72, nw.y); const a = libA(q.div(7), TEX.dry as never), r = libA(q.div(23), TEX.rock as never), nb = tn(mix(libB(q.div(7), TEX.dry as never), libB(q.div(23), TEX.rock as never), steep), float(1)); const far = smoothstep(120, 700, length((cameraPosition as N).sub(positionWorld))) as N, det = mix(mix(a.rgb, r.rgb, steep), vec3(1), far.mul(steep.oneMinus().mul(.5).add(.35)));
     const big = noise(q.mul(.011)).mul(.18).add(noise(q.mul(.06)).mul(.14)).add(1); const c = sat.mul(det.mul(.55).add(.45)).mul(big);
     m.colorNode = Fn(() => { const cell = vec2(positionWorld.x.div(CHUNK).sub(CX0).div(CNX), positionWorld.z.div(CHUNK).sub(CZ0).div(CNZ)); Discard((texture(this.maskTex, cell) as N).r.greaterThan(.5)); return c; })();
