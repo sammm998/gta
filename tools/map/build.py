@@ -119,7 +119,9 @@ def init():
     global D
     dem, n, bl, lu, wa, ld, inf = pickle.load(open(f'{CACHE}/prep.pkl', 'rb'))
     class C: pass
-    D = C(); D.dem, D.n, D.bl = dem, n, bl
+    D = C(); D.dem, D.n, D.bl = DamDem(dem), n, bl
+    for k, q in (n.pos.items() if isinstance(n.pos, dict) else enumerate(n.pos)):
+        if abs(q[0] - HD[0]) < 200 and abs(q[1] - HD[1]) < 200: n.y[k] = float(D.dem(q[0], q[1])) if float(D.dem(q[0], q[1])) < float(dem(q[0], q[1])) - .01 else n.y[k]
     D.eL = [LineString(e['q']) for e in n.edges]; D.eT = STRtree(D.eL)
     D.elev = np.zeros(len(n.edges), bool)
     for i, e in enumerate(n.edges):
@@ -134,6 +136,15 @@ def init():
             for k in h['ids']: D.hot[k] = h['id']
 
 
+HD = (39106.0, 11041.0)   # Hoover Dams mitt (krönets cirkel, radie 150 m)
+class DamDem:
+    """Höjddata där krönet på Hoover Dam är jämnt. Själva dammen byggs i places.ts."""
+    def __init__(s, d): s.d = d
+    def __getattr__(s, k): return getattr(s.d, k)
+    def __call__(s, x, z):
+        h = s.d(x, z); X, Z = np.asarray(x, float) - HD[0], np.asarray(z, float) - HD[1]; r = np.hypot(X, Z)
+        if np.all(r > 200): return h
+        a = np.arctan2(Z, X); on = (np.abs(r - 150.5) < 15) & (a > -2.02) & (a < .44); return np.where(on, np.minimum(h, -254.62), h)
 SW_STRIP = 4.6
 def block(cx, cz, M=60.0):
     """Ett 500 m-block. Geometrin beräknas med marginal M så att grannblock passar ihop."""
@@ -184,7 +195,13 @@ def block(cx, cz, M=60.0):
         if g.geom_type.endswith('Polygon'):
             if cl in ('basin', 'wastewater') and g.area > 4000 and s == 'reservoir' and cl == 'basin': fills.append((DIRT, g.buffer(0), 2)); continue   # torra regnbassänger
             wat.append((POOL if cl in ('swimming_pool', 'fountain') else WATER, g.buffer(0)))
-        elif cl in ('drain', 'canal', 'ditch') and g.geom_type.endswith('LineString'): fills.append((RUNWAY, g.buffer(3.2, cap_style='flat'), 2))
+        elif cl in ('drain', 'canal', 'ditch') and g.geom_type.endswith('LineString'):
+            c = np.asarray(g.segmentize(15).coords) if g.geom_type == 'LineString' else np.concatenate([np.asarray(q.segmentize(15).coords) for q in g.geoms]); hh = dem(c[:, 0], c[:, 1])
+            if np.abs(np.diff(hh)).sum() > .07 * g.length + 3: continue   # tunnlar genom berget (Hoover Dams rör), inte diken
+            fills.append((RUNWAY, g.buffer(3.2, cap_style='flat'), 2))
+    if math.hypot(X0 + 250 - HD[0], Z0 + 250 - HD[1]) < 620:   # Lake Mead går ända fram till dammens baksida
+        an = np.linspace(-1.80, .22, 40); ring = Polygon([(HD[0] + math.cos(t) * 159, HD[1] + math.sin(t) * 159) for t in an] + [(HD[0] + math.cos(t) * 196, HD[1] + math.sin(t) * 196) for t in an[::-1]]); W0 = [g for m, g in wat if m == WATER and g.area > 2e3]
+        if W0: wat = [(m, g) for m, g in wat if not (m == WATER and g.area > 2e3)] + [(WATER, unary_union(W0 + [ring]).intersection(RM))]
     for g in inf:
         if g[1] == 'fountain' and g[-1].geom_type.endswith('Polygon'): wat.append((POOL, g[-1].buffer(0)))
         if g[1] in ('apron', 'helipad') and g[-1].geom_type.endswith('Polygon'): fills.append((RUNWAY, g[-1].buffer(0), 3))
@@ -542,7 +559,7 @@ if __name__ == '__main__':
         else: x0, z0, x1, z1 = round(ix['x0'] / CHUNK), round(ix['z0'] / CHUNK), round(ix['x1'] / CHUNK), round(ix['z1'] / CHUNK)
         jobs = [(x, z) for x in range(x0, x1) for z in range(z0, z1)]
         if cmd == 'hotell':
-            hs = json.load(open(f'{OUT}/hotels.json'))['hotels']; only = set(sys.argv[2].split(',')) if len(sys.argv) > 2 else None; V = [v for h in hs if not only or h['id'] in only for q in h['pod'] + [t['p'] for t in h['tow']] for v in q]
+            hj = json.load(open(f'{OUT}/hotels.json')); hs = hj['hotels'] + [dict(id=l['id'], pod=l.get('all') or [[[l['x'], l['z']]]], tow=[]) for l in hj['landmarks'] if l.get('k')]; only = set(sys.argv[2].split(',')) if len(sys.argv) > 2 else None; V = [v for h in hs if not only or h['id'] in only for q in h['pod'] + [t['p'] for t in h['tow']] for v in q]
             jobs = sorted({(math.floor(x / CHUNK), math.floor(z / CHUNK)) for x, z in V})
         jobs.sort(key=lambda a: math.hypot(a[0] + .5, a[1] + .5))
         import multiprocessing as mp; mp.set_start_method('fork'); k = 0; tot = 0

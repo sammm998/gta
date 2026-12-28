@@ -105,6 +105,12 @@ ENT = dict(mirage=(-60, -740), bellagio=(-234, 265), caesars=(-130, -150), venet
 # Landmärken som inte är hotell: id, namn, x, z, OSM-byggnader som ersätts
 LM = [('sphere', 'SPHERE', 965, -717, ['579c1e8d']), ('allegiant', 'ALLEGIANT STADIUM', -949, 2668, ['d8257eab']), ('roller', 'HIGH ROLLER', *map(round, ll2xz(-115.16815, 36.11741)), []),
       ('welcome', 'WELCOME', *map(round, ll2xz(-115.17278, 36.08206)), []), ('canopy', 'FREMONT STREET EXPERIENCE', 2585, -6205, ['29dd6642'])]
+# Särskilda platser: id, namn, byggare i places.ts, x, z, byggnader som ersätts, höjd, övrigt
+PL = [('t1', 'TERMINAL 1', 'terminal', 2021, 3325, ['7949278e', 'a6955a59'], 13, dict(dir=[.8, -.6])), ('t3', 'TERMINAL 3', 'terminal', 3234, 3183, ['7e27e3f0'], 18, dict(dir=[0, -1])), ('ga', 'A GATES', 'terminal', 1749, 3223, ['649439e8'], 10.5, {}), ('gb', 'B GATES', 'terminal', 1884, 3503, ['a7c1076e'], 10.5, {}), ('gc', 'C GATES', 'terminal', 2293, 3692, ['0db1d073'], 10.5, {}), ('gd', 'D GATES', 'terminal', 3164, 3667, ['0434d0c6'], 13, {}),
+      ('atc', 'TOWER', 'atc', 2808, 3310, ['3a293cb2'], 109, {}), ('tmobile', 'T-MOBILE ARENA', 'arena', -491, 1333, ['c6528353'], 37, {}), ('west', 'WEST HALL', 'hall', 1386, -2145, ['c6b95181'], 26, dict(dir=[1, .3])), ('lvcc', 'LAS VEGAS CONVENTION CENTER', 'hall', 1974, -1781, ['92de73a5'], 19, dict(dir=[-1, -.2])),
+      ('smith', 'THE SMITH CENTER', 'smith', 1884, -5988, ['4735f736'], 24, {}), ('mob', 'THE MOB MUSEUM', 'mob', 2837, -6436, ['4e290206'], 17, {}), ('neon', 'NEON MUSEUM', 'neon', 3378, -6897, ['abb4a27d', 'd3f461f3'], 9, {}),
+      ('containers', 'CONTAINER PARK', 'containers', 3090, -5856, '7da751d6 49fc8859 5770c02b 9273157d 2acf77f5 65338018 8901eae2 1f5756e9 7c0e9a57 7d2c602e ad5d0d63 2e66929f b84bdbe7 3d403237 93e93e54 6d44d64e 3e42ecc0 c0822c1f 02d5f385 47ce4405 1cff992a c01a071d 9796bf57 c7873ca0 5f056ffc'.split(), 8, {}),
+      ('chinatown', 'CHINATOWN PLAZA', 'china', -2100, -1220, ['0e3215bd', '7e5f8d76', 'e16401c8', '38c48420', 'CX'], 8.5, {}), *[('st' + k[:3], nm, 'station', x, z, [k], 15, {}) for k, nm, x, z in (('4bdb516e', 'MGM GRAND', 448, 1353), ('da9f8ab6', 'HORSESHOE / PARIS', 478, 284), ('daff8bbc', 'FLAMINGO / CAESARS', 380, -139), ('02b836f9', "HARRAH'S / THE LINQ", 385, -447), ('8782bb92', 'CONVENTION CENTER', 1658, -1629), ('20870bb3', 'WESTGATE', 1785, -2480), ('94fc6e39', 'SAHARA', 1637, -3059))], ('sky1', 'MESA SKY TOURS', 'kiosk', 193.5, 3875.5, [], 3, {}), ('sky2', 'COPPER ROTOR', 'kiosk', 458.1, 2912.5, [], 3, {}), ('gateway', 'LAS VEGAS', 'gateway', 1720, -3826, [], 24, dict(dir=[.476, .879])), ('hoover', 'HOOVER DAM', 'hoover', 39106, 11041, '52cfac52 74cf84f0 531a9c09 115c90a1'.split(), 0, {})]
 
 
 _parts = {}
@@ -191,6 +197,20 @@ def main():
     lms = []
     for lid, name, x, z, ids in LM:
         use.append(dict(id=lid, ids=[pre[k][0] for k in ids])); lms.append(dict(id=lid, name=name, x=x, z=z, y=round(float(dem(x, z)), 2), p=pts(max(polys(pre[ids[0]][10]), key=lambda p: p.area).simplify(.5)) if ids else None))
+    def tracks(l):
+        """Spårens sidlägen och höjd vid en monorailstation (från rail.py), i perrongens riktning."""
+        q = l['all'][0]; a, b = max(((q[i], q[(i + 1) % len(q)]) for i in range(len(q))), key=lambda e: math.dist(*e)); ry = math.atan2(b[0] - a[0], b[1] - a[1]); s, c = math.sin(ry), math.cos(ry); U = [p[0] * s + p[1] * c for p in q]; V = [p[0] * c - p[1] * s for p in q]; mu, mv = (min(U) + max(U)) / 2, (min(V) + max(V)) / 2; o = []; hh = []
+        for r in json.load(open(f'{OUT}/rail.json'))['lines']:
+            P = np.array(r['p']).reshape(-1, 3); u, v = P[:, 0] * s + P[:, 2] * c - mu, P[:, 0] * c - P[:, 2] * s - mv; k = np.where((abs(u) < 32) & (abs(v) < 25))[0]; o.append(round(float(np.median(v[k])), 2)); hh += list(P[k, 1] - l['y'])
+        l['tr'] = [*o, round(float(np.median(hh)), 2)]
+    for lid, name, kind, x, z, ids, h, o in PL:
+        g = []
+        for k in ids:
+            if k == 'CX': g += [b for b in bl if b[10].centroid.distance(Point(-2020, -1177)) < 45 and b[10].area > 1500 or b[10].centroid.distance(Point(-2018, -1242)) < 25 and b[10].area > 400]
+            else: g.append(pre[k])
+        use.append(dict(id=lid, ids=[b[0] for b in g])); al = [p.simplify(.35) for b in g for p in polys(b[10])]; al.sort(key=lambda p: -p.area)
+        ys = np.concatenate([np.asarray(dem(*np.asarray(p.exterior.coords).T)) for p in al]) if al and lid != 'hoover' else [float(dem(x, z))]
+        lms.append(dict(id=lid, name=name, k=kind, x=x, z=z, y=round(float(np.percentile(ys, 75)) + .15, 2), h=h, p=None, all=[pts(p) for p in al], **o)); tracks(lms[-1]) if kind == 'station' else None; print(name, len(al), round(float(np.min(ys)), 1), round(float(np.max(ys)), 1))
     json.dump(use, open(f'{ROOT}/tools/map/hotels.json', 'w')); json.dump(dict(hotels=out, landmarks=lms), open(f'{OUT}/hotels.json', 'w'), separators=(',', ':'), ensure_ascii=False); print(len(out), 'hotell')
 
 
