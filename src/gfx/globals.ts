@@ -1,5 +1,5 @@
 import { DataTexture, FloatType, HalfFloatType, LinearFilter, RepeatWrapping, RGBAFormat, Vector2, Vector3, Color, ClampToEdgeWrapping } from 'three/webgpu';
-import { Fn, atan, cameraPosition, exp, float, max, mix, positionWorld, positionWorldDirection, pow, sign, smoothstep, sqrt, abs, texture, uniform, vec2, vec3, acos, clamp, dot, asin } from 'three/tsl';
+import { Fn, atan, cameraPosition, exp, float, max, min, mix, positionWorld, positionWorldDirection, pow, sign, smoothstep, sqrt, abs, texture, uniform, vec2, vec3, acos, clamp, dot, asin } from 'three/tsl';
 import { LUT_H, LUT_W } from '../world/atmosphere';
 
 /** Uniformer som delas av alla material. */
@@ -13,7 +13,7 @@ export const G = {
   wet: uniform(0), rain: uniform(0), dust: uniform(0), time: uniform(0), wind: uniform(new Vector2(1, .3)),
   lamp: uniform(.01),                // självlysande ytors skala: 1 = vitt på skärmen vid aktuell nattexponering
   lfc: uniform(new Vector2(0, 0)),   // ljusfältets mitt
-  fog: uniform(4.5e-5), cloud: uniform(.25), glow: uniform(new Color(0, 0, 0)), hour: uniform(12), indoor: uniform(0),
+  fog: uniform(4.5e-5), cloud: uniform(.25), glow: uniform(new Color(0, 0, 0)), hour: uniform(12), indoor: uniform(0), /** Blixtens sken i molnen, knit. */ flash: uniform(0),
 };
 export const lutData = new Float32Array(LUT_W * LUT_H * 4);
 export const lutTex = new DataTexture(lutData, LUT_W, LUT_H, RGBAFormat, FloatType);
@@ -56,12 +56,12 @@ export const fogColor = Fn(() => {
   const d = positionWorldDirection.toVar();
   const dir = vec3(d.x, max(d.y, .0).mul(.6).add(.012), d.z).normalize();
   const c = skyRadiance(dir);
-  return c.add(vec3(G.glow as N).mul(1.4)).add(vec3(.55, .40, .26).mul(G.dust).mul(max(G.sunDir.y, 0).mul(9).add(.02)));
+  return c.add(vec3(G.glow as N).mul(1.4)).add(vec3(.55, .40, .26).mul(min(G.dust, .25)).mul(max(G.sunDir.y, 0).mul(9).add(.02)));
 });
 export const fogFactor = Fn(() => {
   const H = 1100; const p = positionWorld, c = cameraPosition; const v = p.sub(c); const dist = sqrt(dot(v, v));
   const y0 = max(c.y, -100), dy = max(p.y, -300).sub(y0);
   const k = exp(y0.div(-H)); const t = dy.div(H); const m = mix(float(1).sub(exp(t.negate())).div(t), float(1).sub(t.mul(.5)), smoothstep(.02, .001, abs(t)));
-  return float(1).sub(exp((G.fog as N).mul(G.dust.mul(9).add(G.rain.mul(14)).add(1)).mul(dist).mul(k).mul(m).negate()));
+  return float(1).sub(exp((G.fog as N).mul(G.dust.mul(9).add(max(G.dust.sub(.2), 0).pow(2).mul(150)).add(G.rain.mul(14)).add(1)).mul(dist).mul(k).mul(m).negate()));
 });
 void [atan];

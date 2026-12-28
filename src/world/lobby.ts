@@ -13,7 +13,7 @@ export function theme(h: HotelDef): Theme {
   if (h.id === 'luxor') { T.wall = mt(TEX.sandstone, 'c9a978', .8, 0, 0, 3); T.low = mt(TEX.sandstone, '8f7048', .8, 0, 0, 3); T.metal = 'd8ab4c'; } if (h.id === 'circus') { T.wall = mt(PAT.paper, 'e8d9cf', .6); T.trim = mt(PAT.plain, 'c22a4a', .4); } if (h.id === 'excalibur') { T.wall = mt(TEX.stone, 'b9ac98', .85, 0, 0, 2.4); T.low = mt(TEX.stone, '8d8272', .85, 0, 0, 2.4); } if (['mirage', 'mandalay'].includes(h.id)) { T.low = mt(TEX.oak, '9a7448', .5, 0, 0, 2); T.wall = mt(PAT.paper, 'e6dcc4', .7); } return T;
 }
 /** Hotell som saknar kasino även i verkligheten. */
-const NOCAS = new Set(['fashion', 'crystals', 'expo', 'trump', 'elara', 'waldorf', 'wlv']);
+export const NO_CASINO = new Set(['fashion', 'crystals', 'expo', 'trump', 'elara', 'waldorf', 'wlv']);
 const brass = (T: Theme): Mt => mt(PAT.plain, T.metal, T.mr, .95);
 /** Hiss: karm, korg och knappar. Korgen har egen belysning. */
 export function lift(b: IB, x: number, z: number, y: number, ry: number, T: Theme, nr: number): Lift {
@@ -72,7 +72,7 @@ function feature(b: IB, h: HotelDef, T: Theme, x: number, z: number, H: number, 
 }
 /** Bygger entréplanet. Lokalt: dörren i origo, z inåt. */
 export function lobby(h: HotelDef): Plan {
-  const b = new IB(), T = theme(h), r = mulberry([...h.id].reduce((a, c) => a * 31 + c.charCodeAt(0) | 0, 7)); const W = 34, D = 21, H = Math.max(4.6, Math.min(h.hp - 2.2, 7.2)), hx = W / 2, CD = 30, CW = 26, casino = !NOCAS.has(h.id); const C = CAB, E0 = Math.min(8.4, hx - 8.4), E1 = E0 + 7.2, ED = 8.6;
+  const b = new IB(), T = theme(h), r = mulberry([...h.id].reduce((a, c) => a * 31 + c.charCodeAt(0) | 0, 7)); const W = 34, D = 21, H = Math.max(4.6, Math.min(h.hp - 2.2, 7.2)), hx = W / 2, CD = 30, CW = 26, casino = !NO_CASINO.has(h.id); const C = CAB, E0 = Math.min(8.4, hx - 8.4), E1 = E0 + 7.2, ED = 8.6;
   // --- lobby
   const L: Zone = { x0: -hx, z0: .3, x1: hx, z1: D, y: 0, h: H, sx: 3.9, sz: 3.9, E: .92, beam: 2.2, col: T.warm, amb: .42, tint: [1, .92, .80], win: { x: 0, y: 1.85, z: .25, w: 4.1, h: 1.85, nx: 0, nz: 1 } }; const zl = b.zone(L); const back = [{ a: hx - E1 + 1.1, b: hx - E0 - 1.1, h: 3.1 }]; if (casino) back.push({ a: hx - 2.2, b: hx + Math.min(12, hx - 3), h: 4.2 });
   b.room(L, T.wall, T.floor, T.ceil, [[{ a: hx - 4.1, b: hx + 4.1, h: 3.7 }], [], back, []], T.trim, .22); b.jamb(-hx, .3, hx, .3, hx - 4.1, hx + 4.1, 0, 3.7, .32, brass(T), brass(T), mt(PAT.plain, '4a3a2a', .5)); for (const o of back) b.jamb(hx, D, -hx, D, o.a, o.b, 0, o.h, .3, T.low, brass(T), mt(TEX.marble, '4a3426', .15, 0, 0, 2));

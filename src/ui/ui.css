@@ -32,6 +32,9 @@ kbd{font:600 15px/1 var(--typ);min-width:26px;padding:6px 7px 5px;text-align:cen
 .hud .nyhet{padding:9px 14px;background:var(--glas);border-left:2px solid var(--barnsten);animation:in .3s ease-out;line-height:1.25}
 .hud .nyhet.ut{opacity:0;transition:opacity .5s}
 @keyframes in{from{opacity:0;transform:translateX(-12px)}}
+.hud .radio{position:absolute;left:50%;top:30px;transform:translateX(-50%);display:grid;justify-items:center;gap:1px;padding:7px 18px 8px;background:var(--glas);border-bottom:2px solid var(--barnsten);opacity:0;transition:opacity .35s;white-space:nowrap}
+.hud .radio b{font-weight:600;font-size:21px;letter-spacing:.03em}.hud .radio span{font-size:17px;color:var(--dov)}
+.hud .radio.pa{opacity:1}
 .kalla{position:absolute;right:12px;bottom:8px;font-size:12.5px;letter-spacing:.02em;color:rgba(255,255,255,.72);text-shadow:0 0 4px rgba(0,0,0,.9)}
 .sikte{position:absolute;left:50%;top:50%;width:4px;height:4px;margin:-2px;border-radius:50%;background:#fff;opacity:0;box-shadow:0 0 3px #000}
 .sikte.pa{opacity:.85}

@@ -1,5 +1,5 @@
 import { Game } from './game/game'; import { Loading, loadOptions } from './ui/menu'; import type { QName } from './core/settings';
-const P = new URLSearchParams(location.search), o = loadOptions(); if (P.has('q')) o.q = P.get('q') as QName; if (P.has('h')) o.hour = +P.get('h')!; if (P.has('sky')) o.sky = P.get('sky') as typeof o.sky; if (P.has('still')) o.clock = false;
+const P = new URLSearchParams(location.search), o = loadOptions(); if (P.has('q')) o.q = P.get('q') as QName; if (P.has('h')) o.hour = +P.get('h')!; if (P.has('sky')) o.sky = P.get('sky') as typeof o.sky; if (P.has('still')) { o.clock = false; if (!P.has('sky')) o.sky = 'klart'; }
 const L = new Loading(), g = new Game(document.getElementById('c') as HTMLCanvasElement, o); (window as never as { game: Game }).game = g; const lab = (window as never as { lab: { n: number; info: object } }).lab = { n: 0, info: {} };
 try { await g.init(P.has('gl') || !('gpu' in navigator), (f, t) => L.set(f, t)); L.done(); g.start(); const loop = g.loop.bind(g); g.loop = dt => { loop(dt); lab.n++; const i = g.eng.r.info.render; lab.info = { anrop: i.drawCalls, trianglar: i.triangles, cpu: +g.cpu.toFixed(1) }; }; }
 catch (e) { console.error(e); L.fail('Spelet kunde inte starta: ' + ((e as Error).message ?? e) + '. Prova en annan webbläsare (Chrome eller Edge) eller lägg till ?gl i adressen.'); }

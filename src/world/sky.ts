@@ -36,6 +36,7 @@ export class Sky {
         const amb = skyRadiance(vec3(d.x, .55, d.z).normalize());
         const cc = vec3(G.sunCol as N).mul(.075).mul(sil).mul(thick.oneMinus()).add(amb.mul(1.15)).add(vec3(G.glow as N).mul(2.2));
         c.assign(mix(c, cc, cov));
+        c.addAssign(vec3(.78, .86, 1).mul(G.flash as N).mul(cov.mul(.8).add(.2)).mul(n1.mul(.5).add(.7)));
         // stadens ljuskupol och (svaga) stjärnor
         c.addAssign(vec3(G.glow as N).mul(exp(max(d.y, 0).mul(-5.5))).mul(1.6));
         if (!forEnv) {
@@ -84,10 +85,12 @@ export class Sky {
     skyLut(this.elevation, this.air, lutData); 
     const over = Math.min(1, Math.max(0, cloud - .55) / .4), dim = 1 - over * .8;
     if (over > 0) for (let i = 0; i < lutData.length; i += 4) { const l = (lutData[i]! + lutData[i + 1]! + lutData[i + 2]!) / 3 * (1 - over * .45); for (let c = 0; c < 3; c++) lutData[i + c] = lutData[i + c]! * (1 - over) + l * over * [.97, 1, 1.05][c]!; }
+    // sandstorm: himlen blir en jämn, brungul vägg som är ljusast mot solen
+    const st = Math.max(0, (dust - .2) / .8), storm = st * st * (3 - 2 * st) * .94; if (storm > 0) { let m = 0, n = 0; for (let i = 0; i < lutData.length; i += 4) { m += lutData[i]! * .3 + lutData[i + 1]! * .5 + lutData[i + 2]! * .2; n++; } m /= n; for (let i = 0; i < lutData.length; i += 4) { const l = Math.min(m * 3.2, (lutData[i]! * .3 + lutData[i + 1]! * .5 + lutData[i + 2]! * .2)) * .35 + m * .72; for (let c = 0; c < 3; c++) lutData[i + c] = lutData[i + c]! * (1 - storm) + l * storm * [1.32, .93, .56][c]!; } }
     // natthimmel: svag blå grundnivå
     for (let i = 0; i < lutData.length; i += 4) { lutData[i]! += .00010 * night; lutData[i + 1]! += .00016 * night; lutData[i + 2]! += .00030 * night; }
     lutTex.needsUpdate = true;
-    const low = 1 - .62 * Math.exp(-Math.max(0, this.elevation) / .07); /* dis och damm närmast marken */ const sl = sunLight(this.elevation, this.air).map(c => c * dim * low * (1 - over * .9)) as [number, number, number];
+    const low = 1 - .62 * Math.exp(-Math.max(0, this.elevation) / .07); /* dis och damm närmast marken */ const sl = sunLight(this.elevation, this.air).map(c => c * dim * low * (1 - over * .9)).map((c, i) => c * (1 - storm * [.72, .80, .88][i]!)) as [number, number, number];
     (G.sunCol.value as Color).setRGB(...sl);
     const m = Math.max(...sl);
     if (this.elevation > -.012 && m > 1e-4) { this.sun.color.setRGB(sl[0] / m, sl[1] / m, sl[2] / m); this.sun.intensity = m; }

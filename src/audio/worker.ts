@@ -1,0 +1,5 @@
+/** Räknar fram ljud och musik i en egen tråd så att spelet inte hackar. */
+import { impulse, type Buf } from './dsp'; import { ENGINES, engine, makeSfx } from './sfx'; import { STATIONS, makeSong } from './songs';
+export type Ask = { id: number; k: 'sfx'; n: string } | { id: number; k: 'motor'; n: string } | { id: number; k: 'rum'; n: string } | { id: number; k: 'sang'; n: string };
+const ROOM: Record<string, () => [Buf, Buf]> = { gata: () => impulse(3, 1.5, [.031, .052, .083, .11, .17, .23], .10, 2600), hall: () => impulse(5, 2.3, [.013, .021, .034, .047, .061, .083], .34, 4200), rum: () => impulse(7, .55, [.005, .009, .014, .019, .026], .42, 3000) };
+onmessage = (e: MessageEvent<Ask>) => { const a = e.data; let b: Buf[] = []; if (a.k === 'sfx') b = makeSfx(a.n); else if (a.k === 'motor') b = [engine(ENGINES[a.n]!, 1300, 5), engine(ENGINES[a.n]!, 3900, 9)]; else if (a.k === 'rum') b = ROOM[a.n]!(); else { const s = STATIONS.flatMap(q => q.songs).find(q => String(q.seed) === a.n); if (s) b = makeSong(s); } (postMessage as (m: unknown, t: Transferable[]) => void)({ id: a.id, b }, b.map(x => x.buffer)); };

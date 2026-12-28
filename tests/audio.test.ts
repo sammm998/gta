@@ -1,0 +1,6 @@
+import { describe, expect, it } from 'vitest'; import { SFX, makeSfx, ENGINES, engine } from '../src/audio/sfx'; import { SR } from '../src/audio/dsp';
+const rms = (b: Float32Array): number => Math.sqrt(b.reduce((s, v) => s + v * v, 0) / b.length), peak = (b: Float32Array): number => b.reduce((s, v) => Math.max(s, Math.abs(v)), 0);
+describe('ljud', () => {
+  it('alla effektljud går att räkna fram, hörs och skär inte', () => { for (const n of SFX) { const t = performance.now(), V = makeSfx(n); expect(V.length, n).toBeGreaterThan(0); for (const b of V) { const r = rms(b), p = peak(b); expect(Number.isFinite(r), n).toBe(true); expect(p, n).toBeLessThanOrEqual(1); expect(p, n).toBeGreaterThan(.12); expect(r, n).toBeGreaterThan(.004); } if (process.env.VISA) console.log(n.padEnd(14), V.length, (V[0]!.length / SR).toFixed(2) + ' s', 'rms', rms(V[0]!).toFixed(3), 'topp', peak(V[0]!).toFixed(2), Math.round(performance.now() - t) + ' ms'); } }, 60000);
+  it('motorerna går runt utan skarv', () => { for (const [n, e] of Object.entries(ENGINES)) for (const rpm of [1100, 3600]) { const b = engine(e, rpm, 5); expect(rms(b), n).toBeGreaterThan(.1); let d = 0; for (let i = 1; i < b.length; i++) d = Math.max(d, Math.abs(b[i]! - b[i - 1]!)); expect(Math.abs(b[0]! - b[b.length - 1]!), n).toBeLessThanOrEqual(d * 1.05); } }, 60000);
+});

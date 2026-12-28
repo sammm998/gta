@@ -34,4 +34,12 @@ if __name__ == '__main__':
             if c: L += [int(i), nid(short(c)), nid(short(o)) if o else -1]; st['ljus' if sig else 'stopp'] += 1
             else: st['utan'] += 1
         if L: out[k] = L
-    json.dump(dict(n=names, c=out), open(f'{OUT}/streets.json', 'w'), separators=(',', ':'), ensure_ascii=False); print(st, len(names), 'namn', [names[i] for i in range(0, 60, 5)])
+    # namn på skolor, sjukhus, brandstationer, polis, bibliotek, kyrkor och kontor för det allmänna
+    civ, used = [], {i for u in json.load(open(f'{build.ROOT}/tools/map/hotels.json')) for i in u['ids']}
+    for b in D.bl:
+        t = b[1]
+        if not t or b[0] in used or b[2] not in ('education', 'medical', 'religious', 'civic') or b[3] in ('shelter', 'roof') or b[10].area < 150: continue
+        t = re.sub(r'^(Clark County|City of Las Vegas|Las Vegas Metropolitan|City of Henderson) (?=Fire|Police|Library)', '', t); t = re.sub(r'(Station) (Number|No\.?) ', r'\1 ', t).split(' - ')[0].split(' (')[0].encode('ascii', 'ignore').decode().upper().strip()
+        if not 3 < len(t) < 46: continue
+        c = b[10].representative_point(); k = 'brand' if 'FIRE' in t else 'polis' if 'POLICE' in t else 'sjuk' if b[2] == 'medical' else 'kyrka' if b[2] == 'religious' else 'skola' if b[2] == 'education' else 'stad'; civ.append([round(c.x, 1), round(c.y, 1), t, k])
+    print('namnhus', len(civ), Counter(q[3] for q in civ)); json.dump(dict(n=names, c=out, v=civ), open(f'{OUT}/streets.json', 'w'), separators=(',', ':'), ensure_ascii=False); print(st, len(names), 'namn', [names[i] for i in range(0, 60, 5)])

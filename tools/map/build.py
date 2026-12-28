@@ -200,7 +200,7 @@ def block(cx, cz, M=60.0):
             if np.abs(np.diff(hh)).sum() > .07 * g.length + 3: continue   # tunnlar genom berget (Hoover Dams rör), inte diken
             fills.append((RUNWAY, g.buffer(3.2, cap_style='flat'), 2))
     if math.hypot(X0 + 250 - HD[0], Z0 + 250 - HD[1]) < 620:   # Lake Mead går ända fram till dammens baksida
-        an = np.linspace(-1.80, .22, 40); ring = Polygon([(HD[0] + math.cos(t) * 159, HD[1] + math.sin(t) * 159) for t in an] + [(HD[0] + math.cos(t) * 196, HD[1] + math.sin(t) * 196) for t in an[::-1]]); W0 = [g for m, g in wat if m == WATER and g.area > 2e3]
+        an = np.linspace(-1.80, .22, 40); ring = Polygon([(HD[0] + math.cos(t) * 155.2, HD[1] + math.sin(t) * 155.2) for t in an] + [(HD[0] + math.cos(t) * 196, HD[1] + math.sin(t) * 196) for t in an[::-1]]); W0 = [g for m, g in wat if m == WATER and g.area > 2e3]
         if W0: wat = [(m, g) for m, g in wat if not (m == WATER and g.area > 2e3)] + [(WATER, unary_union(W0 + [ring]).intersection(RM))]
     for g in inf:
         if g[1] == 'fountain' and g[-1].geom_type.endswith('Polygon'): wat.append((POOL, g[-1].buffer(0)))
@@ -381,6 +381,7 @@ def btype(b, area, lus):
     return 0 if area < 420 and h < 8.5 else 2 if area < 1400 else 3
 
 
+FREM = LineString([(2399, -6303.9), (2886, -6046)])
 def buildings(out, bg, bi, R, rel, lo, strip, dt):
     bb, bv = [], []
     lus = [(D.lu[k][1], D.lu[k][-1]) for k in D.luT.query(R, predicate='intersects') if D.lu[k][1] in ('residential', 'retail', 'commercial', 'industrial', 'works') and D.lu[k][-1].geom_type.endswith('Polygon')]
@@ -393,6 +394,7 @@ def buildings(out, bg, bi, R, rel, lo, strip, dt):
             p = orient(p.simplify(.18 if p.area < 900 else .1), 1.0); a = p.area
             if p.is_empty or not p.is_valid: continue
             lt = next((t for t, q in lus if q.contains(c)), ''); ty = btype(b, a, lt); h = b[4] or 0
+            if dt and ty in (0, 1, 3, 9) and p.distance(FREM) < 24: ty = 2; h = max(h, 7.4)   # gågatan Fremont Street: butiker, inte baksidor
             r = rng(b[0]); 
             if not h: h = {0: 4.6, 1: 7.2, 2: 5.6, 3: 8.5, 4: 11, 5: 32, 6: 12, 7: 8, 8: 7, 9: 2.9, 10: 9, 11: 4.2}[ty] * (1 if not b[5] else 1) if not b[5] else b[5] * 3.4 + 1.2
             if ty == 0: h = min(max(h, 3.6), 9.5)
