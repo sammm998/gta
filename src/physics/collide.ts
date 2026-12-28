@@ -7,6 +7,9 @@ export interface Ground { y: number; m: number; nx: number; ny: number; nz: numb
 interface Cells { bins: (Bin | undefined)[]; c: Chunk }
 export class Collide {
   readonly cells = new Map<string, Cells>(); private lay = new Map<string, Map<number, Bin>>(); private hot: Built[] = []; readonly g: Ground = { y: 0, m: 0, nx: 0, ny: 1, nz: 0, w: -1e9, on: 0 }; version = 0;
+  /** Rummet man är i: där gäller bara inredningens egna väggar och golv, inte marken och fasaden utanför. */
+  inner: { yaw: number; x: number; y: number; z: number; lo: [number, number, number]; hi: [number, number, number] } | null = null; static readonly IN = ['inne', 'dorr'];
+  isIn(x: number, y: number, z: number): boolean { const i = this.inner; if (!i) return false; const dx = x - i.x, dz = z - i.z, c = Math.cos(i.yaw), s = Math.sin(i.yaw), lx = dx * c - dz * s, lz = dx * s + dz * c, ly = y - i.y; return lx > i.lo[0] && lx < i.hi[0] && lz > i.lo[2] && lz < i.hi[2] && ly > i.lo[1] && ly < i.hi[1]; }
   constructor(readonly world: World) { world.onAdd.push(c => this.add(c)); world.onRemove.push(c => { const o = this.cells.get(c.key); if (o?.c === c) { this.cells.delete(c.key); this.version++; } }); for (const c of world.chunks.values()) this.add(c); }
   private add(c: Chunk): void {
     if (c.lod) return; const bins: (Bin | undefined)[] = new Array(N * N); const at = (i: number, j: number): Bin | null => i < 0 || j < 0 || i >= N || j >= N ? null : bins[j * N + i] ??= new Bin(); const o = c.out;
@@ -31,14 +34,15 @@ export class Collide {
   addHotel(b: Built): void { this.hot.push(b); this.addStatic('bas', { solids: b.solids, floors: b.floors, ox: b.ox, oy: b.oy, oz: b.oz }); }
   private key(x: number, z: number): number { return (Math.floor(x / C) + 40000) * 80000 + Math.floor(z / C) + 40000; }
   dynAt(x: number, z: number): Bin[] { const k = this.key(x, z), o: Bin[] = []; for (const l of this.lay.values()) { const b = l.get(k); if (b) o.push(b); } return o; }
-  bins(x: number, z: number, out: Bin[]): Bin[] { out.length = 0; const cx = Math.floor(x / CHUNK), cz = Math.floor(z / CHUNK), c = this.cells.get(`${cx}_${cz}`); if (c) { const b = c.bins[Math.min(N - 1, Math.floor((z - cz * CHUNK) / C)) * N + Math.min(N - 1, Math.floor((x - cx * CHUNK) / C))]; if (b) out.push(b); } const k = this.key(x, z); for (const l of this.lay.values()) { const d = l.get(k); if (d) out.push(d); } return out; }
+  bins(x: number, z: number, out: Bin[], y = 1e9): Bin[] { out.length = 0; if (this.inner && this.isIn(x, y, z)) { const k = this.key(x, z); for (const n of Collide.IN) { const d = this.lay.get(n)?.get(k); if (d) out.push(d); } return out; } const cx = Math.floor(x / CHUNK), cz = Math.floor(z / CHUNK), c = this.cells.get(`${cx}_${cz}`); if (c) { const b = c.bins[Math.min(N - 1, Math.floor((z - cz * CHUNK) / C)) * N + Math.min(N - 1, Math.floor((x - cx * CHUNK) / C))]; if (b) out.push(b); } const k = this.key(x, z); for (const l of this.lay.values()) { const d = l.get(k); if (d) out.push(d); } return out; }
   private tmp: Bin[] = []; private cc: Cells | undefined; private ck = '';
   /** Vad man står på vid (x, z) om man är på höjden y. up = hur högt man kan kliva. */
   ground(x: number, z: number, y: number, up = .5): Ground {
     const g = this.g, cx = Math.floor(x / CHUNK), cz = Math.floor(z / CHUNK), k = `${cx}_${cz}`; if (k !== this.ck || !this.cc || this.cells.get(k) !== this.cc) { this.ck = k; this.cc = this.cells.get(k); } const c = this.cc; let b = this.world.height(x, z), m: number = M.DESERT; g.w = -1e9; g.on = 0;
     if (c) { const s = c.c.out.surf; if (s) { m = s[Math.min(SN - 1, Math.floor((z - cz * CHUNK) * 2)) * SN + Math.min(SN - 1, Math.floor((x - cx * CHUNK) * 2))]!; if (m === M.WATER || m === M.POOL) { for (const w of c.c.out.waters) if (inRing(x - c.c.x, z - c.c.z, w.r)) { b = w.b; g.w = w.y; break; } } else if (!LOW[m]) b += CAP; } } else b += .02;
+    if (this.inner && this.isIn(x, y + .05, z)) { b = -1e6; g.w = -1e9; m = M.CONC; }
     const e = 1.2, gx = (this.world.height(x + e, z) - this.world.height(x - e, z)) / (2 * e), gz = (this.world.height(x, z + e) - this.world.height(x, z - e)) / (2 * e); const l = 1 / Math.hypot(gx, 1, gz); g.nx = -gx * l; g.ny = l; g.nz = -gz * l; let best = b;
-    for (const n of this.bins(x, z, this.tmp)) {
+    for (const n of this.bins(x, z, this.tmp, y + .05)) {
       const D = n.deck; for (let i = 0; i < D.length; i += 11) { const ax = (D[i]! + D[i + 3]!) / 2, az = (D[i + 1]! + D[i + 4]!) / 2, bx = (D[i + 5]! + D[i + 8]!) / 2, bz = (D[i + 6]! + D[i + 9]!) / 2, dx = bx - ax, dz = bz - az, L2 = dx * dx + dz * dz; if (L2 < 1e-6) continue; const t = ((x - ax) * dx + (z - az) * dz) / L2; if (t < -.02 || t > 1.02) continue; const hw = Math.hypot(D[i]! - D[i + 3]!, D[i + 1]! - D[i + 4]!) / 2, s = Math.abs((x - ax) * dz - (z - az) * dx) / Math.sqrt(L2); if (s > hw + .05) continue; let q = D[i + 2]! + (D[i + 7]! - D[i + 2]!) * Math.min(1, Math.max(0, t)); if (D[i + 10] === 2) { const n2 = Math.max(1, Math.round(Math.abs(D[i + 7]! - D[i + 2]!) / .17)), st = Math.min(n2 - 1, Math.max(0, Math.floor(t * n2))); q = D[i + 2]! + (D[i + 7]! - D[i + 2]!) * (D[i + 7]! > D[i + 2]! ? st + 1 : st) / n2; } if (q <= y + up && q > best) { best = q; g.on = 1; m = D[i + 10] ? M.CONC : M.ROAD; const len = Math.sqrt(L2), sl = (D[i + 7]! - D[i + 2]!) / len, h = D[i + 10] === 2 ? 0 : sl, k2 = 1 / Math.hypot(1, h); g.nx = -dx / len * h * k2; g.nz = -dz / len * h * k2; g.ny = k2; g.w = -1e9; } }
       for (const f of n.floor) if (f.y <= y + up && f.y > best && x > f.x0 && x < f.x1 && z > f.z0 && z < f.z1 && inRing(x, z, f.r) && !(f.hole && inRing(x, z, f.hole))) { best = f.y; m = M.CONC; g.nx = g.nz = 0; g.ny = 1; g.on = 2; g.w = -1e9; }
     }
@@ -46,14 +50,14 @@ export class Collide {
   }
   /** Skjuter ut en cylinder ur väggar och stolpar. Ger antal träffar; p ändras. */
   push(p: { x: number; z: number }, y: number, r: number, h = 1.75, step = .45): number {
-    let hits = 0; for (let it = 0; it < 3; it++) { let any = false; for (const b of this.bins(p.x, p.z, this.tmp)) {
+    let hits = 0; for (let it = 0; it < 3; it++) { let any = false; for (const b of this.bins(p.x, p.z, this.tmp, y + .05)) {
       const S = b.seg; for (let i = 0; i < S.length; i += 6) { if (S[i + 5]! < y + step || S[i + 4]! > y + h) continue; const ax = S[i]!, az = S[i + 1]!, dx = S[i + 2]! - ax, dz = S[i + 3]! - az, L2 = dx * dx + dz * dz || 1e-9, t = Math.min(1, Math.max(0, ((p.x - ax) * dx + (p.z - az) * dz) / L2)), qx = p.x - ax - dx * t, qz = p.z - az - dz * t, d2 = qx * qx + qz * qz; if (d2 >= r * r) continue; const d = Math.sqrt(d2); if (d < 1e-5) { const L = Math.sqrt(L2); p.x += dz / L * r; p.z -= dx / L * r; } else { p.x += qx / d * (r - d); p.z += qz / d * (r - d); } any = true; hits++; }
       const Q = b.cir; for (let i = 0; i < Q.length; i += 5) { if (Q[i + 4]! < y + step || Q[i + 3]! > y + h) continue; const dx = p.x - Q[i]!, dz = p.z - Q[i + 1]!, R = r + Q[i + 2]!, d2 = dx * dx + dz * dz; if (d2 >= R * R || d2 < 1e-9) continue; const d = Math.sqrt(d2); p.x += dx / d * (R - d); p.z += dz / d * (R - d); any = true; hits++; }
     } if (!any) break; } return hits;
   }
   /** Avstånd till första väggen längs en stråle (0..1 av sträckan), 1 = fri sikt. */
   ray(ax: number, ay: number, az: number, bx: number, by: number, bz: number): number {
-    const dx = bx - ax, dz = bz - az, L = Math.hypot(dx, dz), n = Math.max(1, Math.ceil(L / 5)); let best = 1; const seen = new Set<Bin>(); for (let k = 0; k <= n; k++) { const t0 = k / n; if (t0 - 1 / n > best) break; for (const b of this.bins(ax + dx * t0, az + dz * t0, this.tmp)) { if (seen.has(b)) continue; seen.add(b); const S = b.seg; for (let i = 0; i < S.length; i += 6) { const ex = S[i + 2]! - S[i]!, ez = S[i + 3]! - S[i + 1]!, den = dx * ez - dz * ex; if (Math.abs(den) < 1e-9) continue; const qx = S[i]! - ax, qz = S[i + 1]! - az, t = (qx * ez - qz * ex) / den, u = (qx * dz - qz * dx) / den; if (t < 0 || t >= best || u < 0 || u > 1) continue; const y = ay + (by - ay) * t; if (y > S[i + 4]! && y < S[i + 5]!) best = t; } } }
+    const dx = bx - ax, dz = bz - az, L = Math.hypot(dx, dz), n = Math.max(1, Math.ceil(L / 5)); let best = 1; const seen = new Set<Bin>(); for (let k = 0; k <= n; k++) { const t0 = k / n; if (t0 - 1 / n > best) break; for (const b of this.bins(ax + dx * t0, az + dz * t0, this.tmp, ay + (by - ay) * t0)) { if (seen.has(b)) continue; seen.add(b); const S = b.seg; for (let i = 0; i < S.length; i += 6) { const ex = S[i + 2]! - S[i]!, ez = S[i + 3]! - S[i + 1]!, den = dx * ez - dz * ex; if (Math.abs(den) < 1e-9) continue; const qx = S[i]! - ax, qz = S[i + 1]! - az, t = (qx * ez - qz * ex) / den, u = (qx * dz - qz * dx) / den; if (t < 0 || t >= best || u < 0 || u > 1) continue; const y = ay + (by - ay) * t; if (y > S[i + 4]! && y < S[i + 5]!) best = t; } } }
     return best;
   }
 }

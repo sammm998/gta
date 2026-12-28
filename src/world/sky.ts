@@ -90,7 +90,7 @@ export class Sky {
     const m = Math.max(...sl);
     if (this.elevation > -.012 && m > 1e-4) { this.sun.color.setRGB(sl[0] / m, sl[1] / m, sl[2] / m); this.sun.intensity = m; }
     else { this.sun.color.setRGB(.62, .74, 1); this.sun.intensity = .00035 * (1 - cloud); }
-    const g = .0010 * night * (1 + cloud * 1.3 + dust * 2); (G.glow.value as Color).setRGB(g * 1.0, g * .62, g * .46);
+    const g = .0010 * night * (1 + cloud * .35 + dust * 2); (G.glow.value as Color).setRGB(g * 1.0, g * .62, g * .46);
     // irradians från himlen -> markreflex och exponering
     let E = [0, 0, 0];
     for (let a = 0; a < 8; a++) for (let e = 0; e < 5; e++) { const el = (e + .5) / 5 * Math.PI / 2, c = sampleLut(lutData, (a + .5) / 8 * Math.PI, el); for (let k = 0; k < 3; k++) E[k]! += c[k]! * Math.sin(el) * Math.cos(el) * (Math.PI / 10) * (2 * Math.PI / 8); }

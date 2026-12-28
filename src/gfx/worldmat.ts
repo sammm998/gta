@@ -1,7 +1,7 @@
 /** Material för mark, vägmarkeringar och vatten. Allt räknas i världsmeter så att skalan alltid stämmer. */
 import { Color, MeshStandardNodeMaterial, Vector4 } from 'three/webgpu';
-import { abs, atan, attribute, cameraPosition, clamp, dot, exp, float, floor, fract, fwidth, int, length, max, min, mix, mod, mx_noise_float, normalize, normalWorldGeometry, positionWorld, pow, sin, smoothstep, sqrt, step, texture, transformNormalToView, uniformArray, uv, vec2, vec3, vec4 } from 'three/tsl';
-import { G, cityLight } from './globals';
+import { abs, atan, attribute, cameraPosition, clamp, dot, exp, float, floor, fract, fwidth, int, length, max, min, mix, mod, mx_noise_float, normalize, normalWorldGeometry, positionWorld, pow, reflect, sin, smoothstep, sqrt, step, texture, transformNormalToView, uniformArray, uv, vec2, vec3, vec4 } from 'three/tsl';
+import { G, cityLight, cityDir } from './globals'; import { PROBE, envF, probeLight } from './probe';
 import { LIB, MEAN, TEX } from './textures';
 /* eslint-disable @typescript-eslint/no-explicit-any */
 export type N = any;
@@ -29,14 +29,17 @@ const GM: [number, number, string, number, number][] = [
 ];
 const gA = uniformArray(GM.map(m => new Vector4(...lin(m[2]), m[0]))), gB = uniformArray(GM.map(m => new Vector4(1 / m[1], m[3], m[4], 0)));
 /** Lampljus från staden på en yta med given albedo (klux -> knit). */
-export const cityE = (albedo: N, ny: N): N => cityLight(positionWorld).mul(albedo).div(Math.PI).mul(max(ny, 0).mul(.45).add(.55));
+export const cityE = (albedo: N, ny: N, n?: N): N => { const e = cityLight(positionWorld).mul(albedo).div(Math.PI).mul(max(ny, 0).mul(.5).add(.5)); return n ? e.mul(clamp(dot(cityDir(positionWorld), n.xz).mul(1.15).add(.82), .25, 1.9)) : e; };
 /** Regn: mörkare och blankare yta, pölar på plan mark. */
-export const wet = (c: N, r: N, n: N, flat: N): { c: N; r: N; n: N } => {
-  const W = G.wet as N, q = positionWorld.xz; const pud = smoothstep(.02, .3, noise(q.mul(.16)).add(noise(q.mul(.61)).mul(.4)).add(W.mul(.55)).sub(.3)).mul(W).mul(flat);
-  return { c: c.mul(mix(float(1), float(.55), W.mul(.9))), r: mix(mix(r, r.mul(.4), W), float(.03), pud), n: mix(n, vec3(0, 0, 1), max(pud, W.mul(.35))) };
+export const wet = (c: N, r: N, n: N, flat: N): { c: N; r: N; n: N; pud: N } => {
+  const W = G.wet as N, q = positionWorld.xz; const pud = smoothstep(.10, .24, noise(q.mul(.16)).add(noise(q.mul(.61)).mul(.35)).add(W.mul(.42)).sub(.38)).mul(W).mul(flat);
+  return { pud, c: c.mul(mix(float(1), float(.5), W.mul(.9))), r: mix(mix(r, r.mul(.4), W), float(.03), pud), n: mix(n, vec3(0, 0, 1), max(pud, W.mul(.35))) };
 };
 
-export function groundMaterial(): MeshStandardNodeMaterial {
+/** Blöt mark speglar husen omkring i stället för bara himlen. */
+const wetMirror = (n: N, r: N, flat: N): N => { if (!PROBE.size) return vec3(0); const V = normalize((positionWorld as N).sub(cameraPosition)) as N, R = reflect(V, n) as N, nv = clamp(dot(V, n).negate(), 0, 1), l = probeLight(vec3(R.x, abs(R.y), R.z), r); return max(l, l.mul(.8)).mul(envF(r, nv)).mul(smoothstep(0, .25, G.wet)).mul(flat); };
+/** mirror = speglar kvarteret när det är blött. Varianten utan används när själva spegelbilden ritas. */
+export function groundMaterial(mirror = true): MeshStandardNodeMaterial {
   const m = new MeshStandardNodeMaterial(); m.name = 'mark'; const at = attribute('at', 'vec4') as N, id = at.x, mi = int(id.add(.5));
   const ga = gA.element(mi) as N, gb = gB.element(mi) as N, layer = int(ga.w.add(.5)); const nw = normalize(normalWorldGeometry), wall = step(abs(nw.y), .6), q = positionWorld.xz;
   const p = mix(q, uv(), wall);
@@ -58,7 +61,7 @@ export function groundMaterial(): MeshStandardNodeMaterial {
   c = c.mul(smoothstep(.05, .5, noise(vec2(uv().x.mul(.4), uv().y.mul(3)))).mul(bar).mul(-.35).add(1));
   const o = wet(c.mul(tb.z.mul(.5).add(.5)), r, tn(tb, gb.z), wall.oneMinus());
   const T = normalize(mix(vec3(1, 0, 0), vec3(nw.z, 0, nw.x.negate()), wall)), B = normalize(mix(vec3(0, 0, -1), vec3(0, 1, 0), wall)); const nrm = normalize(T.mul(o.n.x).add(B.mul(o.n.y)).add(nw.mul(o.n.z)));
-  m.colorNode = o.c; m.roughnessNode = clamp(o.r, .03, 1); m.metalnessNode = metal.mul(.7); m.normalNode = transformNormalToView(nrm as never); m.emissiveNode = cityE(o.c, nrm.y); return m;
+  m.colorNode = o.c; m.roughnessNode = clamp(o.r, .03, 1); m.metalnessNode = metal.mul(.7); m.normalNode = transformNormalToView(nrm as never); m.emissiveNode = cityE(o.c, nrm.y).add(mirror ? wetMirror(nrm, o.r, wall.oneMinus()) : vec3(0)); if (mirror && PROBE.size) m.userData.probe = groundMaterial(false); return m;
 }
 
 /** Vägmarkeringar och slitage ovanpå vägbanan. Bandens uv = (meter från vänsterkant, meter längs vägen). */

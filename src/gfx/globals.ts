@@ -42,8 +42,13 @@ export const cityLight = Fn(([p]: [N]) => {
   const t = texture(lfTex, vec2(p.x, p.z).div(LF * LF_M));
   const h = max(p.y.sub(t.a), 0);
   const d = max(abs(p.x.sub((G.lfc as N).x)), abs(p.z.sub((G.lfc as N).y))), k = smoothstep(1015, 960, d);
-  const c = mix(vec3(.0050, .0036, .0020), t.rgb.mul(exp(h.mul(-.11))), k) as N; return mix(vec3(dot(c, vec3(.2126, .7152, .0722))).mul(vec3(1.02, 1, .96)), c, .62).mul(G.night).mul(4.2);
+  const c = mix(vec3(.0050, .0036, .0020), t.rgb.mul(exp(h.mul(-.11))), k) as N, e = mix(vec3(dot(c, vec3(.2126, .7152, .0722))).mul(vec3(1.02, 1, .96)), c, .62).mul(G.night).mul(7.5) as N;
+  // mjukt tak: rakt under en lykta blir ytan ljus men inte utbränd
+  return e.div(dot(e, vec3(.2126, .7152, .0722)).div((G.lamp as N).mul(4.4)).add(1));
 }) as unknown as (p: N) => N;
+
+/** Riktningen till det starkaste ljuset i närheten (vågrätt), längd 0..1. Ger form åt bilar, folk och stolpar på natten. */
+export const cityDir = Fn(([p]: [N]) => { const s = (x: number, z: number): N => (texture(lfTex, vec2(p.x.add(x), p.z.add(z)).div(LF * LF_M)) as N).g; const a = s(5, 0), b = s(-5, 0), c = s(0, 5), d = s(0, -5); return vec2(a.sub(b), c.sub(d)).div(a.add(b).add(c).add(d).add(1e-4)).mul(2.2); }) as unknown as (p: N) => N;
 
 export const fogColor = Fn(() => {
   const d = positionWorldDirection.toVar();

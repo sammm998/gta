@@ -53,4 +53,4 @@ export class Game {
   ask: [string, string] | null = null;
 }
 /** Startplats: trottoaren vid Bellagiosjön, med Maras egen bil intill. */
-export const START = { x: -35.4, z: 148, yaw: 2.75, cx: -28.6, cz: 141, cyaw: 0 };
+export const START = { x: -33.6, z: 156.5, yaw: 2.75, cx: -28.6, cz: 149.5, cyaw: 0 };

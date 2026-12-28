@@ -19,7 +19,7 @@ export class Engine {
   render(dt: number): void {
     const w = this.weather, c = this.camera.position; G.time.value += dt; G.rain.value = w.rain; G.wet.value = w.wet; this.sky.update(this.hour, c, w.cloud, w.dust, this.frames === 0);
     const d = this.sky.sun.userData.dir as Vector3; this.sky.sun.target.position.copy(c); this.sky.sun.position.copy(c).addScaledVector(d, 600); this.sky.sun.target.updateMatrixWorld();
-    const e = this.sky.exposure * this.expoBias; this.expo = this.expo ? this.expo + (e - this.expo) * Math.min(1, dt * 1.6) : e; if (this.frames < 3) this.expo = e; this.post.exposure.value = this.expo;
+    const e = this.sky.exposure * this.expoBias; this.expo = this.expo ? this.expo + (e - this.expo) * Math.min(1, dt * 1.6) : e; if (this.frames < 3) this.expo = e; this.post.exposure.value = this.expo; G.inl.value = 1 / (this.expo * 1.75);
     this.post.haze.value = Math.max(0, Math.min(1, (this.sky.elevation - .35) * 1.6)) * (1 - w.rain) * (1 - this.indoor); this.post.warmth.value = this.warmth; if (this.probe) this.probe.update(this.focus.y < -9e3 ? c : this.focus); this.post.pipeline.render(); this.frames++;
   }
 }
