@@ -1,5 +1,5 @@
 /** Materialbiblioteket: 32 CC0-material (Poly Haven) som två texturfält. A = albedo + råhet, B = normal.xy + AO + metall. */
-import { CompressedArrayTexture, LinearFilter, LinearMipmapLinearFilter, NoColorSpace, RepeatWrapping, SRGBColorSpace, Source, type CompressedTexture, type WebGPURenderer } from 'three/webgpu';
+import { CompressedArrayTexture, LinearFilter, LinearMipmapLinearFilter, NoColorSpace, RepeatWrapping, SRGBColorSpace, Source, type Texture, type CompressedTexture, type WebGPURenderer } from 'three/webgpu';
 import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
 export const LAYERS = 32;
 export const TEX = { asphalt: 0, asphalt2: 1, concrete: 2, tiles: 3, grass: 4, gravel: 5, sandy: 6, dry: 7, rock: 8, sandstone: 9, floor: 10, hex: 11, plaster: 12, brick: 13, conc2: 14, marble: 15, bigtiles: 16, clay: 17, shingle: 18, gravconc: 19, corr: 20, stone: 21, metalbox: 22, oak: 23, darkwood: 24, velvet: 25, rosewood: 26, carpet: 27, parquet: 28, leather: 29, whitetile: 30, sand: 31 } as const;
@@ -12,6 +12,8 @@ export function lean<T extends CompressedTexture>(t: T): T {
   t.onUpdate = () => { if (!t.source.dataReady) return; t.source.dataReady = false; for (const m of t.mipmaps!) (m as { data: Uint8Array }).data = NONE; };
   const make = t.clone.bind(t); t.clone = () => { const c = make() as T; c.source = new Source(t.source.data); c.mipmaps = t.mipmaps!.map(m => ({ ...m })); if (!t.source.dataReady) console.warn('bilden är redan släppt:', t.name); return lean(c); }; return t;
 }
+/** Bilder som ritats på en duk en enda gång: duken krymps så fort grafikkortet fått bilden (skyltnamnen ensamma tar annars 100 MB). Får inte ritas om efteråt. */
+export function once<T extends Texture>(t: T): T { t.onUpdate = () => { const c = t.image as HTMLCanvasElement; if (!t.source.dataReady || !c || c.width < 2) return; t.source.dataReady = false; c.width = c.height = 1; }; return t; }
 const NONE = new Uint8Array(0);
 class Ktx extends KTX2Loader { override load(url: string, ok: (t: CompressedTexture) => void, prog?: (e: ProgressEvent) => void, bad?: (e: unknown) => void): void { super.load(url, t => ok(t.isCompressedTexture ? lean(t) : t), prog, bad); } }
 export const ktx2 = (r: WebGPURenderer): KTX2Loader => ktx ??= new Ktx().setTranscoderPath('/basis/').setWorkerLimit(4).detectSupport(r as never);

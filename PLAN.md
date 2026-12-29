@@ -76,14 +76,21 @@ Senast uppdaterad: fas A–F klara, fas G och H byggda och i slutprov.
 - **Nattljus:** gatlampor lyser jämnt över kvartersgränser (`public/world/lamps.bin`), palmer lyses upp nerifrån, varmt ljus på marken framför hotellen, färre och lugnare tända fönster, tunnare sprickor i asfalten. Skuggor på dagen är ljusare.
 - **The Mirage har sin tropiska trädgård** (kartan säger byggarbetsplats, så där var bara jord): gräs, palmer, buskar från `tools/map/efterbygg.py`. Bellagios by vid sjön har riktiga hus med valv, luckor och tegeltak.
 
+- **Gatan är fri:** 35 hotells entrétak hängde ut över allmän väg. `tools/map/entretak.mjs` räknar ut hur djupt taket får vara (fältet `tak` i `hotels.json`), korta tak hänger i väggen utan pelare. Prov: `tests/gatan.test.ts` (inget från något hotell får stå i en körbana), `tests/flyt.test.ts` (inget svävar).
+- **Gissade lådor borta:** 19 små hus framför hotellen fanns bara i en kartkälla som gissar ur flygfoton (`BORT` i `tools/map/hotels.py`).
+- **Paris:** triumfbåge med figurer och valv, slät luftballong och uteservering med häck, parasoller och ljusslingor (`src/world/parisbits.ts`).
+- **Reklamskärmar:** hotellens stora skärmar växlar mellan hotellets namn och 18 egna reklambilder (`src/gfx/adart.ts`), på dagen och på natten.
+- **Hotelltaken:** fläktaggregat i rader, kanaler, kyltorn, takfönster och trapphus (`src/world/rooftop.ts`). Stadens dis lyser svagt på tak och torn om natten (`valTex.g` i `citylights.ts`).
+- **Mindre minne:** dukar som ritats en gång krymps när grafikkortet fått bilden (`once()` i `gfx/textures.ts`), omkring 120 MB. En sådan bild får inte ritas om efteråt.
+
 ## Bygga om kartdata (behövs normalt inte, resultatet ligger i public/world)
-`cd tools/map; python fetch_osm.py; fetch_dem.py; fetch_sat.py; build.py; hotels.py; rail.py; extra.py stad; streets.py; airport.py; efterbygg.py; lampspill.py` (behöver duckdb, shapely, numpy, scipy, rasterio, pillow). Rådata hamnar i `data/raw` (ej i Git).
+`cd tools/map; python fetch_osm.py; fetch_dem.py; fetch_sat.py; build.py; hotels.py; rail.py; extra.py stad; streets.py; airport.py; efterbygg.py; lampspill.py`, sedan `node tools/map/entretak.mjs` från projektets mapp (behöver duckdb, shapely, numpy, scipy, rasterio, pillow). Rådata hamnar i `data/raw` (ej i Git).
 
 ## Testa på bygget
 `npm run build`, `npx vite preview --port 5174`, sedan `URL=http://localhost:5174`. Högst två testwebbläsare samtidigt (minne). Starta dev-servern med `NOHMR=1 npm run dev` när kod ändras medan tester går. För bilder med speglingar (`q=medium` och upp): `RUTOR=9`, annars är spegelkuben inte klar. Kontrollvyn `view.html` tar `inn=<hotell>&rum=lobby|standard|svit|penthouse|tak&ix=&iz=&iyaw=&tom`.
 
 ## Kvar att förbättra (realism), tas i fas I
-Palmkronor klumpiga på avstånd, buskar med för stora blad, tunna bokstäver i dagsljus på Resorts World och Planet Hollywood, luftledningar och gatunamnsskyltar saknas, Luxors ljusstråle. Palmstammar kantiga och svävar lite vid foten. Polisbilar kan fastna mot stolpar när de vänder i trånga gator (ersätts då av en ny bil).
+Palmkronor klumpiga på avstånd, buskar med för stora blad, tunna bokstäver i dagsljus på Resorts World och Planet Hollywood, luftledningar och gatunamnsskyltar saknas, Luxors ljusstråle. Polisbilar kan fastna mot stolpar när de vänder i trånga gator (ersätts då av en ny bil).
 
 ## Beslut och begränsningar
 - Ägaren vill att hotellen ser ut som de verkliga; bilar, butiker, figurer är egna.

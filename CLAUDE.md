@@ -24,7 +24,7 @@
 
 - Shoppen (P), köp och teleport: `tools/test/shop.cjs` (`DEL=shop,kop,karta,flytt`). Vardagslivet: `tools/test/liv.cjs` (`DEL=klubb,gym,kapell,arkad,juvel,klinik,tatuering,bio,pant,bank,ran`). Jobben: `tools/test/jobb.cjs` (`DEL=taxi,mat`, `N=2`). Minne: `tools/test/minne.cjs`.
 - Nya varor i shoppen: lägg till i `src/game/stock.ts` (fordon) eller `goods.ts`, ta foto med `node tools/test/varubilder.cjs bil|flyg|bat|klader [id]`. Titta på en bilmodell utan webbläsare: `python tools/assets/look_car.py`.
-- Hotellens fasader i gatuplan: `src/world/podskin.ts` (`BY` = hotell → fasad). Trädgårdar och trottoarlampor: `tools/map/efterbygg.py`, sedan `lampspill.py`; körs efter `build.py`.
+- Hotellens fasader i gatuplan: `src/world/podskin.ts` (`BY` = hotell → fasad). Trädgårdar och trottoarlampor: `tools/map/efterbygg.py`, sedan `lampspill.py`; körs efter `build.py`. Sist av allt `node tools/map/entretak.mjs` (hur djupa entrétaken får vara). Prov: `npx vitest run tests/gatan.test.ts tests/flyt.test.ts`.
 - Nya butiker: en rad i listan `S` i `tools/map/shops.py`; `insida.cjs` tar också butiker (`insida.cjs utmapp klubb34,gym54 lobby`). Kör `npx vitest run tests/shops.test.ts`.
 - Stadens vanliga butiker (22 555): kedjorna i `tools/map/chains.py`, byggs om med `python tools/map/autoshops.py` (2 min). Efter ändring: prova varje dörr med `SKRIV=0/3`, `1/3`, `2/3` `npx vitest run tests/auto.test.ts -t "hela kartan"` samtidigt, bygg om igen. I webbläsare: `tools/test/autobutik.cjs` (`PLATS=x,z`, `KEDJA=`, `BILD=1`).
 - Bilhall och superbilar: `tools/test/bilhall.cjs`, `superbil.cjs`.

@@ -1,5 +1,5 @@
 /** Teckenkarta (fyra typsnitt + sifferdisplay) och reklambilder i samma textur. Används av detail.ts för all text i staden. */
-import { CanvasTexture, LinearFilter, LinearMipmapLinearFilter, MeshStandardNodeMaterial, SRGBColorSpace } from 'three/webgpu'; import { attribute, clamp, float, fwidth, max, mix, normalWorld, positionWorld, smoothstep, step, texture, uv } from 'three/tsl';
+import { once } from '../gfx/textures'; import { CanvasTexture, LinearFilter, LinearMipmapLinearFilter, MeshStandardNodeMaterial, SRGBColorSpace } from 'three/webgpu'; import { attribute, clamp, float, fwidth, max, mix, normalWorld, positionWorld, smoothstep, step, texture, uv } from 'three/tsl';
 import { G } from '../gfx/globals'; import { cityE, noise, type N } from '../gfx/worldmat'; import { ADC, ADR, GC, GR } from './detail'; import { ADS } from './names'; import { cutInside } from '../gfx/roommat';
 const F = ["600 1px 'Barlow Condensed', sans-serif", "900 1px 'Arial Black', Impact, 'DejaVu Sans', sans-serif", '700 1px Georgia, serif', "italic 700 1px 'Trebuchet MS', sans-serif"]; // rad 4 = sifferdisplay
 let tex: CanvasTexture | undefined; export const glyphW = new Float32Array(5 * 96);
@@ -8,7 +8,7 @@ export function glyphs(): CanvasTexture {
   const RH = S / GR; g.fillStyle = '#000'; g.fillRect(0, 0, S, S / 2); g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle';
   const h = RH; for (let f = 0; f < 5; f++) { const seg = f === 4, font = seg ? "italic 700 1px 'Courier New', monospace" : F[f]!; const px = f === 1 ? h * .62 : h * .74; g.font = font.replace('1px', `${px.toFixed(1)}px`); for (let k = 0; k < 96; k++) { const q = f * 96 + k, x = (q % GC + .5) * cw, y = (Math.floor(q / GC) + .53) * RH, t = String.fromCharCode(32 + k), w = g.measureText(t).width; glyphW[q] = w / h; const m = Math.min(1, cw * .96 / Math.max(w, 1)); g.save(); g.beginPath(); g.rect((q % GC) * cw, Math.floor(q / GC) * RH, cw, RH); g.clip(); g.translate(x, y); g.scale(m, 1); if (k && k < 95) g.fillText(t, 0, 0); g.restore(); } }
   const W = S / ADC, A = S / 2 / ADR; ADS.forEach(([st, a, b, bg, fg, ac], i) => { g.save(); g.translate((i % ADC) * W, S / 2 + Math.floor(i / ADC) * A); g.beginPath(); g.rect(0, 0, W, A); g.clip(); ad(g, W, A, st, a, b, `#${bg}`, `#${fg}`, `#${ac}`, i); g.restore(); });
-  tex = new CanvasTexture(c); tex.colorSpace = SRGBColorSpace; tex.flipY = false; tex.minFilter = LinearMipmapLinearFilter; tex.magFilter = LinearFilter; tex.generateMipmaps = true; tex.anisotropy = 8; return tex;
+  tex = new CanvasTexture(c); tex.colorSpace = SRGBColorSpace; tex.flipY = false; tex.minFilter = LinearMipmapLinearFilter; tex.magFilter = LinearFilter; tex.generateMipmaps = true; tex.anisotropy = 8; return once(tex);
 }
 /** Ritar en reklambild i en av fem layouter. */
 function ad(g: CanvasRenderingContext2D, W: number, H: number, st: number, a: string, b: string, bg: string, fg: string, ac: string, n: number): void {

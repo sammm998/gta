@@ -116,7 +116,7 @@ const put = (M: Float32Array, n: number, D: Float32Array, i: number): void => { 
 const show = (m: InstancedMesh | null, n: number, sig: number, was: [number, number], j: 0 | 1): void => { if (!m) return; m.count = n; m.visible = n > 0; if (n && was[j] !== sig) { was[j] = sig; const x = m.instanceMatrix; x.clearUpdateRanges(); x.addUpdateRange(0, n * 16); x.needsUpdate = true; } };
 /** three klonar tabellen vid varje ritning annars. Måste stå för sig själv: en funktion inne i dressPods håller fast hela hotellets byggmaterial i minnet (94 MB för alla hotell). */
 const keep = (m: InstancedMesh): void => { const x = m.instanceMatrix; x.clone = () => x; };
-const MAX = 300;
+const MAX = 900;
 /** Sätter ut facken längs hotellets låga delar, närmast entrén först. */
 export function dressPods(b: HB, h: HotelDef, pods: Pt[][], H = h.hp): void {
   const s = SKINS[skinOf(h)]!, G = s.g(H), [, , nx0, nz0] = h.door; const at: { x: number; z: number; r: number; s: number; v: number; d: number }[] = [];

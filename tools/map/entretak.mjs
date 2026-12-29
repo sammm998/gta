@@ -1,0 +1,10 @@
+/** Räknar ut hur djupt hotellens entrétak får vara utan att hänga ut över en allmän gata. Skriver fältet `tak` (meter) i public/world/hotels.json. Körs efter hotels.py och build.py: node tools/map/entretak.mjs */
+import { readFileSync, writeFileSync } from 'node:fs'; import { gunzipSync } from 'node:zlib';
+const W = 'public/world/', b = gunzipSync(readFileSync(W + 'nav.bin')), n = b.readUInt32LE(0), meta = JSON.parse(b.subarray(4, 4 + n).toString()), A = {};
+const T = { f4: Float32Array, i4: Int32Array, u4: Uint32Array, i2: Int16Array, u2: Uint16Array, u1: Uint8Array, i1: Int8Array };
+for (const [k, [t, o, c]] of Object.entries(meta.a)) { const C = T[t], at = b.byteOffset + 4 + n + o; A[k] = new C(b.buffer.slice(at, at + c * C.BYTES_PER_ELEMENT)); }
+const seg = []; for (let i = 0; i < A.e.length / 6; i++) { const fl = A.e[i * 6 + 2], cls = fl & 31; if (cls > 9 || fl >> 15 & 1) continue; const w = A.e[i * 6 + 5] / 200; for (let k = A.off[i] + 1; k < A.off[i + 1]; k++) seg.push([A.p[k * 2 - 2] / 10, A.p[k * 2 - 1] / 10, A.p[k * 2] / 10, A.p[k * 2 + 1] / 10, w, cls, A.e[i * 6 + 4]]); }
+const J = JSON.parse(readFileSync(W + 'hotels.json', 'utf8')), H = J.hotels; let m = 0;
+for (const h of H) { const [x, z, nx, nz, L] = h.door, half = Math.max(16, Math.min(46, L * .95 + 6)) / 2; let best = 99, who = ''; for (const [ax, az, ex, ez, w, cls, nm] of seg) { if (Math.min(ax, ex) > x + 60 || Math.max(ax, ex) < x - 60 || Math.min(az, ez) > z + 60 || Math.max(az, ez) < z - 60) continue; const S = Math.ceil(Math.hypot(ex - ax, ez - az) / 1.5) || 1; for (let s = 0; s <= S; s++) { const X = ax + (ex - ax) * s / S - x, Z = az + (ez - az) * s / S - z, u = X * nz - Z * nx, v = X * nx + Z * nz; if (Math.abs(u) > half + w || v < -2) continue; if (v - w < best) { best = v - w; who = `${meta.names?.[nm] ?? ''} (${cls})`; } } }
+  delete h.tak; if (best < 21) { h.tak = Math.round(Math.max(0, best - 1) * 10) / 10; m++; console.log(h.id.padEnd(14), 'plats', best.toFixed(1), 'm till', who); } }
+writeFileSync(W + 'hotels.json', JSON.stringify(J)); console.log(m, 'av', H.length, 'hotell har en gata närmare än taket');

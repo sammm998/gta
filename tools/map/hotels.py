@@ -34,7 +34,7 @@ H = [
  ('caesars', 'CAESARS PALACE', 'Las Vegas', 'romerska kolonner och frontoner', 'classic', 'pediment', ['efe8d8', '55707e', 'f6f1e4', 'ffbf4a'], ['5fb05de4', 'fdc351e5'], ['0e46b94e', 'db9b4937', 'cd2609aa', '7a758c27', 'a4d609e9', 'e8e044cb', '7d94cb45'], dict(hp=17, feature='caesars', at=[-60, -205])),
  ('horseshoe', 'HORSESHOE', 'Las Vegas', 'ljusgrått med blått', 'grid', 'flat', ['cfd0ce', '3c4a5a', '3a5fa8', '5a9bff'], ['b2944a12'], ['38e29ccf'], dict(hp=14, gen=[[420, 60, 86, 22, 0, 82]])),
  ('bellagio', 'BELLAGIO', 'Las Vegas', 'svept krämfärgat torn, toskansk by och fontänsjö', 'classic', 'cornice', ['e8d5b0', '64685f', 'c98f5e', 'ffd08a'], ['77b75bba'], ['8c869b37', 'bc559cff'], dict(hp=15, feature='bellagio')),
- ('paris', 'PARIS', 'Las Vegas', 'Eiffeltornet, ballongen och mansardtak', 'classic', 'mansard', ['dcd3bf', '4f5c6a', '3f5a72', 'ffd07a'], ['0e6b08f3'], ['b7954735'], dict(feature='eiffel', at=[59, 257], hp=17, skip=['c10ba3b7', '957dbe52', 'be0bb166'])),
+ ('paris', 'PARIS', 'Las Vegas', 'Eiffeltornet, ballongen och mansardtak', 'classic', 'mansard', ['dcd3bf', '4f5c6a', '3f5a72', 'ffd07a'], ['0e6b08f3'], ['b7954735'], dict(feature='eiffel', at=[59, 257], hp=17, skip=['c10ba3b7', '957dbe52', 'be0bb166', 'a581dc4f', '3dd28485'], pyl=[23, 375, -1.581])),
  ('planet', 'PLANET HOLLYWOOD', 'Resort & Casino', 'grå kurva med LED-ringar', 'grid', 'slope', ['b9b4ad', '46525e', '7f86c8', 'a06bff'], ['4dc76c99'], ['3a77254a'], dict(hp=20)),
  ('elara', 'ELARA', 'Las Vegas', 'blått glas', 'glass', 'slope', ['9fb4c4', '32506b', 'c6dcf0', '9ad0ff'], [], ['2c0fe11e'], dict(hp=10)),
  ('cosmo', 'THE COSMOPOLITAN', 'of Las Vegas', 'två glasskivor', 'terrace', 'flat', ['c9d2d8', '3e5a70', 'e8eef2', 'd9b8ff'], ['2983bd11', '46b46369'], ['ff0bc90c', '0ea8a893'], dict(hp=24, feature='led')),
@@ -148,6 +148,8 @@ def part(k):
     return _parts[k]
 
 
+# Små lådor längs the Strip som bara är gissade ur flygfoton (eller hör ihop med ett hotells egen fasad): tas bort helt. Paris uteservering byggs i src/world/parisbits.ts.
+BORT = ['86dab359', '1cb7a8ee', '31dde207', '1ca87d3c', '78609362', '4e4283ba', 'd4a6b2eb', '03b7305a', '04d58ac1', '368d740c', '9bedf19c', '967d127c', '778345b4', '6125225a', 'e65b687d', 'b0c1edb9', '1797665f', '141b64e6', '168b4dcb']
 RIVET = ['73754b49']     # hus som är rivna i verkligheten: Royal Resort, september 2026
 
 
@@ -222,9 +224,10 @@ def main():
         if blv is not None and blv.distance(base) < 260 and hid not in FRE and 'condo' not in ex:
             c = shapely.ops.nearest_points(blv, Point(m))[0]; vx, vz = m[0] - c.x, m[1] - c.y; vl = math.hypot(vx, vz) or 1; pyl = [round(c.x + vx / vl * 27, 1), round(c.y + vz / vl * 27, 1), round(math.atan2(-vx, -vz), 3)]
         out.append(dict(id=hid, name=name, sub=sub, theme=theme, fac=fac, crown=crown, col=col, hp=ex.get('hp', 14), pod=[pts(p) for p in P], tow=[dict(p=pts(t), h=round(h, 1)) for t, h in T], door=[round(float(m[0]), 2), round(float(m[1]), 2), round(nn[0], 4), round(nn[1], 4), round(L, 1)],
-                        y=round(gy, 2), lo=round(min(0, lo), 1), pyl=pyl, feature=ex.get('feature'), at=ex.get('at'), dome=ex.get('dome'), shop=ex.get('shop', 0), **({k: ex[k] for k in ('condo', 'cfl') if k in ex})))
+                        y=round(gy, 2), lo=round(min(0, lo), 1), pyl=ex.get('pyl') or pyl, feature=ex.get('feature'), at=ex.get('at'), dome=ex.get('dome'), shop=ex.get('shop', 0), **({k: ex[k] for k in ('condo', 'cfl') if k in ex})))
         use.append(dict(id=hid, ids=ids)); print(f'{name:18s} podier {len(P)} torn {len(T)} ersätter {len(ids)} entré {m.round()} bredd {L:.0f}')
     use.append(dict(id='rivet', ids=[pre[k][0] for k in RIVET]))
+    use.append(dict(id='bort', ids=[pre[k][0] for k in BORT]))
     lms = []
     for lid, name, x, z, ids in LM:
         use.append(dict(id=lid, ids=[pre[k][0] for k in ids])); lms.append(dict(id=lid, name=name, x=x, z=z, y=round(float(dem(x, z)), 2), p=pts(max(polys(pre[ids[0]][10]), key=lambda p: p.area).simplify(.5)) if ids else None))

@@ -15,6 +15,7 @@
 | Varubilder i shoppen | Foton tagna i spelet av `tools/test/varubilder.cjs` | Eget arbete | `public/shop` |
 | Tecken för mat och prylar | Egna teckningar i `src/ui/glyphs.ts` | Eget arbete | shoppen |
 | Kortfilmerna på bion, affischer | Egna, ritade av `src/ui/film.ts` och `src/world/shops3.ts` | Eget arbete | biografer |
+| Reklambilder på hotellens skärmar | Egna, ritade av `src/gfx/adart.ts` | Eget arbete | hotellens skyltpelare |
 | Tatueringsmotiv | Egna, `src/gfx/inkart.ts` | Eget arbete | tatuerare, figurens armar |
 | Palmer och träd | Egna, `src/world/plants.ts` | Eget arbete | gator, parker, öken |
 | Typsnitt i spelet | Barlow Condensed (Jeremy Tribby), via @fontsource | SIL OFL 1.1 | `node_modules`, byggs in |

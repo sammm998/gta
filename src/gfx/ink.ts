@@ -1,5 +1,5 @@
 /** Tatueringarnas bild: alla motiv ur inkart.ts som ärmar. */
-import { CanvasTexture, LinearFilter, LinearMipmapLinearFilter, RepeatWrapping } from 'three/webgpu'; import { drawInk, INK } from './inkart';
+import { once } from './textures'; import { CanvasTexture, LinearFilter, LinearMipmapLinearFilter, RepeatWrapping } from 'three/webgpu'; import { drawInk, INK } from './inkart';
 let tex: CanvasTexture | null = null; const CW = 256, CH = 512;
 /** Alla motiv som ärmar: fyra i bredd, tre på höjden. Bredd = varvet runt armen (utsidan i mitten), höjd = axel till handled. */
 export function inkTexture(): CanvasTexture {
@@ -13,5 +13,5 @@ export function inkTexture(): CanvasTexture {
     else if (q.id === 'lagor') { for (const [y, s] of [[380, 128], [250, 118], [140, 100]] as const) put(CW / 2, y, s, 0, 3.4); const k = g.createLinearGradient(0, CH, 0, 120); k.addColorStop(0, 'rgba(255,255,255,.75)'); k.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = k; g.fillRect(0, 120, CW, CH); }
     else { const big = q.id === 'svala' ? 58 : q.id === 'kort' ? 74 : 76; shade(CW / 2, 120, 118, .28); shade(CW / 2, 370, 110, .28); put(CW / 2, 122, big, 0, 3.4); put(CW / 2, 372, big * .92, q.id === 'svala' ? .5 : 0, 3.2); put(6, 246, big * .74, q.id === 'svala' ? -.6 : .2, 2.8); if (q.id !== 'svala' && q.id !== 'kort') { put(8, 70, big * .42, -.3, 2.2); put(8, 450, big * .42, .3, 2.2); } dots(q.id === 'geo' ? 150 : 90); for (const y of [8, CH - 20]) { g.strokeStyle = 'rgba(255,255,255,.9)'; g.lineWidth = 3; g.beginPath(); g.moveTo(0, y); g.lineTo(CW, y); g.stroke(); } }
     g.restore(); });
-  tex = new CanvasTexture(c); tex.wrapS = tex.wrapT = RepeatWrapping; tex.minFilter = LinearMipmapLinearFilter; tex.magFilter = LinearFilter; tex.flipY = false; tex.name = 'tatueringar'; return tex;
+  tex = new CanvasTexture(c); tex.wrapS = tex.wrapT = RepeatWrapping; tex.minFilter = LinearMipmapLinearFilter; tex.magFilter = LinearFilter; tex.flipY = false; tex.name = 'tatueringar'; return once(tex);
 }

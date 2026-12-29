@@ -23,7 +23,7 @@ export const line = (d: N, w: N, aa: N): N => smoothstep(w.add(aa), max(w.sub(aa
 
 /** Markmaterial: [lager, meter per kakel, färg (sRGB), råhet x, normalstyrka] i samma ordning som M i format.ts. */
 const GM: [number, number, string, number, number][] = [
-  [TEX.asphalt, 3.2, '7d7a74', .97, 1], [TEX.asphalt2, 3.4, '73716c', 1, 1], [TEX.concrete, 3, 'b9b2a6', .95, .8], [TEX.hex, 3.2, 'bba996', .95, .9], [TEX.grass, 2.2, '667a3e', 1, 1], [TEX.gravel, 2.6, 'ac967f', 1, 1.1], [TEX.gravel, 3.1, 'b89f81', 1, 1], [TEX.gravel, 2.2, 'aa937a', 1, 1],
+  [TEX.asphalt, 3.2, '7d7a74', .97, 1], [TEX.asphalt2, 3.4, '73716c', 1, 1], [TEX.concrete, 3, 'b9b2a6', .95, .8], [TEX.concrete, 2.4, 'bcaf9e', .95, .8], [TEX.grass, 2.2, '667a3e', 1, 1], [TEX.gravel, 2.6, 'ac967f', 1, 1.1], [TEX.gravel, 3.1, 'b89f81', 1, 1], [TEX.gravel, 2.2, 'aa937a', 1, 1],
   [TEX.whitetile, 1.4, '86ccd4', .5, .4], [TEX.sand, 5, 'd0b993', 1, .8], [TEX.grass, 2.6, '5d7c38', 1, .8], [TEX.concrete, 5, '918e89', .95, .7], [TEX.gravel, 1.8, '8a8279', 1, 1.2], [TEX.dry, 4, '4d5a56', .6, .6], [TEX.concrete, 2.6, 'aea698', .95, .8], [TEX.grass, 3, '6b7f41', 1, .8],
   [TEX.gravel, 3.7, 'ad9275', 1, 1], [TEX.conc2, 2.2, 'c0bab0', .95, .7], [TEX.conc2, 3.4, 'bbb5aa', .95, .9], [TEX.conc2, 3, 'c3bdb3', .95, .8], [TEX.corr, 2, 'a4a7a9', .8, .25], [TEX.rock, 9, 'a4745a', 1, 1.2],
 ];
@@ -72,6 +72,8 @@ export function groundMaterial(mirror = true): MeshStandardNodeMaterial {
   { const oil = smoothstep(.42, .62, noise(q.mul(.55).add(60)).add(noise(q.mul(3.3)).mul(.22))) as N, sun = noise(q.mul(.045).add(17)).mul(.16) as N; c = mix(c, c.mul(grit()).mul(sun.add(1.10)).mul(oil.mul(-.30).add(1)), road); }
   // gångbanor: fogar var 1.5 m, nyansskillnad mellan plattor, tuggummi
   const g = q.div(1.52), gi = floor(g), j = abs(fract(g).sub(.5)), jo = smoothstep(.485, .496, max(j.x, j.y)); c = c.mul(jo.mul(walk).mul(-.5).add(1)).mul(hash2(gi).sub(.5).mul(.12).mul(walk).add(1));
+  // torg framför hotellen: plattor om 61 cm med smala fogar, mörkare rödbruna band var nionde platta
+  { const pz = within(id, 2.5, 3.5), P = .61, t = q.div(P) as N, ti = floor(t) as N, e = float(.5).sub(max(abs(fract(t.x).sub(.5)), abs(fract(t.y).sub(.5)))).mul(P) as N, aw = max(fwidth(q.x), fwidth(q.y)) as N, m9 = vec2(mod(ti.x, 9), mod(ti.y, 9)) as N, band = max(step(m9.x, .5), step(m9.y, .5)) as N, h = hash2(ti) as N, nf = clamp(aw.mul(-2.4).add(1), 0, 1) as N; c = mix(c, c.mul(mix(vec3(1), vec3(.66, .50, .42), band.mul(clamp(aw.mul(-.5).add(1), .25, 1)))).mul(h.sub(.5).mul(.20).mul(nf).add(1)).mul(line(e, float(.006), aw).mul(-.55).add(1)), pz); }
   const k = floor(q.mul(1.3)), gum = smoothstep(.05, .036, length(fract(q.mul(1.3)).sub(hashV(k).mul(.7).add(.15)))).mul(step(.66, hash2(k.add(5)))).mul(walk); c = c.mul(gum.mul(-.4).add(1));
   // kantsten: gul målning och svärta nertill
   const paint = curb.mul(at.y).mul(smoothstep(-.35, .15, noise(q.mul(3.1)).add(.2))); c = mix(c, vec3(.60, .37, .035), paint); c = c.mul(mix(float(1), smoothstep(-.03, .12, uv().y).mul(.45).add(.55), curb));
