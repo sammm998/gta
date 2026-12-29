@@ -11,6 +11,9 @@
 | Skjortor, västar, byxor, kjolar, mönster på kläder | Egna, sydda av `tools/assets/garment.py`, `garment2.py` | Eget arbete | `public/models/human` |
 | Ljud och musik | Egna, räknas fram i spelet av `src/audio` | Eget arbete | motorer, steg, väder, radio, uppdragsljud |
 | Bilar, båtar, flygplan, helikopter, jetpack | Egna, byggda av `tools/assets` | Eget arbete | `public/models` |
+| Superbilar och lyxbilar | Egna, byggda av `tools/assets/car_lux.py` (egna märken och former) | Eget arbete | `public/models/car` |
+| Varubilder i shoppen | Foton tagna i spelet av `tools/test/varubilder.cjs` | Eget arbete | `public/shop` |
+| Tecken för mat och prylar | Egna teckningar i `src/ui/glyphs.ts` | Eget arbete | shoppen |
 | Palmer och träd | Egna, `src/world/plants.ts` | Eget arbete | gator, parker, öken |
 | Typsnitt i spelet | Barlow Condensed (Jeremy Tribby), via @fontsource | SIL OFL 1.1 | `node_modules`, byggs in |
 | KTX2-avkodare | Basis Universal (Binomial) | Apache 2.0 | `public/basis` |

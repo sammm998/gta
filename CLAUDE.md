@@ -22,6 +22,9 @@
 - Starta aldrig om dev-servern medan ett prov kör. Tunga delar körs var för sig, högst två webbläsare åt gången.
 - Spela ett manus: `node tools/test/play.cjs "q=low&still" tools/test/hotell.cjs` (se `PLAN.md`).
 
+- Shoppen (P), köp och teleport: `tools/test/shop.cjs` (`DEL=shop,kop,karta,flytt`). Vardagslivet: `tools/test/liv.cjs` (`DEL=klubb,gym,kapell,arkad,juvel,pant,bank,ran`). Minne: `tools/test/minne.cjs`.
+- Nya varor i shoppen: lägg till i `src/game/stock.ts` (fordon) eller `goods.ts`, ta foto med `node tools/test/varubilder.cjs bil|flyg|bat|klader [id]`. Titta på en bilmodell utan webbläsare: `python tools/assets/look_car.py`.
+- Nya butiker: en rad i listan `S` i `tools/map/shops.py`; `insida.cjs` tar också butiker (`insida.cjs utmapp klubb34,gym54 lobby`). Kör `npx vitest run tests/shops.test.ts`.
 - F3 i spelet visar bilder/s och vad som orsakade senaste hacken. Samma siffror skickas anonymt till `/perf` på vår server och syns i Railways logg som rader med `PERF` (kan stängas av i menyn).
 - Vapenaffär och skjutbana: `tools/test/vapen.cjs` (`DEL=affar,bana,kop,ute`).
 - Online med två webbläsare: `npm run build`, `PORT=5188 npm start`, `URL=http://localhost:5188 node tools/test/online.cjs utmapp` (`DEL=chatt,rum,bil,tom,skott`). Ändras vapnens siffror i `gundefs.ts` ska `server/arms.mjs` ändras likadant (testas).

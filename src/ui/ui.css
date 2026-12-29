@@ -127,6 +127,7 @@ kbd{font:600 15px/1 var(--typ);min-width:26px;padding:6px 7px 5px;text-align:cen
 /* arkadspel */
 .arkad{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:12px;pointer-events:auto;background:rgba(9,6,8,.8)}
 .arkad canvas{height:min(78vh,860px);aspect-ratio:3/4;image-rendering:pixelated;border:10px solid #17181b}.arkad p{margin:0;color:var(--dov);font-size:18px}
+.tajm h3{margin:0;font-size:38px;letter-spacing:.04em;color:#ffb14a}.tajm .stapel{position:relative;width:min(560px,80vw);height:46px;background:#17131a;border:3px solid #3a3040;border-radius:8px;overflow:hidden}.tajm .stapel i{position:absolute;top:0;bottom:0;background:linear-gradient(#7affc0,#2fbf8a);opacity:.85}.tajm .stapel b{position:absolute;top:-4px;bottom:-4px;width:6px;margin-left:-3px;background:#fff;box-shadow:0 0 12px #fff}.tajm.bra .stapel{border-color:#7affc0}.arkad .traff{font-size:26px;color:#f4ead9}
 /* kikare och kamera */
 .optik{position:absolute;inset:0;opacity:0;visibility:hidden}.optik.pa{opacity:1;visibility:visible}
 .optik.kikare{background:radial-gradient(circle at 50% 50%,transparent 0,transparent 41vh,rgba(3,3,4,.96) 43.5vh)}

@@ -1,7 +1,7 @@
 /** Coles kläder, hår och saker hon bär. */
 import type { Game } from './game'; import { Gear } from '../gfx/gear'; import { HAIR, OUTFIT, good } from './goods';
 /** Var på kroppen: två saker på samma ställe går inte att ha samtidigt. */
-const SPOT: Record<string, string> = { stetson: 'huvud', keps: 'huvud', lurar: 'öron', solglas: 'ögon', ryggsack: 'rygg', klocka: 'arm' };
+const SPOT: Record<string, string> = { stetson: 'huvud', keps: 'huvud', lurar: 'öron', solglas: 'ögon', ryggsack: 'rygg', klocka: 'arm', guldklocka: 'arm', kedja: 'hals', ring: 'finger' };
 export class Wear {
   readonly gear: Gear; hand = ''; outfit = 'cole'; private extra: string[] = []; constructor(readonly g: Game) { this.gear = new Gear(g.figs); g.eng.scene.add(this.gear.group); }
   get on(): string[] { return this.g.store.d.wear; }
