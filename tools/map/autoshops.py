@@ -11,8 +11,9 @@ from build import CACHE, btype, polys
 from chains import C
 from shops import DJUP, OUT
 
-DEPTH = {**{k: 15 for k in ('klader', 'mat', 'elektronik', 'inredning', 'verkstad', 'arkad', 'juvel', 'pant', 'bank')}, 'diner': 14, 'frisor': 11, **DJUP}
+DEPTH = {**{k: 15 for k in ('klader', 'mat', 'elektronik', 'inredning', 'verkstad', 'arkad', 'juvel', 'pant', 'bank', 'klinik')}, 'diner': 14, 'frisor': 11, 'tatuering': 13, **DJUP}
 GRUND = [n for n, k in enumerate(C) if k[0] == 'frisor']  # ryms där inget annat går in på djupet
+GLEST = dict(bio=2300, tatuering=560, klinik=640)  # minsta avstånd mellan två av samma sort: så många som i en riktig stad
 STRIP = LineString([(0, 3600), (0, -2600), (2300, -5200), (3200, -6800)])
 
 
@@ -35,7 +36,7 @@ def main():
     def rum(m, nn, W, D): tv = np.array([nn[1], -nn[0]]); return shapely.Polygon([m + tv * W / 2, m - tv * W / 2, m - tv * W / 2 - nn * D, m + tv * W / 2 - nn * D])
     for s in S: d = s['door']; m, nn = np.array(d[:2]), np.array(d[2:4]); nej += [rum(m, nn, s['w'] + 2, DJUP.get(s['kind'], 15)), rum(m + nn * 9, nn, 11, 9)]
     nej = [p if p.is_valid else p.buffer(0) for p in nej]; NT = STRtree(nej); EL = [LineString(q) for q, _, _ in E]; ET = STRtree(EL); allt = STRtree([b[10] for b in bl]); bort = set(map(tuple, json.load(open(f'{ROOT}/tools/map/auto_bort.json')))) if os.path.exists(f'{ROOT}/tools/map/auto_bort.json') else set()
-    out, streets, near, stat = [], {}, {}, {}
+    out, streets, near, stat = [], {}, {}, {}; gles = {k: [tuple(s['door'][:2]) for s in S if s['kind'] == k] for k in GLEST}
     def gata(m, nn, R=75):
         """Vetter väggen mot en gata eller infart? Tre siktlinjer rakt fram och snett. Ger (avstånd, kant) eller None. Gator med namn går först."""
         best = None
@@ -71,8 +72,8 @@ def main():
                 if not big and ty == 3 and any(C[x][7] == 'S' for x in pal[:1]) and L >= 27 and w0 is a and t + 18 > L / 2 - 13 and t < L / 2 + 13: t = L / 2 + 13; continue
                 m0 = a + u * c0; v = gata(m0, nn, 150 if big else 75); hopp = 0 if big else 4
                 if not v: t += 0 if big else 6; continue
-                d, j = v
-                w = np.array([k[6] * ((k[7] == 'S') == big) * (0 if k[7] == 'c' and ds > 1800 else 1.6 if k[7] == 'c' else 2.2 if k[7] == 'i' and ty == 3 else 1) * (1 if big or L - t >= k[3] + 1 else 0) * (0 if any(o[0] == n and math.dist(o[1], m0) < 700 for o in near.get(key, [])) else 1) * (.25 if k[0] in [C[x][0] for x in pal[-2:]] and k[0] != 'diner' else 1) for n, k in enumerate(C)]); ok = None
+                d, j = v; nog = {k for k, r0 in GLEST.items() if any(math.dist(o, m0) < r0 for o in gles[k])}
+                w = np.array([k[6] * (k[0] not in nog) * ((k[7] == 'S') == big) * (0 if k[7] == 'c' and ds > 1800 else 1.6 if k[7] == 'c' else 2.2 if k[7] == 'i' and ty == 3 else 1) * (1 if big or L - t >= k[3] + 1 else 0) * (0 if any(o[0] == n and math.dist(o[1], m0) < 700 for o in near.get(key, [])) else 1) * (.25 if k[0] in [C[x][0] for x in pal[-2:]] and k[0] != 'diner' else 1) for n, k in enumerate(C)]); ok = None
                 if w.sum() == 0: t += hopp; continue
                 for n in [*r.choice(len(C), size=min(9, int((w > 0).sum())), replace=False, p=w / w.sum()), *[x for x in GRUND if w[x] > 0]]:
                     k = C[n]; W, D = k[3], DEPTH[k[0]]; m = a + u * (c0 if big else t + (W + .9) / 2); R = rum(m, nn, W, D)
@@ -87,7 +88,7 @@ def main():
                 if full - g[1] > .9 or full + h - g[1] < 4.3: t += hopp; continue
                 nm = E[j][2] or ''; si = streets.setdefault(nm, len(streets)); mine.append(V); pal.append(n); w0 = a if big else w0
                 for e in [(key[0] + x, key[1] + y) for x in (-1, 0, 1) for y in (-1, 0, 1)]: near.setdefault(e, []).append((n, (float(m[0]), float(m[1]))))
-                out.append([round(m[0] * 100), round(m[1] * 100), round(math.atan2(nn[0], nn[1]) * 1e4), round(g[1] * 100), n, round((full + h - g[1]) * 10), si, key[0], key[1]]); stat[k[0]] = stat.get(k[0], 0) + 1
+                out.append([round(m[0] * 100), round(m[1] * 100), round(math.atan2(nn[0], nn[1]) * 1e4), round(g[1] * 100), n, round((full + h - g[1]) * 10), si, key[0], key[1]]); stat[k[0]] = stat.get(k[0], 0) + 1; k[0] in gles and gles[k[0]].append((float(m[0]), float(m[1])))
                 if not big: t += W + 1.1 + (20 if ty == 3 and L > 60 else 0)
     out.sort(key=lambda s: (s[7], s[8])); open(f'{OUT}/auto.bin', 'wb').write(gzip.compress(np.array(out, '<i4').tobytes(), 9, mtime=0)); json.dump(dict(n=len(out), chains=[dict(kind=k[0], name=k[1], sub=k[2], w=k[3], col=k[4], **({'like': k[5]} if k[5] else {}), **({'big': 1} if k[7] == 'S' else {})) for k in C], streets=list(streets)), open(f'{OUT}/auto.json', 'w'), separators=(',', ':'), ensure_ascii=False)
     print(len(out), 'butiker', stat, len(streets), 'gator', os.path.getsize(f'{OUT}/auto.bin') // 1024, 'kB'); x = np.array(out)[:, :2] / 100; print('inom 600 m från the Strip/centrum', int((shapely.distance(shapely.points(x), STRIP) < 600).sum()))

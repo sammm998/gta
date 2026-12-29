@@ -120,11 +120,23 @@ S = [
     ('vapen', 'CANYON RIFLES', 'Guns and shooting range', (-115.2900, 36.1600), 17, ('8a5a42', '23201c', 'ffd9a0')),
     ('gym', 'SUMMIT STRENGTH', 'Gym', (-115.2950, 36.1620), 18, ('b9b2a4', '1f3a5a', 'ffffff')),
     ('diner', 'SAGE & STEAM COFFEE', 'Café', (-115.2980, 36.1580), 14, ('d6d0be', '3f5a3a', 'fff6dc'), 'kaffe'),
+    # --- läkare, tatuerare och biografer
+    ('klinik', 'STRIP SIDE URGENT CARE', 'Walk-in clinic', (-115.1665, 36.1130), 15, ('e6ebea', '14606a', 'ffffff')),
+    ('klinik', 'ARROYO CLINIC', 'Walk-in clinic', (-115.1370, 36.1300), 15, ('dfe4e0', '2a4a8a', 'ffffff')),
+    ('klinik', 'FIRST CREEK MEDICAL', 'Walk-in clinic', (-115.1480, 36.1600), 15, ('e4ded0', '1f6a4a', 'ffffff')),
+    ('klinik', 'WESTERN SKY URGENT CARE', 'Walk-in clinic', (-115.2800, 36.1590), 15, ('ddd6c6', '8a2f2a', 'ffffff')),
+    ('tatuering', 'BLACK LANTERN TATTOO', 'Tattoo studio', (-115.1690, 36.1000), 13, ('2a2426', '17120f', 'ff5a4a')),
+    ('tatuering', 'STEADY HAND INK', 'Tattoo studio', (-115.1530, 36.1580), 13, ('6a4a3a', '1a1c22', 'ffb45a')),
+    ('tatuering', 'NEEDLE & CACTUS', 'Tattoo studio', (-115.1400, 36.1690), 13, ('3a3a34', '1f3a2a', 'd8ff9a')),
+    ('bio', 'THE LONG REEL', 'Movie theater', (-115.1650, 36.1270), 18, ('3a1a1e', '5a0f16', 'ffcf7a')),
+    ('bio', 'EL CORTADO PICTURE HOUSE', 'Movie theater', (-115.1430, 36.1650), 18, ('c2a27a', '3a1210', 'ffe2a0')),
+    ('bio', 'STARLITE SIX', 'Movie theater', (-115.1370, 36.1120), 18, ('2a2c3a', '1a1c40', '9ad0ff')),
+    ('bio', 'CANYON VIEW CINEMA', 'Movie theater', (-115.2950, 36.1590), 18, ('b8a48a', '5a2a1a', 'ffe2b0')),
 ]
-AREA = dict(juvel=(150, 20000), klubb=(500, 20000), gym=(320, 20000), arkad=(260, 20000), kapell=(200, 9000), pant=(180, 9000), bank=(240, 9000), klader=(250, 9000), mat=(500, 9000), diner=(220, 5000), elektronik=(280, 9000), inredning=(350, 9000), frisor=(150, 9000), bil=(700, 9000), verkstad=(260, 6000), garage=(700, 9000), vapen=(800, 12000))
+AREA = dict(klinik=(230, 20000), tatuering=(170, 9000), bio=(500, 20000), juvel=(150, 20000), klubb=(500, 20000), gym=(320, 20000), arkad=(260, 20000), kapell=(200, 9000), pant=(180, 9000), bank=(240, 9000), klader=(250, 9000), mat=(500, 9000), diner=(220, 5000), elektronik=(280, 9000), inredning=(350, 9000), frisor=(150, 9000), bil=(700, 9000), verkstad=(260, 6000), garage=(700, 9000), vapen=(800, 12000))
 
 
-DJUP = {'bil': 20, 'garage': 19, 'vapen': 32, 'klubb': 21, 'gym': 17, 'kapell': 17}
+DJUP = {'bil': 20, 'garage': 19, 'vapen': 32, 'klubb': 21, 'gym': 17, 'kapell': 17, 'bio': 21}
 
 
 def lite():

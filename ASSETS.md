@@ -1,7 +1,7 @@
 # Källor och licenser
 | Resurs | Källa | Licens | Används till |
 |---|---|---|---|
-| Vägar, byggnader, vatten, spår, gatunamn | OpenStreetMap via Daylight v1.58 och Overture Maps 2026-12-16.0 (AWS Open Data) | ODbL – "© OpenStreetMap contributors" visas i spelet | `public/world/c`, `nav.bin`, `hotels.json` |
+| Vägar, byggnader, vatten, spår, gatunamn | OpenStreetMap via Daylight v1.58 och Overture Maps 2026-12-16.0 (AWS Open Data) | ODbL – "© OpenStreetMap contributors" visas i spelet | `public/world/c`, `nav.bin`, `hotels.json`, `lamps.bin`, `auto.bin` |
 | Terräng | USGS 3DEP 1/3" | Public domain | `terrain.bin`, blockens höjder |
 | Satellitbild (fjärrterräng) | Sentinel-2 L2A 2024-06-28 (AWS Open Data) | "Contains modified Copernicus Sentinel data 2024" | `public/world/sat` |
 | Material (asfalt, betong, puts, mattor …) | Poly Haven, namnen finns i `tools/assets/layers.json` | CC0 | `public/tex` |
@@ -14,6 +14,8 @@
 | Superbilar och lyxbilar | Egna, byggda av `tools/assets/car_lux.py` (egna märken och former) | Eget arbete | `public/models/car` |
 | Varubilder i shoppen | Foton tagna i spelet av `tools/test/varubilder.cjs` | Eget arbete | `public/shop` |
 | Tecken för mat och prylar | Egna teckningar i `src/ui/glyphs.ts` | Eget arbete | shoppen |
+| Kortfilmerna på bion, affischer | Egna, ritade av `src/ui/film.ts` och `src/world/shops3.ts` | Eget arbete | biografer |
+| Tatueringsmotiv | Egna, `src/gfx/inkart.ts` | Eget arbete | tatuerare, figurens armar |
 | Palmer och träd | Egna, `src/world/plants.ts` | Eget arbete | gator, parker, öken |
 | Typsnitt i spelet | Barlow Condensed (Jeremy Tribby), via @fontsource | SIL OFL 1.1 | `node_modules`, byggs in |
 | KTX2-avkodare | Basis Universal (Binomial) | Apache 2.0 | `public/basis` |

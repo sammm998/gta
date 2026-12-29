@@ -33,6 +33,7 @@ kbd{font:600 15px/1 var(--typ);min-width:26px;padding:6px 7px 5px;text-align:cen
 .hud .nyhet.ut{opacity:0;transition:opacity .5s}
 @keyframes in{from{opacity:0;transform:translateX(-12px)}}
 .hud.scen .fraga,.hud.scen .bas,.hud.scen .gata,.hud.scen .malet,.hud.scen .vagvisning,.hud.scen .radio{opacity:0}.hud.scen .text{bottom:64px;font-size:25px}
+.hud .bas,.hud .gata,.hud .malet{transition:opacity .8s}.hud.film .bas,.hud.film .gata,.hud.film .malet,.hud.film .vagvisning,.hud.film .radio{opacity:0}.hud.film .fraga.pa{opacity:.4;bottom:14px;transition:all .8s}
 .hud .malet{position:absolute;right:28px;top:26px;max-width:min(360px,34vw);display:grid;gap:2px;justify-items:end;text-align:right;text-shadow:0 0 4px rgba(0,0,0,.9),0 1px 8px rgba(0,0,0,.8);opacity:0;transition:opacity .3s}.hud .malet.pa{opacity:1}
 .hud .vagvisning.pa~.malet{top:108px}
 .hud .malet b{font-weight:500;font-size:22px;line-height:1.2;text-wrap:balance}.hud .malet small{font-size:17px;color:var(--dov)}.hud .malet em{font-style:normal;font-weight:600;font-size:34px;line-height:1;color:var(--barnsten);font-variant-numeric:tabular-nums}.hud .malet em.brattom{color:#ff6a4d}
