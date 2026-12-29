@@ -12,7 +12,7 @@ export function parsePacked(raw: ArrayBuffer): Packed {
   return { meta: h as unknown as Record<string, unknown>, a };
 }
 export async function loadPacked(url: string): Promise<Packed> {
-  const r = await fetch(url); if (!r.ok) throw new Error(`${url}: ${r.status}`); return parsePacked(await gunzip(await r.arrayBuffer()));
+  /* ett svar som aldrig kommer räknas som fel, så att det går att försöka igen */ const r = await fetch(url, typeof AbortSignal !== 'undefined' && 'timeout' in AbortSignal ? { signal: AbortSignal.timeout(45000) } : undefined); if (!r.ok) throw new Error(`${url}: ${r.status}`); return parsePacked(await gunzip(await r.arrayBuffer()));
 }
 /** Markmaterial, samma ordning som i build.py + egna. */
 export const M = { ROAD: 0, LOT: 1, WALK: 2, PLAZA: 3, GRASS: 4, GRAVEL: 5, DESERT: 6, MEDIAN: 7, POOL: 8, SAND: 9, GREEN: 10, RUNWAY: 11, BALLAST: 12, WATER: 13, PATH: 14, FIELD: 15, DIRT: 16, CURB: 17, CONC: 18, BARRIER: 19, METAL: 20, CLIFF: 21 } as const;

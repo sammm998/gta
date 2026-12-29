@@ -30,6 +30,8 @@ export function stage(o: Object3D, done: () => void, stop?: () => boolean): void
 export function feed(): void {
   LIVE.sent = sent; spent = shade = sent = 0; if (!queue.length) return; const t = performance.now(); while (queue.length) { const q = queue[0]!; if (q.stop?.()) { queue.shift(); continue; } while (q.i < q.m.length) { sent += send(q.m[q.i++]!); if (sent > LIVE.bytes * .7 || performance.now() - t > 2.5) return; } queue.shift(); q.done(); return; }
 }
+/** Bakom svart skärm behövs inga portioner: allt som väntar läggs in direkt. */
+export function drain(): void { while (queue.length) { const q = queue.shift()!; if (!q.stop?.()) q.done(); } }
 /** Bakom laddningsbilden: skickar allt som redan finns. */
 export async function sendAll(o: Object3D): Promise<number> { if (!R) return 0; let n = 0, k = 0; for (const m of meshes(o)) { const b = send(m); n += b; k += b; if (k > 1.2e7) { k = 0; await new Promise(r => setTimeout(r)); } } return n; }
 /** Väntar tills alla påbörjade grafikprogram är klara. */

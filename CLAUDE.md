@@ -22,7 +22,7 @@
 - Starta aldrig om dev-servern medan ett prov kör. Tunga delar körs var för sig, högst två webbläsare åt gången.
 - Spela ett manus: `node tools/test/play.cjs "q=low&still" tools/test/hotell.cjs` (se `PLAN.md`).
 
-- Shoppen (P), köp och teleport: `tools/test/shop.cjs` (`DEL=shop,kop,karta,flytt`). Vardagslivet: `tools/test/liv.cjs` (`DEL=klubb,gym,kapell,arkad,juvel,klinik,tatuering,bio,pant,bank,ran`). Jobben: `tools/test/jobb.cjs` (`DEL=taxi,mat`, `N=2`). Minne: `tools/test/minne.cjs`.
+- Shoppen (P), köp och teleport: `tools/test/shop.cjs` (`DEL=shop,kop,karta,flytt`). Vardagslivet: `tools/test/liv.cjs` (`DEL=klubb,gym,kapell,arkad,juvel,klinik,tatuering,bio,pant,bank,ran`). Jobben: `tools/test/jobb.cjs` (`DEL=taxi,mat`, `N=2`). Minne: `tools/test/minne.cjs`. Dåligt nät: `tools/test/startfel.cjs` (starten), `natfel.cjs` (kartan, körs med `play.cjs`).
 - Nya varor i shoppen: lägg till i `src/game/stock.ts` (fordon) eller `goods.ts`, ta foto med `node tools/test/varubilder.cjs bil|flyg|bat|klader [id]`. Titta på en bilmodell utan webbläsare: `python tools/assets/look_car.py`.
 - Hotellens fasader i gatuplan: `src/world/podskin.ts` (`BY` = hotell → fasad). Trädgårdar och trottoarlampor: `tools/map/efterbygg.py`, sedan `lampspill.py`; körs efter `build.py`. Sist av allt `node tools/map/entretak.mjs` (hur djupa entrétaken får vara). Prov: `npx vitest run tests/gatan.test.ts tests/flyt.test.ts`.
 - Nya butiker: en rad i listan `S` i `tools/map/shops.py`; `insida.cjs` tar också butiker (`insida.cjs utmapp klubb34,gym54 lobby`). Kör `npx vitest run tests/shops.test.ts`.

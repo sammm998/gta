@@ -3,7 +3,7 @@
   python tools/map/walk.py            # behöver data/cache/prep.pkl från build.py prep
 OSM:s egna gångvägar används där de finns. Gator utan ritad trottoar får linjer mitt på den trottoar som spelet bygger.
 """
-import glob, math, os, sys, time
+import glob, json, math, os, sys, time
 from collections import defaultdict
 import numpy as np, shapely
 from shapely import STRtree, LineString, Point
@@ -171,6 +171,7 @@ def main():
     for (x, z), js in order.items():
         js = np.array(js); used, iv = np.unique(np.r_[ea[js], eb[js]], return_inverse=True); iv = iv.ravel(); k = len(js); q = pos[used]
         b_ = Bin(); b_.put('id', used.astype(np.int32)); b_.put('p', np.round((q - [x * KM, z * KM, 0]) * 20).astype(np.int32).ravel()); b_.put('e', np.c_[iv[:k], iv[k:], em[js, 0], np.round(em[js, 1] * 50), ctl[js]].astype(np.int32).ravel()); f = f'{out}/{x}_{z}.bin'; b_.save(f); tot += os.path.getsize(f)
+    json.dump(sorted(os.path.basename(f)[:-4] for f in glob.glob(f'{out}/*.bin')), open(f'{out}/lista.json', 'w'), separators=(',', ':'))   # spelet frågar bara efter rutor som finns
     print('rutor', len(order), round(tot / 1e6, 1), 'MB', round(time.time() - t0), 's')
 
 

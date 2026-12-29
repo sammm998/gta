@@ -23,7 +23,7 @@ export const line = (d: N, w: N, aa: N): N => smoothstep(w.add(aa), max(w.sub(aa
 
 /** Markmaterial: [lager, meter per kakel, färg (sRGB), råhet x, normalstyrka] i samma ordning som M i format.ts. */
 const GM: [number, number, string, number, number][] = [
-  [TEX.asphalt, 3.2, '7d7a74', .97, 1], [TEX.asphalt2, 3.4, '73716c', 1, 1], [TEX.concrete, 3, 'b9b2a6', .95, .8], [TEX.concrete, 2.4, 'bcaf9e', .95, .8], [TEX.grass, 2.2, '667a3e', 1, 1], [TEX.gravel, 2.6, 'ac967f', 1, 1.1], [TEX.gravel, 3.1, 'b89f81', 1, 1], [TEX.gravel, 2.2, 'aa937a', 1, 1],
+  [TEX.asphalt, 3.2, '66635e', .97, 1], [TEX.asphalt2, 3.4, '64615c', 1, 1], [TEX.concrete, 3, 'b9b2a6', .95, .8], [TEX.concrete, 3.6, 'bcaf9e', .95, .35], [TEX.grass, 2.2, '667a3e', 1, 1], [TEX.gravel, 2.6, 'ac967f', 1, 1.1], [TEX.gravel, 3.1, 'b89f81', 1, 1], [TEX.gravel, 2.2, 'aa937a', 1, 1],
   [TEX.whitetile, 1.4, '86ccd4', .5, .4], [TEX.sand, 5, 'd0b993', 1, .8], [TEX.grass, 2.6, '5d7c38', 1, .8], [TEX.concrete, 5, '918e89', .95, .7], [TEX.gravel, 1.8, '8a8279', 1, 1.2], [TEX.dry, 4, '4d5a56', .6, .6], [TEX.concrete, 2.6, 'aea698', .95, .8], [TEX.grass, 3, '6b7f41', 1, .8],
   [TEX.gravel, 3.7, 'ad9275', 1, 1], [TEX.conc2, 2.2, 'c0bab0', .95, .7], [TEX.conc2, 3.4, 'bbb5aa', .95, .9], [TEX.conc2, 3, 'c3bdb3', .95, .8], [TEX.corr, 2, 'a4a7a9', .8, .25], [TEX.rock, 9, 'a4745a', 1, 1.2],
 ];
@@ -37,7 +37,8 @@ export const wet = (c: N, r: N, n: N, flat: N): { c: N; r: N; n: N; pud: N } => 
 };
 
 /** Blöt mark speglar husen omkring i stället för bara himlen. */
-const wetMirror = (n: N, r: N, flat: N): N => { if (!PROBE.size) return vec3(0); const V = normalize((positionWorld as N).sub(cameraPosition)) as N, R = reflect(V, n) as N, nv = clamp(dot(V, n).negate(), 0, 1), l = probeLight(vec3(R.x, abs(R.y), R.z), r); return max(l, l.mul(.8)).mul(envF(r, nv)).mul(smoothstep(0, .25, G.wet)).mul(flat); };
+/** Husens ljus i marken. Våt mark speglar tydligt; torr asfalt som slitits blank av trafiken ger svaga, utdragna stråk av skyltarna på natten (väg = 1). */
+const wetMirror = (n: N, r: N, flat: N, väg: N = float(0)): N => { if (!PROBE.size) return vec3(0); const V = normalize((positionWorld as N).sub(cameraPosition)) as N, R = reflect(V, n) as N, nv = clamp(dot(V, n).negate(), 0, 1), våt = smoothstep(0, .25, G.wet) as N, q = mix(min(r, .5), r, våt) as N, l = probeLight(vec3(R.x, abs(R.y), R.z), q); return max(l, l.mul(.8)).mul(envF(q, nv)).mul(mix((G.night as N).mul(väg).mul(.5), float(1), våt)).mul(flat); };
 /** mirror = speglar kvarteret när det är blött. Varianten utan används när själva spegelbilden ritas. */
 /** Satellitens markfärg över hela kartan. Ger öknen och bergen rätt ton: brunt vid Hoover Dam, rött vid Red Rock. Bilden sätts av Terrain.load. */
 export const satMap = texture(new DataTexture(new Uint8Array([184, 160, 130, 255]), 1, 1)) as N, satBox = uniform(new Vector4(0, 0, 1, 1)).setGroup(renderGroup as never) as N;
@@ -80,7 +81,7 @@ export function groundMaterial(mirror = true): MeshStandardNodeMaterial {
   c = c.mul(smoothstep(.05, .5, noise(vec2(uv().x.mul(.4), uv().y.mul(3)))).mul(bar).mul(-.35).add(1));
   r = max(r, loose.mul(.86)); const flatFar = far.mul(loose).mul(.9).oneMinus() as N, o = wet(c.mul(mix(float(1), tb.z.mul(.5).add(.5), flatFar)), r, tn(tb, gb.z.mul(flatFar)), wall.oneMinus());
   const T = normalize(mix(vec3(1, 0, 0), vec3(nw.z, 0, nw.x.negate()), wall)), B = normalize(mix(vec3(0, 0, -1), vec3(0, 1, 0), wall)); const nrm = normalize(T.mul(o.n.x).add(B.mul(o.n.y)).add(nw.mul(o.n.z)));
-  m.colorNode = o.c; m.roughnessNode = clamp(o.r, .03, 1); m.metalnessNode = metal.mul(.7); m.normalNode = transformNormalToView(nrm as never); /* solbelysta väggar och mark runt om lyser upp skuggorna på gatan */ m.emissiveNode = cityE(o.c, nrm.y).mul(lfOut(positionWorld).mul(road.mul(2.6).sub(.3)).add(1)).add(o.c.mul(vec3(G.groundRad as N)).mul(max(nw.y, 0).mul(.42))).add(mirror ? wetMirror(nrm, o.r, wall.oneMinus()) : vec3(0)); if (mirror && PROBE.size) m.userData.probe = groundMaterial(false); return m;
+  m.colorNode = o.c; m.roughnessNode = clamp(o.r, .03, 1); m.metalnessNode = metal.mul(.7); m.normalNode = transformNormalToView(nrm as never); /* solbelysta väggar och mark runt om lyser upp skuggorna på gatan */ m.emissiveNode = cityE(o.c, nrm.y).mul(lfOut(positionWorld).mul(road.mul(2.6).sub(.3)).add(1)).add(o.c.mul(vec3(G.groundRad as N)).mul(max(nw.y, 0).mul(.42))).add(mirror ? wetMirror(normalize(mix(nw, nrm, smoothstep(0, .25, G.wet).mul(.7).add(.3))), o.r, wall.oneMinus(), road) : vec3(0)); if (mirror && PROBE.size) m.userData.probe = groundMaterial(false); return m;
 }
 
 /** Vägmarkeringar och slitage ovanpå vägbanan. Bandens uv = (meter från vänsterkant, meter längs vägen). */

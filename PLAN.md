@@ -82,6 +82,12 @@ Senast uppdaterad: fas A–F klara, fas G och H byggda och i slutprov.
 - **Reklamskärmar:** hotellens stora skärmar växlar mellan hotellets namn och 18 egna reklambilder (`src/gfx/adart.ts`), på dagen och på natten.
 - **Hotelltaken:** fläktaggregat i rader, kanaler, kyltorn, takfönster och trapphus (`src/world/rooftop.ts`). Stadens dis lyser svagt på tak och torn om natten (`valTex.g` i `citylights.ts`).
 - **Mindre minne:** dukar som ritats en gång krymps när grafikkortet fått bilden (`once()` i `gfx/textures.ts`), omkring 120 MB. En sådan bild får inte ritas om efteråt.
+- **Hotellens gatufönster:** bakom glaset syns ett brett rum med spelautomater, restaurangbord, taklampor och matta. Allt räknas i bildpunkten (`HO`, `layer` i `gfx/facade.ts`), inga nya former. Alltid tänt på natten.
+- **Mirages trädgård** har stiglampor och strålkastare, **Caesars cypresser** är byggda av kvistar och belyses nerifrån (`hotelfeatures.ts`). Neon speglas svagt även i torr asfalt på natten (`wetMirror` i `worldmat.ts`), asfalten är mörkare på dagen.
+- **Ljuspelarna** vid dörrar och uppdrag har mjuka kanter (`marker.ts`). Pinjer på the Strip är nu samma lövträd som i verkligheten i stället för en strandbuske.
+- **Gångkartor:** `public/world/walk/lista.json` (skrivs av `walk.py`) säger vilka rutor som finns, så spelet frågar inte efter kartor som saknas.
+- **Tål dåligt nät:** filer som misslyckas hämtas om (`core/retry.ts`), kvarter som inte kom fram provas igen (`fail`, `hire` i `world.ts`) och en död arbetartråd byts ut. Tidigare gav en enda missad fil ett hål i kartan för alltid, eller stoppade starten. Kommer inte ens huvudfilen fram laddar sidan om sig själv (`index.html`). Prov: `tools/test/startfel.cjs` och `natfel.cjs`.
+- Omprovat den 29 december: alla tio uppdrag, turerna, telefonen, siren, vinka in bil, loppen strip, tak, damm och mead. Inga fel (på mead hann testföraren inte få medalj).
 
 ## Bygga om kartdata (behövs normalt inte, resultatet ligger i public/world)
 `cd tools/map; python fetch_osm.py; fetch_dem.py; fetch_sat.py; build.py; hotels.py; rail.py; extra.py stad; streets.py; airport.py; efterbygg.py; lampspill.py`, sedan `node tools/map/entretak.mjs` från projektets mapp (behöver duckdb, shapely, numpy, scipy, rasterio, pillow). Rådata hamnar i `data/raw` (ej i Git).
@@ -90,7 +96,7 @@ Senast uppdaterad: fas A–F klara, fas G och H byggda och i slutprov.
 `npm run build`, `npx vite preview --port 5174`, sedan `URL=http://localhost:5174`. Högst två testwebbläsare samtidigt (minne). Starta dev-servern med `NOHMR=1 npm run dev` när kod ändras medan tester går. För bilder med speglingar (`q=medium` och upp): `RUTOR=9`, annars är spegelkuben inte klar. Kontrollvyn `view.html` tar `inn=<hotell>&rum=lobby|standard|svit|penthouse|tak&ix=&iz=&iyaw=&tom`.
 
 ## Kvar att förbättra (realism), tas i fas I
-Palmkronor klumpiga på avstånd, buskar med för stora blad, tunna bokstäver i dagsljus på Resorts World och Planet Hollywood, luftledningar och gatunamnsskyltar saknas, Luxors ljusstråle. Polisbilar kan fastna mot stolpar när de vänder i trånga gator (ersätts då av en ny bil).
+Palmkronor lite suddiga på avstånd, buskar med för stora blad, trottoarerna på the Strip smalare än i verkligheten, färgsteg i terrängen långt bort. Polisbilar kan fastna mot stolpar när de vänder i trånga gator (ersätts då av en ny bil).
 
 ## Beslut och begränsningar
 - Ägaren vill att hotellen ser ut som de verkliga; bilar, butiker, figurer är egna.
