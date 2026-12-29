@@ -148,6 +148,8 @@ export function buildChunk(key: string, d: Packed, lod = 0, doors: number[][] = 
   const cb = a.cb as Int32Array | undefined; if (cb) for (let i = 0; i < cb.length; i += 5) { const A: Pt = [cb[i]! * S, cb[i + 1]! * S], E: Pt = [cb[i + 2]! * S, cb[i + 3]! * S], L = Math.hypot(E[0] - A[0], E[1] - A[1]), tx = (E[0] - A[0]) / L, tz = (E[1] - A[1]) / L, n = Math.max(1, Math.ceil(L / 8)); for (let k = 0; k < n; k++) { const m = (k + .5) / n, x = A[0] + (E[0] - A[0]) * m, z = A[1] + (E[1] - A[1]) * m; const i0 = D.n; for (const [u, v] of [[-1, -1], [1, -1], [1, 1], [-1, 1]] as const) { const px = x - tz * u * 1.6 + tx * v * L / n / 2, pz = z + tx * u * 1.6 + tz * v * L / n / 2; D.v(px, (inside(px, pz) ? hAt(px, pz) : hAt(x, z)) + .026, pz, 0, 1, 0, u * 1.6, (m * L) + v * L / n / 2, 2, cb[i + 4]!, 0, 0); D.e(3.2, L, 0, 0); } D.q(i0, i0 + 1, i0 + 2, i0 + 3); } }
 
   // ------------------------------------------------------------ broar och gångbroar
+  /** Leder trappan upp någonstans? Kartans småtrappor där marken är plan i vår höjddata blir annars räcken utan steg mitt på ett torg. */
+  const climbs = (q: [number, number, number][]): boolean => { let L = 0, lo = 1e9, hi = -1e9; q.forEach((p, i) => { lo = Math.min(lo, p[2]); hi = Math.max(hi, p[2]); if (i) L += Math.hypot(p[0] - q[i - 1]![0], p[1] - q[i - 1]![1]); }); return hi - lo > .3 && (hi - lo) / Math.max(1, L) > .1 || q.some(p => p[2] - hAt(p[0], p[1]) > .8); };
   const deck = (q: [number, number, number][], w: number, kind: number) => { // kind 0 väg, 1 gångbro, 2 trappa, 3 rulltrappa
     const Q = q, hw = w / 2, th = kind === 0 ? 1.35 : .55, top = kind === 0 ? M.ROAD : M.CONC; const L: Pt[] = [], R: Pt[] = [], Y: number[] = [], V: number[] = [];
     strips(Q, hw, (l, r, y, v) => { L.push(l); R.push(r); Y.push(y + (kind ? .15 : 0)); V.push(v); });
@@ -166,7 +168,7 @@ export function buildChunk(key: string, d: Packed, lod = 0, doors: number[][] = 
   };
   const lines = (b?: Int32Array, v?: Int32Array, w = 4) => { const r: { h: number[]; q: [number, number, number][] }[] = []; if (!b || !v) return r; let k = 0; const ni = w === 13 ? 8 : 2; for (let i = 0; i < b.length; i += w) { const q: [number, number, number][] = []; for (let j = 0; j < b[i + ni]!; j++, k++) q.push([v[k * 3]! * S, v[k * 3 + 1]! * S, lo + v[k * 3 + 2]! * S]); r.push({ h: [...b.subarray(i, i + w)], q }); } return r; };
   for (const { h, q } of lines(a.db as Int32Array, a.dv as Int32Array, 4)) deck(q, h[1]! / 100, 0);
-  for (const { h, q } of lines(a.fb as Int32Array, a.fv as Int32Array, 3)) deck(q, h[1]! / 100, h[0] === 0 ? 1 : h[0] === 2 ? 2 : 3);
+  for (const { h, q } of lines(a.fb as Int32Array, a.fv as Int32Array, 3)) if (!h[0] || climbs(q)) deck(q, h[1]! / 100, h[0] === 0 ? 1 : h[0] === 2 ? 2 : 3);
   // räls och monorail
   for (const { h, q } of lines(a.tb as Int32Array, a.tv as Int32Array, 3)) for (let i = 1; i < q.length; i++) {
     const A = q[i - 1]!, E = q[i]!, tx = E[0] - A[0], tz = E[1] - A[1], L = Math.hypot(tx, tz), rot = Math.atan2(tx, tz), mx = (A[0] + E[0]) / 2, mz = (A[1] + E[1]) / 2, y = Math.min(A[2], E[2]);

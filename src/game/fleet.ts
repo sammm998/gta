@@ -6,7 +6,7 @@ const LIV: [number, number, number][][] = [[[.55, .012, .012], [.78, .77, .74]],
 /** Var det finns farkoster, för kartan. Egna företagsnamn. */
 export const BASES: { name: string; sub: string; x: number; z: number; pads?: number }[] = [
   { name: 'Mesa Sky Tours', sub: 'Helicopters near the Strip', x: 71, z: 4095, pads: 6 }, { name: 'Copper Rotor', sub: 'Helicopter tours', x: 545, z: 2950, pads: 5 }, { name: 'North Las Vegas Airport', sub: 'Small planes for hire', x: -1900, z: -10350 }, { name: 'Henderson Executive', sub: 'Small planes and helicopters', x: 3150, z: 16000, pads: 4 }, { name: 'Harry Reid, private terminal', sub: 'Small planes for hire', x: 210, z: 3700 }, { name: 'Boulder City Airport', sub: 'Small planes near Lake Mead', x: 28000, z: 18480 },
-  { name: 'Lake Mead Marina', sub: 'Boats and jet skis', x: 36382, z: 9058 }, { name: 'Callville Bay', sub: 'Boats on Lake Mead', x: 41345, z: -2945 }, { name: 'Lake Las Vegas', sub: 'Jet skis and boats', x: 23735, z: -112 }];
+  { name: 'Lake Mead Marina', sub: 'Boats and jet skis', x: 36382.2, z: 9059.6 }, { name: 'Callville Bay', sub: 'Boats on Lake Mead', x: 41345, z: -2945 }, { name: 'Lake Las Vegas', sub: 'Jet skis and boats', x: 23735, z: -112 }];
 export class Fleet {
   private spots: Spot[] = []; private t = 0; private docks = 0; private open: Car | null = null; constructor(readonly g: Game) { this.base(); g.places.push(() => this.places()); }
   /** Var båtar får ligga: läggs till när bryggorna byggs. */

@@ -1,5 +1,5 @@
 /** Särskilda platser utanför hotellen: flygterminaler, kontrolltorn, arena, mässhallar, kulturhus, Chinatown, Container Park, portbågar och Hoover Dam. Lägen: PL i tools/map/hotels.py. */
-import type { MeshStandardNodeMaterial } from 'three/webgpu'; import { HB, type LandmarkDef, ST } from './hotelkit'; import type { Kit, V3 } from './kit'; import { area2, inRing, mulberry, type Pt } from './meshbuild'; import { type Built, finish } from './hotels'; import { TEX } from '../gfx/textures';
+import type { MeshStandardNodeMaterial } from 'three/webgpu'; import { HB, type LandmarkDef, ST } from './hotelkit'; import type { Kit, V3 } from './kit'; import { area2, inRing, mulberry, type Pt } from './meshbuild'; import { type Built, finish } from './hotels'; import { TEX } from '../gfx/textures'; import { roman } from './romanplaza';
 type M = { build: MeshStandardNodeMaterial }; type F = (l: LandmarkDef, m: M) => Built; const TAU = Math.PI * 2;
 interface Edge { x: number; z: number; nx: number; nz: number; L: number; ry: number; A: Pt; E: Pt }
 const edges = (q: Pt[]): Edge[] => q.map((A, j) => { const E = q[(j + 1) % q.length]!, L = Math.hypot(E[0] - A[0], E[1] - A[1]) || 1e-6, nx = (E[1] - A[1]) / L, nz = -(E[0] - A[0]) / L; return { x: (A[0] + E[0]) / 2, z: (A[1] + E[1]) / 2, nx, nz, L, ry: Math.atan2(nx, nz), A, E }; });
@@ -137,4 +137,4 @@ const station: F = (l, mats) => {
   for (const e of [-1, 1]) { const p = P(rm, D * e + .12 * e); b.sign(l.name, 'glass', p[0], y + 5.4, p[1], ry + (e < 0 ? Math.PI : 0), .8, '20303a', .2); const q = P(0, tz + 1.82); if (e > 0) b.sign('MONORAIL', 'glass', q[0], 3.1, q[1], ry, .5, 'ffffff', 1.6); } for (const z of [-L / 4, L / 4]) for (const f of [0, Math.PI]) { const p = P(0, z + (f ? -.2 : .2)); b.sign(l.name, 'glass', p[0], y + 3.1, p[1], ry + f, .34, 'ffffff', 1.5); } k.at(X, 0, Z, ry).c('16323e', .4, .2, .3); for (const z of [-L / 4, L / 4]) k.box(0, y + 3.1, z, 3.4, .62, .34); k.at();
   b.floors.push({ r: [P(-w / 2, -L / 2), P(w / 2, -L / 2), P(w / 2, L / 2), P(-w / 2, L / 2)], y }); b.lamp(X, y + 3, Z, 40, [.08, .075, .06]); return finish(b, l.id, l.name, mats, L / 2 + 6);
 };
-export const PLACES: Record<string, F> = { terminal, atc, arena, hall, smith, mob, neon, containers, china, gateway, hoover, station, kiosk };
+export const PLACES: Record<string, F> = { terminal, atc, arena, hall, smith, mob, neon, containers, china, gateway, hoover, station, kiosk, roman };

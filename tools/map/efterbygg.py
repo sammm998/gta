@@ -1,4 +1,4 @@
-"""Det som läggs till i kvarteren efter build.py: trottoarlampor längs the Strip och hotellens trädgårdar. Ändrar public/world/c/*.bin.
+"""Det som läggs till i kvarteren efter build.py: trottoarlampor, bänkar, papperskorgar och tidningsställ längs the Strip samt hotellens trädgårdar. Ändrar public/world/c/*.bin.
   python tools/map/efterbygg.py            # behöver data/cache/prep.pkl. Kan köras om: det som lades till förra gången tas bort först (rubriken 'bas' i filen).
   Kör sedan python tools/map/lampspill.py (lampor som lyser över kvartersgränser).
 """
@@ -9,7 +9,8 @@ from shapely import STRtree
 from shapely.geometry import LineString, Point, Polygon, box
 from config import *
 CACHE = f'{ROOT}/data/cache'; OUT = f'{ROOT}/public/world'; STEG, S = 24.0, 50   # meter mellan lamporna, heltal per meter i filen
-LAMP, SIGNAL, PARKED = 0, 2, 16; GRASS, GRAVEL, DIRT = 4, 5, 16; PALM, DATE, MESQ, PINE, SHRUB, AGAVE, OLEA = 0, 1, 2, 3, 4, 5, 10
+LAMP, SIGNAL, BIN, BENCH, NEWS, PARKED = 0, 2, 5, 6, 14, 16; GRUPP = 44.0   # meter mellan bänkgrupperna
+GRASS, GRAVEL, DIRT = 4, 5, 16; PALM, DATE, MESQ, PINE, SHRUB, AGAVE, OLEA = 0, 1, 2, 3, 4, 5, 10
 # Trädgårdar: hotell, ruta (x0, z0, x1, z1), marksorter som blir gräs, kvadratmeter per planta, blandning. The Mirage är en byggarbetsplats på dagens karta, men i spelet står hotellet kvar med sin tropiska trädgård.
 TRADGARD = [('mirage', (-480, -1070, 130, -540), (DIRT,), 52, [(PALM, .34), (DATE, .10), (OLEA, .26), (SHRUB, .20), (MESQ, .10)])]
 
@@ -38,8 +39,25 @@ def main():
                 if any(math.hypot(x - u[0], z - u[1]) < STEG - 3 for u in ny) or any(gator[i][0].distance(P) < gator[i][1] + .9 for i in GT.query(P.buffer(22))) or any(bl[i][10].distance(P) < 1.2 for i in hus.query(P.buffer(3))): continue
                 ny.append((x, z, math.atan2(tx, tz)))
             d += 6.0
+    # bänk och papperskorg med ryggen mot gatan, var tredje grupp har tidningsställ. Fritt från korsande gator, hus, lampor och entréer.
+    mob, mitt = [], []; fri = lambda P, r: not any(gator[i][0].distance(P) < gator[i][1] + .75 for i in GT.query(P.buffer(22))) and not any(bl[i][10].distance(P) < r for i in hus.query(P.buffer(4)))
+    for e in n.edges:
+        w = W[e['w']]; q = np.asarray(e['q'])
+        if w['nm'] != 'South Las Vegas Boulevard' or w['bridge'] or w['tunnel'] or not (-2750 < q[:, 1].mean() < 3750): continue
+        L = LineString(q); d = 5.0
+        while d < L.length - 5:
+            for sida in (1,) if w['ow'] else (1, -1):
+                def pa(s, ut=1.35):
+                    p, a, b = L.interpolate(s), L.interpolate(max(0, s - .5)), L.interpolate(min(L.length, s + .5)); tx, tz = b.x - a.x, b.y - a.y; l = math.hypot(tx, tz) or 1; o = sida * (w['w'] / 2 + ut); return p.x - tz / l * o, p.y + tx / l * o, math.atan2(-tz * sida, tx * sida)
+                x, z, a = pa(d)
+                if any(math.hypot(x - u[0], z - u[1]) < GRUPP for u in mitt): continue
+                G = [(BENCH, *pa(d)), (BIN, *pa(d + 1.6))] + ([(NEWS, *pa(d - 2.6))] if len(mitt) % 3 == 0 else [])
+                if any(not fri(Point(g[1], g[2]), 1.4) or any(math.hypot(g[1] - u[0], g[2] - u[1]) < 1.7 for u in ny) or any(abs((g[1] - t[0]) * t[3] - (g[2] - t[1]) * t[2]) < 26 and -6 < (g[1] - t[0]) * t[2] + (g[2] - t[1]) * t[3] < 34 for t in dorr) for g in G): continue
+                mitt.append((x, z)); mob += G
+            d += 3.0
     per = defaultdict(list)
-    for x, z, a in ny: per[math.floor(x / CHUNK), math.floor(z / CHUNK)].append((x, z, a))
+    for x, z, a in ny: per[math.floor(x / CHUNK), math.floor(z / CHUNK)].append((LAMP, x, z, a))
+    for g in mob: per[math.floor(g[1] / CHUNK), math.floor(g[2] / CHUNK)].append(g)
     # trädgårdar: marken blir gräs och får plantor, fritt från hus, entréer och vulkanens lagun
     H = {h['id']: h for h in json.load(open(f'{OUT}/hotels.json'))['hotels']}; gron = defaultdict(list); rnd = np.random.default_rng(7); hh = [Polygon(p).buffer(2.5) for h in H.values() for p in h['pod'] + [t['p'] for t in h['tow']]]; HT = STRtree(hh)
     for hid, (x0, z0, x1, z1), frm, yta, bl_ in TRADGARD:
@@ -58,10 +76,10 @@ def main():
             while len(d) % 4: d += b'\0'
             q = np.vstack([A(k, '<i4').reshape(-1, n), np.array(rader, '<i4').reshape(-1, n)]) if h['a'].get(k) else np.array(rader, '<i4'); h['a'][k] = ['i4', len(d), int(q.size)]; d += q.astype('<i4').tobytes()
         add = []; pp = A('pp', '<i4').reshape(-1, 5)
-        for x, z, a in per.get((cx, cz), []):
+        for t, x, z, a in per.get((cx, cz), []):
             X, Z = x - cx * CHUNK, z - cz * CHUNK; D = np.hypot(pp[:, 1] / S - X, pp[:, 2] / S - Z); nara = {LAMP: 7, 1: 8, SIGNAL: 4, PARKED: 0}
-            if any(k < nara.get(int(v), 1.6) for k, v in zip(D, pp[:, 0]) if k < 9): continue
-            add.append([LAMP, round(X * S), round(Z * S), int(round((a % (2 * math.pi)) / (2 * math.pi) * 65535)), 1])
+            if any(k < (nara.get(int(v), 1.6) if t == LAMP else 0 if v == PARKED else 1.7) for k, v in zip(D, pp[:, 0]) if k < 9): continue
+            add.append([t, round(X * S), round(Z * S), int(round((a % (2 * math.pi)) / (2 * math.pi) * 65535)), 1])
         plant = []
         if gron.get((cx, cz)):
             pm, pr, pc, pv = A('pm', 'u1').copy(), A('pr', '<u2'), A('pc', '<u2'), A('pv', '<i2').reshape(-1, 2) / S; ri = vi = 0; ps = pp[pp[:, 0] != PARKED][:, 1:3] / S
@@ -91,8 +109,8 @@ def main():
         if not (add or plant or bas['pm'] or forr): continue
         if add: lagg('pp', add, 5)
         if plant: lagg('tr', plant, 5)
-        skriv(p, h, bytes(d)); tot += len(add); trad += len(plant); print(cx, cz, '+', len(add), 'lampor', len(plant), 'plantor', len(bas['pm']), 'gräsytor')
-    print(tot, 'trottoarlampor', trad, 'plantor')
+        skriv(p, h, bytes(d)); tot += len(add); trad += len(plant); print(cx, cz, '+', len(add), 'lampor och bänkar', len(plant), 'plantor', len(bas['pm']), 'gräsytor')
+    print(tot, 'trottoarlampor, bänkar, papperskorgar och tidningsställ,', trad, 'plantor')
 
 
 if __name__ == '__main__': main()

@@ -28,6 +28,7 @@
 - Hotellens fasader i gatuplan: `src/world/podskin.ts` (`BY` = hotell → fasad). Trädgårdar och trottoarlampor: `tools/map/efterbygg.py`, sedan `lampspill.py`; körs efter `build.py`. Sist av allt `node tools/map/entretak.mjs` (hur djupa entrétaken får vara). Prov: `npx vitest run tests/gatan.test.ts tests/flyt.test.ts`.
 - Nya butiker: en rad i listan `S` i `tools/map/shops.py`; `insida.cjs` tar också butiker (`insida.cjs utmapp klubb34,gym54 lobby`). Kör `npx vitest run tests/shops.test.ts`.
 - Stadens vanliga butiker (22 555): kedjorna i `tools/map/chains.py`, byggs om med `python tools/map/autoshops.py` (2 min). Efter ändring: prova varje dörr med `SKRIV=0/3`, `1/3`, `2/3` `npx vitest run tests/auto.test.ts -t "hela kartan"` samtidigt, bygg om igen. I webbläsare: `tools/test/autobutik.cjs` (`PLATS=x,z`, `KEDJA=`, `BILD=1`).
+- Livet på gatan (bänk, bankomat, tidning, buss, barer på Roman Plaza): `node tools/test/play.cjs "q=low&still" tools/test/ute.cjs 640 360` (`DEL=bank,atm,tidning,buss,bar,stol`, `BILD=1`). Körs mot dev-servern.
 - Bilhall och superbilar: `tools/test/bilhall.cjs`, `superbil.cjs`.
 - F3 i spelet visar bilder/s och vad som orsakade senaste hacken. Samma siffror skickas anonymt till `/perf` på vår server och syns i Railways logg som rader med `PERF` (kan stängas av i menyn).
 - Vapenaffär och skjutbana: `tools/test/vapen.cjs` (`DEL=affar,bana,kop,ute`).

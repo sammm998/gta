@@ -95,6 +95,11 @@ Senast uppdaterad: fas A–F klara, fas G och H byggda och i slutprov.
 - **Hack framför hotellen borta:** alla anställdas arbetsställningar räknades ut på en och samma bildruta när lobbyn blev klar (436 ms i testmiljön vid Venetian). Nu högst 3 ms per ruta (`POSES` i `anim/work.ts`); värsta rutan blev 111 ms, Caesars under 60, Wynn 68.
 - **Regn:** pölar speglar vanliga väggar i rätt ljusstyrka (bara skyltar och lampor förstärks, `probe.ts`), dropparna krusar ytan, och i grus, sand och gräs sjunker vattnet undan (`porös` i `worldmat.ts`).
 - **Tål dåligt nät:** filer som misslyckas hämtas om (`core/retry.ts`), kvarter som inte kom fram provas igen (`fail`, `hire` i `world.ts`) och en död arbetartråd byts ut. Tidigare gav en enda missad fil ett hål i kartan för alltid, eller stoppade starten. Kommer inte ens huvudfilen fram laddar sidan om sig själv (`index.html`). Prov: `tools/test/startfel.cjs` och `natfel.cjs`.
+- **Roman Plaza** (`src/world/romanplaza.ts`): torget mellan Caesars och the Strip är byggt efter verkligheten, med dammar och hästfontäner, cypresser, rundel med ryttarstaty och blommor, tältet THE VELVET TENT, terrassen SPANISH STEPS, pelarhall, barer, biljettkiosk, ljusslingor och flamväggen på INFERNO KITCHEN. Förut var det en tom stenplan.
+- **Livet ute på gatan** (`src/game/outside.ts`): sätt dig på bänkar och caféstolar (E), ta bussen från alla 3 159 hållplatser till tio mål (dagskort $6), använd bankomater, ta gratistidningen och få tips för kvällen, handla i barerna på Roman Plaza.
+- **The Strips trottoarer** har fått bänkar, papperskorgar och tidningsställ var 44:e meter (`efterbygg.py`). Kartans egna bänkar låg flera kilometer bort.
+- **Inga pelare i vattnet:** `entretak.mjs` räknar även dammar när entrétakens djup bestäms (Caesars, Wynn, Grandesert). Bussen släpper av vid gatan med stan framför sig. Teleport till Lake Mead Marina hamnade i vattnet bredvid bryggan, rättat. Speglingen görs om direkt efter varje teleport.
+- **Grå plattor på plan mark borta:** trappor i kartan som inte leder uppåt ritas inte längre (`climbs()` i `chunkBuild.ts`), 134 platser i staden.
 - Omprovat den 29 december: alla tio uppdrag, turerna, telefonen, siren, vinka in bil, loppen strip, tak, damm och mead. Inga fel (på mead hann testföraren inte få medalj).
 
 ## Bygga om kartdata (behövs normalt inte, resultatet ligger i public/world)

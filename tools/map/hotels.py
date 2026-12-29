@@ -31,7 +31,7 @@ H = [
  ('harrahs', "HARRAH'S", 'Las Vegas', 'beige med karnevalslila', 'grid', 'cornice', ['e6d7bd', '55606a', '7a3f9a', 'b06bff'], ['b5d5e425'], ['8e0bd4a0', 'a0e9b6ef'], dict(hp=15)),
  ('linq', 'THE LINQ', 'Hotel + Experience', 'vitt och färgat ljus', 'grid', 'flat', ['ededec', '3c4654', 'ff4f9a', 'ff4f9a'], ['672dbc1f'], ['27ef9622'], dict(hp=14)),
  ('flamingo', 'FLAMINGO', 'Las Vegas', 'rosa neonfjädrar', 'bands', 'flat', ['efe6e2', '8a5560', 'ff5f9e', 'ff4f8f'], ['5ffdf798', '4d4c3b23', 'b43aad8f'], ['806e178e'], dict(feature='feathers', hp=11)),
- ('caesars', 'CAESARS PALACE', 'Las Vegas', 'romerska kolonner och frontoner', 'classic', 'pediment', ['efe8d8', '55707e', 'f6f1e4', 'ffbf4a'], ['5fb05de4', 'fdc351e5'], ['0e46b94e', 'db9b4937', 'cd2609aa', '7a758c27', 'a4d609e9', 'e8e044cb', '7d94cb45'], dict(hp=17, feature='caesars', at=[-60, -205])),
+ ('caesars', 'CAESARS PALACE', 'Las Vegas', 'romerska kolonner och frontoner', 'classic', 'pediment', ['efe8d8', '55707e', 'f6f1e4', 'ffbf4a'], ['5fb05de4', 'fdc351e5'], ['0e46b94e', 'db9b4937', 'cd2609aa', '7a758c27', 'a4d609e9', 'e8e044cb', '7d94cb45'], dict(hp=17, feature='caesars', at=[-60, -205], pyl=[-35.5, -177, 1.577])),
  ('horseshoe', 'HORSESHOE', 'Las Vegas', 'ljusgrått med blått', 'grid', 'flat', ['cfd0ce', '3c4a5a', '3a5fa8', '5a9bff'], ['b2944a12'], ['38e29ccf'], dict(hp=14, gen=[[420, 60, 86, 22, 0, 82]])),
  ('bellagio', 'BELLAGIO', 'Las Vegas', 'svept krämfärgat torn, toskansk by och fontänsjö', 'classic', 'cornice', ['e8d5b0', '64685f', 'c98f5e', 'ffd08a'], ['77b75bba'], ['8c869b37', 'bc559cff'], dict(hp=15, feature='bellagio')),
  ('paris', 'PARIS', 'Las Vegas', 'Eiffeltornet, ballongen och mansardtak', 'classic', 'mansard', ['dcd3bf', '4f5c6a', '3f5a72', 'ffd07a'], ['0e6b08f3'], ['b7954735'], dict(feature='eiffel', at=[59, 257], hp=17, skip=['c10ba3b7', '957dbe52', 'be0bb166', 'a581dc4f', '3dd28485'], pyl=[23, 375, -1.581])),
@@ -134,7 +134,21 @@ PL = [('t1', 'TERMINAL 1', 'terminal', 2021, 3325, ['7949278e', 'a6955a59'], 13,
       ('atc', 'TOWER', 'atc', 2808, 3310, ['3a293cb2'], 109, {}), ('tmobile', 'T-MOBILE ARENA', 'arena', -491, 1333, ['c6528353'], 37, {}), ('west', 'WEST HALL', 'hall', 1386, -2145, ['c6b95181'], 26, dict(dir=[1, .3])), ('lvcc', 'LAS VEGAS CONVENTION CENTER', 'hall', 1974, -1781, ['92de73a5'], 19, dict(dir=[-1, -.2])),
       ('smith', 'THE SMITH CENTER', 'smith', 1884, -5988, ['4735f736'], 24, {}), ('mob', 'THE MOB MUSEUM', 'mob', 2837, -6436, ['4e290206'], 17, {}), ('neon', 'NEON MUSEUM', 'neon', 3378, -6897, ['abb4a27d', 'd3f461f3'], 9, {}),
       ('containers', 'CONTAINER PARK', 'containers', 3090, -5856, '7da751d6 49fc8859 5770c02b 9273157d 2acf77f5 65338018 8901eae2 1f5756e9 7c0e9a57 7d2c602e ad5d0d63 2e66929f b84bdbe7 3d403237 93e93e54 6d44d64e 3e42ecc0 c0822c1f 02d5f385 47ce4405 1cff992a c01a071d 9796bf57 c7873ca0 5f056ffc'.split(), 8, {}),
-      ('chinatown', 'CHINATOWN PLAZA', 'china', -2100, -1220, ['0e3215bd', '7e5f8d76', 'e16401c8', '38c48420', 'CX'], 8.5, {}), *[('st' + k[:3], nm, 'station', x, z, [k], 15, {}) for k, nm, x, z in (('4bdb516e', 'MGM GRAND', 448, 1353), ('da9f8ab6', 'HORSESHOE / PARIS', 478, 284), ('daff8bbc', 'FLAMINGO / CAESARS', 380, -139), ('02b836f9', "HARRAH'S / THE LINQ", 385, -447), ('8782bb92', 'CONVENTION CENTER', 1658, -1629), ('20870bb3', 'WESTGATE', 1785, -2480), ('94fc6e39', 'SAHARA', 1637, -3059))], ('sky1', 'MESA SKY TOURS', 'kiosk', 193.5, 3875.5, [], 3, {}), ('sky2', 'COPPER ROTOR', 'kiosk', 458.1, 2912.5, [], 3, {}), ('gateway', 'LAS VEGAS', 'gateway', 1720, -3826, [], 24, dict(dir=[.476, .879])), ('hoover', 'HOOVER DAM', 'hoover', 39106, 11041, '52cfac52 74cf84f0 531a9c09 115c90a1'.split(), 0, {})]
+      ('chinatown', 'CHINATOWN PLAZA', 'china', -2100, -1220, ['0e3215bd', '7e5f8d76', 'e16401c8', '38c48420', 'CX'], 8.5, {}), *[('st' + k[:3], nm, 'station', x, z, [k], 15, {}) for k, nm, x, z in (('4bdb516e', 'MGM GRAND', 448, 1353), ('da9f8ab6', 'HORSESHOE / PARIS', 478, 284), ('daff8bbc', 'FLAMINGO / CAESARS', 380, -139), ('02b836f9', "HARRAH'S / THE LINQ", 385, -447), ('8782bb92', 'CONVENTION CENTER', 1658, -1629), ('20870bb3', 'WESTGATE', 1785, -2480), ('94fc6e39', 'SAHARA', 1637, -3059))], ('sky1', 'MESA SKY TOURS', 'kiosk', 193.5, 3875.5, [], 3, {}), ('sky2', 'COPPER ROTOR', 'kiosk', 458.1, 2912.5, [], 3, {}), ('gateway', 'LAS VEGAS', 'gateway', 1720, -3826, [], 24, dict(dir=[.476, .879])), ('hoover', 'HOOVER DAM', 'hoover', 39106, 11041, '52cfac52 74cf84f0 531a9c09 115c90a1'.split(), 0, {}),
+      ('romanplaza', 'ROMAN PLAZA', 'roman', -85, -88, 'a49df15c 93c6c178 fc91be93 7f80b021 4baeac91 2a73d34a 71383927'.split(), 5, {})]   # torget framför Caesars: src/world/romanplaza.ts
+
+
+def mark(x0, z0, nx, nz, s=10):
+    """Markens färdiga höjd ur kartblocken (rutnät om 10 m), för platser där många små saker ska stå på marken."""
+    import gzip
+    from config import CHUNK
+    h = []; C = {}
+    for j in range(nz):
+        for i in range(nx):
+            x, z = x0 + i * s, z0 + j * s; c = math.floor(x / CHUNK), math.floor(z / CHUNK)
+            if c not in C: b = gzip.decompress(open(f'{OUT}/c/{c[0]}_{c[1]}.bin', 'rb').read()); n = int.from_bytes(b[:4], 'little'); q = json.loads(b[4:4 + n]); C[c] = q['lo'] + np.frombuffer(b[4 + n:], '<u2', q['a']['h'][2], q['a']['h'][1]).reshape(51, 51) / 50
+            h.append(round(float(C[c][round((z - c[1] * CHUNK) / s), round((x - c[0] * CHUNK) / s)]), 2))
+    return dict(x=x0, z=z0, s=s, nx=nx, nz=nz, h=h)
 
 
 _parts = {}
@@ -244,7 +258,7 @@ def main():
             else: g.append(pre[k])
         use.append(dict(id=lid, ids=[b[0] for b in g])); al = [p.simplify(.35) for b in g for p in polys(b[10])]; al.sort(key=lambda p: -p.area)
         ys = np.concatenate([np.asarray(dem(*np.asarray(p.exterior.coords).T)) for p in al]) if al and lid != 'hoover' else [float(dem(x, z))]
-        lms.append(dict(id=lid, name=name, k=kind, x=x, z=z, y=round(float(np.percentile(ys, 75)) + .15, 2), h=h, p=None, all=[pts(p) for p in al], **o)); tracks(lms[-1]) if kind == 'station' else None; print(name, len(al), round(float(np.min(ys)), 1), round(float(np.max(ys)), 1))
+        lms.append(dict(id=lid, name=name, k=kind, x=x, z=z, y=round(float(np.percentile(ys, 75)) + .15, 2), h=h, p=None, all=[pts(p) for p in al], **o)); tracks(lms[-1]) if kind == 'station' else None; lms[-1].update(gy=mark(-150, -180, 14, 18)) if kind == 'roman' else None; print(name, len(al), round(float(np.min(ys)), 1), round(float(np.max(ys)), 1))
     json.dump(use, open(f'{ROOT}/tools/map/hotels.json', 'w')); json.dump(dict(hotels=out, landmarks=lms), open(f'{OUT}/hotels.json', 'w'), separators=(',', ':'), ensure_ascii=False); print(len(out), 'hotell')
 
 
