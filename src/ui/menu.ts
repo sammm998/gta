@@ -11,8 +11,8 @@ export const CONTROLS: [string, [string, string][]][] = [
   ['Online', [['Y', 'chat'], ['O', 'players, meet up, turn fighting off'], ['F', 'ride along in someone\'s car, or take an empty one'], ['G', 'wave']]],
   ['In a car', [['W', 'throttle'], ['S', 'brake and reverse'], ['A D', 'steer'], ['Space', 'handbrake'], ['L', 'lights'], ['H', 'horn'], ['R', 'change radio station'], ['Z X', 'blinkers'], ['J', 'siren (police car)'], ['B', 'flip the car if it\'s on its roof'], ['F', 'get out']]],
   ['In the air and on the water', [['W S', 'throttle and brake, or forward and back'], ['A D', 'turn'], ['Mouse', 'aim where you want to fly'], ['↑ ↓', 'nose up and down (airplane)'], ['Space', 'climb (helicopter and jetpack)'], ['C', 'descend (helicopter and jetpack)'], ['Shift', 'faster'], ['F', 'get out, or jump']]],
-  ['The game', [['T', 'phone'], ['M', 'map and GPS'], ['I', 'backpack'], ['Esc', 'pause']]],
-  ['On the map', [['W A S D', 'move'], ['Q E', 'zoom out and in'], ['Mouse', 'drag, scroll, click a place']]],
+  ['The game', [['T', 'phone'], ['P', 'shop: cars, homes, weapons, aircraft'], ['M', 'map, GPS and teleport'], ['I', 'backpack'], ['Esc', 'pause']]],
+  ['On the map', [['W A S D', 'move'], ['Q E', 'zoom out and in'], ['Mouse', 'drag, scroll, click a place'], ['Double click', 'teleport there (when you play alone)']]],
 ];
 /** Onlinespelet, sett från menyn. */
 export interface NetHost { readonly on: boolean; readonly name: string; readonly saved: string; readonly fighting: boolean; readonly mates: ReadonlyMap<number, unknown>; readonly total: [number, number]; join(how: 'new' | 'in' | 'hi', name?: string, pw?: string): Promise<string>; stop(): void; forget(): void; peace(on: boolean): void }

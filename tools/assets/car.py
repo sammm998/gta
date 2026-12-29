@@ -185,4 +185,4 @@ if __name__ == '__main__':
     sys.path.insert(0, os.path.dirname(__file__)); from car_list import CARS, WHEELS
     for n in sys.argv[1:] or [*WHEELS, *CARS]:
         if n in WHEELS: save(n, WHEELS[n](), {'wheel': 1}); continue
-        S = CARS[n](); M = build(S); M = S['post'](S, M) if S.get('post') else M; save(n, M, {'meta': {k: S[k] for k in ('W', 'front', 'rear', 'axf', 'axr', 'tyre', 'track', 'wheel', 'mass', 'power', 'seats', 'hinge', 'label', 'kind', 'top', 'eye', 'price', 'axles', 'dual') if k in S}})
+        S = CARS[n](); M = build(S); M = S['post'](S, M) if S.get('post') else M; save(n, M, {'meta': {k: S[k] for k in ('W', 'front', 'rear', 'axf', 'axr', 'tyre', 'track', 'wheel', 'mass', 'power', 'seats', 'hinge', 'label', 'kind', 'top', 'eye', 'price', 'axles', 'dual', 'acc') if k in S}})

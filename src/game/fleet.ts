@@ -21,6 +21,11 @@ export class Fleet {
   /** Platsens namn där det inte finns någon gata. */
   near(x: number, z: number): string { let b = '', m = 1500; for (const q of BASES) { const d = Math.hypot(q.x - x, q.z - z); if (d < m) { m = d; b = q.name; } } return b || (x > 30000 && this.g.col.ground(x, z, 1e4, 0).w > -400 ? 'Lake Mead' : ''); }
   private places(): Place[] { return BASES.map(b => ({ x: b.x, z: b.z, name: b.name, sub: b.sub, cat: 'fordon' })); }
+  /** En ledig plats för ett eget fordon vid en hamn eller flygplats. Uthyrningens farkost flyttas undan. */
+  berth(kind: string, x: number, z: number): { x: number; z: number; yaw: number; y: number } | null {
+    const g = this.g, p = g.player.pos, wet = kind === 'bat' || kind === 'vskoter', L = this.spots.filter(s => (wet ? s.water && (s.kind === kind || kind === 'vskoter') : s.kind === kind) && Math.hypot(s.x - x, s.z - z) < 1100 && s.gone < 1e8).sort((a, b) => Math.hypot(a.x - p.x, a.z - p.z) - Math.hypot(b.x - p.x, b.z - p.z));
+    for (const s of L) { const k = g.eng.world.chunks.get(`${Math.floor(s.x / 500)}_${Math.floor(s.z / 500)}`); if (!k || s.water && k.lod !== 0 || s.pad && !s.pad.ready || s.car === g.player.car && s.car) continue; const q = g.col.ground(s.x, s.z, 1e4, 0); if (s.water && q.w < -1e8) continue; if (s.car) { g.garage.remove(s.car); s.car = null; } s.gone = 3600; return { x: s.x, z: s.z, yaw: s.yaw, y: s.water ? q.w : s.pad?.y ?? q.y }; } return null;
+  }
   newDay(): void { for (const s of this.spots) if (s.gone) s.gone = 1; }
   update(dt: number): void {
     this.pump(); if ((this.t -= dt) > 0) return; this.t = .3; const g = this.g, p = g.player.pos, cap = { low: 14, medium: 22, high: 34, ultra: 48 }[g.eng.q.name] ?? 22; if (this.docks < g.aero.docks.length) this.moor(); const L = this.spots.map(s => ({ s, d: Math.hypot(s.x - p.x, s.z - p.z) })).filter(q => q.s.car || q.d < q.s.r).sort((a, b) => a.d - b.d); let n = 0;

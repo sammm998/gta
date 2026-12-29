@@ -1,6 +1,7 @@
 /** Coles egna bilar: var de står, garaget, hämtning, lackering och reparation. */
 import type { Game } from './game'; import type { Car } from './cars'; import type { OwnCar } from './store'; import type { Veh } from '../gfx/vehicles'; import type { HotelDef } from '../world/hotelkit'; import type { ShopPlan } from '../world/shops'; import type { Space } from '../world/space';
-export const CARNAME: Record<string, string> = { sedan: 'Sedan', suv: 'SUV', komp: 'Compact EV', pickup: 'Pickup', skap: 'Van', muskel: 'Muscle car', sport: 'Sports car', mc: 'Motorcycle', cruiser: 'Cruiser', moped: 'Moped', bat: 'Motorboat', vskoter: 'Jet ski', plan: 'Airplane', heli: 'Helicopter' };
+/** Så många fordon kan man äga. */ export const MAXCARS = 20;
+export const CARNAME: Record<string, string> = { sedan: 'Sedan', suv: 'SUV', komp: 'Compact EV', pickup: 'Pickup', skap: 'Van', muskel: 'Muscle car', sport: 'Sports car', mc: 'Motorcycle', cruiser: 'Cruiser', moped: 'Moped', bat: 'Motorboat', vskoter: 'Jet ski', plan: 'Airplane', heli: 'Helicopter', kil: 'Vantor Saetta', fiamma: 'Corsari Fiamma', hyper: 'Aurelle Sovrane 16', gt: 'Whitmore Regent GT', monark: 'Halden Baronet', koloss: 'Vantor Colosso' };
 export class OwnCars {
   live = new Map<OwnCar, Car>(); private show: Veh[] = []; constructor(readonly g: Game) { }
   get list(): OwnCar[] { return this.g.store.d.cars; } get home(): OwnCar[] { return this.list.filter(c => c.home); }
@@ -9,9 +10,11 @@ export class OwnCars {
   of(c: Car | null): OwnCar | null { if (c) for (const [o, x] of this.live) if (x === c) return o; return null; }
   /** Nära garageporten: där bilar ställs in och kommer ut. */
   get garage(): HotelDef { return this.g.city.shops.find(s => s.kind === 'garage')!; }
-  put(o: OwnCar, x: number, z: number, yaw: number, y?: number): Car | null { this.g.garage.v.has(o.type); const c = this.g.garage.spawn(o.type, x, z, yaw, { color: o.color, ...(o.color2 ? { color2: o.color2 } : {}), dirt: o.dirt ?? .1, plate: o.plate }, y); if (!c) return null; c.owned = true; c.tag = 'egen'; c.fuel = o.fuel; c.health = o.health ?? 1; c.wreck = c.health <= 0; o.home = false; delete o.at; this.live.set(o, c); return c; }
+  put(o: OwnCar, x: number, z: number, yaw: number, y?: number): Car | null { const c = this.g.garage.spawn(o.type, x, z, yaw, { color: o.color, ...(o.color2 ? { color2: o.color2 } : {}), dirt: o.dirt ?? .1, plate: o.plate }, y); if (!c) return null; c.owned = true; c.tag = 'egen'; c.fuel = o.fuel; c.health = o.health ?? 1; c.wreck = c.health <= 0; o.home = false; delete o.at; this.live.set(o, c); return c; }
   /** Sätter ut alla egna bilar som står ute (nytt eller laddat spel). */
-  sync(): void { for (const c of this.live.values()) this.g.garage.remove(c); this.live.clear(); for (const o of this.list) if (!o.home && o.x !== undefined) this.put(o, o.x, o.z!, o.yaw ?? 0, o.y); }
+  sync(): void { for (const c of this.live.values()) this.g.garage.remove(c); this.live.clear(); for (const o of this.list) if (!o.home && !o.wait && o.x !== undefined) this.put(o, o.x, o.z!, o.yaw ?? 0, o.y); }
+  /** Ställer fram egna bilar som inte kunde visas förut, till exempel för att modellen inte hunnit laddas. */
+  late(): void { for (const o of this.list) if (!o.home && !o.wait && o.x !== undefined && !this.live.has(o)) this.put(o, o.x, o.z!, o.yaw ?? 0, o.y); this.g.inside.refill(); }
   /** Skriver in lägen före sparning. */
   snap(): void { for (const [o, c] of this.live) { const p = c.veh.pos; o.x = +p.x.toFixed(2); if (c.meta.kind in { bat: 1, vsk: 1, plan: 1, heli: 1 }) o.y = +(p.y + .02).toFixed(2); o.z = +p.z.toFixed(2); o.yaw = +c.yaw.toFixed(3); o.fuel = +c.fuel.toFixed(3); o.health = +c.health.toFixed(3); o.dirt = +c.veh.dirt.toFixed(2); o.color = c.veh.color; o.color2 = c.veh.color2; } }
   /** Något man köpt på plats (båt, plan, helikopter) blir ens eget där det står. */

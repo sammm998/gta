@@ -168,3 +168,22 @@ kbd{font:600 15px/1 var(--typ);min-width:26px;padding:6px 7px 5px;text-align:cen
 @media (max-width:1100px){.prat{bottom:92px}}
 .poang{position:absolute;left:50%;top:86px;transform:translateX(-50%);display:flex;gap:18px;align-items:baseline;font-size:26px;text-shadow:0 0 4px #000,0 1px 8px rgba(0,0,0,.9)}
 .poang b{font-size:54px;font-weight:600;line-height:1}.poang:empty{display:none}
+
+/* shoppen (P) */
+.butik{position:absolute;inset:0;display:none;pointer-events:auto;background:#120d0f;grid-template:auto 1fr/210px 1fr minmax(320px,400px);font-size:19px}
+.butik.pa{display:grid}
+.butik header{grid-column:1/-1;display:flex;align-items:baseline;gap:22px;padding:22px 34px 16px}
+.butik h2{font-weight:600;font-size:36px;line-height:1;margin:0;white-space:nowrap}.butik header p{margin:0;flex:1;color:var(--dov)}.butik header b{font-size:30px;font-weight:600;color:var(--barnsten);font-variant-numeric:tabular-nums}
+.butik button{all:unset;box-sizing:border-box;cursor:pointer}.butik button[disabled]{opacity:.38;cursor:default}
+.butik nav{padding:4px 0 24px 22px;overflow:auto;display:flex;flex-direction:column}.butik nav button{padding:8px 12px;font-size:22px;color:var(--dov)}.butik nav .vald{color:var(--ljus);font-weight:600}.butik nav .stang{margin-top:18px}
+.butik main{overflow:auto;padding:4px 22px 34px;display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:12px;align-content:start;scrollbar-width:thin}
+.butik .kort{display:grid;grid-template:auto auto/1fr auto;gap:2px 10px;background:rgba(244,234,217,.055);padding:0 0 10px}.butik .kort .bild{grid-column:1/-1;aspect-ratio:16/10;display:grid;place-items:center;overflow:hidden;background:#1e1719;margin-bottom:6px}
+.butik .bild img,.butik .stor img{width:100%;height:100%;object-fit:cover;display:block}.butik img.ritad{object-fit:contain!important;padding:12% 10%}.butik .bild i,.butik .stor i{width:44%;aspect-ratio:1;border-radius:50%;box-shadow:inset 0 -12px 26px rgba(0,0,0,.35)}
+.butik .kort .n{padding-left:12px;line-height:1.15}.butik .kort .p{padding-right:12px;color:var(--barnsten);font-variant-numeric:tabular-nums;white-space:nowrap}.butik .kort.vald{background:rgba(244,234,217,.15)}
+.butik .fokus{outline:2px solid var(--barnsten);outline-offset:-2px}
+.butik aside{overflow:auto;padding:4px 34px 34px 12px;scrollbar-width:thin}.butik .stor{aspect-ratio:16/10;background:#1e1719;display:grid;place-items:center;overflow:hidden}
+.butik h3{font-weight:600;font-size:30px;line-height:1.05;margin:16px 0 0}.butik .under{color:var(--barnsten);margin-top:3px}.butik aside p{color:var(--dov);line-height:1.35;margin:10px 0 0}.butik aside p.kvitto{color:#a8e6c0;font-size:20px}
+.butik dl{margin:14px 0 0;display:grid;gap:7px}.butik dl div{display:grid;grid-template-columns:112px 1fr 92px;align-items:center;gap:10px}.butik dt{color:var(--dov)}.butik dd{margin:0;height:4px;background:rgba(244,234,217,.16)}.butik dd i{display:block;height:100%;background:var(--barnsten);transform-origin:0 50%}.butik dl span{text-align:right;font-variant-numeric:tabular-nums}
+.butik .farger{display:flex;flex-wrap:wrap;gap:4px;margin-top:14px}.butik .farger button{padding:4px}.butik .farger i{display:block;width:26px;height:26px;border:1px solid rgba(255,255,255,.3)}.butik .farger .vald{box-shadow:inset 0 0 0 2px var(--ljus)}
+.butik .gor{display:flex;justify-content:space-between;align-items:center;gap:14px;width:100%;margin-top:8px;padding:11px 14px;background:rgba(244,234,217,.09);font-size:21px}.butik .farger+.gor,.butik dl+.gor{margin-top:16px}.butik .gor small{display:block;font-size:16px;color:var(--dov);line-height:1.2}.butik .gor b{font-weight:500;font-variant-numeric:tabular-nums}.butik .gor.main{background:var(--barnsten);color:#1a0f08}.butik .gor.main small{color:rgba(26,15,8,.72)}.butik .gor.main.fokus{outline-color:#fff}
+@media (max-width:1000px){.butik{grid-template:auto auto 1fr minmax(0,46%)/1fr}.butik nav{flex-direction:row;padding:0 12px 8px}.butik nav button{white-space:nowrap}.butik nav .stang{margin:0}.butik header{padding:14px 18px 8px;gap:12px}.butik header p{display:none}.butik header b{margin-left:auto}.butik main{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));padding:4px 14px 14px}.butik aside{padding:10px 18px 18px}.butik .stor{display:none}}
