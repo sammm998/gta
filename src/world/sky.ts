@@ -112,7 +112,7 @@ export class Sky {
     const hz = [0.3, 1.2, 2.4].reduce((q, a) => q + sampleLut(lutData, a, .12)[1] / 3, 0);
     const wall = (.2126 * sl[0] + .7152 * sl[1] + .0722 * sl[2]) * Math.cos(this.elevation) * .55; /* solbelysta fasader när solen står lågt */ const card = .18 * (Math.max(lux, lux * .45 + wall) + .011 + .010 * night) / Math.PI, key = Math.sqrt(card * Math.max(hz * .3, card * .45));
     const was = this.exposure; this.exposure = (.128 - .013 * night) / Math.max(key, .00140) * (1 - .5 * night); G.lamp.value = Math.min(.12, 1 / (this.exposure * 1.75));
-    /* Ett stort hopp i ljus (man har sovit): gamla moln och speglingar skulle blända. */ this.jump = Math.max(was / this.exposure, this.exposure / was) > 2.5; this.clouds.rebuild(cloud, this.first || this.jump); this.first = false;
+    /* Ett stort hopp i ljus (man har sovit): gamla moln och speglingar skulle blända. */ /* står kvar tills motorn har gjort om speglingarna */ this.jump = this.jump || !this.first && Math.max(was / this.exposure, this.exposure / was) > 2.5; this.clouds.rebuild(cloud, this.first || this.jump); this.first = false;
     this.rt = atOnce(() => this.pmrem.fromScene(this.envScene, 0, .1, 100, { renderTarget: (this.rt ?? null) as never }) as RenderTarget); /* samma bild återanvänds: en ny skulle tvinga fram nya kopplingar för varje föremål i staden */ this.scene.environment = this.rt.texture;
   }
 }

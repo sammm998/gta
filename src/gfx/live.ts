@@ -5,7 +5,7 @@
 import { type BufferGeometry, type Mesh, type Object3D, type WebGPURenderer } from 'three/webgpu'; import { errText, HEAL } from './heal'; import { SLIM } from './slim';
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type N = any;
-export const LIVE = { /** av under laddningen: då finns ingen gräns */ limit: false, /** > 0: allt ska vara färdigt direkt (engångsbilder) */ sync: 0, /** ms per ruta för nya föremål och för deras skuggor */ ms: 4, shade: 1.6, /** byte per ruta */ bytes: 2.5e6, waiting: 0, made: 0, skipped: 0, /** senaste programmet: namn och tid */ last: '', lastMs: 0, lastAt: -1e9, sent: 0 };
+export const LIVE = { /** av under laddningen: då finns ingen gräns */ limit: false, /** > 0: allt ska vara färdigt direkt (engångsbilder) */ sync: 0, /** ms per ruta för nya föremål och för deras skuggor */ ms: 4, shade: 1.6, /** byte per ruta */ bytes: 2.5e6, /** ritade bildrutor */ frames: 0, waiting: 0, made: 0, skipped: 0, /** senaste programmet: namn och tid */ last: '', lastMs: 0, lastAt: -1e9, sent: 0 };
 let R: N = null, jobs: Promise<unknown>[] = [], spent = 0, shade = 0, sent = 0; const met = new WeakMap<object, Set<number>>();
 interface Load { m: Mesh[]; i: number; done: () => void; stop: (() => boolean) | undefined } const queue: Load[] = [];
 const sizeOf = (g: BufferGeometry): number => { let n = g.index?.array.byteLength ?? 0; for (const k in g.attributes) { const a = g.attributes[k] as N; n += (a.array ?? a.data?.array)?.byteLength ?? 0; } return n; };
@@ -28,7 +28,7 @@ const meshes = (o: Object3D): Mesh[] => { const L: Mesh[] = []; o.traverse(q => 
 export function stage(o: Object3D, done: () => void, stop?: () => boolean): void { if (!R || !LIVE.limit) { done(); return; } queue.push({ m: meshes(o), i: 0, done, stop }); }
 /** En gång per bildruta: nollställer gränserna och skickar nästa portion. */
 export function feed(): void {
-  LIVE.sent = sent; spent = shade = sent = 0; if (!queue.length) return; const t = performance.now(); while (queue.length) { const q = queue[0]!; if (q.stop?.()) { queue.shift(); continue; } while (q.i < q.m.length) { sent += send(q.m[q.i++]!); if (sent > LIVE.bytes * .7 || performance.now() - t > 2.5) return; } queue.shift(); q.done(); return; }
+  LIVE.frames++; LIVE.sent = sent; spent = shade = sent = 0; if (!queue.length) return; const t = performance.now(); while (queue.length) { const q = queue[0]!; if (q.stop?.()) { queue.shift(); continue; } while (q.i < q.m.length) { sent += send(q.m[q.i++]!); if (sent > LIVE.bytes * .7 || performance.now() - t > 2.5) return; } queue.shift(); q.done(); return; }
 }
 /** Bakom svart skärm behövs inga portioner: allt som väntar läggs in direkt. */
 export function drain(): void { while (queue.length) { const q = queue.shift()!; if (!q.stop?.()) q.done(); } }
