@@ -65,6 +65,7 @@ Senast uppdaterad: fas A–F klara, fas G och H byggda och i slutprov.
 - **Superbilar:** Vantor Saetta, Corsari Fiamma, Aurelle Sovrane 16, Whitmore Regent GT, Halden Baronet, Vantor Colosso (`tools/assets/car_lux.py`, egna märken och former). De kör också i trafiken och säljs hos Apex Exotics och Vault Motorcars.
 - **100 butiker att gå in i** (`tools/map/shops.py`, fältet `like` väljer stil och meny). Nya sorter i `src/world/shops2.ts`: nattklubb, bröllopskapell, gym, spelhall, juvelerare, pantbank och bank. Restauranger har tio stilar (`DINE` i `shops.ts`). Prov: `tests/shops.test.ts` går igenom varje butik (varje sak man kan trycka på ska gå att nå och göra något).
 - **Vardagslivet** (`src/game/life.ts`): dansa, träna (styrka ger hårdare slag, kondition längre språng), gifta sig, spelhall med biljetter och priser, pantbank, bank med sparande och lån, råna kassor och valv. Prov: `DEL=klubb,gym,kapell,arkad,juvel,pant,bank,ran node tools/test/play.cjs "q=low&still" tools/test/liv.cjs 640 360`.
+- **Minnesläcka (rättad, trolig orsak till svart skärm efter en stund):** three behöll varje föremål som ritats, så minnet växte med ungefär 58 MB per ny plats (518 → 1 347 MB på 15 hopp). `src/gfx/leak.ts` glömmer det som kastats eller lämnat scenen; nu ligger det kvar på 501–601 MB varv efter varv. Prov: `tests/leak.test.ts`.
 - Minnesprov: `VARV=3 node tools/test/play.cjs "q=low&still" tools/test/minne.cjs 320 180` hoppar runt mellan fem platser och mäter om minnet växer.
 
 ## Bygga om kartdata (behövs normalt inte, resultatet ligger i public/world)

@@ -11,7 +11,7 @@ export class Inside {
   get hotel(): HotelDef | null { return this.cur?.h ?? null; } get kind(): string { return this.inside ? this.cur!.kind : 'ute'; }
   private p(): Vector3 { return this.g.player.pos; }
   // --- bygga och byta rum
-  private async make(s: Space): Promise<Space> { await s.build(this.g.eng.scene); s.group.visible = false; const p = this.p(); if (this.soft && Math.hypot(p.x - s.x, p.z - s.z) > 22) await new Promise<void>(ok => stage(s.group, ok)); return s; } /** Bygg i lugn takt (man går mot en dörr). */ private soft = false;
+  private async make(s: Space): Promise<Space> { await s.build(this.g.eng.scene); s.group.visible = false; const p = this.p(); if (this.soft && Math.hypot(p.x - s.x, p.z - s.z) > 22) await new Promise<void>(ok => { stage(s.group, ok); /* fastnar kön ska dörren ändå gå att öppna */ setTimeout(ok, 5000); }); return s; } /** Bygg i lugn takt (man går mot en dörr). */ private soft = false;
   /** Bakom laddningsbilden: bygger närmaste lobby så att rummens grafikprogram finns färdiga. */ async prep(): Promise<void> { const h = this.nearest(1e9); if (!h) return; this.on(await this.lobbyOf(h)); await new Promise(r => setTimeout(r)); }
   private goT = 0;
   private async crowd(s: Space): Promise<void> {
