@@ -25,6 +25,8 @@
 - Shoppen (P), köp och teleport: `tools/test/shop.cjs` (`DEL=shop,kop,karta,flytt`). Vardagslivet: `tools/test/liv.cjs` (`DEL=klubb,gym,kapell,arkad,juvel,pant,bank,ran`). Minne: `tools/test/minne.cjs`.
 - Nya varor i shoppen: lägg till i `src/game/stock.ts` (fordon) eller `goods.ts`, ta foto med `node tools/test/varubilder.cjs bil|flyg|bat|klader [id]`. Titta på en bilmodell utan webbläsare: `python tools/assets/look_car.py`.
 - Nya butiker: en rad i listan `S` i `tools/map/shops.py`; `insida.cjs` tar också butiker (`insida.cjs utmapp klubb34,gym54 lobby`). Kör `npx vitest run tests/shops.test.ts`.
+- Stadens vanliga butiker (21 973): kedjorna i `tools/map/chains.py`, byggs om med `python tools/map/autoshops.py` (2 min). Efter ändring: prova varje dörr med `SKRIV=0/3`, `1/3`, `2/3` `npx vitest run tests/auto.test.ts -t "hela kartan"` samtidigt, bygg om igen. I webbläsare: `tools/test/autobutik.cjs` (`PLATS=x,z`, `KEDJA=`, `BILD=1`).
+- Bilhall och superbilar: `tools/test/bilhall.cjs`, `superbil.cjs`.
 - F3 i spelet visar bilder/s och vad som orsakade senaste hacken. Samma siffror skickas anonymt till `/perf` på vår server och syns i Railways logg som rader med `PERF` (kan stängas av i menyn).
 - Vapenaffär och skjutbana: `tools/test/vapen.cjs` (`DEL=affar,bana,kop,ute`).
 - Online med två webbläsare: `npm run build`, `PORT=5188 npm start`, `URL=http://localhost:5188 node tools/test/online.cjs utmapp` (`DEL=chatt,rum,bil,tom,skott`). Ändras vapnens siffror i `gundefs.ts` ska `server/arms.mjs` ändras likadant (testas).
