@@ -18,9 +18,12 @@ export class Space {
     if (P.mirror) { const q = P.mirror, M = this.mirror = new Mirror(q.w, q.h); M.mesh.position.set(q.x, q.y, q.z); M.mesh.rotation.y = q.ry; this.group.add(M.mesh); }
     this.group.traverse(o => { if (o !== this.group && (o as Mesh).isMesh) o.frustumCulled = true; if (o.userData.fine && this.kind === 'lobby') this.fine.push(o); }); scene.add(this.group); this.group.updateMatrixWorld(true); this.ready = true; return this;
   }
+  /** Rummet som är aktivt just nu. */ static now: Space | null = null;
   /** Gör rummet till det aktiva: ljus, hål i husväggen, spegling och kollision. */
   async activate(r: WebGPURenderer, col?: Collide): Promise<void> {
-    initRoom(r); const P = this.plan; ROOM.inv.value.copy(this.inv); (ROOM.lo.value as Vector4).set(...P.lo, 0); (ROOM.hi.value as Vector4).set(...P.hi, 0); ROOM.on.value = 1; setZones(P.ib.zones); setPals(P.ib.pals); setProbeBox(P.probe, ...P.pbox); this.group.visible = true; if (col) this.solid(col); if (this.rt) setRoomEnv(this.rt.texture); else if (!this.env) { this.env = true; try { this.rt = await captureRoom(r, this.group, P.probe); setRoomEnv(this.rt.texture); } catch (e) { console.warn('rumsspegling', e); } }
+    Space.now = this; initRoom(r); const P = this.plan; ROOM.inv.value.copy(this.inv); (ROOM.lo.value as Vector4).set(...P.lo, 0); (ROOM.hi.value as Vector4).set(...P.hi, 0); ROOM.on.value = 1; setZones(P.ib.zones); setPals(P.ib.pals); setProbeBox(P.probe, ...P.pbox); this.group.visible = true; if (col) this.solid(col); if (this.rt) setRoomEnv(this.rt.texture); else if (!this.env) { this.env = true; try {
+      /* Vänta tills grafikkortet hunnit ikapp. Har man redan gått vidare till ett annat rum behövs ingen bild, och ett sent svar får inte byta det nya rummets speglingar. */ const q = (r.backend as never as { device?: { queue: { onSubmittedWorkDone(): Promise<unknown> } } }).device?.queue; if (q) await Promise.race([q.onSubmittedWorkDone(), new Promise(f => setTimeout(f, 3000))]); if (Space.now !== this || !this.group.visible) { this.env = false; return; }
+      this.rt = await captureRoom(r, this.group, P.probe); if (Space.now === this) setRoomEnv(this.rt.texture); } catch (e) { console.warn('rumsspegling', e); } }
   }
   /** Talar om för ljuset var kameran är: utifrån syns rummet bara genom dörren. */
   look(cam: Vector3): void { const e = this.local(cam, ROOM.eye.value as Vector3), near = this.inside || Math.hypot(e.x, e.z) < 34; if (near !== this.close) { this.close = near; for (const o of this.fine) o.visible = near; } (ROOM.por.value as Vector4).w = this.kind === 'lobby' && (!this.inside || e.z < .13) ? 1 : 0; }

@@ -86,6 +86,10 @@ Senast uppdaterad: fas A–F klara, fas G och H byggda och i slutprov.
 - **Mirages trädgård** har stiglampor och strålkastare, **Caesars cypresser** är byggda av kvistar och belyses nerifrån (`hotelfeatures.ts`). Neon speglas svagt även i torr asfalt på natten (`wetMirror` i `worldmat.ts`), asfalten är mörkare på dagen.
 - **Ljuspelarna** vid dörrar och uppdrag har mjuka kanter (`marker.ts`). Pinjer på the Strip är nu samma lövträd som i verkligheten i stället för en strandbuske.
 - **Gångkartor:** `public/world/walk/lista.json` (skrivs av `walk.py`) säger vilka rutor som finns, så spelet frågar inte efter kartor som saknas.
+- **Parkeringar överallt:** `tools/map/rutor.py` lägger 130 000 rutor i 822 kvarter där kartan bara hade tom asfalt (längs servicevägar och i rader på planerna). `chunkBuild.ts` målar dem, ställer dit bilar och lyktstolpar. Körs efter `build.py`, `efterbygg.py` och `extra.py`.
+- **Växter:** ökenbuskarnas bladbild satt upp och ned (de såg ut att sväva), nu växer de ur marken. Lövträdens kvistar vända åt rätt håll. Två buskmodeller som tappade bladen på håll är borttagna, våra egna buskar används i stället.
+- **Inga tomtmurar framför hotell och sevärdheter** (`extra.py`). Butikerna i Container Park och Chinatown har hyllor med varor i fönstren (`mode: 5` i `ST`).
+- **Regn:** pölar speglar vanliga väggar i rätt ljusstyrka (bara skyltar och lampor förstärks, `probe.ts`), dropparna krusar ytan, och i grus, sand och gräs sjunker vattnet undan (`porös` i `worldmat.ts`).
 - **Tål dåligt nät:** filer som misslyckas hämtas om (`core/retry.ts`), kvarter som inte kom fram provas igen (`fail`, `hire` i `world.ts`) och en död arbetartråd byts ut. Tidigare gav en enda missad fil ett hål i kartan för alltid, eller stoppade starten. Kommer inte ens huvudfilen fram laddar sidan om sig själv (`index.html`). Prov: `tools/test/startfel.cjs` och `natfel.cjs`.
 - Omprovat den 29 december: alla tio uppdrag, turerna, telefonen, siren, vinka in bil, loppen strip, tak, damm och mead. Inga fel (på mead hann testföraren inte få medalj).
 

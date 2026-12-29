@@ -50,11 +50,11 @@ def house_front(p, cx_, cz_, D):
 
 def block(cx, cz):
     D = build.D; n = D.n; X0, Z0 = cx * CHUNK, cz * CHUNK; R = box(X0, Z0, X0 + CHUNK, Z0 + CHUNK); M = 70; RM = box(X0 - M, Z0 - M, X0 + CHUNK + M, Z0 + CHUNK + M); out = Bin(); rel = lambda x, z: (round((x - X0) * Q), round((z - Z0) * Q)); any_ = False
-    bi = [i for i in D.bT.query(RM, predicate='intersects')]; H = []; other = []
+    bi = [i for i in D.bT.query(RM, predicate='intersects')]; H = []; other = []; stora = []  # hotell och landmärken: inga tomtmurar framför entrén
     lus = [(D.lu[k][1], D.lu[k][-1]) for k in D.luT.query(RM, predicate='intersects') if D.lu[k][1] in ('residential', 'retail', 'commercial', 'industrial', 'works') and D.lu[k][-1].geom_type.endswith('Polygon')]
     for i in bi:
         b = D.bl[i]
-        if b[0] in D.hot: other.append(b[10]); continue
+        if b[0] in D.hot: other.append(b[10]); stora.append(b[10]); continue
         for p in polys(b[10]):
             if p.area < 8: continue
             c = p.centroid; ty = btype(b, p.area, next((t for t, q in lus if q.contains(c)), ''))
@@ -93,7 +93,7 @@ def block(cx, cz):
                 o = D.eL[i].offset_curve(s * (w['w'] / 2 + 3.7))
                 if not o.is_empty: W.append(o.intersection(hu).difference(near.buffer(-3)))
         rd2 = [D.eL[i].buffer(n.ways[n.edges[i]['w']]['w'] / 2 + 2.9) for i in D.eT.query(RM) if n.ways[n.edges[i]['w']]['cid'] in (4, 6, 8)]
-        cut = unary_union([g for g, i in zip(rd, [i for i in D.eT.query(RM) if not n.edges[i].get('hid') and not n.ways[n.edges[i]['w']]['tunnel']]) if n.ways[n.edges[i]['w']]['cid'] not in (4, 6, 8)] + rd2 + [p.buffer(.25) for p in H] + [p.buffer(1.5) for p in other])
+        cut = unary_union([g for g, i in zip(rd, [i for i in D.eT.query(RM) if not n.edges[i].get('hid') and not n.ways[n.edges[i]['w']]['tunnel']]) if n.ways[n.edges[i]['w']]['cid'] not in (4, 6, 8)] + rd2 + [p.buffer(.25) for p in H] + [p.buffer(1.5) for p in other] + [p.buffer(16) for p in stora])
         wat = [D.wa[k][-1] for k in D.waT.query(RM, predicate='intersects')]; inf = [D.inf[k][-1] for k in D.infT.query(RM, predicate='intersects') if D.inf[k][1] in ('parking', 'runway', 'taxiway') and D.inf[k][-1].geom_type.endswith('Polygon')]
         cut = unary_union([cut] + [g.buffer(1) for g in wat + inf]).buffer(0); U = unary_union([g for g in W if not g.is_empty]).difference(cut).intersection(R)
         def lin(g):
