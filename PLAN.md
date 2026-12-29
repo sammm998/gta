@@ -81,4 +81,5 @@ Palmkronor klumpiga på avstånd, buskar med för stora blad, tunna bokstäver i
 - Ägaren vill att hotellen ser ut som de verkliga; bilar, butiker, figurer är egna.
 - Ansikten och hud når inte film-/AAA-nivå i en webbläsare. Målet är naturligt på spelavstånd.
 - fps på riktig grafikprocessor är **inte mätt** (byggmiljön saknar GPU).
+- **Fast disk på Railway:** ägaren köper den senare (kostar pengar, köp den inte själv). Till dess läggs kontona tillbaka från spelarens egen webbläsare efter varje ny version.
 - Tunnlar är utelämnade. ambientCG och Poly Havens API nås inte från byggmiljön.
