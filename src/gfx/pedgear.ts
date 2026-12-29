@@ -17,6 +17,8 @@ S.flaska = H('r', k => { k.at(.04, 0, .012).c('2f4a1c', .08, .1).cyl(0, -.10, 0,
 S.trasa = H('r', k => { k.c('e6e2d8', .95).box(.028, -.015, .05, .02, .15, .17); });
 S.mopp = H('r', k => { k.c('d8d2c2', .6).tube([[.03, .26, .012], [.03, -1.12, .012]], .013, 7).c('b9bcc2', .3, .8).box(.03, -1.15, .012, .06, .06, .06).c('e4e0d4', .95).box(.03, -1.21, .012, .34, .07, .16); });
 S.bricka = { bone: 'hand_l', flat: true, f: k => { k.at(0, .034, .03).c('17181c', .35, .2).cyl(0, 0, 0, .012, .185, .175, 24); const ring: V3[] = []; for (let i = 0; i <= 24; i++) { const a = i / 24 * 6.2832; ring.push([Math.cos(a) * .186, .014, Math.sin(a) * .186]); } k.tube(ring, .007, 5); ([[.06, .07], [-.08, .04], [.02, -.09], [.11, -.04]] as const).forEach(([u, v], i) => { k.c(['c9822c', 'd9e2e6', 'b5262a', 'e8e2c8'][i]!, .1, .1).cyl(u, .012, v, i % 2 ? .13 : .09, .028, .034, 12); }); k.at(); } };
+/** Direktörens höga hatt och jonglörens facklor (show.ts). */
+S.cylinder = { bone: 'head', f: (k, b) => { const [x, y, z] = b('head'); k.at(x, y + .135, z + .018, 0, -.06).c('141216', .35).lathe([[0, .185], [.098, .183], [.104, .176], [.094, .06], [.096, .0], [.15, -.004], [.168, .012], [.17, .018], [.15, .006], [.098, .012]], 30).c('a3182a', .5).cyl(0, .012, 0, .034, .0985, .0965, 30, false).at(); } };
 export const CARRY = Object.keys(S);
 const v = new Vector3();
 export class PedGear {

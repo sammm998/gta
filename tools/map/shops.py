@@ -132,10 +132,13 @@ S = [
     ('bio', 'EL CORTADO PICTURE HOUSE', 'Movie theater', (-115.1430, 36.1650), 18, ('c2a27a', '3a1210', 'ffe2a0')),
     ('bio', 'STARLITE SIX', 'Movie theater', (-115.1370, 36.1120), 18, ('2a2c3a', '1a1c40', '9ad0ff')),
     ('bio', 'CANYON VIEW CINEMA', 'Movie theater', (-115.2950, 36.1590), 18, ('b8a48a', '5a2a1a', 'ffe2b0')),
+    ('cirkus', 'THE VELVET TENT', 'Circus', ('xz', -108.4, -73.6), 28, ('7a1420', '4a0c14', 'ffd98a')),
 ]
 AREA = dict(klinik=(230, 20000), tatuering=(170, 9000), bio=(500, 20000), juvel=(150, 20000), klubb=(500, 20000), gym=(320, 20000), arkad=(260, 20000), kapell=(200, 9000), pant=(180, 9000), bank=(240, 9000), klader=(250, 9000), mat=(500, 9000), diner=(220, 5000), elektronik=(280, 9000), inredning=(350, 9000), frisor=(150, 9000), bil=(700, 9000), verkstad=(260, 6000), garage=(700, 9000), vapen=(800, 12000))
 
 
+# rum i byggnader vi själva ritat (inget hus ur kartan söks): dörr x, z, normal, bredd och markens höjd
+FAST = {'cirkus': dict(h=16, street='Roman Plaza', y=13.74, door=[-108.4, -73.6, 0, -1, 5.4])}
 DJUP = {'bil': 20, 'garage': 19, 'vapen': 32, 'klubb': 21, 'gym': 17, 'kapell': 17, 'bio': 21}
 
 
@@ -158,6 +161,7 @@ def main():
     homes = json.load(open(f'{OUT}/homes.json')) if os.path.exists(f'{OUT}/homes.json') else {}; hem = [Point(h['door'][:2]) for h in (homes.get('homes') or [])] if isinstance(homes, dict) else []
     for i, (typ, namn, sub, ll, W, col, *like) in enumerate(S):
         if f'{typ}{i}' in gamla: out.append(gamla[f'{typ}{i}']); continue  # butiker som redan finns står kvar i sitt hus
+        if typ in FAST: out.append(dict(id=f'{typ}{i}', kind=typ, name=namn, sub=sub, w=W, col=col, **FAST[typ])); continue
         x, z = ll[1:] if ll[0] == 'xz' else ll2xz(*ll); P = Point(x, z); best = None; amin, amax = AREA[typ]; amax = max(amax, 20000 if ll[0] == 'xz' else 0); D = DJUP.get(typ, 15)
         for r in ((90, 260, 700, 2600) if ll[0] == 'xz' else (500, 1200, 2600)):
             for k in T.query(P.buffer(r)):
