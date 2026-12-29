@@ -136,9 +136,9 @@ def shorts(P, W, VT, F, FT, J, z, no, cols=CAMO, length=.90):
     loops = ((np.abs(((a * 2.55 + .3) % 1) - .5) < .055) & (y > top - .40)); fray = ss(.10, 0., f) * (y < hip[1]); D = side * .28 + st * .22 + fly * .2 + mid * .25 + pe * .35 + ps * .2 + fe * .38 + btn * .5
     C = C * (.86 + .22 * tw)[..., None] * (1 + np.clip(h * 1.5, -.30, .12))[..., None] * (1 - D * .8)[..., None]; C = C + (wear > .62)[..., None] * .02 + np.clip(ss(.30, .8, side + pe) * .05, 0, 1)[..., None]; g = (fray * ss(.35, .65, fbm(p * [55, 8, 55], 2)))[..., None]; C = C * (1 - g) + rgb('cbbf9f') * g; C *= (1 - .10 * loops)[..., None]
     H = tw * 1.6 + band * 2.2 + loops * 2.5 + k * 1.5 + fl * 2.5 - D * 3.2 + h * 9 + fray * tw * 3; return c, np.concatenate([C, np.ones((z, z, 1))], -1).astype(np.float32).clip(0, 1), bump(H, .75), .92, m
-def cap(P, W, VT, F, FT, J, hb, z, col=('c9c6bd', '25272b'), brim='4a4d52', rect=(.67, .02, .31, .14)):
+def cap(P, W, VT, F, FT, J, hb, z, col=('c9c6bd', '25272b'), brim='4a4d52', rect=(.67, .02, .31, .14), tl=.20, dn=1.0):
     """Keps bak och fram: skärmen pekar bakåt, spännet sitter i pannan. rect = plats i UV-kartan för skärmen."""
-    hd = P[W[:, hb] > .9]; hi = hd[:, 1].max(); c0 = np.array([0, 0, (hd[:, 2].min() + hd[:, 2].max()) / 2 - .12]); fz = hd[:, 2].max(); dn = 1.0; tl = .20; tilt = lambda p: hi - dn + (p[:, 2] - c0[2]) * tl
+    hd = P[W[:, hb] > .9]; hi = hd[:, 1].max(); c0 = np.array([0, 0, (hd[:, 2].min() + hd[:, 2].max()) / 2 - .12]); fz = hd[:, 2].max(); tilt = lambda p: hi - dn + (p[:, 2] - c0[2]) * tl
     def field(p):
         g = p[:, 1] - tilt(p); g = np.where(W_near(p) > .5, g, -2); arch = np.where(p[:, 2] > c0[2] + .35, np.sqrt((p[:, 0] / .36) ** 2 + ((p[:, 1] - tilt(p) - .16) / .34) ** 2) - 1, 2.); arch = np.where(p[:, 1] - tilt(p) < .16, 2., arch) * .3; return np.minimum(g, arch)
     from numpy import argmin

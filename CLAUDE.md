@@ -25,7 +25,9 @@
 - F3 i spelet visar bilder/s och vad som orsakade senaste hacken. Samma siffror skickas anonymt till `/perf` på vår server och syns i Railways logg som rader med `PERF` (kan stängas av i menyn).
 - Vapenaffär och skjutbana: `tools/test/vapen.cjs` (`DEL=affar,bana,kop,ute`).
 - Online med två webbläsare: `npm run build`, `PORT=5188 npm start`, `URL=http://localhost:5188 node tools/test/online.cjs utmapp` (`DEL=chatt,rum,bil,tom,skott`). Ändras vapnens siffror i `gundefs.ts` ska `server/arms.mjs` ändras likadant (testas).
-- Bilder inne i många hotell: `node tools/test/insida.cjs utmapp luxor,paris lobby,standard` (`W=640`, `VY=`).
+- Bilder inne i många hotell: `node tools/test/insida.cjs utmapp luxor,paris lobby,standard` (`W=640`, `VY=`, `RUM=hall,cas`, `BAK=1` = även bakåt).
+- Gå genom hotellen: `HOTELL=venetian,luxor node tools/test/play.cjs "q=low&still" tools/test/inne.cjs 480 270` (`BILD=1`).
+- Figurer: `node tools/test/figur.cjs utmapp namn 'fig=m1:g1.3,w1:idle4,m5:work-deal&fd=4'`; utan webbläsare: `python tools/assets/look_human.py ut.png hel|halv|ansikte m1 w1`. Byggs med `human.py` och `pack_humans.mjs`.
 - Gå in genom dörrar: `tools/test/dorr.cjs` (`HOTELL=venetian,luxor`, `INIT=tools/test/pipehook.js` visar vilka grafikprogram som byggs under spel, `BILD=1`).
 - Fart: `tools/test/prestanda.cjs` (`DEL=still,kor,profil,hack,resa`), `skrivet.cjs` (vad som skickas till grafikkortet per bild), `pass.cjs` (ritanrop per pass). `game.blind = true` (i `step`) hoppar över ritningen.
 
@@ -37,6 +39,7 @@
 - `gfx/heal.ts`: ett fel mitt i en ritning gav svart skärm för alltid (three blir halvfärdigt). `safe()` lägger tillbaka läget, `live.ts` hoppar över trasiga föremål. Rita aldrig utanför `safe()`. Byts formen (`mesh.geometry = …`) på något som står still måste `slim.ts` märka det. Prov: `tools/test/hel.cjs`.
 - `gfx/live.ts`: grafikprogram byggs asynkront, nya former skickas i portioner (`stage`, `feed`). Engångsbilder (speglar, PMREM) måste köras med `now()` eller `whole()`. Bakom svart skärm: `sendAll` + `LIVE.limit = false`.
 - Rummens mönster (`gfx/art.ts`, nummer i `gfx/pat.ts`) ligger i äkta if-grenar med fyra färger per rad (`ib.art`, högst 15 rader per rum, `setPals`). Hotellens utseende ändras i `inrelook.ts` eller i `tools/assets/inre_gen.py` (skapar `inrerest.ts`). Ytor skrivs `"mönster:färger:råhet:ljus:skala:metall"`.
+- Hotellens planlösning: `inreplaner.ts` (en per hotell) byggs av `inreplan.ts`. Allt som bara ritas får hoppas över i torrkörningen, men väggar, folk, saker, ljuszoner måste bli lika (testas). Rummets färglista (`ib.pals`) tas alltid från tråden.
 - `sheet()` i `inrebits.ts`: framsidan är du × dv, `flip` vänder. En vägg som börjar på y ≤ 0 går av sig själv ner till lägsta marken (`HB.low`), en som börjar på podietaket (`onPod`) gör det där den hänger utanför podiet.
 - Ogiltiga tal (NaN) måste stoppas med `clean()` i `gfx/clean.ts` (läser bitarna; vanliga jämförelser räknas bort på Apple).
 - SwiftShader (testmiljön) räknar alla grenar i en if-sats; därför lindar `branch()` dem i slingor när `SOFT.on`.

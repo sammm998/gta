@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs'; import { describe, expect, it } from 'vitest'; import { lobby } from '../src/world/inre'; import { floorPlan } from '../src/world/suite'; import { LOOK } from '../src/world/inrelook'; import type { HotelDef } from '../src/world/hotelkit';
+import { readFileSync } from 'node:fs'; import { describe, expect, it } from 'vitest'; import { lobby } from '../src/world/inreplan'; import { floorPlan } from '../src/world/suite'; import { LOOK } from '../src/world/inrelook'; import type { HotelDef } from '../src/world/hotelkit';
 /* Bygger entréplanet i alla hotell och letar efter trasiga hörn, för många ljuszoner eller färger, hissar och bardiskar som saknas. */
 const H = (JSON.parse(readFileSync('public/world/hotels.json', 'utf8')) as { hotels: HotelDef[] }).hotels;
 describe('hotellens insidor', () => { const sum: string[] = [];

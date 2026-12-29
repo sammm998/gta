@@ -1,7 +1,7 @@
 /** Packar ett rums former till små bitar som grafikkortet tar emot en i taget. Utan three, så att det går i bakgrundstråden. */
 import type { Geo2, IB } from './ib'; import type { Plan } from './lobby'; import { toHalf } from '../core/half'; import { PAT } from '../gfx/pat';
 export interface Piece { p: Float32Array; n: Int8Array; u: Float32Array; c: Uint16Array; a: Uint16Array; z: Float32Array; i: Uint16Array; s: [number, number, number, number] }
-export interface Baked { geo: Piece[]; glass: Piece[]; /** Småsaker (spelautomater, stolar): kastar ingen skugga från solen och döljs när man är långt utanför. */ fine: Piece[]; parts?: Record<string, Baked> }
+export interface Baked { geo: Piece[]; glass: Piece[]; /** Småsaker (spelautomater, stolar): kastar ingen skugga från solen och döljs när man är långt utanför. */ fine: Piece[]; /** rummets färgrader */ pals?: [number, number, number][][]; parts?: Record<string, Baked> }
 /** Delar upp trianglarna efter zon (rum), högst max hörn per bit. */
 export function cut(g: Geo2, max = 48000): Piece[] {
   const nt = g.I.length / 3, nv = g.Z.length; if (!nt) return []; const I = g.I, Z = g.Z, cnt = new Map<number, number>(); for (let t = 0; t < nt; t++) { const z = Z[I[t * 3]!]!; cnt.set(z, (cnt.get(z) ?? 0) + 1); } const at = new Map<number, number>(); let s = 0; for (const z of [...cnt.keys()].sort((a, b) => a - b)) { at.set(z, s); s += cnt.get(z)!; } const ord = new Uint32Array(nt); for (let t = 0; t < nt; t++) { const z = Z[I[t * 3]!]!, k = at.get(z)!; ord[k] = t; at.set(z, k + 1); }
@@ -14,7 +14,7 @@ export function cut(g: Geo2, max = 48000): Piece[] {
 /** Egna former som upprepas (spelautomater, stolar) bakas in, sedan delas allt upp. */
 export function bake(b: IB): Baked {
   const T = b.small; for (const o of b.own.values()) for (const m of o.l) { const k0 = T.Z.length, c = Math.cos(m.ry), s = Math.sin(m.ry), g = o.g; for (let i = 0; i < g.Z.length; i++) { const X = g.P[i * 3]!, Y = g.P[i * 3 + 1]!, Z = g.P[i * 3 + 2]!, a = g.N[i * 3]!, C = g.N[i * 3 + 2]!; T.P.push(m.x + X * c + Z * s, m.y + Y, m.z - X * s + Z * c); T.N.push(a * c + C * s, g.N[i * 3 + 1]!, -a * s + C * c); T.U.push(g.U[i * 2]!, g.U[i * 2 + 1]!); T.C.push(g.C[i * 3]! * m.tint[0], g.C[i * 3 + 1]! * m.tint[1], g.C[i * 3 + 2]! * m.tint[2]); const k = g.A[i * 4]!; T.A.push(k, g.A[i * 4 + 1]!, g.A[i * 4 + 2]!, k === PAT.slot || k === PAT.screen ? (Math.abs(m.x * 7.13 + m.z * 3.71) % 9) : g.A[i * 4 + 3]!); T.Z.push(m.zone); } for (const i of g.I) T.I.push(k0 + i); }
-  b.own.clear(); return { geo: cut(b.g), glass: cut(b.glass), fine: cut(T) };
+  b.own.clear(); return { geo: cut(b.g), glass: cut(b.glass), fine: cut(T), pals: b.pals };
 }
 export function bakePlan(p: Plan): Baked { const o = bake(p.ib), P = p.parts; if (P) o.parts = Object.fromEntries(Object.entries(P).map(([n, b]) => [n, bake(b)])); return o; }
 export const buffersOf = (b: Baked): ArrayBuffer[] => [...b.geo, ...b.glass, ...b.fine].flatMap(q => [q.p, q.n, q.u, q.c, q.a, q.z, q.i].map(a => a.buffer as ArrayBuffer)).concat(...Object.values(b.parts ?? {}).map(buffersOf));

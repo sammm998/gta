@@ -8,6 +8,7 @@
 | Modeller (möbler, växter, gatusaker …) | Poly Haven, namnen finns i `tools/assets/fetch_models.py` | CC0 | `public/models` |
 | Lejon, frihetsgudinna, sfinx | Egna, skulpterade av `tools/assets/sculpt.py` | Eget arbete | `public/models` |
 | Människokropp, hår, kläder, hud | MakeHuman/MPFB2 grundpaket | CC0 | `public/models/human` |
+| Skjortor, västar, byxor, kjolar, mönster på kläder | Egna, sydda av `tools/assets/garment.py`, `garment2.py` | Eget arbete | `public/models/human` |
 | Ljud och musik | Egna, räknas fram i spelet av `src/audio` | Eget arbete | motorer, steg, väder, radio, uppdragsljud |
 | Bilar, båtar, flygplan, helikopter, jetpack | Egna, byggda av `tools/assets` | Eget arbete | `public/models` |
 | Palmer och träd | Egna, `src/world/plants.ts` | Eget arbete | gator, parker, öken |
