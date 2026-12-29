@@ -1,7 +1,7 @@
 import { Camera, HalfFloatType, NoToneMapping, PCFShadowMap, RenderPipeline, Scene, SRGBColorSpace, UnsignedByteType, WebGPURenderer, PassNode, Texture } from 'three/webgpu';
-import { clean, cleanMove, patchClean } from './clean'; import { farView, slim } from './slim'; import { live } from './live'; import { leak } from './leak';
+import { G } from './globals'; import { clean, cleanMove, patchClean } from './clean'; import { farView, slim } from './slim'; import { live } from './live'; import { leak } from './leak';
 import {
-  builtinAOContext, builtinIndirectSpecularContext, unpackRGBToNormal, context, packNormalToRGB, float, Fn, If, mix, mrt, normalView, output, pass, roughness, metalness, sample, screenSize, screenUV, smoothstep, time, uniform, vec2, vec3, vec4, velocity, velocityViewZ, texture, renderOutput, clamp, dot, min, sin, fract, max, length, exp, depthToViewZ, cameraNear, cameraFar, cameraProjectionMatrixInverse, cameraWorldMatrix, getViewPosition, cameraPosition,
+  step, builtinAOContext, builtinIndirectSpecularContext, unpackRGBToNormal, context, packNormalToRGB, float, Fn, If, mix, mrt, normalView, output, pass, roughness, metalness, sample, screenSize, screenUV, smoothstep, time, uniform, vec2, vec3, vec4, velocity, velocityViewZ, texture, renderOutput, clamp, dot, min, sin, fract, max, length, exp, depthToViewZ, cameraNear, cameraFar, cameraProjectionMatrixInverse, cameraWorldMatrix, getViewPosition, cameraPosition,
 } from 'three/tsl';
 import { ao } from 'three/addons/tsl/display/GTAONode.js';
 import { ssr } from 'three/addons/tsl/display/SSRNode.js';
@@ -93,7 +93,7 @@ export function createPost(renderer: WebGPURenderer, scene: Scene, camera: Camer
   const graded = Fn(() => {
     const c = max(lit, vec3(0)).mul(exposure).toVar();
     c.mulAssign(mix(vec3(1), vec3(1.06, 1.0, .92), warmth));
-    { const Y = max(luma(c as never), 1e-5); c.mulAssign(clamp((Y.div(.10) as any).pow(contrast.sub(1)), .25, 1.6)); }   // kontrast kring en medelgrå yta: djupare skuggor, ljusare solsken
+    { const Y = max(luma(c as never), 1e-5); c.mulAssign(clamp((Y.div(.10) as any).pow((contrast.sub(1) as any).mul(mix(float(1), mix(float(.35), float(1), G.night as never), step(Y as never, float(.10))))), .25, 1.6)); }    // kontrast kring en medelgrå yta: djupare skuggor, ljusare solsken. På dagen dras skuggorna inte ner lika hårt: man ska se in i dem
     c.assign(filmic(c.mul(1.75) as never));
     const L = luma(c as never);
     c.assign(mix(vec3(L), c, 1.1));                                        // lätt mättnad

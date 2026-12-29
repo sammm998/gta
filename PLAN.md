@@ -69,15 +69,18 @@ Senast uppdaterad: fas A–F klara, fas G och H byggda och i slutprov.
 - **Minnesläcka (rättad, trolig orsak till svart skärm efter en stund):** three behöll varje föremål som ritats, så minnet växte med ungefär 58 MB per ny plats (518 → 1 347 MB på 15 hopp). `src/gfx/leak.ts` glömmer det som kastats eller lämnat scenen; nu ligger det kvar på 501–601 MB varv efter varv. Prov: `tests/leak.test.ts`.
 - **Bilderna låg dubbelt i minnet (rättat):** three behåller varje materialbild i datorns minne även när grafikkortet fått den. `lean()` i `src/gfx/textures.ts` släpper dem direkt efter uppladdning (tyngsta platsen: 786 → 606 MB). `tools/test/minnesdelar.cjs` visar vad som tar plats.
 - Minnesprov: `VARV=3 node tools/test/play.cjs "q=low&still" tools/test/minne.cjs 320 180` hoppar runt mellan fem platser och mäter om minnet växer.
+- **Hotellens gatuplan har riktig arkitektur:** förut var de låga husen vita lådor med svarta hål. `src/world/podskin.ts` har tolv fasader (romersk, dogepalats, toskansk, fransk, New York-kvarter, borg, art deco med mera) som väljs per hotell i `BY`. Delarna är instansade: stora delar syns till 240 m, små till 70 m, skugga inom 95 m. Strålkastarna lyser på dem om natten (`washMat`).
+- **Nattljus:** gatlampor lyser jämnt över kvartersgränser (`public/world/lamps.bin`), palmer lyses upp nerifrån, varmt ljus på marken framför hotellen, färre och lugnare tända fönster, tunnare sprickor i asfalten. Skuggor på dagen är ljusare.
+- **The Mirage har sin tropiska trädgård** (kartan säger byggarbetsplats, så där var bara jord): gräs, palmer, buskar från `tools/map/efterbygg.py`. Bellagios by vid sjön har riktiga hus med valv, luckor och tegeltak.
 
 ## Bygga om kartdata (behövs normalt inte, resultatet ligger i public/world)
-`cd tools/map; python fetch_osm.py; fetch_dem.py; fetch_sat.py; build.py; hotels.py; rail.py; extra.py stad; streets.py; airport.py` (behöver duckdb, shapely, numpy, scipy, rasterio, pillow). Rådata hamnar i `data/raw` (ej i Git).
+`cd tools/map; python fetch_osm.py; fetch_dem.py; fetch_sat.py; build.py; hotels.py; rail.py; extra.py stad; streets.py; airport.py; efterbygg.py; lampspill.py` (behöver duckdb, shapely, numpy, scipy, rasterio, pillow). Rådata hamnar i `data/raw` (ej i Git).
 
 ## Testa på bygget
 `npm run build`, `npx vite preview --port 5174`, sedan `URL=http://localhost:5174`. Högst två testwebbläsare samtidigt (minne). Starta dev-servern med `NOHMR=1 npm run dev` när kod ändras medan tester går. För bilder med speglingar (`q=medium` och upp): `RUTOR=9`, annars är spegelkuben inte klar. Kontrollvyn `view.html` tar `inn=<hotell>&rum=lobby|standard|svit|penthouse|tak&ix=&iz=&iyaw=&tom`.
 
 ## Kvar att förbättra (realism), tas i fas I
-Palmkronor klumpiga på avstånd, buskar med för stora blad, tunna bokstäver i dagsljus på Resorts World och Planet Hollywood, luftledningar och gatunamnsskyltar saknas, Luxors ljusstråle, tjocka asfaltsprickor. Palmstammar kantiga och svävar lite vid foten. Polisbilar kan fastna mot stolpar när de vänder i trånga gator (ersätts då av en ny bil).
+Palmkronor klumpiga på avstånd, buskar med för stora blad, tunna bokstäver i dagsljus på Resorts World och Planet Hollywood, luftledningar och gatunamnsskyltar saknas, Luxors ljusstråle. Palmstammar kantiga och svävar lite vid foten. Polisbilar kan fastna mot stolpar när de vänder i trånga gator (ersätts då av en ny bil).
 
 ## Beslut och begränsningar
 - Ägaren vill att hotellen ser ut som de verkliga; bilar, butiker, figurer är egna.

@@ -12,7 +12,7 @@
 
 ## Kommandon
 - `npm install`, sedan `npm run dev` (utveckling, port 5173) eller `npm run build && npm start`. `npm start` är vår egen server (`server/index.mjs`): packar filerna, sätter cache-regler, lyssnar på `PORT` eller 5173.
-- `node tools/test/lab.cjs "x=-20&z=150&y=2&yaw=200&pitch=2&h=18&q=medium" ut.png 960 540 5` – bild från kontrollvyn `view.html`. Lägg till `&gl` för WebGL2. Env: `PAGE`, `WAIT`.
+- `node tools/test/lab.cjs "x=-20&z=150&y=2&yaw=200&pitch=2&h=18&q=medium" ut.png 960 540 5` – bild från kontrollvyn `view.html`. Lägg till `&gl` för WebGL2, `&bias=1.4` för ögats anpassning i skugga (spelet gör det självt). `JS="kod"` körs i sidan före bilden. Env: `PAGE`, `WAIT`.
 - `node tools/test/ev.cjs "<query>" "<js>"` – kör JS i kontrollvyn och skriver ut svaret.
 - Kartdata byggs om med `tools/map/*.py` (se `PLAN.md`). Modeller: `tools/assets/*`.
 
@@ -24,6 +24,7 @@
 
 - Shoppen (P), köp och teleport: `tools/test/shop.cjs` (`DEL=shop,kop,karta,flytt`). Vardagslivet: `tools/test/liv.cjs` (`DEL=klubb,gym,kapell,arkad,juvel,pant,bank,ran`). Minne: `tools/test/minne.cjs`.
 - Nya varor i shoppen: lägg till i `src/game/stock.ts` (fordon) eller `goods.ts`, ta foto med `node tools/test/varubilder.cjs bil|flyg|bat|klader [id]`. Titta på en bilmodell utan webbläsare: `python tools/assets/look_car.py`.
+- Hotellens fasader i gatuplan: `src/world/podskin.ts` (`BY` = hotell → fasad). Trädgårdar och trottoarlampor: `tools/map/efterbygg.py`, sedan `lampspill.py`; körs efter `build.py`.
 - Nya butiker: en rad i listan `S` i `tools/map/shops.py`; `insida.cjs` tar också butiker (`insida.cjs utmapp klubb34,gym54 lobby`). Kör `npx vitest run tests/shops.test.ts`.
 - Stadens vanliga butiker (21 973): kedjorna i `tools/map/chains.py`, byggs om med `python tools/map/autoshops.py` (2 min). Efter ändring: prova varje dörr med `SKRIV=0/3`, `1/3`, `2/3` `npx vitest run tests/auto.test.ts -t "hela kartan"` samtidigt, bygg om igen. I webbläsare: `tools/test/autobutik.cjs` (`PLATS=x,z`, `KEDJA=`, `BILD=1`).
 - Bilhall och superbilar: `tools/test/bilhall.cjs`, `superbil.cjs`.

@@ -65,7 +65,7 @@ export function groundMaterial(mirror = true): MeshStandardNodeMaterial {
   { const s = q.div(5) as N, i = floor(s) as N, h = hashV(i) as N, R = h.x.mul(.6).add(.5) as N, d = length(fract(s).sub(h.mul(.6).add(.2))).mul(5) as N, fw = max(fwidth(q.x), fwidth(q.y)).mul(.75).add(.05) as N, dot = smoothstep(R.add(fw), R.sub(fw), d).mul(clamp(R.div(fw), 0, 1)).mul(step(.42, hash2(i.add(9)))).mul(smoothstep(-.35, .1, noise(q.mul(.013)))) as N; c = mix(c, c.mul(vec3(.36, .40, .30)), dot.mul(within(id, 5.5, 6.5).add(within(id, 15.5, 16.5).mul(.7))).mul(smoothstep(.93, .97, abs(nw.y))).mul(smoothstep(130, 240, length((cameraPosition as N).sub(positionWorld)))).mul(.85)); }
   c = c.mul(noise(q.mul(.021)).mul(.13).add(noise(q.mul(.13)).mul(.11)).add(1));
   // vägar: tjärlagade sprickor, fina sprickor
-  const cr = abs(noise(q.mul(.19)).add(noise(q.mul(1.1)).mul(.12))); const crk = smoothstep(.012, .004, cr).mul(smoothstep(-.05, .3, noise(q.mul(.033).add(9)))).mul(road);
+  /* lagade sprickor: smala, taggiga strängar av tjära */ const cr = abs(noise(q.mul(.19)).add(noise(q.mul(1.1)).mul(.16)).add(noise(q.mul(5.7)).mul(.022))); const crk = smoothstep(.0075, .002, cr).mul(smoothstep(-.05, .3, noise(q.mul(.033).add(9)))).mul(road);
   c = mix(c, vec3(.021, .02, .019), crk.mul(.75)); r = mix(r, float(.55), crk);
   const fine = smoothstep(.008, .001, abs(noise(q.mul(.77).add(31)))).mul(road).mul(smoothstep(0, .3, noise(q.mul(.05).add(3)))); c = c.mul(fine.mul(-.4).add(1));
   // sten i asfalten, blekta och mörka stråk, oljefläckar
@@ -78,7 +78,7 @@ export function groundMaterial(mirror = true): MeshStandardNodeMaterial {
   c = c.mul(smoothstep(.05, .5, noise(vec2(uv().x.mul(.4), uv().y.mul(3)))).mul(bar).mul(-.35).add(1));
   r = max(r, loose.mul(.86)); const flatFar = far.mul(loose).mul(.9).oneMinus() as N, o = wet(c.mul(mix(float(1), tb.z.mul(.5).add(.5), flatFar)), r, tn(tb, gb.z.mul(flatFar)), wall.oneMinus());
   const T = normalize(mix(vec3(1, 0, 0), vec3(nw.z, 0, nw.x.negate()), wall)), B = normalize(mix(vec3(0, 0, -1), vec3(0, 1, 0), wall)); const nrm = normalize(T.mul(o.n.x).add(B.mul(o.n.y)).add(nw.mul(o.n.z)));
-  m.colorNode = o.c; m.roughnessNode = clamp(o.r, .03, 1); m.metalnessNode = metal.mul(.7); m.normalNode = transformNormalToView(nrm as never); m.emissiveNode = cityE(o.c, nrm.y).mul(lfOut(positionWorld).mul(road.mul(2.6).sub(.3)).add(1)).add(mirror ? wetMirror(nrm, o.r, wall.oneMinus()) : vec3(0)); if (mirror && PROBE.size) m.userData.probe = groundMaterial(false); return m;
+  m.colorNode = o.c; m.roughnessNode = clamp(o.r, .03, 1); m.metalnessNode = metal.mul(.7); m.normalNode = transformNormalToView(nrm as never); /* solbelysta väggar och mark runt om lyser upp skuggorna på gatan */ m.emissiveNode = cityE(o.c, nrm.y).mul(lfOut(positionWorld).mul(road.mul(2.6).sub(.3)).add(1)).add(o.c.mul(vec3(G.groundRad as N)).mul(max(nw.y, 0).mul(.42))).add(mirror ? wetMirror(nrm, o.r, wall.oneMinus()) : vec3(0)); if (mirror && PROBE.size) m.userData.probe = groundMaterial(false); return m;
 }
 
 /** Vägmarkeringar och slitage ovanpå vägbanan. Bandens uv = (meter från vänsterkant, meter längs vägen). */
