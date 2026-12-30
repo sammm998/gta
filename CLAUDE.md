@@ -30,6 +30,7 @@
 - Nya butiker: en rad i listan `S` i `tools/map/shops.py`; `insida.cjs` tar också butiker (`insida.cjs utmapp klubb34,gym54 lobby`). Kör `npx vitest run tests/shops.test.ts`.
 - Stadens vanliga butiker (22 555): kedjorna i `tools/map/chains.py`, byggs om med `python tools/map/autoshops.py` (2 min). Efter ändring: prova varje dörr med `SKRIV=0/3`, `1/3`, `2/3` `npx vitest run tests/auto.test.ts -t "hela kartan"` samtidigt, bygg om igen. I webbläsare: `tools/test/autobutik.cjs` (`PLATS=x,z`, `KEDJA=`, `BILD=1`).
 - Panik vid skott: `tools/test/panik.cjs` (`DEL=folk,bil,skott,sikta,inne`). Ta polisbil, ambulans, brandbil: `tools/test/larm.cjs` (`DEL=tom,drag,trafik,station,siren`).
+- Hur trafiken flyter (fart, köer, krockar på fem platser, 20 s): `tools/test/flode.cjs` (`PANIK=1`, `T=40`, `PLATSER=`). Kör före och efter varje ändring i `traffic.ts`. Provet stänger av polisen i den öppna sidan: ladda om med `/om` före polisprov.
 - **Snabba prov:** `tools/test/oppen.cjs` håller en webbläsare med spelet öppen; kör manus och ta bilder med `curl localhost:5300/kor?f=…&ut=…` på några sekunder i stället för en minut.
 - Livet på gatan (bänk, bankomat, tidning, buss, barer på Roman Plaza): `node tools/test/play.cjs "q=low&still" tools/test/ute.cjs 640 360` (`DEL=bank,atm,tidning,buss,bar,stol`, `BILD=1`). Körs mot dev-servern.
 - Försvinner någons överkropp? `tools/test/kropp.cjs` (`DEL=resa,vild,bil`) kontrollerar benen hos alla i bild, varje bildruta. Dela aldrig med `dt` utan att pröva `dt > 0`: rutan efter en resa har tiden 0.
@@ -39,7 +40,7 @@
 - Online med två webbläsare: `npm run build`, `PORT=5188 npm start`, `URL=http://localhost:5188 node tools/test/online.cjs utmapp` (`DEL=chatt,rum,bil,tom,skott`). Ändras vapnens siffror i `gundefs.ts` ska `server/arms.mjs` ändras likadant (testas).
 - Bilder inne i många hotell: `node tools/test/insida.cjs utmapp luxor,paris lobby,standard` (`W=640`, `VY=`, `RUM=hall,cas`, `BAK=1` = även bakåt).
 - Gå genom hotellen: `HOTELL=venetian,luxor node tools/test/play.cjs "q=low&still" tools/test/inne.cjs 480 270` (`BILD=1`).
-- Figurer: `node tools/test/figur.cjs utmapp namn 'fig=m1:g1.3,w1:idle4,m5:work-deal&fd=4'`; utan webbläsare: `python tools/assets/look_human.py ut.png hel|halv|ansikte m1 w1`. Byggs med `human.py` och `pack_humans.mjs`.
+- Figurer: `node tools/test/figur.cjs utmapp namn 'fig=m1:g1.3,w1:idle4,m5:work-deal&fd=4'`; utan webbläsare: `python tools/assets/look_human.py ut.png hel|halv|ansikte m1 w1`. Byggs med `human.py` och `pack_humans.mjs` (två–tre åt gången, ca 1 min var). Miner utan webbläsare: `MIN="blink=1,jaw=.5,smile=1,brow=1,yaw=.3" python tools/assets/look_human.py ut.png nara w1` (`brost` = halsringning och sömmar). Prov: `npx vitest run tests/ansikte.test.ts` och i spelet `tools/test/ansikte.cjs`.
 - Gå in genom dörrar: `tools/test/dorr.cjs` (`HOTELL=venetian,luxor`, `INIT=tools/test/pipehook.js` visar vilka grafikprogram som byggs under spel, `BILD=1`).
 - Fart: `tools/test/prestanda.cjs` (`DEL=still,kor,profil,hack,resa`), `skrivet.cjs` (vad som skickas till grafikkortet per bild), `pass.cjs` (ritanrop per pass). `game.blind = true` (i `step`) hoppar över ritningen.
 
@@ -53,6 +54,7 @@
 - Rummens mönster (`gfx/art.ts`, nummer i `gfx/pat.ts`) ligger i äkta if-grenar med fyra färger per rad (`ib.art`, högst 15 rader per rum, `setPals`). Hotellens utseende ändras i `inrelook.ts` eller i `tools/assets/inre_gen.py` (skapar `inrerest.ts`). Ytor skrivs `"mönster:färger:råhet:ljus:skala:metall"`.
 - Hotellens planlösning: `inreplaner.ts` (en per hotell) byggs av `inreplan.ts`. Allt som bara ritas får hoppas över i torrkörningen, men väggar, folk, saker, ljuszoner måste bli lika (testas). Rummets färglista (`ib.pals`) tas alltid från tråden.
 - `sheet()` i `inrebits.ts`: framsidan är du × dv, `flip` vänder. En vägg som börjar på y ≤ 0 går av sig själv ner till lägsta marken (`HB.low`), en som börjar på podietaket (`onPod`) gör det där den hänger utanför podiet.
+- Ansikten: `M0..M2` i figurfilen = fyra rörelser (ögonlock, käke, leende, bryn) à tre tal; ögonens egna hörn använder plats 1 och 2 till blickens vridning. Styrkorna ligger i figurens rad i tabellen (`NB*3+5`, `NB*3+6`). Ny figurfil måste ha dem. Hudbildens alfa = brynens mask på folk som färgas om. Full storlek på bilderna läses ur `HI` i `human.py` (npm-paketet i `ASSETS.md`), annars de små.
 - Ogiltiga tal (NaN) måste stoppas med `clean()` i `gfx/clean.ts` (läser bitarna; vanliga jämförelser räknas bort på Apple).
 - SwiftShader (testmiljön) räknar alla grenar i en if-sats; därför lindar `branch()` dem i slingor när `SOFT.on`.
 - Laddade KTX2-bilder släpper sin kopia i datorns minne efter uppladdning (`lean()` i `gfx/textures.ts`): de går inte att klona eller skicka om efteråt.

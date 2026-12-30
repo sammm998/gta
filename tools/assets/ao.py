@@ -40,6 +40,21 @@ def spread(img, U, tri, v, n):
                 if e < -.6: continue
                 q = min(1., max(0., v[a] * l0 + v[b] * l1 + v[c] * l2))
                 if e >= 0 or img[j, i] < 0: img[j, i] = q
+@njit(cache=True, fastmath=True)
+def decal(img, U, V, tri, tt, tex):
+    """Ritar en genomskinlig bild ovanpå huden. U = platsen i huden (bildpunkter), V = platsen i bilden. img, tex: RGBA. Alfa samlas i img[..., 3]."""
+    n = img.shape[0]; m = tex.shape[0]; done = np.zeros((n, n), np.uint8)
+    for t in range(len(tri)):
+        a, b, c = tri[t]; p, q, r = tt[t]; x0, y0, x1, y1, x2, y2 = U[a, 0], U[a, 1], U[b, 0], U[b, 1], U[c, 0], U[c, 1]; D = (x1 - x0) * (y2 - y0) - (x2 - x0) * (y1 - y0)
+        if abs(D) < 1e-9: continue
+        for j in range(max(0, int(min(y0, y1, y2))), min(n - 1, int(max(y0, y1, y2)) + 1) + 1):
+            for i in range(max(0, int(min(x0, x1, x2))), min(n - 1, int(max(x0, x1, x2)) + 1) + 1):
+                l1 = ((i - x0) * (y2 - y0) - (x2 - x0) * (j - y0)) / D; l2 = ((x1 - x0) * (j - y0) - (i - x0) * (y1 - y0)) / D; l0 = 1 - l1 - l2
+                if min(l0, l1, l2) < -.001 or done[j, i]: continue
+                u = (V[p, 0] * l0 + V[q, 0] * l1 + V[r, 0] * l2) * (m - 1); v = (1 - (V[p, 1] * l0 + V[q, 1] * l1 + V[r, 1] * l2)) * (m - 1); iu = min(max(int(u), 0), m - 2); iv = min(max(int(v), 0), m - 2); fu, fv = u - iu, v - iv; done[j, i] = 1
+                w0, w1, w2, w3 = (1 - fu) * (1 - fv), fu * (1 - fv), (1 - fu) * fv, fu * fv; k = tex[iv, iu, 3] * w0 + tex[iv, iu + 1, 3] * w1 + tex[iv + 1, iu, 3] * w2 + tex[iv + 1, iu + 1, 3] * w3
+                for d in range(3): img[j, i, d] = img[j, i, d] * (1 - k) + k * (tex[iv, iu, d] * w0 + tex[iv, iu + 1, d] * w1 + tex[iv + 1, iu, d] * w2 + tex[iv + 1, iu + 1, d] * w3)
+                img[j, i, 3] = max(img[j, i, 3], k)
 @njit(cache=True, fastmath=True, parallel=True)
 def shade(P, N, U, R, tri, C, M, w, h, yaw, scale, cx, cy, tint):
     """Enkel bild: solljus snett uppifrån och himmel, med textur och normalkarta."""
@@ -56,7 +71,7 @@ def shade(P, N, U, R, tri, C, M, w, h, yaw, scale, cx, cy, tint):
                 q = Z[a] * l0 + Z[b] * l1 + Z[c] * l2
                 if q <= z[j, i]: continue
                 u = int((U[a, 0] * l0 + U[b, 0] * l1 + U[c, 0] * l2) * T) % T; v = int((U[a, 1] * l0 + U[b, 1] * l1 + U[c, 1] * l2) * T) % T
-                if C[v, u, 3] < .45: continue
-                z[j, i] = q; p0 = N[a, 0] * l0 + N[b, 0] * l1 + N[c, 0] * l2 + (M[v, u, 0] - .5) * 1.2; p1 = N[a, 1] * l0 + N[b, 1] * l1 + N[c, 1] * l2 + (M[v, u, 1] - .5) * 1.2; p2 = N[a, 2] * l0 + N[b, 2] * l1 + N[c, 2] * l2; ln = np.sqrt(p0 * p0 + p1 * p1 + p2 * p2) + 1e-9; p0 /= ln; p1 /= ln; p2 /= ln; nx = p0 * cs + p2 * sn; nz = -p0 * sn + p2 * cs; li = max(0., nx * L0 + p1 * L1 + nz * L2) * 1.55 + .42 + .16 * p1; hv = max(0., nx * .3 + p1 * .33 + nz * .89); sp = (1 - M[v, u, 2]) ** 2 * hv ** (6 + 60 * (1 - M[v, u, 2])) * .5
-                for d in range(3): o[j, i, d] = (C[v, u, d] ** 2.2 * tint[R[a], d] * li + sp) ** (1 / 2.2)
+                if two and C[v, u, 3] < .45: continue
+                z[j, i] = q; br = 0. if R[a] else 1 - C[v, u, 3]; p0 = N[a, 0] * l0 + N[b, 0] * l1 + N[c, 0] * l2 + (M[v, u, 0] - .5) * 1.2; p1 = N[a, 1] * l0 + N[b, 1] * l1 + N[c, 1] * l2 + (M[v, u, 1] - .5) * 1.2; p2 = N[a, 2] * l0 + N[b, 2] * l1 + N[c, 2] * l2; ln = np.sqrt(p0 * p0 + p1 * p1 + p2 * p2) + 1e-9; p0 /= ln; p1 /= ln; p2 /= ln; nx = p0 * cs + p2 * sn; nz = -p0 * sn + p2 * cs; li = max(0., nx * L0 + p1 * L1 + nz * L2) * 1.55 + .42 + .16 * p1; hv = max(0., nx * .3 + p1 * .33 + nz * .89); sp = (1 - M[v, u, 2]) ** 2 * hv ** (6 + 60 * (1 - M[v, u, 2])) * .5
+                for d in range(3): o[j, i, d] = ((C[v, u, d] ** 2.2 * (1 - br) * (tint[R[a], d] if R[a] else 1.) + br * tint[4, d] * .16) * li + sp) ** (1 / 2.2)
     return o

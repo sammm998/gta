@@ -1,0 +1,11 @@
+// Hur bra trafiken flyter: snittfart, krockar, köer och hur långt bilarna hinner. PLATSER="x,z;x,z"  T=40 (sekunder)  PANIK=1 = alla flyr
+module.exports = async ({ ev, step, log }) => {
+  const P = (process.env.PLATSER || '-33,150;-33,-900;420,20;-1500,-20;600,-3300').split(';').map(q => q.split(',').map(Number)), T = +(process.env.T || 40), J = async js => JSON.parse(await ev(`JSON.stringify(${js})`)); let S = { v: 0, kr: 0, n: 0, km: 0, still: 0, vrak: 0 };
+  await ev('game.state !== "play" && game.play()'); await ev('game.o.clock = false; game.eng.hour = 16.8; game.eye = null; game.police.on = false; if (window.kr === undefined) { const o = game.traffic.onCrash; game.traffic.onCrash = (D, v, p) => { window.kr++; o(D, v, p); }; } Object.defineProperty(game.input, "locked", { configurable: true, get: () => true, set: () => {} })');
+  for (const [x, z] of P) {
+    await ev(`(async () => { game.panic.hot.length = 0; game.people.clear(); game.traffic.clear(); await game.goto(${x}, ${z}, 0); game.people.fill(); game.traffic.fill(); window.kr = 0; })()`); await step(150); await ev('kr = 0; window.sm = { v: 0, n: 0, m: 0, st: new Map(), max: 0 }'); if (process.env.PANIK) await ev('(() => { const p = game.player.pos; for (const D of game.traffic.list) game.panic.alert(D, p.x, p.z, .3); })()');
+    for (let i = 0; i < T; i++) await ev('(async () => { game.blind = true; for (let i = 0; i < 30; i++) game.loop(1 / 30); game.blind = false; for (const D of game.traffic.list) { sm.v += D.v; sm.n++; sm.m += D.v; const q = D.v < .3 ? (sm.st.get(D) ?? 0) + 1 : 0; sm.st.set(D, q); sm.max = Math.max(sm.max, q); } })()');
+    const r = await J('({ bilar: game.traffic.list.size, v: sm.v / sm.n, kr, max: sm.max, still: [...game.traffic.list].filter(D => D.v < .3).length, vrak: [...game.garage.cars].filter(c => c.wreck).length })'); S.v += r.v / P.length; S.kr += r.kr; S.km += r.bilar * r.v; S.still = Math.max(S.still, r.max); S.vrak += r.vrak; log(`${x},${z}: ${r.bilar} bilar, snitt ${(r.v * 3.6).toFixed(0)} km/h, ${r.kr} krockar, ${r.vrak} vrak, ${r.still} står still, längst stilla ${r.max} s`);
+  }
+  log(`SUMMA snitt ${(S.v * 3.6).toFixed(1)} km/h, ${S.kr} krockar, ${S.vrak} vrak, längst stilla ${S.still} s`);
+};
