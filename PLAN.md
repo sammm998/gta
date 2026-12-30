@@ -100,6 +100,8 @@ Senast uppdaterad: fas A–F klara, fas G och H byggda och i slutprov.
 - **Cirkusen i THE VELVET TENT** (`src/world/tent.ts` rummet, `src/game/show.ts` föreställningen): tältet på Roman Plaza går att gå in i. Biljettdisk ($45), popcorn, läktare med 158 stolar runt en rund manege. Man sätter sig (E) och ser en föreställning på 92 sekunder: direktör, två akrobater med volter och hjulningar, ringen i luften, jonglör med fem lysande bollar och tre facklor, final med konfetti. Egen musik, trumvirvel och applåder; publiken klappar. Går man i förtid gäller biljetten kvar. Testat i webbläsare: `DEL=cirkus` i `tools/test/liv.cjs` (bilder vid valda sekunder med `TID=8,25`).
 - **Svarta figurer i dörrar rättat:** oanvända ljuszoner låg kvar som en osynlig svart kub innanför varje dörr, och zoner från förra rummet kunde ligga kvar i nästa. Nu ligger de långt borta (`setZones` i `gfx/roommat.ts`, prov `tests/zoner.test.ts`). Bilder tagna i tre dörröppningar.
 - **Köpta fordon hamnar aldrig i vatten:** helikoptern landade tidigare på botten av Bellagios sjö om man köpte den vid startplatsen. Landningsplats och parkeringsplats hoppar nu över sjöar och pooler. Provet `shop.cjs DEL=kop` tömde förut garaget innan det kontrollerade, så hjul, plan och helikopter prövades aldrig; nu kontrolleras de på riktigt (21 fordon, alla godkända).
+- **Polisbilar vänder på riktigt** (`src/game/turn.ts`): förut backade de på måfå och 5 av 12 kom aldrig fram i vanliga bostadsgator. Nu räknas fria bågar ut (framåt, bakåt) runt stolpar, murar och bilar. Mätt med `tools/test/polisvand.cjs`: 24 av 24 fram, i snitt 15 s i stället för 37 s. Prov: `tests/turn.test.ts`.
+- **Ägarens Mac, 30 december:** ägaren svarar att skärmen inte blir svart längre. Enda fartrapporten: 60 bilder/s i läget medium (p95 17 ms, längsta stopp 136 ms), men den täcker bara de första 46 sekunderna. Följ upp med en längre rapport.
 - **The Strips trottoarer** har fått bänkar, papperskorgar och tidningsställ var 44:e meter (`efterbygg.py`). Kartans egna bänkar låg flera kilometer bort.
 - **Inga pelare i vattnet:** `entretak.mjs` räknar även dammar när entrétakens djup bestäms (Caesars, Wynn, Grandesert). Bussen släpper av vid gatan med stan framför sig. Teleport till Lake Mead Marina hamnade i vattnet bredvid bryggan, rättat. Speglingen görs om direkt efter varje teleport.
 - **Grå plattor på plan mark borta:** trappor i kartan som inte leder uppåt ritas inte längre (`climbs()` i `chunkBuild.ts`), 134 platser i staden.
@@ -112,7 +114,7 @@ Senast uppdaterad: fas A–F klara, fas G och H byggda och i slutprov.
 `npm run build`, `npx vite preview --port 5174`, sedan `URL=http://localhost:5174`. Högst två testwebbläsare samtidigt (minne). Starta dev-servern med `NOHMR=1 npm run dev` när kod ändras medan tester går. För bilder med speglingar (`q=medium` och upp): `RUTOR=9`, annars är spegelkuben inte klar. Kontrollvyn `view.html` tar `inn=<hotell>&rum=lobby|standard|svit|penthouse|tak&ix=&iz=&iyaw=&tom`.
 
 ## Kvar att förbättra (realism), tas i fas I
-Palmkronor lite suddiga på avstånd, buskar med för stora blad, trottoarerna på the Strip smalare än i verkligheten, färgsteg i terrängen långt bort. Polisbilar kan fastna mot stolpar när de vänder i trånga gator (ersätts då av en ny bil).
+Palmkronor lite suddiga på avstånd, buskar med för stora blad, trottoarerna på the Strip smalare än i verkligheten, färgsteg i terrängen långt bort.
 
 ## Beslut och begränsningar
 - Ägaren vill att hotellen ser ut som de verkliga; bilar, butiker, figurer är egna.

@@ -17,6 +17,7 @@
 - Kartdata byggs om med `tools/map/*.py` (se `PLAN.md`). Modeller: `tools/assets/*`.
 
 - Fas E-prov (trafik, folk, polis): `tools/test/gata.cjs`, välj delar med `DEL=`.
+- Polisbilar som måste vända i smala gator: `tools/test/polisvand.cjs` (`PLATS="x,z;x,z"`, `N=6`, `SPAR=8` skriver ut spåret för bilar som står still).
 - Fas F-prov (farkoster): `tools/test/fordon.cjs`, `DEL=mc,bat,plan,heli,hopp,jet,polis,kop`.
 - Fas G och H: `tools/test/turer.cjs` (turer, tåg), `ljud.cjs` (ljudnivåer), `uppdrag.cjs` (`UPPDRAG=id,id`), `lopp.cjs` (`DEL=telefon,vinka,siren,strip,centrum,redrock,mead,damm,tak`).
 - Starta aldrig om dev-servern medan ett prov kör. Tunga delar körs var för sig, högst två webbläsare åt gången.
