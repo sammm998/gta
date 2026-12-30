@@ -1,5 +1,5 @@
 /** Telefonen (T), vinka (G) och polissirenen (J). */
-import { dist } from './gps'; import type { Game } from './game'; import type { Choice } from '../ui/panel'; import type { OwnCar } from './store'; import * as P from '../anim/pose'; import { usd } from './store'; import { RACES } from './races'; import type { Driver } from './traffic';
+import { BLUE } from './blue'; import { dist } from './gps'; import type { Game } from './game'; import type { Choice } from '../ui/panel'; import type { OwnCar } from './store'; import * as P from '../anim/pose'; import { usd } from './store'; import { RACES } from './races'; import type { Driver } from './traffic';
 const wrap = (a: number): number => Math.atan2(Math.sin(a), Math.cos(a)), FEE = 80, two = (n: number) => String(Math.floor(n)).padStart(2, '0'), SKY: Record<string, string> = { klart: 'Done', moln: 'Cloudy', regn: 'Rain', damm: 'Sandstorm' };
 export class Phone {
   private wt = 0; private cab: Driver | null = null; private cabT = 0; private asked = false;
@@ -9,7 +9,7 @@ export class Phone {
   update(dt: number): void {
     const g = this.g, I = g.input, p = g.player; if (dt <= 0) return; const free = !g.panel.open && !g.modal && !g.cutscene && g.state === 'play';
     if (free && I.pressed('phone')) { I.eat('phone'); this.open(); return; } if (free && I.pressed('wave') && p.mode === 'foot' && this.wt <= 0) { I.eat('wave'); this.wave(); }
-    const c = p.mode === 'car' ? p.car : null; if (c && c.veh.kind.startsWith('polis') && I.pressed('siren')) { I.eat('siren'); c.siren = !c.siren; g.hud.say(c.siren ? 'Siren on. Traffic is making way.' : 'Siren off.', 2.5); }
+    const c = p.mode === 'car' ? p.car : null; if (c && BLUE[c.veh.kind] && I.pressed('siren')) { I.eat('siren'); c.siren = !c.siren; g.hud.say(c.siren ? 'Siren on. Traffic is making way.' : 'Siren off.', 2.5); }
     if (this.cab) { this.cabT -= dt; const q = this.cab.car.veh.pos, d = Math.hypot(q.x - p.pos.x, q.z - p.pos.z); if (this.cabT < 0 || !g.traffic.list.has(this.cab) || p.mode !== 'foot' || d > 70) { this.cab.hold = 0; this.cab = null; } else { this.cab.hold = 1; if (d < 5.5 && free && !g.wanted) { this.asked = true; g.ask = ['E', 'Take a taxi']; if (I.pressed('use')) { I.eat('use'); g.ask = null; this.asked = false; this.cab.hold = 0; this.cab = null; g.openMap(); g.hud.say('Pick where to go on the map.', 4); } return; } } } if (this.asked) { this.asked = false; g.ask = null; }
   }
   /** Cole vinkar. Folk som ser henne vinkar tillbaka, och en ledig taxi stannar. */

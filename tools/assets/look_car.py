@@ -1,5 +1,5 @@
-"""Snabb förhandsbild av bilar ur data/cache/car: python tools/assets/look_car.py ut.png namn ... (sned framifrån, sidan, sned bakifrån, rakt framifrån)"""
-import sys, gzip, json, numpy as np; from PIL import Image; from numba import njit
+"""Snabb förhandsbild av bilar ur data/cache/car: python tools/assets/look_car.py ut.png namn ... (sned framifrån, sidan, sned bakifrån, rakt framifrån). SKALA=70 för långa och höga fordon."""
+import sys, os, gzip, json, numpy as np; from PIL import Image; from numba import njit
 T = dict(f4=np.float32, u1=np.uint8, u2=np.uint16, u4=np.uint32)
 def read(n): b = gzip.open(f'data/cache/car/{n}.bin').read(); k = int.from_bytes(b[:4], 'little'); h = json.loads(b[4:4 + k]); return h, {q: np.frombuffer(b, T[t], c, 4 + k + o) for q, (t, o, c) in h['a'].items()}
 COL = np.array([(.75, .28, .01), (.02, .025, .03), (.02, .02, .022), (.7, .7, .72), (0, 0, 0), (.9, .9, .85), (.6, .01, .01), (.8, .3, .02), (.03, .03, .03), (.35, .36, .38), (.06, .055, .05), (.7, .7, .6), (.03, .03, .035), (.015, .015, .016), (.8, .8, .8), (.2, .2, .7), (.6, .02, .01), (.16, .08, .05), (.05, .1, .15), (.8, .8, .8), (.01, .01, .01), (.2, .1, .04), (.8, .8, .8), (.8, .8, .6), (.7, .7, .7)])
@@ -30,5 +30,5 @@ def full(n):
     return np.concatenate(Ps), np.concatenate(Ns), np.concatenate(Fs), np.concatenate(ms)
 if __name__ == '__main__':
     rows = []
-    for n in sys.argv[2:]: a = full(n); W, H = 620, 300; rows.append(np.concatenate([draw(*a, W, H, 118, y, p, W / 2, cy, COL, GL) for y, p, cy in ((-.62, .20, 200), (-np.pi / 2, .02, 210), (np.pi - .62, .24, 200), (0, .06, 205))], 1))
+    for n in sys.argv[2:]: a = full(n); W, H = 620, 300; q = float(os.environ.get('SKALA', 118)); rows.append(np.concatenate([draw(*a, W, H, q, y, p, W / 2, cy + (118 - q) * .5, COL, GL) for y, p, cy in ((-.62, .20, 200), (-np.pi / 2, .02, 210), (np.pi - .62, .24, 200), (0, .06, 205))], 1))
     Image.fromarray((np.concatenate(rows, 0) * 255).astype(np.uint8)).save(sys.argv[1])

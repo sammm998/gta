@@ -17,7 +17,7 @@ export function arcs(x: number, z: number, a: number, wb: number, gx: number, gz
   const e = best ?? (near && near.err < e0 - .35 ? near : null); if (!e) return null; const R: Arc[] = []; for (let n: Node | null = e; n?.arc; n = n.up) R.unshift(n.arc); return R;
 }
 export class Turn {
-  private list: Arc[] = []; private s = 0; private still = 0; private wait = 0; private gx = 0; private gz = 0; /** antal vändningar i rad */ tries = 0; private readonly ra: number; private readonly wb: number;
+  private list: Arc[] = []; private s = 0; private still = 0; private wait = 0; private gx = 0; private gz = 0; /** antal vändningar i rad */ tries = 0; /** hur bråttom det är (1 = lugnt) */ rush = 1; private readonly ra: number; private readonly wb: number;
   constructor(readonly g: Game, readonly car: Car) { const m = car.meta; this.ra = m.axles ? m.axles[m.axles.length - 1]! : m.axr; this.wb = m.axf - this.ra; }
   get on(): boolean { return this.list.length > 0; } stop(): void { this.list = []; }
   /** Börjar vända mot (gx, gz). Ger false om det inte går eller nyss prövades. */
@@ -32,7 +32,7 @@ export class Turn {
     this.wait -= dt; const A = this.list[0], c = this.car; if (!A) return false; const v = c.speed * A.dir, left = A.len - this.s, I = c.in; this.s += Math.max(0, v) * dt; I.steer = A.k; I.hand = false; I.throttle = 0; I.brake = 0;
     if (left <= .15) { this.list.shift(); this.s = 0; this.still = 0; I.brake = this.list.length ? 1 : 0; return this.on; }
     if (v < -.4) { I.brake = 1; return true; } if (Math.abs(v) < .7 && Math.abs(c.steer - A.k * LOCK) > .2) { I.brake = .7; return true; } // ställ hjulen först
-    const want = Math.min(A.dir > 0 ? 3.6 : 2.8, Math.sqrt(5 * left) + .3); if (v < want) I.throttle = A.dir * Math.min(.75, .25 + (want - v) * .4); else if (v > want + .5) I.brake = Math.min(.8, (v - want) * .4);
+    const want = Math.min((A.dir > 0 ? 3.6 : 2.8) * this.rush, Math.sqrt(5 * left * this.rush) + .3); if (v < want) I.throttle = A.dir * Math.min(this.rush > 1 ? 1 : .75, .25 + (want - v) * .4); else if (v > want + .5) I.brake = Math.min(.8, (v - want) * .4);
     if (v < .25) { if ((this.still += dt) > .9) { /* tog i något: räkna om härifrån, åt andra hållet först */ this.list = []; this.wait = 0; return this.tries < 9 && this.start(this.gx, this.gz, A.dir); } } else this.still = Math.max(0, this.still - dt); return true;
   }
 }

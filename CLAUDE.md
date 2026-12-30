@@ -29,6 +29,8 @@
 - Hotellens fasader i gatuplan: `src/world/podskin.ts` (`BY` = hotell → fasad). Trädgårdar och trottoarlampor: `tools/map/efterbygg.py`, sedan `lampspill.py`; körs efter `build.py`. Sist av allt `node tools/map/entretak.mjs` (hur djupa entrétaken får vara). Prov: `npx vitest run tests/gatan.test.ts tests/flyt.test.ts`.
 - Nya butiker: en rad i listan `S` i `tools/map/shops.py`; `insida.cjs` tar också butiker (`insida.cjs utmapp klubb34,gym54 lobby`). Kör `npx vitest run tests/shops.test.ts`.
 - Stadens vanliga butiker (22 555): kedjorna i `tools/map/chains.py`, byggs om med `python tools/map/autoshops.py` (2 min). Efter ändring: prova varje dörr med `SKRIV=0/3`, `1/3`, `2/3` `npx vitest run tests/auto.test.ts -t "hela kartan"` samtidigt, bygg om igen. I webbläsare: `tools/test/autobutik.cjs` (`PLATS=x,z`, `KEDJA=`, `BILD=1`).
+- Panik vid skott: `tools/test/panik.cjs` (`DEL=folk,bil,skott,sikta,inne`). Ta polisbil, ambulans, brandbil: `tools/test/larm.cjs` (`DEL=tom,drag,trafik,station,siren`).
+- **Snabba prov:** `tools/test/oppen.cjs` håller en webbläsare med spelet öppen; kör manus och ta bilder med `curl localhost:5300/kor?f=…&ut=…` på några sekunder i stället för en minut.
 - Livet på gatan (bänk, bankomat, tidning, buss, barer på Roman Plaza): `node tools/test/play.cjs "q=low&still" tools/test/ute.cjs 640 360` (`DEL=bank,atm,tidning,buss,bar,stol`, `BILD=1`). Körs mot dev-servern.
 - Försvinner någons överkropp? `tools/test/kropp.cjs` (`DEL=resa,vild,bil`) kontrollerar benen hos alla i bild, varje bildruta. Dela aldrig med `dt` utan att pröva `dt > 0`: rutan efter en resa har tiden 0.
 - Bilhall och superbilar: `tools/test/bilhall.cjs`, `superbil.cjs`.

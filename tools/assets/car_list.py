@@ -162,3 +162,4 @@ def taxi():
 def topper(s, y, z): w, h, l = .10, .125, .47; P = [(s * (.157), y - h, z - l), (s * .157, y - h, z + l), (s * w, y + h, z + l), (s * w, y + h, z - l)]; n = np.array([s, .3, 0]) / np.hypot(1, .3); u = [[0, 0, 1, 1, 0], [0, 0, 0, 1, 0], [0, 0, 0, 0, 0], [0, 0, 1, 0, 0]] if s < 0 else [[0, 0, 0, 1, 0], [0, 0, 1, 1, 0], [0, 0, 1, 0, 0], [0, 0, 0, 0, 0]]; M = raw(P, [n] * 4, [(0, 1, 2), (0, 2, 3)], 'topper', u); fn = np.cross(M.P[1] - M.P[0], M.P[2] - M.P[0]); M.F = M.F if fn @ n > 0 else M.F[:, ::-1]; return M
 CARS = dict(sedan=sedan, sport=sport, suv=suv, komp=komp, skap=skap, pickup=pickup, muskel=muskel, lastbil=lastbil, buss=buss, limo=limo, taxi=taxi, polis=lambda: suv(True))
 import car_lux; CARS.update(car_lux.CARS)
+import car_rescue; CARS.update(car_rescue.CARS)
