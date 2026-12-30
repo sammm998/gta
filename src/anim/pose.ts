@@ -1,6 +1,11 @@
 /** Kroppshållningar. Gång och löpning finns i gait.ts. */
 import type { Rig } from './rig'; import { gait } from './gait'; export { gait, stride, styleOf, type Style } from './gait';
 export interface Pose { E: Float32Array; hip: [number, number, number] } export const newPose = (r: Rig): Pose => ({ E: new Float32Array(r.n * 3), hip: [0, 0, 0] });
+
+/** Är alla vinklar riktiga tal? Ett enda ogiltigt tal (NaN) i ryggen gör att allt ovanför höften försvinner. Summan avslöjar det utan att varje tal behöver provas. */
+export const whole = (p: Pose): boolean => { const E = p.E; let s = p.hip[0] + p.hip[1] + p.hip[2]; for (let i = 0; i < E.length; i++) s += E[i]!; return s - s === 0; };
+/** Byter ogiltiga tal mot 0 (rak led). Svarar true om något var trasigt. */
+export const mend = (p: Pose): boolean => { if (whole(p)) return false; const f = (a: Float32Array | number[]): void => { for (let i = 0; i < a.length; i++) if (!Number.isFinite(a[i])) a[i] = 0; }; f(p.E); f(p.hip); return true; };
 export const setB = (r: Rig, p: Pose, b: string, x: number, y = 0, z = 0): void => { const i = r.idx[b]; if (i === undefined) return; p.E[i * 3] = x; p.E[i * 3 + 1] = y; p.E[i * 3 + 2] = z; }; export const addB = (r: Rig, p: Pose, b: string, x: number, y = 0, z = 0): void => { const i = r.idx[b]!; p.E[i * 3]! += x; p.E[i * 3 + 1]! += y; p.E[i * 3 + 2]! += z; };
 /** Armar speglas: ut (abduktion) är positivt för båda sidor. */
 export const arm = (r: Rig, p: Pose, s: 'l' | 'r', flex: number, out: number, twist: number, elbow: number, pron = 0, wrist = 0): void => { const m = s === 'l' ? 1 : -1; setB(r, p, 'upperarm_' + s, -flex, -twist * m, out * m); setB(r, p, 'lowerarm_' + s, -elbow, -pron * m, 0); setB(r, p, 'hand_' + s, 0, 0, wrist * m); };
