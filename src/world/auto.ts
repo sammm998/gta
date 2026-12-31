@@ -1,4 +1,5 @@
 /** Stadens vanliga butiker: tusentals riktiga butiker i kartans butikshus. Listan görs av tools/map/autoshops.py. Fronterna byggs av bakgrundstråden (shopfront.ts), rummen av shopPlan precis som i de andra butikerna. */
+import { geodata } from '../core/cities';
 import type { HotelDef } from './hotelkit'; import { shopDef } from './shops'; import { gunzip } from './format';
 export interface Chain { kind: string; name: string; sub: string; w: number; col: [string, string, string]; like?: string; /** Varuhus med hög portal. */ big?: number }
 /** Det bakgrundstråden behöver: x, z, nx, nz, golvets höjd, husets höjd över golvet, kedja, egen (1 = huset hör till det här blocket). */
@@ -7,7 +8,7 @@ const R = 9, G = 64;
 export class AutoShops {
   chains: Chain[] = []; streets: string[] = []; n = 0; private D: Int32Array = new Int32Array(0); private own = new Map<string, number[]>(); private grid = new Map<number, number[]>(); private defs = new Map<number, HotelDef>();
   private key(i: number, j: number): number { return (i + 4000) * 8000 + j + 4000; }
-  async load(): Promise<this> { const [j, b] = await Promise.all([fetch('/world/auto.json').then(r => r.json()) as Promise<{ n: number; chains: Chain[]; streets: string[] }>, fetch('/world/auto.bin').then(async r => gunzip(await r.arrayBuffer()))]); return this.set(j, new Int32Array(b)); }
+  async load(): Promise<this> { const [j, b] = await Promise.all([fetch(geodata('auto.json')).then(r => r.json()) as Promise<{ n: number; chains: Chain[]; streets: string[] }>, fetch(geodata('auto.bin')).then(async r => gunzip(await r.arrayBuffer()))]); return this.set(j, new Int32Array(b)); }
   set(j: { chains: Chain[]; streets: string[] }, D: Int32Array): this {
     this.chains = j.chains; this.streets = j.streets; this.D = D; this.n = D.length / R; this.own.clear(); this.grid.clear(); this.defs.clear();
     for (let i = 0; i < this.n; i++) { const o = i * R, k = `${D[o + 7]}_${D[o + 8]}`, g = this.key(Math.floor(D[o]! / 100 / G), Math.floor(D[o + 1]! / 100 / G)); const a = this.own.get(k); if (a) a.push(i); else this.own.set(k, [i]); const q = this.grid.get(g); if (q) q.push(i); else this.grid.set(g, [i]); } return this;

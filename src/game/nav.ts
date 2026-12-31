@@ -1,11 +1,12 @@
 /** Vägnätet: gatunamn, närmaste körfält, GPS-rutt. Data från OpenStreetMap (nav.bin). */
+import { geodata } from '../core/cities';
 import { loadPacked } from '../world/format';
 export interface Edge { i: number; a: number; b: number; cls: number; ow: boolean; f: number; bk: number; ctr: boolean; inside: boolean; ca: number; cb: number; pa: number; pb: number; name: number; w: number; L: number; sp: number; lw: number; sr: number; sl: number; ta: number; tb: number; p0: number; p1: number }
 const CELL = 100;
 export class Nav {
   nx!: Float32Array; ny!: Float32Array; ncl!: Int32Array; private e!: Int32Array; private ef!: Float32Array; private off!: Int32Array; p!: Int32Array; py!: Int16Array; names: string[] = []; n = 0; private grid = new Map<number, number[]>(); private out: number[][] = []; private cache = new Map<number, Edge>();
   async load(): Promise<void> {
-    const d = await loadPacked('/world/nav.bin'); this.nx = d.a.nx as Float32Array; this.ny = d.a.ny as Float32Array; this.ncl = d.a.ncl as Int32Array; this.e = d.a.e as Int32Array; this.ef = d.a.ef as Float32Array; this.off = d.a.off as Int32Array; this.p = d.a.p as Int32Array; this.py = d.a.py as Int16Array; this.names = d.meta.names as string[]; this.n = this.e.length / 6; this.out = Array.from({ length: this.ny.length }, () => []);
+    const d = await loadPacked(geodata('nav.bin')); this.nx = d.a.nx as Float32Array; this.ny = d.a.ny as Float32Array; this.ncl = d.a.ncl as Int32Array; this.e = d.a.e as Int32Array; this.ef = d.a.ef as Float32Array; this.off = d.a.off as Int32Array; this.p = d.a.p as Int32Array; this.py = d.a.py as Int16Array; this.names = d.meta.names as string[]; this.n = this.e.length / 6; this.out = Array.from({ length: this.ny.length }, () => []);
     for (let i = 0; i < this.n; i++) { this.out[this.e[i * 6]!]!.push(i); this.out[this.e[i * 6 + 1]!]!.push(i); let lk = NaN; for (let k = this.off[i]!; k < this.off[i + 1]!; k++) { const x = this.p[k * 2]! / 10, z = this.p[k * 2 + 1]! / 10; if (k > this.off[i]!) { const px = this.p[k * 2 - 2]! / 10, pz = this.p[k * 2 - 1]! / 10, n = Math.ceil(Math.hypot(x - px, z - pz) / 60); for (let q = 0; q <= n; q++) lk = this.put(px + (x - px) * q / n, pz + (z - pz) * q / n, i, lk); } } }
   }
   private put(x: number, z: number, i: number, last: number): number { const k = (Math.floor(x / CELL) + 5000) * 10000 + Math.floor(z / CELL) + 5000; if (k === last) return k; let l = this.grid.get(k); if (!l) this.grid.set(k, l = []); if (l[l.length - 1] !== i) l.push(i); return k; }

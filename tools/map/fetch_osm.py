@@ -1,4 +1,4 @@
-"""Hämtar OpenStreetMap-data (ODbL) för Las Vegas-dalen.
+"""Hämtar OpenStreetMap-data (ODbL) för staden i STAD (se config.py).
 
 Källor (publika, läses anonymt):
  * Daylight-distributionen av OSM på AWS Open Data - alla taggar (lanes, signals ...)
@@ -17,7 +17,7 @@ OV = "s3://overturemaps-us-west-2/release/2026-12-16.0/theme=%s/type=%s/*"
 
 def con():
     c = duckdb.connect()
-    c.execute("LOAD httpfs; LOAD spatial; SET s3_region='us-west-2'; SET threads=4; SET memory_limit='7GB'; SET preserve_insertion_order=false")
+    c.execute(f"LOAD httpfs; LOAD spatial; SET s3_region='us-west-2'; SET threads=3; SET memory_limit='{os.environ.get('MEM', '4GB')}'; SET preserve_insertion_order=false")
     return c
 
 
@@ -38,10 +38,11 @@ def overture(theme, typ, cols):
       TO '{out}' (FORMAT parquet, COMPRESSION zstd)""")
 
 
+UTS = ', facade_color, facade_material, roof_color, roof_material, roof_height, roof_direction, roof_orientation'   # hur huset ser ut, där någon ritat in det
 JOBS = {
     'way': lambda: daylight('way'), 'node': lambda: daylight('node'), 'relation': lambda: daylight('relation'),
-    'building': lambda: overture('buildings', 'building', 'names.primary AS name, subtype, class, height, num_floors, min_height, roof_shape, has_parts, sources[1].dataset AS src'),
-    'part': lambda: overture('buildings', 'building_part', 'building_id, height, num_floors, min_height, roof_shape'),
+    'building': lambda: overture('buildings', 'building', 'names.primary AS name, subtype, class, height, num_floors, min_height, roof_shape, has_parts, sources[1].dataset AS src' + UTS),
+    'part': lambda: overture('buildings', 'building_part', 'building_id, height, num_floors, min_height, roof_shape' + UTS),
     'infra': lambda: overture('base', 'infrastructure', 'subtype, class, height, source_tags'),
     'land': lambda: overture('base', 'land', 'subtype, class, source_tags'),
     'land_use': lambda: overture('base', 'land_use', 'subtype, class, names.primary AS name'),

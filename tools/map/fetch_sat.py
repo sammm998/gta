@@ -14,10 +14,11 @@ from rasterio.vrt import WarpedVRT
 from rasterio.enums import Resampling
 from rasterio.transform import from_bounds
 from PIL import Image
-from config import RAW, W, S, E, N, MX, MZ
+from config import RAW, STAD, W, S, E, N, MX, MZ
 
-B = '/vsicurl/https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/11/S/'
-SC = ['PA/2024/6/S2B_11SPA_20240628_0_L2A', 'PV/2024/6/S2B_11SPV_20240628_0_L2A']
+B = '/vsicurl/https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/'
+SC = {'vegas': ['11/S/PA/2024/6/S2B_11SPA_20240628_0_L2A', '11/S/PV/2024/6/S2B_11SPV_20240628_0_L2A'],
+      'nyc': ['18/T/WL/2024/5/S2B_18TWL_20240524_0_L2A'], 'la': ['11/S/LT/2024/6/S2B_11SLT_20240621_0_L2A']}[STAD]   # molnfria överflygningar
 w, h = round((E - W) * MX / 10), round((N - S) * MZ / 10)
 T = from_bounds(W, S, E, N, w, h)
 
@@ -29,7 +30,7 @@ def band(a):
 
 with ThreadPoolExecutor(6) as ex:
     r = list(ex.map(band, [(s, b) for s in SC for b in ('B04', 'B03', 'B02')]))
-a = np.stack([np.where(r[i] > 0, r[i], r[i + 3]) for i in range(3)], 2).astype(np.float32)
+a = np.stack([np.where(r[i] > 0, r[i], r[(i + 3) % len(r)]) for i in range(3)], 2).astype(np.float32)
 print('råvärden', [int(np.percentile(a, p)) for p in (0, 1, 50, 99, 100)], 'hål', float((a == 0).mean()))
 off = 1000 if np.percentile(a, .5) > 900 else 0      # offset sedan bearbetning 04.00
 lin = np.clip((a - off) / 10000, 0.004, 1)

@@ -2,15 +2,19 @@
 import math, os
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
-RAW = os.path.join(ROOT, 'data', 'raw')
-OUT = os.path.join(ROOT, 'public', 'world')
-
-# Hela spelområdet: Red Rock Canyon i väster till Lake Mead / Hoover-dammen i öster
-W, S, E, N = -115.520, 35.930, -114.700, 36.340
-
-# Lokal origo: mitt på the Strip (korsningen Las Vegas Blvd / Flamingo Rd)
-LAT0, LON0 = 36.11478, -115.17279
-ELEV0 = 630.0          # meter över havet som motsvarar y = 0 i spelet
+# Vilken stad som byggs: STAD=vegas (standard), nyc eller la. Samma siffror finns i src/core/cities.ts.
+STAD = os.environ.get('STAD', 'vegas')
+STADER = {  # kartans kanter W, S, E, N; origo (lat, lon); höjd över havet vid y = 0
+    # Red Rock Canyon i väster till Lake Mead / Hoover-dammen i öster. Origo: Las Vegas Blvd / Flamingo Rd
+    'vegas': ((-115.520, 35.930, -114.700, 36.340), (36.11478, -115.17279), 630.0),
+    # Manhattan, Frihetsgudinnan, Jersey City, LaGuardia, västra Brooklyn och Queens, södra Bronx. Origo: Times Square
+    'nyc': ((-74.060, 40.655, -73.850, 40.885), (40.75800, -73.98550), 0.0),
+    # Santa Monica och LAX i väster till Downtown i öster, Hollywoodskylten i norr. Origo: Hollywood Blvd / Highland Ave
+    'la': ((-118.540, 33.920, -118.200, 34.160), (34.10160, -118.33870), 0.0),
+}
+(W, S, E, N), (LAT0, LON0), ELEV0 = STADER[STAD]
+RAW = os.path.join(ROOT, 'data', 'raw') if STAD == 'vegas' else os.path.join(ROOT, 'data', 'raw', STAD)
+OUT = os.path.join(ROOT, 'public', 'world') if STAD == 'vegas' else os.path.join(ROOT, 'public', STAD)
 
 # Ekvirektangulär projektion med WGS84-radier i origo: 1 enhet = 1 meter
 _a, _f = 6378137.0, 1 / 298.257223563

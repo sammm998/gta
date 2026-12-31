@@ -1,16 +1,17 @@
 /** Fjärrterräng: hela dalen och bergen (USGS) med satellitfärg (Sentinel-2). Hål där kartblock är laddade. */
+import { CITY, geodata } from '../core/cities';
 import { cutInside } from '../gfx/roommat';
 import { BufferAttribute, BufferGeometry, ClampToEdgeWrapping, DataTexture, Group, LinearFilter, LinearMipmapLinearFilter, Mesh, MeshStandardNodeMaterial, NearestFilter, RedFormat, SRGBColorSpace, Texture, TextureLoader, UnsignedByteType, Vector3 } from 'three/webgpu';
 import { Discard, Fn, cameraPosition, float, length, mix, normalWorldGeometry, normalize, positionWorld, smoothstep, texture, transformNormalToView, uv, vec2, vec3 } from 'three/tsl';
 import { loadPacked } from './format'; import { stubborn } from '../core/retry'; import { cityE, libA, libB, matte, noise, satBox, satMap, tn, type N } from '../gfx/worldmat'; import { TEX } from '../gfx/textures'; import { CHUNK } from '../core/geo';
-export const CX0 = -62, CZ0 = -49, CNX = 147, CNZ = 90; // block-index för världens nordvästra hörn
+export const [CX0, CZ0, CNX, CNZ] = CITY.grid; // block-index för världens nordvästra hörn
 const TS = 1024 * 9; void TS;
 export class Terrain {
   readonly group = new Group(); readonly mask = new Uint8Array(CNX * CNZ); private maskTex: DataTexture; private h!: Uint16Array; private nx = 0; private nz = 0; private x0 = 0; private z0 = 0; private lo = 0; private st = 1; private tiles: { cx: number; cz: number; i: number; j: number; lod: number; mesh?: Mesh; mat: MeshStandardNodeMaterial; tex?: Texture; low: Texture }[] = []; private W = 0; private D = 0;
   constructor() { this.maskTex = new DataTexture(this.mask, CNX, CNZ, RedFormat, UnsignedByteType); this.maskTex.minFilter = this.maskTex.magFilter = NearestFilter; this.maskTex.wrapS = this.maskTex.wrapT = ClampToEdgeWrapping; this.maskTex.needsUpdate = true; }
   async load(): Promise<void> {
-    const p = await loadPacked('/world/terrain.bin'), m = p.meta as Record<string, number>; this.h = p.a.h as Uint16Array; this.nx = m.nx!; this.nz = m.nz!; this.x0 = m.x0!; this.z0 = m.z0!; this.lo = m.lo!; this.st = m.scale!; this.W = (this.nx - 1) * 40; this.D = (this.nz - 1) * 40;
-    const L = new TextureLoader(); const low = await stubborn(() => L.loadAsync('/world/sat/low.webp')); low.colorSpace = SRGBColorSpace; satMap.value = low; satBox.value.set(this.x0, this.z0, this.W, this.D);
+    const p = await loadPacked(geodata('terrain.bin')), m = p.meta as Record<string, number>; this.h = p.a.h as Uint16Array; this.nx = m.nx!; this.nz = m.nz!; this.x0 = m.x0!; this.z0 = m.z0!; this.lo = m.lo!; this.st = m.scale!; this.W = (this.nx - 1) * 40; this.D = (this.nz - 1) * 40;
+    const L = new TextureLoader(); const low = await stubborn(() => L.loadAsync(geodata('sat/low.webp'))); low.colorSpace = SRGBColorSpace; satMap.value = low; satBox.value.set(this.x0, this.z0, this.W, this.D);
     for (let j = 0; j < 5; j++) for (let i = 0; i < 8; i++) this.tiles.push({ i, j, cx: this.x0 + (i + .5) * this.W / 8, cz: this.z0 + (j + .5) * this.D / 5, lod: -1, low, mat: this.material(low, true, i, j) });
   }
   get bounds(): { x0: number; z0: number; w: number; d: number } { return { x0: this.x0, z0: this.z0, w: this.W, d: this.D }; }
@@ -34,7 +35,7 @@ export class Terrain {
   /** Väljer upplösning per ruta. Byter högst en ruta per anrop. */
   update(p: Vector3, force = false): void {
     let done = 0; const s = [...this.tiles].sort((a, b) => Math.hypot(a.cx - p.x, a.cz - p.z) - Math.hypot(b.cx - p.x, b.cz - p.z));
-    for (const t of s) { const d = Math.max(0, Math.max(Math.abs(t.cx - p.x) - this.W / 16, Math.abs(t.cz - p.z) - this.D / 10)), lod = d < 1200 ? 2 : d < 9000 ? 4 : 8; if (d < 7000 && !t.tex) { t.tex = new TextureLoader().load(`/world/sat/${t.i}_${t.j}.webp`, x => { x.colorSpace = SRGBColorSpace; x.anisotropy = 8; x.minFilter = LinearMipmapLinearFilter; x.magFilter = LinearFilter; x.wrapS = x.wrapT = ClampToEdgeWrapping; t.mat = this.material(x, false, t.i, t.j); if (t.mesh) t.mesh.material = t.mat; }, undefined, () => { /* provas igen om en stund */ setTimeout(() => { t.tex = undefined; }, 5000); }); }
+    for (const t of s) { const d = Math.max(0, Math.max(Math.abs(t.cx - p.x) - this.W / 16, Math.abs(t.cz - p.z) - this.D / 10)), lod = d < 1200 ? 2 : d < 9000 ? 4 : 8; if (d < 7000 && !t.tex) { t.tex = new TextureLoader().load(geodata(`sat/${t.i}_${t.j}.webp`), x => { x.colorSpace = SRGBColorSpace; x.anisotropy = 8; x.minFilter = LinearMipmapLinearFilter; x.magFilter = LinearFilter; x.wrapS = x.wrapT = ClampToEdgeWrapping; t.mat = this.material(x, false, t.i, t.j); if (t.mesh) t.mesh.material = t.mat; }, undefined, () => { /* provas igen om en stund */ setTimeout(() => { t.tex = undefined; }, 5000); }); }
       if (t.lod === lod) continue; t.lod = lod; const g = this.geo(t.i, t.j, lod); if (t.mesh) { t.mesh.geometry.dispose(); t.mesh.geometry = g; } else { t.mesh = new Mesh(g, t.mat); t.mesh.receiveShadow = true; t.mesh.matrixAutoUpdate = false; this.group.add(t.mesh); } if (!force && ++done >= 1) break; }
   }
 }

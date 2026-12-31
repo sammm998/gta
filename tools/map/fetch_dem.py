@@ -9,8 +9,8 @@ from rasterio.windows import from_bounds
 from config import RAW, W, S, E, N
 
 BASE = '/vsicurl/https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/13/TIFF/current/{t}/USGS_13_{t}.tif'
-TILES = {'n37w116': (-116, 36, -115, 37), 'n37w115': (-115, 36, -114, 37),
-         'n36w116': (-116, 35, -115, 36), 'n36w115': (-115, 35, -114, 36)}
+import math
+TILES = {f'n{y + 1}w{-x:03d}': (x, y, x + 1, y + 1) for x in range(math.floor(W), math.ceil(E)) for y in range(math.floor(S), math.ceil(N))}
 RES = 1 / 10800
 nx, ny = round((E - W) / RES), round((N - S) / RES)
 out = np.full((ny, nx), np.nan, np.float32)

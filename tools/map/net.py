@@ -159,6 +159,7 @@ def elevate(n, dem):
     for k in air:
         if y[k] - g0[k] < 9: y[k] = g0[k]        # vanliga broar över vägar lyfts av fri höjd här nedanför
     n.air = [k for k in air if y[k] > g0[k]]
+    if getattr(n, 'bro', None): n.bro(n)
     ground = n.y.copy()
     need = {}
     base = [None] * len(n.edges)
@@ -291,8 +292,10 @@ def trims(n):
     return n
 
 
-def all_net(dem):
-    n = load(dem); graph(n, dem); elevate(n, dem); clusters(n); trims(n)
+def all_net(dem, efter=None):
+    n = load(dem)
+    if efter: efter(n, dem)          # storstäderna: bredder mätta mellan husen, höga broar delas upp
+    graph(n, dem); elevate(n, dem); clusters(n); trims(n)
     return n
 
 

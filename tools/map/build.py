@@ -12,9 +12,12 @@ from shapely.ops import substring
 from config import *
 from net import Dem, all_net, CLS, num, wkt_pts, FOOT
 
-CACHE = os.path.join(ROOT, 'data', 'cache'); Q = 50.0           # 2 cm upplösning
+STOR = STAD != 'vegas'         # New York och Los Angeles: egna husstilar (stadshus.py), trottoarer och träd
+CACHE = os.path.join(ROOT, 'data', 'cache') if not STOR else os.path.join(ROOT, 'data', 'cache', STAD); Q = 50.0           # 2 cm upplösning
+if STOR: import stadshus, gator
 STRIP = LineString([ll2xz(-115.1733, 36.0800), ll2xz(-115.1728, 36.1147), ll2xz(-115.1690, 36.1290), ll2xz(-115.1560, 36.1475)]).buffer(520)
 DOWNTOWN = LineString([ll2xz(-115.1475, 36.1725), ll2xz(-115.1360, 36.1655)]).buffer(380)
+if STOR: STRIP = DOWNTOWN = Polygon()
 
 # markmaterial (index i ground-shadern)
 ROAD, LOT, WALK, PLAZA, GRASS, GRAVEL, DESERT, MEDIAN, POOL, SAND, GREEN, RUNWAY, BALLAST, WATER, PATH, FIELD, DIRT = range(17)
@@ -46,10 +49,10 @@ def rng(*a): return np.random.default_rng(int(hashlib.md5(repr(a).encode()).hexd
 
 # ------------------------------------------------------------------ förberedelse
 def prep():
-    t = time.time(); dem = Dem(); n = all_net(dem); print('vägnät', len(n.edges), round(time.time() - t), 's', flush=True)
+    t = time.time(); dem = Dem(); n = all_net(dem, gator.bredder if STOR else None); print('vägnät', len(n.edges), round(time.time() - t), 's', flush=True)
     c = duckdb.connect()
     B = c.execute(f"SELECT id,name,subtype,class,height,num_floors,min_height,roof_shape,has_parts,src,wkb FROM '{RAW}/ov_building.parquet'").fetchall()
-    bl = [(b[0], b[1], b[2], b[3], b[4], b[5], b[6], b[7], b[8], b[9], wkb_xz(b[10])) for b in B]; print('byggnader', len(bl), round(time.time() - t), flush=True)
+    bl = [(b[0], b[1], b[2], b[3], b[4], b[5], b[6], b[7], b[8], b[9], wkb_xz(b[10])) for b in B] if not STOR else gator.husrader(c, wkb_xz); print('byggnader', len(bl), round(time.time() - t), flush=True)
     get = lambda tab, cols: [(*r[:-1], wkb_xz(r[-1])) for r in c.execute(f"SELECT {cols}, wkb FROM '{RAW}/{tab}.parquet'").fetchall()]
     lu = get('ov_land_use', 'subtype,class,name'); wa = get('ov_water', 'subtype,class,name')
     ld = get('ov_land', 'subtype,class,map_entries(source_tags)'); inf = get('ov_infrastructure', 'subtype,class,height,map_entries(source_tags)')
@@ -64,6 +67,7 @@ def prep():
     print('dolda garagevägar', hid)
     os.makedirs(CACHE, exist_ok=True)
     for w in n.ways: w.pop('k', None); w.pop('p', None)
+    if STOR: gator.vatten(dem, wa, ld)
     pickle.dump((dem, n, bl, lu, wa, ld, inf), open(f'{CACHE}/prep.pkl', 'wb'), 5); print('sparat', round(time.time() - t), flush=True)
     far(dem); nav(n, dem)
 
@@ -120,8 +124,8 @@ def init():
     global D
     dem, n, bl, lu, wa, ld, inf = pickle.load(open(f'{CACHE}/prep.pkl', 'rb'))
     class C: pass
-    D = C(); D.dem, D.n, D.bl = DamDem(dem), n, bl
-    for k, q in (n.pos.items() if isinstance(n.pos, dict) else enumerate(n.pos)):
+    D = C(); D.dem, D.n, D.bl = dem if STOR else DamDem(dem), n, bl
+    for k, q in () if STOR else (n.pos.items() if isinstance(n.pos, dict) else enumerate(n.pos)):
         if abs(q[0] - HD[0]) < 200 and abs(q[1] - HD[1]) < 200: n.y[k] = float(D.dem(q[0], q[1])) if float(D.dem(q[0], q[1])) < float(dem(q[0], q[1])) - .01 else n.y[k]
     D.eL = [LineString(e['q']) for e in n.edges]; D.eT = STRtree(D.eL)
     D.elev = np.zeros(len(n.edges), bool)
@@ -131,11 +135,12 @@ def init():
     D.ld = ld; D.ldT = STRtree([x[-1] for x in ld]); D.inf = inf; D.infT = STRtree([x[-1] for x in inf])
     D.fL = [LineString(f[3]) for f in n.foot]; D.fT = STRtree(D.fL)
     D.rL = [LineString(r[2]) for r in n.rail]; D.rT = STRtree(D.rL); D.aL = [LineString(a[2]) for a in n.aero]; D.aT = STRtree(D.aL)
-    hp = f'{ROOT}/tools/map/hotels.json'; D.hot = {}
+    if STOR: gator.init(D)
+    hp = f'{ROOT}/tools/map/hotels.json' if not STOR else f'{ROOT}/tools/map/marken_{STAD}.json'; D.hot = {}
     if os.path.exists(hp):
         for h in json.load(open(hp)):
             for k in h['ids']: D.hot[k] = h['id']
-    hq = f'{ROOT}/tools/map/homes.json'; D.tomt = []; D.tmark = []; D.ttrad = []   # hus som går att köpa: egna byggen, egen pool, inga gamla träd på tomten
+    hq = f'{ROOT}/tools/map/homes.json' if not STOR else '-'; D.tomt = []; D.tmark = []; D.ttrad = []   # hus som går att köpa: egna byggen, egen pool, inga gamla träd på tomten
     if os.path.exists(hq):
         for h in json.load(open(hq)):
             for k in h['ids']: D.hot[k] = h['id']
@@ -192,7 +197,9 @@ def block(cx, cz, M=60.0):
         if c == 11:
             for k in dead: g = g.union(Point(n.pos[k]).buffer(11.5, quad_segs=6))
         (lots if c in (13, 14, 15) else road).append(g)
-        if w['sw'] and c not in (0, 1): walk.append(L.buffer(w['w'] / 2 + (SW_STRIP if strip and w['nm'].endswith('Las Vegas Boulevard South') else w['sw'] + (1.0 if strip or dt else 0)), cap_style='flat'))
+        if STOR:
+            if c <= 12 and c not in (0, 1, 2, 3): walk.append(L.buffer(w['w'] / 2 + gator.TROTT, cap_style='flat'))
+        elif w['sw'] and c not in (0, 1): walk.append(L.buffer(w['w'] / 2 + (SW_STRIP if strip and w['nm'].endswith('Las Vegas Boulevard South') else w['sw'] + (1.0 if strip or dt else 0)), cap_style='flat'))
     U = unary_union(road) if road else Polygon()
     big = U.buffer(6.5, quad_segs=6, join_style='round').buffer(-6.5, quad_segs=6, join_style='round') if road else U
     fill = big.difference(U); med = []; fil = []
@@ -222,7 +229,7 @@ def block(cx, cz, M=60.0):
             c = np.asarray(g.segmentize(15).coords) if g.geom_type == 'LineString' else np.concatenate([np.asarray(q.segmentize(15).coords) for q in g.geoms]); hh = dem(c[:, 0], c[:, 1])
             if np.abs(np.diff(hh)).sum() > .07 * g.length + 3: continue   # tunnlar genom berget (Hoover Dams rör), inte diken
             fills.append((RUNWAY, g.buffer(3.2, cap_style='flat'), 2))
-    if math.hypot(X0 + 250 - HD[0], Z0 + 250 - HD[1]) < 620:   # Lake Mead går ända fram till dammens baksida
+    if not STOR and math.hypot(X0 + 250 - HD[0], Z0 + 250 - HD[1]) < 620:   # Lake Mead går ända fram till dammens baksida
         an = np.linspace(-1.80, .22, 40); ring = Polygon([(HD[0] + math.cos(t) * 155.2, HD[1] + math.sin(t) * 155.2) for t in an] + [(HD[0] + math.cos(t) * 196, HD[1] + math.sin(t) * 196) for t in an[::-1]]); W0 = [g for m, g in wat if m == WATER and g.area > 2e3]
         if W0: wat = [(m, g) for m, g in wat if not (m == WATER and g.area > 2e3)] + [(WATER, unary_union(W0 + [ring]).intersection(RM))]
     for (lot, pool), mk in zip(D.tomt, D.tmark):
@@ -250,8 +257,9 @@ def block(cx, cz, M=60.0):
         wd = num(t.get('width')) or (3.4 if strip or dt else 1.9)
         fills.append((WALK if h != 'path' else PATH, L.buffer(min(wd, 9) / 2, cap_style='square', join_style='mitre', mitre_limit=2), 3 if h != 'path' else 1))
     # ---- byggnader
-    bi = D.bT.query(RM); bg = [D.bl[k] for k in bi]; foot = unary_union([b[10] for b in bg if not (b[6] or 0) > 2.5 and b[10].is_valid]) if len(bg) else Polygon()
+    bi = D.bT.query(RM); bg = [D.bl[k] for k in bi]; foot = unary_union([b[10] for b in bg if not (b[6] or 0) > 2.5 and b[10].is_valid and not (STOR and b[3] in ('roof', 'canopy', 'carport'))]) if len(bg) else Polygon()
     nb = sum(1 for b in bg if R.contains(b[10].centroid)); urban = nb > 14 or strip or dt; meta['urban'] = int(urban); meta['strip'] = int(strip); meta['dt'] = int(dt)
+    if STOR: urban = nb > 3 or bool(road)
     W_ = unary_union(walk).difference(unary_union([U, LU])) if walk and urban else Polygon()
     # ---- partition i prioritetsordning; varje punkt på marken får exakt ett material
     layers = [(ROAD, U)]
@@ -262,7 +270,7 @@ def block(cx, cz, M=60.0):
     for pr in (3, 2, 1): layers += [(m, g) for m, g, p in fills if p == pr]
     if strip: layers.append((PLAZA, STRIP.intersection(RM).intersection(foot.buffer(38)) if not foot.is_empty else Polygon()))
     if dt: layers.append((PLAZA, DOWNTOWN.intersection(RM)))
-    layers.append((GRAVEL if urban else DESERT, R))
+    layers += gator.mark(R, X0, Z0, foot, bg) if STOR else [(GRAVEL if urban else DESERT, R)]
     taken = None; P_ = []
     for m, g in layers:
         if g.is_empty: continue
@@ -314,11 +322,14 @@ def block(cx, cz, M=60.0):
         for s in ([x] if x.geom_type == 'LineString' else getattr(x, 'geoms', [])):
             if s.geom_type != 'LineString' or not 3 < s.length < 60: continue
             if not R.contains(s.centroid): continue
-            a, b = np.asarray(s.coords)[[0, -1]]; mk = t.get('crossing:markings', ''); k = 1 if any(q in mk for q in ('zebra', 'ladder', 'continental')) or strip else 0 if mk in ('no', 'none') or t.get('crossing') == 'unmarked' else 2
+            a, b = np.asarray(s.coords)[[0, -1]]; mk = t.get('crossing:markings', ''); k = 1 if STAD == 'nyc' and mk not in ('no', 'none', 'lines') and t.get('crossing') != 'unmarked' else 1 if any(q in mk for q in ('zebra', 'ladder', 'continental')) or strip else 0 if mk in ('no', 'none') or t.get('crossing') == 'unmarked' else 2
             if k: cb.append([*rel(a), *rel(b), k])
     if cb: out.put('cb', np.array(cb, np.int32).ravel())
-    buildings(out, bg, bi, R, rel, lo, strip, dt)
-    props(out, cx, cz, R, RM, rel, U, LU, W_, med, foot, inf, strip, dt, urban, rnd, ei, P_)
+    if STOR:
+        hb, hv = stadshus.hus(D, bg, bi, R, rel, lo, dem, gator.butik)
+        if hb: out.put('hb', np.array(hb, np.int32).ravel()); out.put('hv', np.concatenate(hv).astype(np.int16).ravel())
+    else: buildings(out, bg, bi, R, rel, lo, strip, dt)
+    (gator.props if STOR else props)(out, cx, cz, R, RM, rel, U, LU, W_, med, foot, inf, strip, dt, urban, rnd, ei, P_)
     # räls
     tb, tv = [], []
     for k in D.rT.query(R, predicate='intersects'):
