@@ -42,6 +42,7 @@
 - Bilder inne i många hotell: `node tools/test/insida.cjs utmapp luxor,paris lobby,standard` (`W=640`, `VY=`, `RUM=hall,cas`, `BAK=1` = även bakåt).
 - Gå genom hotellen: `HOTELL=venetian,luxor node tools/test/play.cjs "q=low&still" tools/test/inne.cjs 480 270` (`BILD=1`).
 - Figurer: `node tools/test/figur.cjs utmapp namn 'fig=m1:g1.3,w1:idle4,m5:work-deal&fd=4'`; utan webbläsare: `python tools/assets/look_human.py ut.png hel|halv|ansikte m1 w1`. Byggs med `human.py` och `pack_humans.mjs` (två–tre åt gången, ca 1 min var). Miner utan webbläsare: `MIN="blink=1,jaw=.5,smile=1,brow=1,yaw=.3" python tools/assets/look_human.py ut.png nara w1` (`brost` = halsringning och sömmar). Prov: `npx vitest run tests/ansikte.test.ts` och i spelet `tools/test/ansikte.cjs`.
+- Hattar, kepsar, glasögon: passas in efter `src/gfx/heads.ts` (`python tools/assets/heads.py` när en figur byggts om). Titta: `tools/test/hattar.cjs` (`RAD="m1:keps,m5:stetson+solglas;w1,w7"`, `NAMN=`). Hud under tröjan tas bort av `tools/assets/trim.py`; packa bara formen: `BARA=form node tools/assets/pack_humans.mjs`.
 - Gå in genom dörrar: `tools/test/dorr.cjs` (`HOTELL=venetian,luxor`, `INIT=tools/test/pipehook.js` visar vilka grafikprogram som byggs under spel, `BILD=1`).
 - Fart: `tools/test/prestanda.cjs` (`DEL=still,kor,profil,hack,resa`), `skrivet.cjs` (vad som skickas till grafikkortet per bild), `pass.cjs` (ritanrop per pass). `game.blind = true` (i `step`) hoppar över ritningen.
 
@@ -57,6 +58,7 @@
 - Planprov: `npx vitest run tests/plan.test.ts tests/torr tests/sikt.test.ts` (30 s).
 - Butiksgator i hotell: `inrestreet.ts` (sevärdheter `grandcanal`, `marco`, `rue`, `nystreet`, `forumstreet`, `mall`, `foodhall`, `dining`), lokalerna i `butik.ts` (`strip` lägger dem på rad, `TENANTS` = namn). Slump för logik och slump för dekor är två olika (`r` och `v`), annars skiljer sig torrkörningen. Saker som rör sig i ett rum: `ib.movers` (egna delar i `Space.parts`), rörelsen i `gondol.ts`.
 - Rum som inte syns ritas inte (`world/sight.ts`). Varje bit i ett entréplan vet sitt rum (`userData.rum`), därför måste ljuszoner skapas medan just det rummet byggs (`zof` i `inreplan.ts`). `Space.sees(x, y, z)` svarar om en plats syns.
+- `Kit.lathe` och `turn`: skriv punkterna nerifrån och upp på utsidan, annars vänds ytan inåt och man ser igenom den (`tests/svarv.test.ts`).
 - `sheet()` i `inrebits.ts`: framsidan är du × dv, `flip` vänder. En vägg som börjar på y ≤ 0 går av sig själv ner till lägsta marken (`HB.low`), en som börjar på podietaket (`onPod`) gör det där den hänger utanför podiet.
 - Ansikten: `M0..M2` i figurfilen = fyra rörelser (ögonlock, käke, leende, bryn) à tre tal; ögonens egna hörn använder plats 1 och 2 till blickens vridning. Styrkorna ligger i figurens rad i tabellen (`NB*3+5`, `NB*3+6`). Ny figurfil måste ha dem. Hudbildens alfa = brynens mask på folk som färgas om. Full storlek på bilderna läses ur `HI` i `human.py` (npm-paketet i `ASSETS.md`), annars de små.
 - Ogiltiga tal (NaN) måste stoppas med `clean()` i `gfx/clean.ts` (läser bitarna; vanliga jämförelser räknas bort på Apple).
