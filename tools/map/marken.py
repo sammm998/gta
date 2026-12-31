@@ -10,11 +10,16 @@ HUS = dict(nyc=[
     ('liberty', 'Statue of Liberty', 'liberty', '901ab1bd', True), ('tkts', 'Red Steps', 'tkts', 'dcf1bfd8', True), ('washarch', 'Washington Square Arch', 'arch', '36a374fc', True),
     ('guggenheim', 'Guggenheim Museum', 'guggenheim', '82e3432f', True), ('oculus', 'Oculus', 'oculus', 'b63251e6', True), ('vessel', 'Vessel', 'vessel', '4865ce8b', True),
     ('chrysler', 'Chrysler Building', 'chrysler', 'fe60f143', False), ('empire', 'Empire State Building', 'empire', '0e8abfe5', False), ('grandcentral', 'Grand Central Terminal', 'grandcentral', '76fa88dd', False),
-    ('stpatrick', "St. Patrick's Cathedral", 'stpatrick', 'd78b2d58', False)], la=[
+    ('stpatrick', "St. Patrick's Cathedral", 'stpatrick', 'd78b2d58', True),
+    ('wtc', 'One World Trade Center', 'wtc', '619188bb', True), ('msg', 'Madison Square Garden', 'msg', '5beba8e9', True), ('fn', 'United Nations', 'fn', '99616dbe', True), ('yankee', 'Yankee Stadium', 'yankee', '83a19a4a', True)], la=[
     ('griffith', 'Griffith Observatory', 'griffith', '1c0a59c3', True), ('capitol', 'Capitol Tower', 'capitol', 'e8847ee8', True), ('chinese', 'Chinese Theatre', 'chinese', 'd0b30210', True), ('disney', 'Walt Disney Concert Hall', 'disney', '82281e34', True),
-    ('theme', 'LAX Theme Building', 'theme', '4ce83a70', True)])
+    ('theme', 'LAX Theme Building', 'theme', '4ce83a70', True), ('cityhall', 'Los Angeles City Hall', 'cityhall', '99869fd6', True), ('usbank', 'U.S. Bank Tower', 'usbank', 'cafec995', True), ('wilshire', 'Wilshire Grand Center', 'wilshire', '38e468b7', True),
+    ('dodger', 'Dodger Stadium', 'dodger', 'fc25e543', True), ('coliseum', 'Memorial Coliseum', 'coliseum', '957e6c2c', True), ('sofi', 'SoFi Stadium', 'sofi', 'e8b61bf0', True)])
 # platser utan hus: namn, byggare, punkter (x, z) på marken
-PLATSER = dict(nyc=[], la=[('hollywood', 'Hollywood Sign', 'hollywood', [(1527 + i * 13.1, -3600.5 - i * 1.35) for i in range(9)]), ('pier', 'Santa Monica Pier', 'pier', 'bana')])
+# mark som ska vara jämn och fri från träd: hur långt innanför husets kontur den börjar, höjd (None = som den är)
+FRI = dict(nyc=dict(yankee=(22, 7.1), rink=(0, None)), la=dict(dodger=(4, 153.2, (9109, 3063, 78)), coliseum=(26, 54.0), sofi=(30, 33.0)))   # tredje talet: en rund plan (x, z, radie) i stället för husets kontur
+TILL = dict(sofi=['05c438c5'])   # fler hus som hör till landmärket
+PLATSER = dict(nyc=[('rink', 'The Rink at Rockefeller Center', 'rink', [(586, -78)])], la=[('hollywood', 'Hollywood Sign', 'hollywood', [(1527 + i * 13.1, -3600.5 - i * 1.35) for i in range(9)]), ('pier', 'Santa Monica Pier', 'pier', 'bana')])
 # broar: namn, byggare, torn (x, z), tornens höjd, sidospannens längd, brons halva bredd
 BROAR_ = dict(nyc=[
     ('brooklyn', 'Brooklyn Bridge', 'brooklyn', [(-747.5, 5985), (-1083.5, 5634)], 82.9, 284, 14.8), ('manhattan', 'Manhattan Bridge', 'manhattan', [(-505.5, 5462), (-332.5, 5873)], 102, 221, 21.6),
@@ -46,9 +51,10 @@ def main():
         D = [(a or 0, b or 0, ring(T(q)), (rs or '')) for a, b, q, rs in c.execute(f"SELECT height,min_height,wkb,roof_shape FROM '{RAW}/ov_building_part.parquet' WHERE building_id=?", [i]).fetchall()]
         a, _, b, _ = g.bounds; m = mark(math.floor(min(p[0] for p in r) / 10) * 10, math.floor(min(p[1] for p in r) / 10) * 10, math.ceil((max(p[0] for p in r) - min(p[0] for p in r)) / 10) + 2, math.ceil((max(p[1] for p in r) - min(p[1] for p in r)) / 10) + 2)
         G = [m['h'][j * m['nx'] + q] for j in range(m['nz']) for q in range(m['nx']) if g.buffer(12).contains(shapely.Point(m['x'] + q * 10, m['z'] + j * 10))]
-        lm.append(dict(id=id_, name=namn, k=k, x=round(x, 2), z=round(z, 2), y=round(float(np.median(G)), 2), p=r, h=h or 0, delar=[dict(h=round(p, 1), m=round(q, 1), r=o, t=t) for p, q, o, t in sorted(D)] if k in ('chrysler', 'empire', 'stpatrick', 'liberty') else []))
+        lm.append(dict(id=id_, name=namn, k=k, x=round(x, 2), z=round(z, 2), y=FRI[STAD].get(id_, (0, None))[1] or round(float(np.median(G)), 2), p=r, h=h or 0, delar=[dict(h=round(p, 1), m=round(q, 1), r=o, t=t) for p, q, o, t in sorted(D)] if k in ('chrysler', 'empire', 'stpatrick', 'liberty', 'cityhall', 'usbank') else []))
         if tabort:
-            bort.append(dict(id=id_, ids=[i]))
+            fr = FRI[STAD].get(id_); till = [q for p in TILL.get(id_, []) for q, in c.execute(f"SELECT id FROM '{RAW}/ov_building.parquet' WHERE id LIKE '{p}%'").fetchall()]
+            bort.append(dict(id=id_, ids=[i, *till], **({'fri': r if len(fr) < 3 else [[round(fr[2][2] * math.cos(a / 24 * math.tau) + fr[2][0], 1), round(fr[2][2] * math.sin(a / 24 * math.tau) + fr[2][1], 1)] for a in range(24)], 'in': FRI[STAD][id_][0], 'y': FRI[STAD][id_][1]} if id_ in FRI[STAD] else {})))
             for X in (g.bounds[0], g.bounds[2]):
                 for Z in (g.bounds[1], g.bounds[3]): block.add((math.floor(X / CHUNK), math.floor(Z / CHUNK)))
     for id_, namn, k, Q in PLATSER[STAD]:
@@ -57,6 +63,7 @@ def main():
             while L: e = R[-1][-1]; i = min(range(len(L)), key=lambda j: min(np.hypot(*(L[j][0] - e)), np.hypot(*(L[j][-1] - e)))); q = L.pop(i); R.append(q if np.hypot(*(q[0] - e)) <= np.hypot(*(q[-1] - e)) else q[::-1])
             Q = [tuple(p) for q in R for p in q]; y = [0.] * len(Q)
         else: m = [mark(math.floor(x / 10) * 10, math.floor(z / 10) * 10, 2, 2)['h'] for x, z in Q]; y = [round(sum(h) / 4, 2) for h in m]
+        if id_ in FRI[STAD]: x, z = Q[0]; u = np.array([.476, -.879]) if STAD == 'nyc' else np.array([1, 0]); v = np.array([-u[1], u[0]]); bort.append(dict(id=id_, ids=[], fri=[[round(float(a), 2) for a in np.array([x, z]) + u * s + v * t] for s, t in ((-27, -18), (27, -18), (27, 18), (-27, 18))], y=FRI[STAD][id_][1])); block.add((math.floor(x / CHUNK), math.floor(z / CHUNK)))
         x, z = np.mean([p[0] for p in Q]), np.mean([p[1] for p in Q]); lm.append(dict(id=id_, name=namn, k=k, x=round(float(x), 2), z=round(float(z), 2), y=round(float(np.median(y)), 2), p=None, pkt=[[round(float(a), 2), h, round(float(b), 2)] for (a, b), h in zip(Q, y)]))
     if BROAR_[STAD]:
         TORN = [(i, T(w)) for i, w in c.execute(f"SELECT id,wkb FROM '{RAW}/ov_building.parquet' WHERE class='bridge_structure'").fetchall()]

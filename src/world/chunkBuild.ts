@@ -65,6 +65,8 @@ export function buildChunk(key: string, d: Packed, lod = 0, doors: number[][] = 
   const edge0 = (p: Pt, q: Pt) => (p[0] < .03 && q[0] < .03) || (p[1] < .03 && q[1] < .03) || (p[0] > 499.97 && q[0] > 499.97) || (p[1] > 499.97 && q[1] > 499.97);
   const lows: { m: number; rings: Pt[][] }[] = []; const lotPolys: Pt[][][] = [], roadPolys: Pt[][][] = [];
   const ek = (p: Pt, q: Pt) => `${Math.round(p[0] * 50)},${Math.round(p[1] * 50)},${Math.round(q[0] * 50)},${Math.round(q[1] * 50)}`; const lowEdges = new Set<string>();
+  // stränder: var sanden möter havet sluttar den ner i vattnet, annars står en kaj av betong rakt upp
+  const sandkant = new Set<string>(); if (CITY.sea !== null && pm.includes(M.SAND) && pm.includes(M.WATER)) { let a = 0, b = 0; for (let i = 0; i < pm.length; i++) for (let k = 0; k < pr[i]!; k++) { const n = pc[a++]!, r: Pt[] = []; for (let j = 0; j < n; j++, b++) r.push([pv[b * 2]! * S, pv[b * 2 + 1]! * S]); if (pm[i] === M.SAND) for (let j = 0; j < n; j++) { sandkant.add(ek(r[(j + 1) % n]!, r[j]!)); } } }
   for (let i = 0; i < pm.length; i++) {
     const m = pm[i]!, rings: Pt[][] = [];
     for (let k = 0; k < pr[i]!; k++) { const n = pc[ri++]!, r: Pt[] = []; for (let j = 0; j < n; j++, vi++) r.push([pv[vi * 2]! * S, pv[vi * 2 + 1]! * S]); rings.push(r); }
@@ -72,15 +74,20 @@ export function buildChunk(key: string, d: Packed, lod = 0, doors: number[][] = 
     if (m === M.POOL || m === M.WATER) {
       let mn = 1e9; for (const p of rings[0]!) mn = Math.min(mn, hAt(p[0], p[1])); const big = Math.abs(area2(rings[0]!)) > 3e6, hav = m === M.WATER && CITY.sea !== null && mn < CITY.sea + 3.2; const wy = hav ? CITY.sea! : mn + (m === M.POOL ? -.02 : big ? .05 : -.35), by = wy - (m === M.POOL ? 1.6 : hav ? 6 : 2.5);
       waters.push({ y: wy, b: by, r: rings[0]! }); surface(W, rings, () => wy, m, 50, true); surface(G, rings, () => by, m === M.POOL ? M.POOL : M.DIRT, 50, true);
-      const lake = m === M.WATER && Math.abs(area2(rings[0]!)) > 6e4; for (const r of rings) skirt(r, (x, z) => hAt(x, z) + CAP, () => by, m === M.POOL ? M.CONC : lake ? M.DIRT : M.CURB); continue;
+      const lake = m === M.WATER && Math.abs(area2(rings[0]!)) > 6e4; for (const r of rings) { if (hav && sandkant.size) strand(r, wy); skirt(r, (x, z) => hAt(x, z) + CAP, () => by, m === M.POOL || hav ? M.CONC : lake ? M.DIRT : M.CURB, hav ? sandkant : undefined); } continue;
     }
     const low = LOW.has(m) || m === M.BALLAST; surface(G, rings, (x, z) => hAt(x, z) + (low ? 0 : CAP), m, lod ? 50 : 10);
     if (low) { lows.push({ m, rings }); for (const r of rings) for (let j = 0; j < r.length; j++) lowEdges.add(ek(r[j]!, r[(j + 1) % r.length]!)); }
     if (m === M.LOT) lotPolys.push(rings); if (m === M.ROAD) roadPolys.push(rings);
   }
-  function skirt(r: Pt[], top: (x: number, z: number) => number, bot: (x: number, z: number) => number, mat: number): void {
-    for (let j = 0; j < r.length; j++) { const A = r[j]!, E = r[(j + 1) % r.length]!, dx = E[0] - A[0], dz = E[1] - A[1], L = Math.hypot(dx, dz); if (L < .02 || edge0(A, E)) continue; const nx = dz / L, nz = -dx / L;
+  function skirt(r: Pt[], top: (x: number, z: number) => number, bot: (x: number, z: number) => number, mat: number, utom?: Set<string>): void {
+    for (let j = 0; j < r.length; j++) { const A = r[j]!, E = r[(j + 1) % r.length]!, dx = E[0] - A[0], dz = E[1] - A[1], L = Math.hypot(dx, dz); if (L < .02 || edge0(A, E) || utom?.has(ek(A, E))) continue; const nx = dz / L, nz = -dx / L;
       const i = G.v(A[0], bot(A[0], A[1]), A[1], nx, 0, nz, 0, 0, mat); G.v(E[0], bot(E[0], E[1]), E[1], nx, 0, nz, L, 0, mat); G.v(E[0], top(E[0], E[1]), E[1], nx, 0, nz, L, 1, mat); G.v(A[0], top(A[0], A[1]), A[1], nx, 0, nz, 0, 1, mat); G.q(i + 3, i + 2, i + 1, i); }
+  }
+  /** Sandstrand: 16 m sluttning från strandkanten ut under vattnet. */
+  function strand(r: Pt[], wy: number): void {
+    const n = r.length, nm = r.map((A, j) => { const E = r[(j + 1) % n]!, L = Math.hypot(E[0] - A[0], E[1] - A[1]) || 1; return [(E[1] - A[1]) / L, -(E[0] - A[0]) / L] as Pt; }), ut = r.map((A, j) => { const a = nm[(j + n - 1) % n]!, b = nm[j]!, x = a[0] + b[0], z = a[1] + b[1], L = Math.hypot(x, z) || 1; return [A[0] - x / L * 16, A[1] - z / L * 16] as Pt; });
+    for (let j = 0; j < n; j++) { const A = r[j]!, E = r[(j + 1) % n]!; if (edge0(A, E) || !sandkant.has(ek(A, E))) continue; const a = ut[j]!, e = ut[(j + 1) % n]!, v = (p: Pt, y: number): number => G.v(p[0], y, p[1], 0, 1, 0, p[0], p[1], M.SAND), i = v(A, hAt(A[0], A[1]) + CAP), k = v(E, hAt(E[0], E[1]) + CAP), q = v(e, wy - 1.4), w = v(a, wy - 1.4); const f = (E[1] - A[1]) * (e[0] - A[0]) - (E[0] - A[0]) * (e[1] - A[1]); if (f > 0) G.q(i, k, q, w); else G.q(i, w, q, k); }
   }
   // ------------------------------------------------------------ kantsten + ränndal
   const curbMat = urban ? M.CURB : M.DIRT;
@@ -218,14 +225,14 @@ export function buildChunk(key: string, d: Packed, lod = 0, doors: number[][] = 
     for (const q of cell.values()) { if (q.length < 5) continue; const n = q.length; let mx = 0, mz = 0; for (const i of q) { mx += props[i + 1]! / n; mz += props[i + 3]! / n; } q.sort((a, b) => Math.hypot(props[a + 1]! - mx, props[a + 3]! - mz) - Math.hypot(props[b + 1]! - mx, props[b + 3]! - mz)); for (const i of q.slice(0, 6)) { const r = props[i + 4]!, s = Math.sin(r), c = Math.cos(r), x = props[i + 1]! + s * 2.75 + c * 1.35, z = props[i + 3]! + c * 2.75 - s * 1.35; if (x < 1 || z < 1 || x > 499 || z > 499 || on.some(o => Math.hypot(o[0] - x, o[1] - z) < 27) || wide(x, z, .5) || front(x, z, .5) || q.some(j => Math.hypot(props[j + 1]! - x, props[j + 3]! - z) < 1.5) || hus.some(h => inRing(x, z, h.rings[0]!))) continue; on.push([x, z]); props.push(P.LAMP2, x, hAt(x, z) + CAP, z, r, 0); lamp(x + s * 2, z + c * 2, 44, [.024, .024, .023], 0, 16); break; } } }
   const tr = a.tr as Int32Array | undefined, tl: number[] = [];
   if (tr) for (let i = 0; i < tr.length; i += 5) { const x = tr[i + 1]! * S, z = tr[i + 2]! * S; if (front(x, z, .5) || road(x, z)) continue; tl.push(tr[i]!, x, hAt(x, z) + CAP - .04, z, tr[i + 3]! / 100 + Math.floor(tr[i + 4]! / 64) * 10); if (strip && tr[i] === TREE.PALM) lamp(x, z, 7, [.03, .023, .013], 0, 2.2); }
-  const ex = details({ lod, urban, cx, cz, B, G, hAt, lamp, solids, props, hus, road, front, x: extra, city, W: glyph, blades, auto: AU.filter(r => r[7]), chains, stad: a.hb ? (K, T) => stadshus(a, { lod, nyc: CITY.id !== 'la', cx, cz, B, I: J, Y, led: CITY.led ?? [], K, T, hAt, road, lamp, solids, infos, cuts, skip: blocks }) : undefined });
+  const ex = details({ lod, urban, cx, cz, B, G, hAt, lamp, solids, props, hus, road, front, x: extra, city, W: glyph, blades, auto: AU.filter(r => r[7]), chains, stad: a.hb ? (K, T) => stadshus(a, { lod, nyc: CITY.id !== 'la', cx, cz, B, I: J, Y, led: CITY.led ?? [], auto: AU.filter(r => r[7]), chains, K, T, hAt, road, lamp, solids, infos, cuts, skip: blocks }) : undefined });
   const trees = new Float32Array(tl); let hi = -1e9; for (const y of H) hi = Math.max(hi, y); for (let i = 3; i < light.length; i += 4) { const k = (i - 3) / 4; light[i] = hAt((k % LFN) * 2 + 1, Math.floor(k / LFN) * 2 + 1); }
   return { key, lo, hi, h: H, urban, strip, dt, ground: G.out(), decal: D.n && !lod ? D.out(lag) : undefined, build: B.n ? B.out() : undefined, water: W.n ? W.out() : undefined, kit: ex.kit.n ? ex.kit.out() : undefined, text: ex.text.n ? ex.text.out() : undefined, iron: J.n ? J.out() : undefined, led: Y.n ? Y.out() : undefined, wires: extra?.a.pw as Int32Array | undefined, props: new Float32Array(props), trees, light, buildings: infos, solids: new Float32Array(solids), surf, decks: new Float32Array(decks), waters };
 }
 
-const DOORH = 3.7;
+export const DOORH = 3.7;
 /** Butiksdörrar i väggen A-E: vilka delar av väggen som öppnas (0 till 1, i ordning) och golvets höjd. */
-function cutAt(A: Pt, E: Pt, cuts: number[][]): [number, number, number][] {
+export function cutAt(A: Pt, E: Pt, cuts: number[][]): [number, number, number][] {
   const o: [number, number, number][] = [], L = Math.hypot(E[0] - A[0], E[1] - A[1]); for (const d of cuts) {
     if (Math.min(Math.hypot(A[0] - d[0]!, A[1] - d[1]!), Math.hypot(E[0] - d[0]!, E[1] - d[1]!)) > L + 5) continue; const X = (p: Pt) => (p[0] - d[0]!) * d[3]! - (p[1] - d[1]!) * d[2]!, Z = (p: Pt) => (p[0] - d[0]!) * d[2]! + (p[1] - d[1]!) * d[3]!, a = X(A), b = X(E); if (Math.abs(a) < 4.1 && Math.abs(b) < 4.1 && Math.abs(Z(A)) < 1.2 && Math.abs(Z(E)) < 1.2) return [[0, 1, d[6]!]];
     if (Math.abs(b - a) < L * .9 || Math.abs(Z(A)) > 1.2 && Math.abs(Z(E)) > 1.2) continue; const u = (-4.1 - a) / (b - a), v = (4.1 - a) / (b - a), s = Math.max(0, Math.min(u, v)), t = Math.min(1, Math.max(u, v)); if ((t - s) * L < .2 || Math.abs(Z([A[0] + (E[0] - A[0]) * (s + t) / 2, A[1] + (E[1] - A[1]) * (s + t) / 2])) > .8) continue; o.push([s, t, d[6]!]); }

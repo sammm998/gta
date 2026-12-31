@@ -351,5 +351,7 @@ def props(out, cx, cz, R, RM, rel, U, LU, W_, med, foot, inf, strip, dt, urban, 
             elif m == GRASS: t = T_SHRUB if q < .42 else T_FIK if q < .56 else T_EK if q < .64 else T_JAC if q < .7 else T_PALM if q < .8 else T_OLEA if q < .94 else T_AGAVE
             else: t = T_SHRUB if q < .5 else T_AGAVE if q < .7 else T_ROCK
             tree(t, x, z, .55 + rnd.random() * .65)
+    if not getattr(D, 'fri', Polygon()).is_empty and D.fri.intersects(R):   # på planen, isen och förplatserna står inga träd eller lyktor
+        f = D.fri; ok = lambda p: not f.contains(Point(X0 + p[1] / 50, Z0 + p[2] / 50)); pr[:] = [p for p in pr if ok(p)]; tr[:] = [p for p in tr if ok(p)]
     if pr: out.put('pp', np.array(pr, np.int64).astype(np.int32).ravel())
     if tr: out.put('tr', np.array(tr, np.int32).ravel())

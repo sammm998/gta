@@ -142,6 +142,7 @@ def init():
     if os.path.exists(hp):
         for h in json.load(open(hp)):
             for k in h['ids']: D.hot[k] = h['id']
+        if STOR: Y = [h for h in json.load(open(hp)) if h.get('fri')]; D.fri = unary_union([Polygon(h['fri']) for h in Y]) if Y else Polygon(); D.dem = LotDem(D.dem, [(Polygon(h['fri']).buffer(-h.get('in', 0)), h['y']) for h in Y if h.get('y') is not None])   # planer och isbanor: jämn mark, inga träd
     hq = f'{ROOT}/tools/map/homes.json' if not STOR else '-'; D.tomt = []; D.tmark = []; D.ttrad = []   # hus som går att köpa: egna byggen, egen pool, inga gamla träd på tomten
     if os.path.exists(hq):
         for h in json.load(open(hq)):
@@ -187,7 +188,7 @@ def block(cx, cz, M=60.0):
     rel = lambda g: np.round((np.asarray(g) - [X0, Z0]) * Q).astype(np.int32)
 
     # ---- vägar på marken
-    road, lots, walk, keep, ribbons, decks = [], [], [], [], [], []
+    road, lots, walk, keep, ribbons, decks, fram = [], [], [], [], [], [], []
     ei = D.eT.query(RM)
     for i in ei:
         e = n.edges[i]; w = n.ways[e['w']]
@@ -200,7 +201,9 @@ def block(cx, cz, M=60.0):
             for k in dead: g = g.union(Point(n.pos[k]).buffer(11.5, quad_segs=6))
         (lots if c in (13, 14, 15) else road).append(g)
         if STOR:
-            if c <= 12 and c not in (0, 1, 2, 3): walk.append(L.buffer(w['w'] / 2 + gator.TROTT, cap_style='flat'))
+            if c <= 12 and c not in (0, 1, 2, 3):
+                walk.append(L.buffer(w['w'] / 2 + gator.TROTT, cap_style='flat'))
+                if gator.NYC and (c in gator.AVENY or gator.omrade(X0 + 250, Z0 + 250) in stadshus.GAMMAL): fram.append(L.buffer(w['w'] / 2 + gator.TROTT + 6, cap_style='flat'))
         elif w['sw'] and c not in (0, 1): walk.append(L.buffer(w['w'] / 2 + (SW_STRIP if strip and w['nm'].endswith('Las Vegas Boulevard South') else w['sw'] + (1.0 if strip or dt else 0)), cap_style='flat'))
     U = unary_union(road) if road else Polygon()
     big = U.buffer(6.5, quad_segs=6, join_style='round').buffer(-6.5, quad_segs=6, join_style='round') if road else U
@@ -263,6 +266,7 @@ def block(cx, cz, M=60.0):
     bi = D.bT.query(RM); bg = [D.bl[k] for k in bi]; foot = unary_union([b[10] for b in bg if not (b[6] or 0) > 2.5 and b[10].is_valid and not (STOR and b[3] in ('roof', 'canopy', 'carport'))]) if len(bg) else Polygon()
     nb = sum(1 for b in bg if R.contains(b[10].centroid)); urban = nb > 14 or strip or dt; meta['urban'] = int(urban); meta['strip'] = int(strip); meta['dt'] = int(dt)
     if STOR: urban = nb > 3 or bool(road)
+    if fram and not foot.is_empty: walk.append(unary_union(fram).intersection(foot.buffer(6.5)))   # i New York går trottoaren ända in till husväggen
     W_ = unary_union(walk).difference(unary_union([U, LU])) if walk and urban else Polygon()
     # ---- partition i prioritetsordning; varje punkt på marken får exakt ett material
     layers = [(ROAD, U)]

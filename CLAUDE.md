@@ -37,6 +37,8 @@
 - Butiksgatorna i hotellen (tavla, handla, beställa, sitta vid bord, gondoltur): `tools/test/hotellgata.cjs` (`HOTELL=venetian`, `DEL=tavla,butik,mat,bord,gondol,folk`, `BILD=1`), körs med `play.cjs` eller `oppen.cjs`.
 - Bilhall och superbilar: `tools/test/bilhall.cjs`, `superbil.cjs`.
 - **Städer:** karta per stad i `public/nyc`, `public/la` (Las Vegas ligger i `public/world`). Bygg med `cd tools/map; STAD=nyc NP=2 python build.py chunks lista.json` (lista = `[[cx, cz], …]`), sedan `STAD=nyc python stadsdata.py`, `lampspill.py`, `streets.py`, `walk.py`, `aero.py`, `larm.py`, `siluett.py`. Kända hus: `kanda.py` (namn → fasad), `marken.py` (landmärken: skriver `hotels.json`, tar bort kartans egna hus, säger vilka block som ska byggas om). Prov: `STAD=nyc npx vitest run tests/stad.test.ts`.
+- Butiker i en stad: `STAD=nyc python autoshops.py`, prova dörrarna med `STAD=nyc SKRIV=i/3 npx vitest run tests/auto.test.ts`, ta bort dåliga med `STAD=nyc BARA=bort python autoshops.py` (räknar inte om allt). Kedjornas namn per stad: `NAMN` i `chains.py`.
+- Arenor: `src/world/arena.ts` (`arena()` = läktare runt en plan, `baseboll()` + `ritaBas()`). Plan mark utan träd under ett landmärke: `FRI` i `marken.py`, kvarteren måste byggas om efteråt.
 - Bilder i en stad: `node tools/test/stadvy.cjs 800 450` håller en vy öppen på port 5301 (`curl "localhost:5301/bild?ut=…&x=…"`, `/om`, `/slut`). Resan mellan städer: `tools/test/resa.cjs` (`DEL=ut,ny,hem`, `TILL=la`).
 - I New York och Los Angeles är husens fasad en annan (`cityFacade`, `src/data/stilar.json`). `ST()` fungerar bara i `facadeMaterial()`, som landmärkena får i `city.ts`.
 - Hål i en skiva (`skiva()` i `nyc.ts`): portar som når marken blir en del av ytterkonturen, annars fylls hålet igen.
