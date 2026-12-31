@@ -8,6 +8,8 @@
 | Modeller (möbler, växter, gatusaker …) | Poly Haven, namnen finns i `tools/assets/fetch_models.py` | CC0 | `public/models` |
 | Lejon, frihetsgudinna, sfinx | Egna, skulpterade av `tools/assets/sculpt.py` | Eget arbete | `public/models` |
 | Människokropp, hår, kläder, hud | MakeHuman/MPFB2 grundpaket | CC0 | `public/models/human` |
+| Spelautomaternas bilder (`spel`, `spel2`, `spel3`): 16 påhittade spel, 64 symboler, jackpottavlor | Egna, ritas av `tools/assets/automater.cjs` | eget | `public/tex/konst/spel*.ktx2` |
+| Marmorstatyer (`staty_dam`, `staty_kejsare`, `staty_krus`, `staty_farao`) | Egna, `tools/assets/staty.py`; ansikten och händer formas ur MakeHumans CC0-figurer, kläder och hår är egna | CC0 / eget | `public/models/staty_*.glb` |
 | Samma hud, hår, ögon och tyger i full storlek (2048) | MakeHuman, ur npm-paketet `ara3d-data` 1.4.0 | CC0 | `public/models/human` |
 | Skjortor, västar, byxor, kjolar, mönster på kläder | Egna, sydda av `tools/assets/garment.py`, `garment2.py` | Eget arbete | `public/models/human` |
 | Ljud och musik | Egna, räknas fram i spelet av `src/audio` | Eget arbete | motorer, steg, väder, radio, uppdragsljud |
@@ -24,3 +26,33 @@
 | Bibliotek | three (MIT), Rapier (Apache 2.0), earcut (ISC), clipper2-ts (BSL-1.0), ws (MIT, onlinespelets server) | | |
 
 ambientCG gick inte att nå från byggmiljön; alla material kommer därför från Poly Haven. Hotellnamn tillhör sina ägare och används för platsernas verkliga namn; inga logotyper har kopierats.
+
+## Målningar på hotellens väggar och tak
+Bilder av gamla målningar, hämtade från Wikimedia Commons (`commons.wikimedia.org/wiki/File:<namn>`). Alla konstnärer är döda sedan länge, verken är fria (public domain). Hämtas av `tools/assets/konst.py`, packas av `pack_konst.mjs`, ligger i `public/tex/konst`.
+
+| Fil | Målningar (filnamn på Commons) |
+|---|---|
+| `tak_himmel` | Giovanni Battista Tiepolo - Allegory of Virtue and Nobility - Google Art Project |
+| `tak_venedig` | Trionfo dell'Aurora - Affresco soffitto salone nobile Villa Baglioni Massanzago |
+| `rom` | Lawrence Alma-Tadema - The vintage festival - Google Art Project; Sir Lawrence Alma-Tadema, R.A., O.M. - Sappho and Alcaeus - Google Art Project; Albert Bierstadt - Roman Fish Market. Arch of Octavius - Google Art Project; Lawrence Alma-Tadema - A Roman studio (1874) |
+| `paris` | Pierre-Auguste Renoir - Luncheon of the Boating Party - Google Art Project; Auguste Renoir - Dance at Le Moulin de la Galette - Google Art Project; Auguste Renoir - Pont Neuf, Paris - Google Art Project; Pierre-Auguste Renoir, French - The Grands Boulevards - Google Art Project |
+| `nackros` | Claude Monet - Water Lilies - Google Art Project; Claude Monet - The Water Lilies - Morning - Google Art Project; Claude Monet - The Water-lily Pond - Google Art Project; Claude Monet - Water Lilies and Japanese Bridge - Google Art Project |
+| `egypten` | David Roberts (1796-1864) - A Street in Cairo, Egypt - THC0064 - Royal Holloway, University of London; David Roberts (1796-1864) - A View in Cairo - RCIN 403602 - Royal Collection |
+| `vast` | Albert Bierstadt - Among the Sierra Nevada, California - Google Art Project; Albert Bierstadt - A Storm in the Rocky Mountains, Mt. Rosalie - Google Art Project; Albert Bierstadt - Emigrants Crossing the Plains (1867); Albert Bierstadt - Rocky Mountains, Lander's Peak (1863) |
+| `japan` | Katsushika Hokusai - Fine Wind, Clear Morning (Gaifū kaisei) - Google Art Project; Katsushika Hokusai - Shower Below the Summit (Sanka hakuu), from the series Thirty-six Views of Mount Fuji (Fugaku sanjur... - Google Art Project; Mt Fuji from Lake Ashi in Hakone (CBL J 2179) |
+| `modern` | Composition VII - Wassily Kandinsky, GAC; Gelb-Rot-Blau, by Wassily Kandinsky; Franz Marc - The Bewitched Mill - Google Art Project |
+| `newyork` | Childe Hassam - Washington Arch, Spring - Google Art Project; Frederick Childe Hassam - Late Afternoon, New York, Winter - Google Art Project; Childe Hassam - Rainy Day, Boston - Google Art Project |
+| `saga` | Edmund Blair Leighton - In Time of Peril - Google Art Project; J.M.W. Turner - Alnwick Castle - Google Art Project; Joseph Mallord William Turner - Harlech Castle, from Twgwyn Ferry, Summer's Evening Twilight - Google Art Project |
+| `cowboy` | Frederic Remington - The Herd Boy - Google Art Project; Charles M. Russell 'Round-Up on the Musselshell, 1919; Russell - carson-s-men-1913 |
+| `djungel` | Henri Rousseau - La Bohémienne endormie - Google Art Project; Henri Rousseau - The Waterfall - Google Art Project |
+| `rom2` | David Roberts (1796-1864) - Ruins of the Roman Forum - OP212 - Wolverhampton Art Gallery; David Roberts (1796-1864) - The Forum, Rome, Italy - 719 - Guildhall Art Gallery; 1735 Panini Fantasielandschaft mit römischen Monumenten Gemäldegalerie Berlin anagoria |
+| `venedig2` | Canaletto (1697-1768) (studio of) - Venice, Entrance to the Cannaregio - NG1058 - National Gallery; Pierre Auguste Renoir - The Piazza San Marco, Venice - Google Art Project |
+| `paris2` | Claude Monet - Poppy Field - Google Art Project; Claude Monet - The Luncheon - Google Art Project; Claude Monet - Regattas at Argenteuil - Google Art Project; Georges Seurat - A Sunday on La Grande Jatte -- 1884 - Google Art Project |
+| `modern2` | Black Spot - Wassily Kandinsky; Franz Marc - The Bewitched Mill - Google Art Project; Gustav Klimt - Attersee - Google Art Project |
+| `japan2` | Vincent van Gogh - Almond blossom - Google Art Project; Vincent van Gogh - Bloeiende pruimenboomgaard- naar Hiroshige - Google Art Project; Vincent van Gogh - Brug in de regen- naar Hiroshige - Google Art Project |
+| `slott` | Joseph Mallord William Turner - Crichton Castle (Mountainous Landscape with a Rainbow) - Google Art Project; David Roberts (1796-1864) - Edinburgh Castle from the Grassmarket - TWCMS , B8114 - Laing Art Gallery; David Roberts (1796-1864) - The Château at Chambord, France - CP-TR 159 - Cooper Gallery |
+| `venedig` | Canal, Giovanni Antonio - Venice- A Regatta on the Grand Canal - NG; Canaletto (1697-1768) - Venice, The Doge's Palace and the Riva degli Schiavoni - NG940 - National Gallery; Canaletto (1697-1768) (studio of) - Venice, S. Pietro in Castello - NG1059 - National Gallery; Canaletto - The Grand Canal with S. Simeone Piccolo - National Gallery (2) |
+| `tak_gudar` | PalazzoSandi ceiling by Tiepolo |
+| `blommor` | Vincent van Gogh - Irises - Google Art Project; Pierre-Auguste Renoir - Mixed Flowers in an Earthenware Pot - Google Art Project; Claude Monet - Flower Beds at Vétheuil - Google Art Project; Claude Monet - Peony Garden - Google Art Project |
+| `hav` | Joseph Mallord William Turner - Fishermen at Sea - Google Art Project; Joseph Mallord William Turner (British - Van Tromp, Going About to Please His Masters - Google Art Project; Winslow Homer - Breezing Up (A Fair Wind) - Google Art Project; Hovhannes Aivazovsky - The Ninth Wave - Google Art Project |
+| `tak_venedig2` | Tiepolo - Virtue and Nobility, Palazzo Gallarati Scotti |

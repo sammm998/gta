@@ -38,8 +38,11 @@ else:
         else: d = int(w / asp); y = (h - d) // 2; m = m.crop((0, y, w, y + d))
         return m.resize(size, Image.LANCZOS)
     for k in val:
+        finns = [b for b in LISTA[k] if os.path.exists(fil(b[0]))]
+        if not finns: print(k, 'SAKNAS helt', flush=True); continue
+        rad = (finns * 4)[:4] if len(finns) < 4 else finns[:4]  # fattas någon bild hänger en av de andra där
         L = Image.new('RGB', (1024, 1024)); tak = k.startswith('tak_')
-        if tak: L = beskar(LISTA[k][0][0], 1, LISTA[k][0][1] if len(LISTA[k][0]) > 1 else None, (1024, 1024))
+        if tak: L = beskar(finns[0][0], 1, finns[0][1] if len(finns[0]) > 1 else None, (1024, 1024))
         else:
-            for i, b in enumerate(LISTA[k]): L.paste(beskar(b[0], 1.42, b[1] if len(b) > 1 else None, (512, 512)), ((i % 2) * 512, 512 if i < 2 else 0))
+            for i, b in enumerate(rad): L.paste(beskar(b[0], 1.42, b[1] if len(b) > 1 else None, (512, 512)), ((i % 2) * 512, 512 if i < 2 else 0))
         L.save(os.path.join(UT, k + '.png')); print(k, flush=True)

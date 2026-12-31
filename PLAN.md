@@ -1,5 +1,5 @@
 # PLAN – NEON MIRAGE
-Senast uppdaterad: fas A–F klara, fas G och H byggda och i slutprov.
+Senast uppdaterad 31 december: fas A–F klara, fas G och H byggda och i slutprov, designen görs om efter riktiga foton.
 
 ## Läge
 - [x] **A** Projekt, kartimport, testverktyg
@@ -122,6 +122,12 @@ Senast uppdaterad: fas A–F klara, fas G och H byggda och i slutprov.
   - Informationstavla bredvid ingången (E): välj ett ställe och bli visad dit (`dir` i planen, `directory()` i `shop.ts`). Finns i 91 av 100 hotell; i resten var det för trångt vid dörren.
   - Bara rum som syns från kameran ritas (`src/world/sight.ts`, `Space.trim`): från rummet man står i, genom varje öppning. Venetians kasino: 1 052 000 → 350 000 trianglar åt ett håll, folk 84 → 32. Prov: `tests/sikt.test.ts` (fri sikt i alla 100 hotell).
   - Prov: `tools/test/hotellgata.cjs`. Kört i 14 hotell (tavla, köp i varje butik, beställa, sitta vid bord): allt OK.
+- **Design efter riktiga foton (31 december, ägarens önskemål "mycket mer verklig"):** jämfört med fotografier på Wikimedia Commons (Trivago släpper inte in automatiska webbläsare). Det som är nytt:
+  - *Studsat ljus inne* (`src/world/roomglow.ts`): ljuset från lampor, golv och väggar räknas ut i rummets tråd och lagras i en liten 3D-tabell. Vrår blir mörkare, mattans färg syns på väggarna. Prov: `tests/glow.test.ts`.
+  - *Listverk* (`src/world/listverk.ts`): taklister med tandsnitt, räfflade pilastrar med kapitäl, ramar i relief, rosetter i kassettak, förgylld krans runt takmålningar. Prov: `tests/listverk.test.ts`.
+  - *Riktiga målningar* (`src/world/konst.ts` = vilka som hänger var, `src/gfx/tavlor.ts` laddar): Canaletto i Venetian, Tiepolo i taken, Monet, Renoir, Hokusai, Remington m.fl. Alla fria att använda, listan i `ASSETS.md`. Prov: `tests/konst.test.ts`.
+  - *Statyer* (`tools/assets/staty.py`): draperad kvinna, kejsare, kvinna med kruka och farao i stället för runda dockor. Fyra står på Roman Plaza.
+  - *Venetian:* kanalen med smidesräcken och lyktor, golvets kubmönster, dogepalatsets rosa rutor och spetsbågar, Campanilen i tegel. *Hotelltorn:* fönsterpelare och balkonger efter de verkliga.
 - **Hattar och kläder:** kepsar och hattar var vända inåt, satt för högt och solglasögonen satt i pannan; nu inpassade per figur. Cole har kläder utan fastsydd keps (`cole_bar`) när han bär hatt. Hud som stack igenom tröjor på axlarna är borta. Prov: `tools/test/hattar.cjs`, `tests/svarv.test.ts`.
 
 ## Bygga om kartdata (behövs normalt inte, resultatet ligger i public/world)

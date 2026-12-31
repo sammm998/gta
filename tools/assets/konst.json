@@ -6,7 +6,13 @@
 ],
 "tak_venedig": [
 [
-"Giovanni Battista Tiepolo - The Apotheosis of Admiral Vettor Pisani - Google Art Project.jpg"
+"Trionfo dell'Aurora - Affresco soffitto salone nobile Villa Baglioni Massanzago.jpg",
+[
+0.06,
+0.06,
+0.94,
+0.94
+]
 ]
 ],
 "rom": [
@@ -101,7 +107,7 @@
 "Gelb-Rot-Blau, by Wassily Kandinsky.jpg"
 ],
 [
-"Delaunay, Robert - Formes circulaires; lune no. 1 - Google Art Project.jpg"
+"Franz Marc - The Bewitched Mill - Google Art Project.jpg"
 ],
 [
 "Franz Marc - The Foxes - Google Art Project.jpg"
@@ -304,42 +310,10 @@
 [
 "Tiepolo - Virtue and Nobility, Palazzo Gallarati Scotti.jpg",
 [
-0.14,
-0.14,
-0.86,
-0.86
-]
-]
-],
-"tak_x1": [
-[
-"Veronese - Good Government - Google Art Project.jpg"
-]
-],
-"tak_x2": [
-[
-"Trionfo dell'Aurora - Affresco soffitto salone nobile Villa Baglioni Massanzago.jpg"
-]
-],
-"tak_x3": [
-[
-"Giovanni Battista Tiepolo - The Coronation of the Virgin - Google Art Project.jpg",
-[
-0.1,
-0.2,
-0.9,
-0.8
-]
-]
-],
-"tak_x4": [
-[
-"Tiepolo ? Ceiling Fresco Palazzo Mora.jpeg",
-[
 0.17,
-0.2,
+0.17,
 0.83,
-0.7
+0.83
 ]
 ]
 ]
