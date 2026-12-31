@@ -28,7 +28,7 @@ const GM: [number, number, string, number, number][] = [
   [TEX.gravel, 3.7, 'ad9275', 1, 1], [TEX.conc2, 2.2, 'c0bab0', .95, .7], [TEX.conc2, 3.4, 'bbb5aa', .95, .9], [TEX.conc2, 3, 'c3bdb3', .95, .8], [TEX.corr, 2, 'a4a7a9', .8, .25], [TEX.rock, 9, 'a4745a', 1, 1.2],
 ];
 /* gårdarna i New York och Los Angeles är gjuten betong, inte singel */ if (!VEGAS) { GM[14] = [TEX.conc2, 2.4, 'a8a298', .97, .55]; /* havsstrandens sand är blek */ GM[9] = [TEX.sand, 5, 'dfdccf', 1, .4]; }
-/* kullarna i Los Angeles: torrt gräs och tät buskmark (chaparral), inte ökengrus */ const LA = CITY.id === 'la'; if (LA) { GM[6] = [TEX.grass, 3.1, '97885c', 1, 1]; GM[16] = [TEX.gravel, 3.7, 'a08a68', 1, 1]; }
+/* kullarna i Los Angeles: torrt gräs och tät buskmark (chaparral), inte ökengrus */ const LA = CITY.id === 'la', NYC = CITY.id === 'nyc'; if (LA) { GM[6] = [TEX.grass, 3.1, '97885c', 1, 1]; GM[16] = [TEX.gravel, 3.7, 'a08a68', 1, 1]; }
 const gA = uniformArray(GM.map(m => new Vector4(...lin(m[2]), m[0]))), gB = uniformArray(GM.map(m => new Vector4(1 / m[1], m[3], m[4], 0))); (gA as N).setGroup(TABS); (gB as N).setGroup(TABS);
 /** Lampljus från staden på en yta med given albedo (klux -> knit). */
 export const cityE = (albedo: N, ny: N, n?: N): N => { const e = cityLight(positionWorld).mul(albedo).div(Math.PI).mul(max(ny, 0).mul(.5).add(.5)); return n ? e.mul(clamp(dot(cityDir(positionWorld), n.xz).mul(1.15).add(.82), .25, 1.9)) : e; };
@@ -90,7 +90,7 @@ export function groundMaterial(mirror = true): MeshStandardNodeMaterial {
 
 /** Vägmarkeringar och slitage ovanpå vägbanan. Bandens uv = (meter från vänsterkant, meter längs vägen). */
 export function decalMaterial(): MeshStandardNodeMaterial {
-  const m = new MeshStandardNodeMaterial({ transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }); m.name = 'dekal';
+  const m = matte(new MeshStandardNodeMaterial({ transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 })); m.name = 'dekal';
   const at = attribute('at', 'vec4') as N, ex = attribute('ex', 'vec4') as N, U = uv(), u = U.x, v = U.y, ty = at.x, fw = max(fwidth(u), 1e-4), fv = max(fwidth(v), 1e-4), q = positionWorld.xz;
   const T = (k: number): N => within(ty, k - .5, k + .5);
   // --- band
@@ -129,11 +129,13 @@ export function decalMaterial(): MeshStandardNodeMaterial {
   /* Hollywood Walk of Fame (8): mörk terrazzo med en rosa stjärna med mässingskant, ett runt märke och namnet i mässing. at.y = åt vilket håll spetsen pekar */
   const su = u.mul(at.y) as N, sa = abs(mod(atan(v, su).add(.62832), 1.25664).sub(.62832)) as N, spx = rr.mul(cos(sa)) as N, spy = rr.mul(sin(sa)) as N, RS = .43, ix = RS * .382 * Math.cos(.62832), iy = RS * .382 * Math.sin(.62832), nl8 = Math.hypot(ix - RS, iy), sd = spx.sub(RS).mul(iy / nl8).sub(spy.mul((ix - RS) / nl8)) as N; const f8 = max(fw, fv) as N, inS = smoothstep(f8, f8.negate(), sd) as N, kant = smoothstep(f8.add(.009), float(.009), abs(sd)) as N, mark8 = smoothstep(f8.add(.05), float(.05), length(vec2(su.add(.02), v))) as N, namn8 = step(abs(su.sub(.12)), .016).mul(step(abs(v), hash1(floor(q.x.div(1.83)).add(3)).mul(.07).add(.06))).mul(step(.3, fract(v.mul(31)))).mul(smoothstep(.012, .004, f8)) as N, brass = max(max(kant, mark8), namn8) as N;
   const sp8 = hashV(floor(q.mul(150))) as N, korn = sp8.x.mul(.5).add(.75) as N, near8 = smoothstep(.012, .003, f8) as N, sten8 = mix(float(1), korn, near8) as N, fog8 = max(smoothstep(.012, .004, hw.sub(abs(u))), smoothstep(.012, .004, hl.sub(abs(v)))) as N; const C8 = mix(mix(vec3(.050, .047, .049), vec3(.52, .235, .20), inS).mul(sten8), vec3(.50, .36, .14), brass).mul(fog8.mul(-.45).add(1)).mul(noise(q.mul(.8)).mul(.14).add(1)) as N;
+  /* Gatuträdens jordruta i trottoaren (9): jord, bark eller gatsten med en kant av huggen sten. at.y = slump */
+  const kant9 = max(abs(u).sub(hw), abs(v).sub(hl)) as N, in9 = smoothstep(-.085, -.095, kant9) as N, sort9 = at.y as N, k9 = hashV(floor(q.mul(38))) as N, sm9 = noise(q.mul(21)).mul(.5).add(.5) as N, jord9 = mix(vec3(.075, .054, .038), vec3(.155, .118, .082), sm9.mul(.6).add(k9.x.mul(.4))) as N, flis9 = mix(vec3(.075, .034, .018), vec3(.19, .105, .055), k9.x.mul(.7).add(sm9.mul(.3))) as N, st9 = fract(vec2(u.div(.115).add(floor(v.div(.115)).mul(.5)), v.div(.115))) as N, sten9 = vec3(.17, .165, .155).mul(hashV(floor(vec2(u.div(.115).add(floor(v.div(.115)).mul(.5)), v.div(.115)))).x.mul(.5).add(.7)).mul(smoothstep(.0, .14, min(min(st9.x, st9.x.oneMinus()), min(st9.y, st9.y.oneMinus()))).mul(.65).add(.35)) as N, löv9 = step(.965, hashV(floor(q.mul(11).add(7))).x).mul(step(.4, fract(q.x.mul(11))).mul(step(.3, fract(q.y.mul(11))))) as N; const C9 = mix(vec3(.21, .205, .195).mul(noise(q.mul(6)).mul(.25).add(.9)), mix(mix(jord9, flis9, step(.45, sort9)), sten9, step(.8, sort9)).mul(mix(float(.55), float(1), smoothstep(-.09, -.22, kant9))), in9).add(löv9.mul(in9).mul(vec3(.10, .085, .015))) as N;
   const white = vec3(.70, .70, .67);
-  const col = col0.mul(T(0)).add(white.mul(T(1).add(T(2)).add(T(4)))).add(C3.mul(T(3))).add(C5.mul(T(5))).add(C6.mul(T(6))).add(C7.mul(T(7))).add(LA ? C8.mul(T(8)) : vec3(0));
-  const al = A0.mul(T(0)).add(A1.mul(T(1))).add(A2.mul(T(2))).add(A3.mul(T(3))).add(A4.mul(T(4))).add(A5.mul(T(5))).add(A6.mul(T(6))).add(A7.mul(T(7))).add(LA ? T(8) : float(0));
+  const col = col0.mul(T(0)).add(white.mul(T(1).add(T(2)).add(T(4)))).add(C3.mul(T(3))).add(C5.mul(T(5))).add(C6.mul(T(6))).add(C7.mul(T(7))).add(LA ? C8.mul(T(8)) : vec3(0)).add(NYC ? C9.mul(T(9)) : vec3(0));
+  const al = A0.mul(T(0)).add(A1.mul(T(1))).add(A2.mul(T(2))).add(A3.mul(T(3))).add(A4.mul(T(4))).add(A5.mul(T(5))).add(A6.mul(T(6))).add(A7.mul(T(7))).add(LA ? T(8) : float(0)).add(NYC ? T(9) : float(0));
   const far = smoothstep(700, 420, length(positionWorld.sub(cameraPosition))); const cc = col.mul(mix(float(1), float(.6), G.wet as N));
-  m.colorNode = cc; m.opacityNode = clamp(al, 0, 1).mul(far); m.roughnessNode = mix(mix(float(.82), float(.42), T(6).add(T(7).mul(.5)).add(LA ? T(8).mul(.85) : float(0))), float(.12), (G.wet as N).mul(.8)); m.metalnessNode = T(6).mul(.6); m.emissiveNode = cityE(cc, float(1)); return m;
+  m.colorNode = cc; m.opacityNode = clamp(al, 0, 1).mul(far); m.roughnessNode = mix(mix(float(.82), float(.42), T(6).add(T(7).mul(.5)).add(LA ? T(8).mul(.85) : float(0))), float(.12), (G.wet as N).mul(.8)); m.metalnessNode = T(6).mul(.6); /* samma studsljus från gatan som marken får, annars blir rännstenen blå i skuggan */ m.emissiveNode = cityE(cc, float(1)).add(cc.mul(vec3(G.groundRad as N)).mul(.42)); return m;
 }
 
 /** Vattenyta: sjö, pool, fontän. at.x = M.WATER eller M.POOL. Poolen är genomskinlig, sjön djup och mörk. */

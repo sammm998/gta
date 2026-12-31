@@ -71,7 +71,7 @@ export class Sky {
   /** Uppdaterar solen från datum + klocktid. force = räkna om allt direkt. */
   update(hour: number, camera: Vector3, cloud: number, dust: number, force = false): void {
     const s = sunPosition(this.date.y, this.date.m, this.date.d, hour); this.elevation = s.elevation; this.azimuth = s.azimuth;
-    const v = sunVector(s.elevation, s.azimuth); (G.sunDir.value as Vector3).set(...v); G.sunAz.value.set(Math.sin(s.azimuth), -Math.cos(s.azimuth)); G.hour.value = hour;
+    const v = sunVector(s.elevation, s.azimuth); (G.sunDir.value as Vector3).set(...v); G.sunAz.value.set(Math.sin(s.azimuth), -Math.cos(s.azimuth)); /* klockan hoppade (man har sovit eller rest): molnen ska ha rätt ljus direkt */ const hopp = Math.abs(hour - (G.hour.value as number)); if (hopp > .4 && hopp < 23.6) this.jump = this.jump || !this.first; G.hour.value = hour;
     this.moonDir.set(-v[0] * .8 + .2, Math.max(.25, -v[1] * .8 + .15), -v[2] * .8 - .3).normalize();
     this.dome.position.copy(camera);
     this.air.mie = DRY.mie * (1 + dust * 7); G.cloud.value = cloud; G.dust.value = dust;
@@ -99,11 +99,11 @@ export class Sky {
     const m = Math.max(...sl);
     if (this.elevation > -.012 && m > 1e-4) { this.sun.color.setRGB(sl[0] / m, sl[1] / m, sl[2] / m); this.sun.intensity = m; }
     else { this.sun.color.setRGB(.62, .74, 1); this.sun.intensity = .00035 * (1 - cloud); }
-    /* storstädernas himmel är mycket ljusare om natten än öknens */ const g = (CITY.dry > .9 ? .0010 : .0034) * night * (1 + cloud * .35 + dust * 2); (G.glow.value as Color).setRGB(g * 1.0, g * .62, g * .46);
+    /* storstädernas himmel är mycket ljusare om natten än öknens */ const g = (CITY.dry > .9 ? .0010 : .0019) * night * (1 + cloud * .35 + dust * 2); (G.glow.value as Color).setRGB(g * 1.0, g * .62, g * .46);
     // irradians från himlen -> markreflex och exponering
     let E = [0, 0, 0];
     for (let a = 0; a < 8; a++) for (let e = 0; e < 5; e++) { const el = (e + .5) / 5 * Math.PI / 2, c = sampleLut(lutData, (a + .5) / 8 * Math.PI, el); for (let k = 0; k < 3; k++) E[k]! += c[k]! * Math.sin(el) * Math.cos(el) * (Math.PI / 10) * (2 * Math.PI / 8); }
-    const sy = Math.max(0, Math.sin(this.elevation)); const alb = [.30, .235, .18];
+    const sy = Math.max(0, Math.sin(this.elevation)); /* öknens sand, Los Angeles ljusa betong och torra gräs, New Yorks asfalt */ const alb = CITY.id === 'vegas' ? [.30, .235, .18] : CITY.id === 'la' ? [.235, .21, .175] : [.185, .175, .16];
     (this.ground.value as Color).setRGB(...([0, 1, 2].map(k => alb[k]! * (sl[k]! * sy * .8 + E[k]!) / Math.PI + (G.glow.value as Color).toArray()[k]! * 3) as [number, number, number]));
     { const w = [0, 0, 0]; for (const a of [.3, 1.2, 2.2, 2.9]) for (const e of [.08, .35, .7]) { const c = sampleLut(lutData, a, e); for (let k = 0; k < 3; k++) w[k]! += c[k]! / 12; } const gr = (this.ground.value as Color).toArray(), gl = (G.glow.value as Color).toArray(); (G.winLum.value as Color).setRGB(...([0, 1, 2].map(k => w[k]! * .62 + gr[k]! * .38 + gl[k]! * 2) as [number, number, number])); }
     (G.groundRad.value as Color).copy(this.ground.value as Color);

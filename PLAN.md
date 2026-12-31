@@ -141,6 +141,12 @@ Senast uppdaterad 31 december: fas A–F klara, fas G och H byggda och i slutpro
   - **Husen i städerna har djup** (`src/world/husdetaljer.ts`): balkonger, utskott i andra färger, bilplatser under husen, garageuppfarter med bilar, takpannor, järnbalkonger, luftkylare, buskar längs väggen, helikopterplattor på skyskraporna i Los Angeles. Trästolpar med elledningar längs småhusgatorna. Olika stora fönster och tvåfärgade putshus (`src/gfx/stadfasad.ts`). Man ser in i parkeringshusen.
   - Bostäder att köpa: två i Los Angeles (Westside och Beverly Hills) och ett i Queens i New York (`STAD=la python tools/map/homes.py`).
 - **Cole har fått en mänsklig kropp:** sluttande axlar, midja, muskler och ett linne som följer kroppen. Alla sex klädbyten är ombyggda (`human.py`, `posera.py`). Titta: `python tools/assets/look_human.py`.
+- **Träd, ljus och himmel (31 december):**
+  - Alla träd, palmer och buskar i de tre städerna har blad och bark från fotografier, rundade kronor och ljus som går genom bladen. New York: platan, korstörne, ek. Los Angeles: höga palmer, jakaranda, fikus. Las Vegas: solfjäderpalm, dadelpalm, mesquite, ask, palo verde.
+  - New York har jordrutor runt gatuträden, en del med lågt staket, och knutna sopsäckar i lagom många färger. Butiksfronterna har färger som riktiga butiker målas i.
+  - Molnen är vita med gråblå skuggor (förut bruna av ökensandens färg). Varje stad har egen markfärg i ljuset.
+  - Natten i storstäderna: mörkare mellan lyktorna, fler tända fönster, himlen lyser mindre.
+  - Husens smådetaljer ritas bara nära kameran. Trianglar per bild i New York: 6–8 miljoner → 3–5 miljoner.
 - **Vatten** utanför Las Vegas speglar himlen på håll (`waterMaterial` i `worldmat.ts`), förut syntes rutor.
 
 ## Bygga om kartdata (behövs normalt inte, resultatet ligger i public/world)
@@ -150,7 +156,7 @@ Senast uppdaterad 31 december: fas A–F klara, fas G och H byggda och i slutpro
 `npm run build`, `npx vite preview --port 5174`, sedan `URL=http://localhost:5174`. Högst två testwebbläsare samtidigt (minne). Starta dev-servern med `NOHMR=1 npm run dev` när kod ändras medan tester går. För bilder med speglingar (`q=medium` och upp): `RUTOR=9`, annars är spegelkuben inte klar. Kontrollvyn `view.html` tar `inn=<hotell>&rum=lobby|standard|svit|penthouse|tak&ix=&iz=&iyaw=&tom`.
 
 ## Kvar att förbättra (realism), tas i fas I
-Palmkronor lite suddiga på avstånd, buskar med för stora blad, trottoarerna på the Strip smalare än i verkligheten, färgsteg i terrängen långt bort.
+Trottoarerna på the Strip smalare än i verkligheten, färgsteg i terrängen långt bort.
 
 ## Beslut och begränsningar
 - Ägaren vill att hotellen ser ut som de verkliga; bilar, butiker, figurer är egna.

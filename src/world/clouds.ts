@@ -32,13 +32,13 @@ export class Clouds {
       const R = 3.2e6, hit = (h: number): N => { const b = d.y.mul(R) as N; return sqrt(b.mul(b).add(2 * R * h)).sub(b); }; const t0 = hit(BASE) as N, t1 = min(hit(TOP), t0.add(16000)) as N; const n = 44, dt = t1.sub(t0).div(n).toVar() as N;
       const jit = fract(sin(dot(floor(st.mul(vec2(W, H))) as N, vec2(12.9898, 78.233)) as N).mul(43758.5453)) as N; const t = t0.add(dt.mul(jit)).toVar() as N, T = float(1).toVar() as N, L = vec3(0).toVar() as N, far = float(0).toVar() as N;
       const S = normalize(vec3((G.sunDir as N).x, max((G.sunDir as N).y, .05), (G.sunDir as N).z)) as N, mu = dot(d, S) as N; const hg = (g: number): N => float((1 - g * g) / (4 * Math.PI)).div(pow(float(1 + g * g).sub(mu.mul(2 * g)), 1.5)); const ph = hg(.62).mul(.55).add(hg(-.18).mul(.45)).toVar() as N;
-      const top = skyRadiance(vec3(d.x.mul(.3), .9, d.z.mul(.3))).toVar() as N, /* öknen under är ljus och lyser upp undersidan */ low = vec3(G.groundRad as N).mul(.95).toVar() as N, sunC = vec3(G.sunCol as N).toVar() as N;
+      const top = skyRadiance(vec3(d.x.mul(.3), .9, d.z.mul(.3))).toVar() as N, /* marken under lyser upp undersidan. Molnen är grå i skuggan, bara lite färgade av marken */ g0 = vec3(G.groundRad as N) as N, low = mix(vec3(dot(g0, vec3(.2126, .7152, .0722))).mul(vec3(.97, 1, 1.06)), g0, .22).mul((G.night as N).mul(-.82).add(1)).mul(.95).toVar() as N, sunC = vec3(G.sunCol as N).toVar() as N;
       Loop(n, () => {
         const p = d.mul(t).toVar() as N; p.y.assign(t.mul(d.y).add(t.mul(t).div(2 * R))); const q = dens(p, true).toVar() as N;
         If(q.greaterThan(.004), () => {
           const od = float(0).toVar() as N; let s = 70; for (let i = 0; i < 5; i++) { od.addAssign(dens(p.add(S.mul(s)), false).mul(s * .85)); s *= 1.95; }
           const k = .021, tau = q.mul(dt).mul(k) as N, /* ljus som studsat många gånger tränger långt in: därför är tjocka moln grå, inte svarta */ sun = exp(od.mul(-k)).mul(.68).add(exp(od.mul(-k * .22)).mul(.24)).add(exp(od.mul(-k * .045)).mul(.13)) as N; const h = clamp(p.y.sub(BASE).div(TOP - BASE), 0, 1) as N;
-          const src = sunC.mul(sun).mul(ph.add(.055)).mul(1.35).add(mix(low, top, h.mul(.75).add(.25)).mul(.92)).add(vec3(G.glow as N).mul(h.mul(-.7).add(1)).mul(.7)) as N; const a = exp(tau.negate()) as N; far.addAssign(T.mul(a.oneMinus()).mul(t)); L.addAssign(src.mul(T).mul(a.oneMinus())); T.mulAssign(a);
+          const src = sunC.mul(sun).mul(ph.add(.105)).mul(1.35).add(mix(low, top, h.mul(.75).add(.25)).mul(.92)).add(vec3(G.glow as N).mul(h.mul(-.7).add(1)).mul(.7)) as N; const a = exp(tau.negate()) as N; far.addAssign(T.mul(a.oneMinus()).mul(t)); L.addAssign(src.mul(T).mul(a.oneMinus())); T.mulAssign(a);
         });
         t.addAssign(dt); If(T.lessThan(.015), () => { Break(); });
       });

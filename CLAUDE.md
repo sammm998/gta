@@ -39,6 +39,7 @@
 - **Städer:** karta per stad i `public/nyc`, `public/la` (Las Vegas ligger i `public/world`). Bygg med `cd tools/map; STAD=nyc NP=2 python build.py chunks lista.json` (lista = `[[cx, cz], …]`), sedan `STAD=nyc python stadsdata.py`, `lampspill.py`, `streets.py`, `walk.py`, `aero.py`, `larm.py`, `siluett.py`. Kända hus: `kanda.py` (namn → fasad), `marken.py` (landmärken: skriver `hotels.json`, tar bort kartans egna hus, säger vilka block som ska byggas om). Prov: `STAD=nyc npx vitest run tests/stad.test.ts`.
 - Butiker i en stad: `STAD=nyc python autoshops.py`, prova dörrarna med `STAD=nyc SKRIV=i/3 npx vitest run tests/auto.test.ts`, ta bort dåliga med `STAD=nyc BARA=bort python autoshops.py` (räknar inte om allt). Kedjornas namn per stad: `NAMN` i `chains.py`.
 - Hus i städerna: grundformen i `stadshus.ts`, allt som sticker ut (balkonger, utskott, bilplatser, uppfarter, buskar) i `husdetaljer.ts`. Funktioner där anropas innan filens egna `let` hunnit köras: lägg sådana före `H.forEach`. Bostäder att köpa: `STAD=la python homes.py`, bygg sedan om blocken. Extra hus som hör till ett landmärke: `TILL` i `marken.py`.
+- Träd och palmer: bladkort och bark byggs med `python tools/assets/trad.py hamta|bygg [namn]` och `node tools/assets/pack_trad.mjs [namn]` (korten sparas upp och ner: kvistens fot = rad 0), formerna i `src/world/plants.ts` (`HAR` = vilka som laddas per stad, `Blad` = ljus genom bladen).
 - Arenor: `src/world/arena.ts` (`arena()` = läktare runt en plan, `baseboll()` + `ritaBas()`). Plan mark utan träd under ett landmärke: `FRI` i `marken.py`, kvarteren måste byggas om efteråt.
 - Bilder i en stad: `node tools/test/stadvy.cjs 800 450` håller en vy öppen på port 5301 (`curl "localhost:5301/bild?ut=…&x=…"`, `/om`, `/slut`). Resan mellan städer: `tools/test/resa.cjs` (`DEL=ut,ny,hem`, `TILL=la`).
 - I New York och Los Angeles är husens fasad en annan (`cityFacade`, `src/data/stilar.json`). `ST()` fungerar bara i `facadeMaterial()`, som landmärkena får i `city.ts`.
@@ -89,4 +90,6 @@
 - TSL: skriv delade uttryck, inte `Fn` med `assign`, så att färg/råhet/normal/ljus delar beräkning. `N = any` i `gfx/worldmat.ts`.
 - Vite cachar listan över filer i `public/` vid start: **starta om dev-servern när nya filer läggs där.**
 - I testmiljön finns ingen riktig grafikprocessor. fps kan inte mätas där; mät ritanrop, trianglar och CPU-tid och säg det ärligt. `tools/test/gpu-canvas.js` gör att WebGPU-bilder kan läsas ut.
+- Husens smådetaljer delas i 4×4 rutor per kvarter (`rutor()` i `meshbuild.ts`) och ritas bara nära kameran (`World.trim`). Stora ytor ligger i en egen bit som alltid ritas. Prov: `tests/rutor.test.ts`.
+- Molnen räknas om i 24 steg när ljuset ändras. Hoppar klockan mer än 0,4 h görs allt direkt (`Sky.jump`), annars syns gamla moln.
 - Skriv inga e-postadresser eller andra personuppgifter i kod, commit eller nätanrop.

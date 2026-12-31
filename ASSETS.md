@@ -8,6 +8,7 @@
 | Reklambilder på Times Square | egna, ritade av `tools/assets/storads.cjs` | egna | `public/tex/reklam.ktx2` |
 | Material (asfalt, betong, puts, mattor …) | Poly Haven, namnen finns i `tools/assets/layers.json` | CC0 | `public/tex` |
 | Modeller (möbler, växter, gatusaker …) | Poly Haven, namnen finns i `tools/assets/fetch_models.py` | CC0 | `public/models` |
+| Trädens blad och bark i de tre städerna | Poly Haven: bladbilder ur modellerna `jacaranda_tree` och `island_tree_01`, bark `japanese_sycamore`, `bark_brown_01`, `bark_brown_02`, `palm_tree_bark`. Kvistarna och palmbladen är egna, satta ihop av `tools/assets/trad.py` | CC0 | `public/tex/trad` |
 | Lejon, frihetsgudinna, sfinx | Egna, skulpterade av `tools/assets/sculpt.py` | Eget arbete | `public/models` |
 | Människokropp, hår, kläder, hud | MakeHuman/MPFB2 grundpaket | CC0 | `public/models/human` |
 | Spelautomaternas bilder (`spel`, `spel2`, `spel3`): 16 påhittade spel, 64 symboler, jackpottavlor | Egna, ritas av `tools/assets/automater.cjs` | eget | `public/tex/konst/spel*.ktx2` |
