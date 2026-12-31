@@ -7,6 +7,7 @@ E2 = lambda n, w: {f'{n[0]}{s}{n[1]}': w for s in 'lr'}  # samma formmål på b�
 COLE = dict(g=1, age=.56, mus=.97, wei=.60, hei=.56, pro=.95, race={C: 1}, cm=185, skin=sk['ym2'], tone=[.90, .82, .755], hair=['short02', ('5a3b22', .97, .9)], strands={}, sock=1.02, brow='eyebrow001', eye='brownlight', hero=True, tex=2048, lods=[38000, 14000, 4200, 1100], beard=('432c1c', .62), t={'torso/torso-vshape-incr': .55, 'torso/torso-muscle-dorsi-incr': .5, 'torso/torso-muscle-pectoral-incr': .45, 'chin/chin-width-incr': .3, 'chin/chin-prominent-incr': .25, 'head/head-square': .25, 'neck/neck-scale-horiz-incr': .25, 'cheek/l-cheek-inner-decr': .25, 'cheek/r-cheek-inner-decr': .25, 'mouth/mouth-angles-up': .45})
 LIST = {
     'cole': {**COLE, 'sew': [('tank',), ('shorts',), ('cap',), ('watch',)], 'fringe': -.1, 'wear': [shoe('shoes06', ('6f7f8c', .95, .8), .8)]},
+    'cole_bar': {**COLE, 'sew': [('tank',), ('shorts',), ('watch',)], 'wear': [shoe('shoes06', ('6f7f8c', .95, .8), .8)]},  # utan keps: när han bär hatt
     'cole_tee': {**COLE, 'wear': [suit('male_casualsuit04', top=G, bottom=('37465c', .4, 1)), shoe('shoes06', ('8d9299', .95, .8), .8)]},
     'cole_jacket': {**COLE, 'wear': [suit('male_casualsuit05', top=('2f3b33', .94, .9), bottom=('34363b', .95, .8), shirt=('77726a', .97, .25), inner=('b3aa98', .9, .6)), shoe('shoes01', ('5a3a24', .75, 1.1), .62)]},
     'cole_suit': {**COLE, 'wear': [suit('male_elegantsuit01', .7, top=('1b1c22', .3, 1)), shoe('shoes03', False, .22)]},
