@@ -175,6 +175,7 @@ def elevate(n, dem):
                     if not v['bridge'] and v['layer'] <= 0: yo = float(dem(p.x, p.y)); 
                     gap = 6.1
                 else:
+                    if STAD != 'vegas' and w['cid'] >= 4: continue   # stadsgator går plant över spår som ligger i dike
                     p = l.intersection(railL[jx - len(main)]).centroid; yo = float(dem(p.x, p.y)); gap = 8.2
                 s = l.project(p) / e['L']; cur = y[e['a']] * (1 - s) + y[e['b']] * s
                 d = yo + gap - cur

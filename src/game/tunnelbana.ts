@@ -1,0 +1,32 @@
+/** Åka med den upphöjda tunnelbanan i New York: gå upp för trappan (eller ta hissen), vänta på perrongen, kliv på, titta ut genom fönstret, kliv av. */
+import { Vector3, type PerspectiveCamera } from 'three/webgpu'; import type { Game } from './game'; import type { Tag } from '../world/subway'; import { usd } from './store';
+const FARE = 3, wrap = (a: number) => Math.atan2(Math.sin(a), Math.cos(a));
+export class Tunnelbana {
+  /** Tåget vi åker med: linje och nummer. */ on: { l: number; n: number } | null = null; private t: Tag | null = null; private last = -9; private look = 0; private pitch = 0; private ute = false; private zoom = 1; private busy = false; private paid = 0;
+  constructor(readonly g: Game) { g.places.push(() => g.subway.stops.filter((s, i, a) => a.findIndex(q => q.n === s.n && Math.hypot(q.x - s.x, q.z - s.z) < 400) === i).map(s => { const k = s.tr ?? s.up ?? [s.x, s.z]; return { x: k[0]!, z: k[1]!, name: `Subway: ${s.n}`, sub: `Elevated line, ${usd(FARE)} a ride`, cat: 'sevart' }; })); }
+  get active(): boolean { return !!this.on; }
+  private async fade(f: () => void): Promise<void> { const g = this.g, b = g.hud.black.classList; this.busy = true; g.cutscene = true; b.add('pa'); await g.wait(.45); f(); await g.wait(.3); b.remove('pa'); g.cutscene = false; this.busy = false; }
+  update(dt: number): void {
+    const g = this.g, S = g.subway, p = g.player; if (!S.stops.length || this.busy) return; if (this.on) { this.rida(dt); return; } if (p.mode !== 'foot' || g.inside.inside || g.panel.open || g.cutscene || g.ask) return;
+    const v = p.pos; for (let i = 0; i < S.stops.length; i++) {
+      const s = S.stops[i]!, dx = v.x - s.x, dz = v.z - s.z; if (dx * dx + dz * dz > 12000) continue; const uppe = Math.abs(v.y - s.y) < 1.4;
+      if (uppe) {
+        for (const t of S.live) { const L = S.lines[t.l]!; if (t.st < 0 || t.left < 1.3 || L.st[t.st]![3] !== i) continue; const X = Math.abs((v.x - t.x) * t.dz - (v.z - t.z) * t.dx), Z = Math.abs((v.x - t.x) * t.dx + (v.z - t.z) * t.dz); if (X > 4.4 || Z > 72) continue; const till = L.st[L.st.length - 1]![1]; g.ask = ['E', t.nx < 0 ? 'Last stop. This train goes out of service' : `Board the train toward ${till}, ${usd(FARE)}`]; if (t.nx >= 0 && g.input.pressed('use')) { g.input.eat('use'); g.ask = null; if (g.store.pay(FARE, 'Subway ride')) this.kliv(t); else g.hud.say('You can\'t afford the fare.'); } return; }
+        if (s.up && dx * dx + dz * dz < 12) { g.ask = ['E', 'Take the elevator down to the street']; if (g.input.pressed('use')) { g.input.eat('use'); g.ask = null; const [x, z] = s.up; void this.fade(() => { p.teleport(x, z, s.ry, g.eng.world.height(x, z) + .5); g.cam.snap(); }); } return; }
+      } else if (s.up && Math.hypot(v.x - s.up[0], v.z - s.up[1]) < 2.9) { g.ask = ['E', `Take the elevator up to ${s.n}`]; if (g.input.pressed('use')) { g.input.eat('use'); g.ask = null; void this.fade(() => { p.teleport(s.x, s.z, s.ry, s.y + .3); g.cam.yaw = s.ry; g.cam.pitch = -.08; g.cam.snap(); g.hud.say('Wait for the train. It stops for about twenty seconds.'); }); } return; }
+    }
+  }
+  private kliv(t: Tag): void { const g = this.g, p = g.player; this.on = { l: t.l, n: t.n }; this.t = null; this.last = t.st; this.look = 0; this.pitch = 0; this.ute = false; this.zoom = 1; this.paid = 0; p.mode = 'busy'; p.custom = null; p.vel.set(0, 0, 0); p.speed = 0; g.cam.override = (c, d) => this.kamera(c, d); const L = g.subway.lines[t.l]!; g.hud.say(`Next stop: ${L.st[t.nx]![1]}`); }
+  private rida(dt: number): void {
+    const g = this.g, S = g.subway, o = this.on!, p = g.player, t = S.tag(o.l, o.n, S.now), L = S.lines[o.l]!; void dt; if (!t || t.st < 0 && t.nx < 0 && this.last >= 0) { const i = L.st[this.last < 0 ? L.st.length - 1 : this.last]![3]; this.av(i); return; } this.t = t; p.pos.set(t.f[0], t.f[1] + 1.15, t.f[2]); p.fig.show = false; p.yaw = Math.atan2(t.f[3], t.f[4]);
+    if (t.st !== this.last) { if (t.st >= 0) g.hud.say(`This is ${L.st[t.st]![1]}.`); else { const n = L.st[t.nx]; if (n) g.hud.say(`Stand clear of the closing doors, please. Next stop: ${n[1]}`); } if (t.st >= 0 || t.nx >= 0) this.last = t.st >= 0 ? t.st : -1; }
+    if (t.st >= 0 && !g.panel.open) { g.ask = ['E', `Get off at ${L.st[t.st]![1]}`]; if (g.input.pressed('use') || t.nx < 0 && t.left < 2) { g.input.eat('use'); g.ask = null; this.av(L.st[t.st]![3], t, L.st[t.st]![2]); } } else g.ask = ['V', this.ute ? 'Go inside the car' : 'View the train from outside'];
+  }
+  private av(i: number, t?: Tag, sg = 1): void { const g = this.g, s = g.subway.stops[i]!; this.on = null; this.last = -9; void this.fade(() => { const p = g.player; g.cam.override = null; p.fig.show = true; p.mode = 'foot'; let x = s.x, z = s.z; if (t) { const f = t.f, d = 2.75 * sg; x = f[0] - f[4] * d; z = f[2] + f[3] * d; const dx = x - s.x, dz = z - s.z, n = Math.sin(s.ry), c = Math.cos(s.ry), a = Math.max(-62, Math.min(62, dx * n + dz * c)), b = dx * c - dz * n; if (Math.abs(dx * n + dz * c) > 62) { x = s.x + n * a + c * b * .6; z = s.z + c * a - n * b * .6; } } p.teleport(x, z, s.ry, s.y + .3); g.cam.yaw = s.ry; g.cam.pitch = -.06; g.cam.snap(); }); }
+  private kamera(cam: PerspectiveCamera, dt: number): boolean {
+    const g = this.g, I = g.input, k = .0021 * I.sens; this.look = wrap(this.look - (I.dx * k + I.rx * dt * 2.9)); this.pitch = Math.max(-1.1, Math.min(.9, this.pitch - (I.dy * k + I.ry * dt * 2) * (I.invert ? -1 : 1))); if (I.wheel) this.zoom = Math.max(.5, Math.min(2.6, this.zoom * (1 + I.wheel * .12))); if (I.pressed('view')) { this.ute = !this.ute; this.look = 0; this.pitch = this.ute ? -.14 : 0; }
+    const t = this.t; if (!t) return true; const f = t.f, ya = Math.atan2(f[3], f[4]), a = ya + this.look, cp = Math.cos(this.pitch); D.set(Math.sin(a) * cp, Math.sin(this.pitch), Math.cos(a) * cp); if (this.ute) { const R = 30 * this.zoom; cam.position.set(f[0] - D.x * R, f[1] + 3 - D.y * R, f[2] - D.z * R); const gy = g.eng.world.height(cam.position.x, cam.position.z) + 1; if (cam.position.y < gy) cam.position.y = gy; }
+    else { const ry = Math.sin(performance.now() / 260) * .006 * Math.min(1, t.v / 6); cam.position.set(f[0] + f[3] * 1.6 + f[4] * .35, f[1] + 2.72 + ry, f[2] + f[4] * 1.6 - f[3] * .35); } const fov = this.ute ? 60 : 70; if (cam.fov !== fov) { cam.fov = fov; cam.updateProjectionMatrix(); } cam.lookAt(cam.position.x + D.x, cam.position.y + D.y, cam.position.z + D.z); return true;
+  }
+}
+const D = new Vector3();

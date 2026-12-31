@@ -26,6 +26,27 @@ export function husdetaljer<H extends HusForm>(v: Verktyg<H>) {
     return tagna;
   }
 
+  /** Hus som står på pelare: pelare runt kanten och en indragen foajé av glas mitt under. */
+  function pelarhus(h: H, hi: number, mh: number): void {
+    const r = h.rings[0]!, n = r.length, y = h.base - .4, H = mh + .4, t = Math.min(1.5, .75 + h.h * .006), sten = kulor[h.col] && h.col ? kulor[h.col]! : h.s.wall; let cx = 0, cz = 0, A2 = 0; for (let i = 0, j = n - 1; i < n; j = i++) { const q = r[j]![0] * r[i]![1] - r[i]![0] * r[j]![1]; A2 += q; cx += (r[j]![0] + r[i]![0]) * q; cz += (r[j]![1] + r[i]![1]) * q; } if (Math.abs(A2) < 60) return; cx /= 3 * A2; cz /= 3 * A2;
+    const box = (x: number, z: number, q: number): void => { solids.push(x - q, z - q, x + q, z - q, h.base - .5, h.base + mh, x + q, z - q, x + q, z + q, h.base - .5, h.base + mh, x + q, z + q, x - q, z + q, h.base - .5, h.base + mh, x - q, z + q, x - q, z - q, h.base - .5, h.base + mh); };
+    for (let j = 0; j < n; j++) { const A = r[j]!, E = r[(j + 1) % n]!, L = Math.hypot(E[0] - A[0], E[1] - A[1]); if (L < 5) continue; const tx = (E[0] - A[0]) / L, tz = (E[1] - A[1]) / L, nx = tz, nz = -tx, m = Math.max(1, Math.round(L / 9)), ry = Math.atan2(nx, nz); for (let k = 0; k < m; k++) { const s = Math.min(L - t, Math.max(t, k * L / m)), x = A[0] + tx * s - nx * t, z = A[1] + tz * s - nz * t; if (road(x, z)) continue; K.at(x, y, z, ry).c(sten, .8).box(0, H / 2, 0, t, H, t, 3); box(x, z, t * .55); } }
+    const f = .56, q = r.map(p => [cx + (p[0] - cx) * f, cz + (p[1] - cz) * f] as Pt); if (q.some(p => road(p[0], p[1])) || mh > 40) return;
+    for (let j = 0; j < n; j++) { const A = q[j]!, E = q[(j + 1) % n]!, L = Math.hypot(E[0] - A[0], E[1] - A[1]); if (L < .6) continue; const nx = (E[1] - A[1]) / L, nz = -(E[0] - A[0]) / L; K.at((A[0] + E[0]) / 2, y, (A[1] + E[1]) / 2, Math.atan2(nx, nz)).c('1a2226', .07, .5, 2.6, .06).box(0, H / 2, 0, L, H, .06, 3 | 4).c('8f9599', .35, .8); if (!lod) for (let k = 0; k <= L / 1.6; k++) K.box(-L / 2 + Math.min(L, k * 1.6), H / 2, .06, .07, H, .1, 4); solids.push(A[0], A[1], E[0], E[1], h.base - .5, h.base + mh); }
+  }
+
+  /** Pelargång framför museer, domstolar och börsen: pelare på socklar, bjälklag med tandsnitt och gavel. Stenen har husets färg. */
+  function kolonnad(h: H, hi: number, w: Vagg, y1: number): boolean {
+    const top = y1 - h.base; if (w.L < 13 || top < 7.5) return false; const H = Math.min(top - 2.2, 17), r = Math.max(.36, Math.min(.82, H * .052)), d = r * 2.1, steg = Math.max(r * 5.2, 2.6), W = Math.min(w.L - 2.4, Math.max(steg * 3.2, w.L * .74), 46), n = Math.max(2, Math.round(W / steg / 2) * 2 - 1) + 1; if (!fritt(w, [-W / 2, 0, W / 2], d + r + 1.7, hi)) return false;
+    const sten = kulor[h.col] && h.col ? kulor[h.col]! : h.s.wall, st = W / (n - 1); K.at(w.x, h.base, w.z, w.ry).c(sten, .82); if (v.lod) { for (let k = 0; k < n; k++) K.cyl(-W / 2 + k * st, 0, d, H, r, r * .84, 6); }
+    else for (let k = 0; k < n; k++) { const x = -W / 2 + k * st; K.box(x, .22, d, r * 2.9, .75, r * 2.9, 2).cyl(x, .59, d, .16, r * 1.32, r * 1.32, 14).cyl(x, .75, d, .14, r * 1.14, r * 1.14, 14).cyl(x, .88, d, H - .88 - r * 1.15, r, r * .85, 18).cyl(x, H - r * 1.18, d, .1, r * .98, r * .98, 14).cyl(x, H - r * 1.1, d, r * .8, r * .86, r * 1.22, 14).box(x, H - r * .15, d, r * 2.7, r * .34, r * 2.7);
+      const p = loc(w, x, d), q = r * 1.02; solids.push(p[0] - q, p[1] - q, p[0] + q, p[1] - q, h.base - .5, h.base + H, p[0] + q, p[1] - q, p[0] + q, p[1] + q, h.base - .5, h.base + H, p[0] + q, p[1] + q, p[0] - q, p[1] + q, h.base - .5, h.base + H, p[0] - q, p[1] + q, p[0] - q, p[1] - q, h.base - .5, h.base + H); }
+    const e = Math.min(1.7, H * .15), D = d + r * 1.25, B = W + r * 2.9; K.box(0, H + e * .24, D / 2, B, e * .48, D, 4).box(0, H + e * .66, D / 2 - .03, B - .06, e * .36, D - .06, 4).box(0, H + e * .92, D / 2 + .16, B + .4, e * .16, D + .3, 4);
+    if (!v.lod) for (let x = -B / 2 + .2; x < B / 2; x += .42) K.box(x, H + e * .80, D + .06, .2, .17, .14, 4 | 1);
+    /* gavel om bredden är lagom och huset är högt nog bakom */ if (W < 34 && top > H + e + 1) { const g = Math.min(W * .15, top + 2.5 - H - e), y = H + e, b = B / 2 + .2, z = D + .3; K.quad([-b, y, z - .35], [b, y, z - .35], [0, y + g - .2, z - .35], [0, y + g - .2, z - .35]); for (const s of [-1, 1]) { const a: V3 = [s * b, y, z], c: V3 = [0, y + g, z], a2: V3 = [s * b, y, -.1], c2: V3 = [0, y + g, -.1], u: V3 = [s * b, y - .02, z], o: V3 = [0, y + g - .42, z]; if (s < 0) { K.quad(a, c, c2, a2, true); K.quad(u, o, c, a, true); } else { K.quad(a2, c2, c, a, true); K.quad(a, c, o, u, true); } } }
+    return true;
+  }
+
   /** En balkong: platta, räcke (järn, puts eller glas) och skjutdörr av glas. y räknas från husets golv. */
   function balkong(h: H, w: Vagg, x: number, y: number, W: number, d: number, typ: number, jarn: number): void {
     const c = kulor[h.col] ?? 'd9d2c4'; K.at(w.x, h.base, w.z, w.ry).c(typ === 1 ? c : 'c9c4b8', .88).box(x, y - .05, d / 2, W, .18, d);
@@ -83,5 +104,5 @@ export function husdetaljer<H extends HusForm>(v: Verktyg<H>) {
 
   /** Helikopterplattan som varje skyskrapa i Los Angeles måste ha på taket. */
   function platta(x: number, y: number, z: number, R: number): void { K.at(x, y, z, 0).c('6c6f70', .85).cyl(0, 1.35, 0, .35, R, R, lod ? 12 : 28).c('5a5d5e', .8).cyl(0, 0, 0, 1.4, R * .7, R * .7, lod ? 8 : 16); if (lod) return; K.c('eceae2', .8); for (let i = 0; i < 28; i++) { const a = i / 28 * Math.PI * 2, b = (i + 1) / 28 * Math.PI * 2, r0 = R * .84, r1 = R * .92, p = (t: number, r: number): [number, number, number] => [Math.cos(t) * r, 1.715, Math.sin(t) * r]; K.quad(p(a, r0), p(b, r0), p(b, r1), p(a, r1)); } K.box(-1.3, 1.72, 0, .55, .03, 4.4, 1).box(1.3, 1.72, 0, .55, .03, 4.4, 1).box(0, 1.72, 0, 2.2, .03, .55, 1); K.c('ff3a20', .4, 0, 40, .6); for (let i = 0; i < 4; i++) { const a = (i + .5) * Math.PI / 2; K.box(Math.cos(a) * R * .97, 1.85, Math.sin(a) * R * .97, .22, .3, .22); } }
-  return { utskott, balkonger, spanskt, kylare, uppfart, gangvag, rabatt, forgard, hittaCarport, carport, platta };
+  return { pelarhus, kolonnad, utskott, balkonger, spanskt, kylare, uppfart, gangvag, rabatt, forgard, hittaCarport, carport, platta };
 }

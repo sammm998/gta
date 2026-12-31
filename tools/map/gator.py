@@ -31,7 +31,9 @@ def husrader(c, wkb_xz):
     P = c.execute(f"SELECT id,building_id,height,num_floors,min_height,roof_shape,wkb,facade_color,facade_material,roof_height,roof_color FROM '{RAW}/ov_building_part.parquet'").fetchall()
     M = {}; bl = []
     for b in B:
-        g = wkb_xz(b[10]); M[b[0]] = (b, g)
+        g = wkb_xz(b[10])
+        if NYC and b[3] == 'train_station' and g.area > 700 and (not b[4] and not b[5] or '–' in (b[1] or '')): continue   # tunnelbanans stationer och Grand Centrals spår ligger under gatan
+        M[b[0]] = (b, g)
     dl = defaultdict(list)
     for p in P:
         if p[1] not in M: continue
@@ -46,7 +48,25 @@ def husrader(c, wkb_xz):
                 ers += 1; H = max(top, b[4] or 0)
                 for p, q in D: bl.append((p[0], b[1], b[2], b[3], p[2] or p[3] * 3.6, p[3], p[4], p[5], False, 'del', q, p[7] or b[11], p[8] or b[12], k, p[9], (H, g.area), p[10] or b[14]))
         bl.append((b[0], b[1], b[2], b[3], b[4], b[5], b[6], b[7], hel, b[9], g, b[11], b[12], None, b[13], None, b[14]))
-    print('hus', len(bl), 'ritas av sina delar', ers, flush=True); _H = bl; return bl
+    stod(bl); print('hus', len(bl), 'ritas av sina delar', ers, flush=True); _H = bl; return bl
+
+
+def stod(bl):
+    """Husdelar som börjar högt upp: sänks ner till det som står under, eller får pelare (sista fältet = 1) om det är öppet under i verkligheten."""
+    T = STRtree([b[10] for b in bl]); a_ = b_ = 0
+    for i, b in enumerate(bl):
+        mh = b[6] or 0
+        if not b[13] or mh < 2.6 or b[10].area < 25: continue
+        A = b[10].area; N = [bl[k] for k in T.query(b[10]) if k != i and not bl[k][8] and (bl[k][6] or 0) < mh - .4]; und = [(o[4] or 0, o[10].intersection(b[10])) for o in N if o[10].is_valid]; und = [(h, g) for h, g in und if g.area > .02 * A]
+        fri = A - (unary_union([g for h, g in und if h >= mh - 1.6]).area if und else 0)
+        if fri < .35 * A and fri < 400: continue
+        ny = mh
+        for h in sorted({h for h, _ in und if h < mh - 1.6}, reverse=True):
+            if unary_union([g for q, g in und if q >= h]).area > .6 * A: ny = h; break
+        else: ny = 0
+        if ny == 0 and mh <= 16 or b[1] == 'Citigroup Center': b_ += 1; bl[i] = (*b, 1); continue
+        if mh - ny > .5: a_ += 1; bl[i] = (*b[:6], ny if ny > 2 else None, *b[7:])
+    print('sänkta delar', a_, 'på pelare', b_, flush=True)
 
 
 # ------------------------------------------------------------------ bredder och broar
@@ -185,17 +205,24 @@ def mark(R, X0, Z0, foot, bg):
     if foot.is_empty: return [(GRASS if NYC else DESERT, R)]
     if NYC:
         if om in ('fidi', 'tribeca', 'soho', 'flatiron', 'chelsea', 'garment', 'hudson', 'midtown', 'dtbk', 'lic'): return [(PATH, R)]
+        # butikshus och marken under högbanan: gjuten betong ända fram, ingen gräsmatta
+        bu = [b[10].buffer(9) for b in bg if b[10].area > 60 and not b[8] and b[10].is_valid and butik(b[10].centroid, b[10])]; import hogbana
+        if hogbana.H and 'TT' in hogbana.H: bu += [hogbana.H['TL'][i].intersection(R.buffer(20)).buffer(11) for i in hogbana.H['TT'].query(R.buffer(12), predicate='intersects')]
+        if bu: L.append((PATH, unary_union(bu).intersection(R)))
         L.append((GRASS, foot.buffer(16).intersection(R))); L.append((PATH, foot.buffer(34).intersection(R))); L.append((DIRT if om in ('nj', 'bronx', 'wburg') else GRASS, R)); return L
-    hus = [b[10] for b in bg if not butik(b[10].centroid) and (b[3] in ('house', 'detached', 'residential', 'bungalow', 'apartments') or not b[3] and b[10].area < 420)]; hem = unary_union([g for g in hus if g.is_valid]) if hus else Polygon()
+    hus = [b[10] for b in bg if not butik(b[10].centroid, b[10]) and (b[3] in ('house', 'detached', 'residential', 'bungalow', 'apartments') or not b[3] and b[10].area < 420)]; hem = unary_union([g for g in hus if g.is_valid]) if hus else Polygon()
     if not hem.is_empty: L.append((GRASS, hem.buffer(13 if om != 'hills' else 7).intersection(R)))
     if om == 'hills': L.append((DESERT, R)); return L
     L.append((PATH, foot.buffer(20).intersection(R))); L.append((GRAVEL if om in ('vernon', 'arts', 'lax') else GRASS, R)); return L
 
 
 AVENY = (4, 6, 8)
-def butik(c):
-    """Har huset butik i gatuplan? Ja längs avenyer och i de täta delarna av stan."""
-    om = omrade(c.x, c.y); k = D.eT.query_nearest(c, max_distance=70); n = D.n
+def butik(c, p=None):
+    """Har huset butik i gatuplan? Ja längs avenyer och i de täta delarna av stan. p = husets form: stora hus har sin mitt långt från gatan."""
+    om = omrade(c.x, c.y); n = D.n
+    if p is not None and p.area > 900 and NYC:
+        av = any(n.ways[n.edges[i]['w']]['cid'] in AVENY and not D.elev[i] and D.eL[i].distance(p) < n.ways[n.edges[i]['w']]['w'] / 2 + 13 for i in D.eT.query(p.buffer(26)))
+        if av and om in ('soho', 'tribeca', 'midtown', 'garment', 'flatiron', 'fidi', 'hells', 'chelsea', 'gramercy', 'ues', 'uws', 'village', 'les', 'harlem', 'dtbk'): return True
     cl = sorted(((D.eL[i].distance(c), n.ways[n.edges[i]['w']]['cid']) for i in D.eT.query(c.buffer(55)) if n.ways[n.edges[i]['w']]['cid'] <= 11 and not D.elev[i]), key=lambda q: q[0])[:4]
     if not cl: return False
     av = any(q[1] in AVENY and q[0] < cl[0][0] + 14 for q in cl); h = hash((round(c.x), round(c.y))) % 100
@@ -210,7 +237,8 @@ def props(out, cx, cz, R, RM, rel, U, LU, W_, med, foot, inf, strip, dt, urban, 
     P_SOPOR, P_VAGN, P_BREV, P_CYKEL, P_GRIND = 22, 23, 24, 25, 26; T_PLAT, T_LOCUST, T_EK, T_HOG, T_JAC, T_FIK = 11, 12, 13, 14, 15, 16
     n, dem = D.n, D.dem; pr, tr = [], []; X0, Z0 = cx * CHUNK, cz * CHUNK; om = omrade(X0 + 250, Z0 + 250)
     inR = lambda x, z: X0 <= x < X0 + CHUNK and Z0 <= z < Z0 + CHUNK
-    over = unary_union([D.eL[i].buffer(n.ways[n.edges[i]['w']]['w'] / 2 + .9) for i in D.eT.query(R.buffer(30)) if D.elev[i] and not n.ways[n.edges[i]['w']]['tunnel']] or [Polygon()]); shapely.prepare(over)
+    import hogbana
+    over = unary_union([D.eL[i].buffer(n.ways[n.edges[i]['w']]['w'] / 2 + .9) for i in D.eT.query(R.buffer(30)) if D.elev[i] and not n.ways[n.edges[i]['w']]['tunnel']] + hogbana.skugga(R) or [Polygon()]); shapely.prepare(over)   # inga träd under broar och högbanor
     solid = unary_union([U, LU, foot.buffer(.7)]); shapely.prepare(solid); shapely.prepare(foot); shapely.prepare(U)
     vat = unary_union([p for m, p in P_ if m in (WATER, POOL, RUNWAY, BALLAST)] or [Polygon()]).buffer(.6); shapely.prepare(vat)
     def add(t, x, z, a, v=0):

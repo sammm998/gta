@@ -39,6 +39,11 @@ NYC = [
     S('plat', bay=8, fh=5, w=0, h=0, sill=.6, mode=4, layer='corr', wall='b9b8b2', lit=.12, kul=[25, 26, 24, 33, 56]),
     S('granit', bay=1.9, fh=3.9, w=.60, h=.52, sill=.26, gf=5.6, layer='conc2', wall='b08f80', glass='22303a', mirror=.38, acc='8a7468', lit=.42, pier=.3, kul=[54, 25, 26, 48, 21, 28, 24]),
     S('nybygge', bay=2.4, fh=3.2, w=.70, h=.68, sill=.16, gf=4.6, layer='conc2', wall='8d9296', glass='3a5262', mirror=.4, acc='5e6468', lit=.45, kul=[26, 28, 22, 24, 2, 30, 45, 33]),
+    # nya stilar läggs alltid sist: kartans rutor sparar numret
+    S('palats', bay=3.0, fh=4.2, w=.42, h=.62, sill=.19, gf=6.4, layer='conc2', wall='d4c6a8', over=.75, bage=1, sock=15, list=1.0, acc='cdbfa2', lit=.40, kul=[15, 18, 17, 20, 14, 24, 16, 23, 25]),
+    S('gjutjarn', bay=1.8, fh=4.2, w=.78, h=.78, sill=.12, gf=5.0, layer='plaster', wall='e0d8c6', bage=1, list=1.1, acc='d8d0bd', lit=.42, kul=[22, 20, 18, 23, 24, 17, 53, 52, 25, 22, 15, 57]),
+    S('lagenhet20b', bay=2.7, fh=3.15, w=.46, h=.55, sill=.27, gf=4.7, over=.6, bage=1, sock=8, list=.5, acc='cdbfa3', lit=.45, kul=[15, 16, 17, 3, 2, 7, 19, 5, 14, 21]),   # lägenhetshus med butiker i gatuplan (väljs i stadshus.ts)
+    S('efterkrigb', bay=3.2, fh=2.85, w=.60, h=.48, sill=.3, gf=4.5, acc='d8d4ca', lit=.48, kul=[22, 23, 24, 3, 7, 15, 25, 2]),
 ]
 LA = [
     S('stuckatur', bay=3.4, fh=2.9, w=.46, h=.44, sill=.32, layer='plaster', wall='e0d8c6', acc='c9bca4', lit=.45, kul=[20, 47, 46, 49, 22, 18, 48, 53, 51, 55]),

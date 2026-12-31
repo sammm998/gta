@@ -1,6 +1,6 @@
 /** Kollisionsdata: markhöjd med kantsten, broar, trappor, tak och golv samt väggar. Samma siffror som bilden byggs av. */
 import { CHUNK } from '../core/geo'; import { M, P, TREE } from '../world/format'; import { inRing, type Pt } from '../world/meshbuild'; import { SN } from '../world/chunkBuild'; import type { Chunk, World } from '../world/world'; import type { Built } from '../world/hotels';
-const N = 50, C = 10; const LOW = new Uint8Array(256); for (const m of [M.ROAD, M.LOT, M.RUNWAY, M.BALLAST]) LOW[m] = 1; const CAP = .15;
+const N = 50, C = 10; const LOW = new Uint8Array(256); for (const m of [M.ROAD, M.LOT, M.RUNWAY, M.BALLAST, M.SETT]) LOW[m] = 1; const CAP = .15;
 /** Kollisionsbitar i ett rutnät. seg = [x0,z0,x1,z1,y0,y1], cir = [x,z,r,y0,y1], deck = fyrhörning med höjder, floor = polygon med höjd. */
 export class Bin { seg: number[] = []; cir: number[] = []; deck: number[] = []; floor: { r: Pt[]; y: number; x0: number; z0: number; x1: number; z1: number; hole?: Pt[] | undefined }[] = []; }
 export interface Ground { y: number; m: number; nx: number; ny: number; nz: number; w: number; on: 0 | 1 | 2 }

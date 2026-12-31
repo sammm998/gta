@@ -111,19 +111,23 @@ def nyc(b, a, h, q, om, r, fri, ar, kl):
         if k == 'C': return 'hyreshus' if ar < 1940 else 'laghus' if h < 11 else 'efterkrig'
         if bost and kl != 'RM': return 'nybygge' if ar > 1995 and h < 60 else 'glas' if ar > 1995 else ('kommunal' if q < .74 and fri else 'efterkrig') if ar > 1945 else 'lagenhet20' if h > 19 else 'hyreshus'
         if k == 'L' or k == 'O' and ar < 1920 and om in ('soho', 'tribeca', 'flatiron', 'garment', 'chelsea'): return 'loft'
-        if k in 'OH' or kl in ('RB', 'RC'): return ('terrass' if h > 30 else 'loft') if ar < 1945 else pick(R, [(5, 'stalglas'), (2, 'granit'), (2, 'efterkrig')]) if ar < 1988 else 'glas' if h > 20 else 'nybygge'
+        if k in 'OH' or kl in ('RB', 'RC'): return ('palats' if om == 'fidi' and h < 90 else 'terrass' if h > 30 else 'loft') if ar < 1945 else pick(R, [(5, 'stalglas'), (2, 'granit'), (2, 'efterkrig')]) if ar < 1988 else 'glas' if h > 20 else 'nybygge'
         if k in 'KJ': return 'laghus' if h < 13 else 'loft'
     if h > 75:
         if om in ('fidi', 'midtown', 'garment', 'hudson', 'flatiron', 'dtbk', 'lic'): return pick(R, {'fidi': [(40, 'terrass'), (28, 'stalglas'), (22, 'glas'), (10, 'granit')], 'midtown': [(30, 'terrass'), (34, 'stalglas'), (22, 'glas'), (14, 'granit')], 'garment': [(62, 'terrass'), (14, 'stalglas'), (24, 'glas')], 'hudson': [(80, 'glas'), (20, 'nybygge')], 'flatiron': [(60, 'terrass'), (40, 'glas')], 'dtbk': [(70, 'glas'), (30, 'nybygge')], 'lic': [(75, 'glas'), (25, 'nybygge')]}[om])
         return pick(R, [(34, 'efterkrig'), (22, 'lagenhet20'), (30, 'glas'), (14, 'nybygge')])
     if q < .72 and fri and 17 < h < 75 and om not in ('midtown', 'fidi', 'garment', 'soho', 'tribeca', 'flatiron') and a > 350: return 'kommunal'
     if h > 30:
-        if om in ('soho', 'tribeca', 'flatiron', 'garment', 'chelsea'): return pick(R, [(46, 'loft'), (34, 'terrass'), (20, 'nybygge')])
-        if om in ('fidi', 'midtown'): return pick(R, [(52, 'terrass'), (20, 'stalglas'), (10, 'granit'), (18, 'lagenhet20')])
+        if om in ('soho', 'tribeca'): return pick(R, [(40, 'gjutjarn'), (26, 'loft'), (20, 'palats'), (14, 'nybygge')])
+        if om in ('flatiron', 'garment', 'chelsea'): return pick(R, [(34, 'loft'), (26, 'terrass'), (26, 'palats'), (14, 'nybygge')])
+        if om == 'fidi': return pick(R, [(52, 'palats'), (24, 'terrass'), (14, 'stalglas'), (10, 'granit')])
+        if om == 'midtown': return pick(R, [(36, 'terrass'), (28, 'palats'), (16, 'stalglas'), (8, 'granit'), (12, 'lagenhet20')])
         if om in ('lic', 'dtbk', 'wburg', 'hudson', 'nj'): return pick(R, [(40, 'nybygge'), (26, 'glas'), (20, 'magasin'), (14, 'efterkrig')])
         return pick(R, [(60, 'lagenhet20'), (28, 'efterkrig'), (12, 'nybygge')])
-    if om in ('soho', 'tribeca') and h > 11: return pick(R, [(78, 'loft'), (14, 'hyreshus'), (8, 'nybygge')])
-    if om in ('flatiron', 'garment', 'chelsea', 'midtown', 'fidi') and h > 11 and a > 170: return pick(R, [(46, 'loft'), (30, 'hyreshus'), (14, 'terrass'), (10, 'nybygge')])
+    if om in ('soho', 'tribeca') and h > 11: return pick(R, [(56, 'gjutjarn'), (24, 'loft'), (14, 'hyreshus'), (6, 'nybygge')])
+    if om == 'fidi' and h > 11 and a > 170: return pick(R, [(58, 'palats'), (16, 'loft'), (14, 'hyreshus'), (12, 'terrass')])
+    if om == 'midtown' and h > 11 and a > 170: return pick(R, [(40, 'palats'), (24, 'loft'), (24, 'hyreshus'), (12, 'nybygge')])
+    if om in ('flatiron', 'garment', 'chelsea') and h > 11 and a > 170: return pick(R, [(44, 'loft'), (28, 'hyreshus'), (18, 'palats'), (10, 'nybygge')])
     if not mh and a < 170 and h < 12.5 and (fri or om in ('wburg', 'queens', 'nj', 'astoria', 'bronx', '')): return pick(R, [(62, 'trahus'), (38, 'radhus')] if fri else [(40, 'trahus'), (60, 'radhus')])
     if h <= 17 and a < 260:
         if om in ('brownstone', 'bkheights', 'harlem', 'uws', 'ues', 'village', 'gramercy', 'dtbk', 'chelsea', 'hells', 'nj'): return pick(R, [(58, 'brunsten'), (30, 'radhus'), (12, 'hyreshus')] if om not in ('village', 'hells', 'nj', 'chelsea') else [(24, 'brunsten'), (50, 'radhus'), (26, 'hyreshus')])
@@ -181,7 +185,9 @@ def hus(D, bg, bi, R, rel, lo, dem, over):
             tak = TAK.get(b[7] or '', 0); rh = b[14] if len(b) > 14 and b[14] else 0
             if h - mh < .4 or h > 600: continue
             if mh > 0 and not part: mh = 0        # lösa hus med lägsta höjd skulle sväva
-            om = omrade(c.x, c.y); q = a / max(p.minimum_rotated_rectangle.area, 1); hx = b[4] or h
+            om = omrade(c.x, c.y)
+            if STAD == 'nyc' and not part and a < 42 and not b[4] and not fl and om in GAMMAL: continue   # vaktkurer och kiosker på Manhattan: blir annars små tegelhus mitt på gatan
+            q = a / max(p.minimum_rotated_rectangle.area, 1); hx = b[4] or h
             if part: hx, a2 = b[15]                # stilen väljs efter hela huset, inte delen
             else: a2 = a
             fri = part or not len(T.query(p.buffer(1.2), predicate='intersects')) > 1
@@ -197,7 +203,7 @@ def hus(D, bg, bi, R, rel, lo, dem, over):
             tf = farg(b[16] if len(b) > 16 else None)
             if tak in (3, 5) and a > 6000: tak = 0
             rs = [np.asarray(x.coords)[:-1] for x in [p.exterior, *p.interiors]][:5]; rs = [x for x in rs if len(x) > 2]
-            fla = (1 if part else 0) | (2 if over(c) else 0) | (4 if fri else 0)
+            fla = (1 if part else 0) | (2 if over(c, p) else 0) | (4 if fri else 0) | (8 if part and len(b) > 17 and mh > 2 else 0)
             hb.append([SI[st], fv, s & 255, round(h * 10), round(mh * 10), tak, round(rh * 10), 255 if tf is None else tf, fla, len(rs), *[len(x) for x in rs], *([0] * (5 - len(rs)))])
             for x in rs: hv.append(rel(x))
     return hb, hv

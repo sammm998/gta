@@ -20,7 +20,7 @@ DOWNTOWN = LineString([ll2xz(-115.1475, 36.1725), ll2xz(-115.1360, 36.1655)]).bu
 if STOR: STRIP = DOWNTOWN = Polygon()
 
 # markmaterial (index i ground-shadern)
-ROAD, LOT, WALK, PLAZA, GRASS, GRAVEL, DESERT, MEDIAN, POOL, SAND, GREEN, RUNWAY, BALLAST, WATER, PATH, FIELD, DIRT = range(17)
+ROAD, LOT, WALK, PLAZA, GRASS, GRAVEL, DESERT, MEDIAN, POOL, SAND, GREEN, RUNWAY, BALLAST, WATER, PATH, FIELD, DIRT = range(17); SETT = 22   # gatsten
 
 
 from build_bin import Bin  # noqa: E402
@@ -138,6 +138,7 @@ def init():
     D.fL = [LineString(f[3]) for f in n.foot]; D.fT = STRtree(D.fL)
     D.rL = [LineString(r[2]) for r in n.rail]; D.rT = STRtree(D.rL); D.aL = [LineString(a[2]) for a in n.aero]; D.aT = STRtree(D.aL)
     if STOR: gator.init(D)
+    if STOR: import hogbana; globals()['hogbana'] = hogbana; hogbana.init(D)
     hp = f'{ROOT}/tools/map/hotels.json' if not STOR else f'{ROOT}/tools/map/marken_{STAD}.json'; D.hot = {}
     if os.path.exists(hp):
         for h in json.load(open(hp)):
@@ -188,7 +189,7 @@ def block(cx, cz, M=60.0):
     rel = lambda g: np.round((np.asarray(g) - [X0, Z0]) * Q).astype(np.int32)
 
     # ---- vägar på marken
-    road, lots, walk, keep, ribbons, decks, fram = [], [], [], [], [], [], []
+    road, lots, walk, keep, ribbons, decks, fram, sett = [], [], [], [], [], [], [], []; STEN = ('sett', 'cobblestone', 'unhewn_cobblestone'); tat = STOR and gator.NYC and gator.omrade(X0 + 250, Z0 + 250) in ('fidi', 'tribeca', 'soho', 'flatiron', 'chelsea', 'garment', 'hudson', 'midtown', 'dtbk', 'lic')
     ei = D.eT.query(RM)
     for i in ei:
         e = n.edges[i]; w = n.ways[e['w']]
@@ -200,6 +201,7 @@ def block(cx, cz, M=60.0):
         if c == 11:
             for k in dead: g = g.union(Point(n.pos[k]).buffer(11.5, quad_segs=6))
         (lots if c in (13, 14, 15) else road).append(g)
+        if STOR and w['surf'] in STEN and c not in (13, 14, 15): sett.append(((e['w'],), L.buffer(w['w'] / 2, cap_style='flat')))
         if STOR:
             if c <= 12 and c not in (0, 1, 2, 3):
                 walk.append(L.buffer(w['w'] / 2 + gator.TROTT, cap_style='flat'))
@@ -251,7 +253,7 @@ def block(cx, cz, M=60.0):
         _, t, xz = n.rail[k]
         if t.get('railway') in ('rail', 'light_rail', 'narrow_gauge') and t.get('bridge') is None and t.get('tunnel') is None: fills.append((BALLAST, D.rL[k].buffer(2.3, cap_style='flat'), 5))
     # gångvägar + övergångsställen
-    cross = []; hi = []
+    cross = []; hi = []; gata = []
     for k in D.fT.query(RM, predicate='intersects'):
         wid, t, _, xz = n.foot[k]; h = t.get('highway'); L = D.fL[k]
         lay = num(t.get('layer'), 0) or 0; br = t.get('bridge') not in (None, 'no')
@@ -259,7 +261,9 @@ def block(cx, cz, M=60.0):
         if br or lay > 0 or h == 'steps' or t.get('conveying'): hi.append(k); continue
         if t.get('footway') == 'crossing' or t.get('crossing'):
             cross.append((L, t)); continue
-        if t.get('area') == 'yes' and len(xz) > 3 and np.allclose(xz[0], xz[-1]): fills.append((PLAZA, Polygon(xz).buffer(0), 3)); continue
+        if t.get('area') == 'yes' and len(xz) > 3 and np.allclose(xz[0], xz[-1]): fills.append((SETT if t.get('surface') in STEN else PLAZA, Polygon(xz).buffer(0), 3)); continue
+        if STOR and h == 'pedestrian' and t.get('surface') in STEN: gata.append(L); continue
+        if tat and t.get('surface') not in ('wood', 'dirt', 'gravel'): continue   # marken är redan stensatt mellan husen
         wd = num(t.get('width')) or (3.4 if strip or dt else 1.9)
         fills.append((WALK if h != 'path' else PATH, L.buffer(min(wd, 9) / 2, cap_style='square', join_style='mitre', mitre_limit=2), 3 if h != 'path' else 1))
     # ---- byggnader
@@ -268,13 +272,14 @@ def block(cx, cz, M=60.0):
     if STOR: urban = nb > 3 or bool(road)
     if fram and not foot.is_empty: walk.append(unary_union(fram).intersection(foot.buffer(6.5)))   # i New York går trottoaren ända in till husväggen
     W_ = unary_union(walk).difference(unary_union([U, LU])) if walk and urban else Polygon()
+    for L in gata: fills.append((SETT, L.buffer(9, cap_style='flat', join_style='mitre').difference(foot.buffer(2.6)), 3))   # gågata av gatsten med trottoar av plattor längs husen
     if STOR:
         for g in D.sand:
             if g.intersects(RM): fills.append((SAND, g, 2))
         for g in D.pir:
             if g.intersects(RM): wat = [(m, w.difference(g)) for m, w in wat]; fills.append((PATH, g, 1))
     # ---- partition i prioritetsordning; varje punkt på marken får exakt ett material
-    layers = [(ROAD, U)]
+    layers = [(SETT, unary_union([g for q, g in sett if q == k]).intersection(U)) for k in sorted({q for q, _ in sett})] + [(ROAD, U)]   # en yta per gata: raderna läggs tvärs över just den gatan
     if not med.is_empty: layers.append((MEDIAN, med))
     layers += [(m, g) for m, g in wat]
     layers += [(m, g) for m, g, p in fills if p >= 4]
@@ -294,7 +299,7 @@ def block(cx, cz, M=60.0):
         taken = g if taken is None else areal(shapely.union(taken, g, grid_size=1 / Q))
     pm, pr_, pc, pv = [], [], [], []
     for m, p in P_:
-        p = p.simplify(.03) if m not in (ROAD, LOT) else p
+        p = p.simplify(.03) if m not in (ROAD, LOT, SETT) else p
         if p.is_empty or p.geom_type != 'Polygon': continue
         rs = [np.asarray(r.coords)[:-1] for r in [p.exterior, *p.interiors]]; pm.append(m); pr_.append(len(rs))
         for r in rs: pc.append(len(r)); pv.append(rel(r))
@@ -325,6 +330,7 @@ def block(cx, cz, M=60.0):
         db.append([w['cid'], round(w['w'] * 100), len(q), fr(e['a']) | fr(e['b']) << 1 | (4 if STOR and w.get('del') else 0)]); dv.append(np.c_[rel(q), np.round((y - lo) * 50)])
     # gångbroar, trappor och rulltrappor
     fb, fv = footbridges(hi, R, rel, lo)
+    if STOR: a, b = hogbana.ut(out, meta, R, rel, lo); fb += a; fv += b
     if db: out.put('db', np.array(db, np.int32).ravel()); out.put('dv', np.concatenate(dv).astype(np.int32).ravel())
     if fb: out.put('fb', np.array(fb, np.int32).ravel()); out.put('fv', np.concatenate(fv).astype(np.int32).ravel())
     # övergångsställen: klipp mot vägytan
@@ -343,7 +349,7 @@ def block(cx, cz, M=60.0):
     else: buildings(out, bg, bi, R, rel, lo, strip, dt)
     (gator.props if STOR else props)(out, cx, cz, R, RM, rel, U, LU, W_, med, foot, inf, strip, dt, urban, rnd, ei, P_)
     # räls
-    tb, tv = [], []
+    tb, tv, te = [], [], []
     for k in D.rT.query(R, predicate='intersects'):
         _, t, xz = n.rail[k]; ty = t.get('railway'); el = t.get('bridge') not in (None, 'no') or ty in ('monorail',)
         if ty not in ('rail', 'light_rail', 'narrow_gauge', 'monorail') + (('subway',) if STOR else ()) or t.get('tunnel') not in (None, 'no') or STOR and (num(t.get('layer'), 0) or 0) < 0: continue
@@ -351,9 +357,12 @@ def block(cx, cz, M=60.0):
         for s in ([x] if x.geom_type == 'LineString' else getattr(x, 'geoms', [])):
             if s.geom_type != 'LineString' or s.length < 1: continue
             q = np.asarray(s.segmentize(12).coords); y = dem(q[:, 0], q[:, 1]) + (8.5 if el else 0)
-            if STOR and el: y = np.array([max(b, gator.brohojd(n, *p) or 0) for p, b in zip(q, y)])
+            hb_ = hogbana.hojd(k, D.rL[k], q) if STOR and el else None
+            if hb_ is not None: y = hb_
+            elif STOR and el: y = np.array([max(b, gator.brohojd(n, *p) or 0) for p, b in zip(q, y)])
+            te += hogbana.flaggor(k, q, y, dem, n) if hb_ is not None else [0] * len(q)
             tb.append([1 if ty == 'monorail' else 0, int(el), len(q)]); tv.append(np.c_[rel(q), np.round((y - lo) * 50)])
-    if tb: out.put('tb', np.array(tb, np.int32).ravel()); out.put('tv', np.concatenate(tv).astype(np.int32).ravel())
+    if tb: out.put('tb', np.array(tb, np.int32).ravel()); out.put('tv', np.concatenate(tv).astype(np.int32).ravel()); out.put('te', np.array(te, np.uint8))
     out.save(f'{OUT}/c/{cx}_{cz}.bin', **meta)
     return cx, cz, nb
 
@@ -363,6 +372,7 @@ def footbridges(hi, R, rel, lo):
     for k in hi:
         wid, t, _, xz = n.foot[k]; L = D.fL[k]
         if not R.contains(L.interpolate(.5, normalized=True)) or t.get('area') == 'yes': continue
+        if STOR and hogbana.perrongvag(L): continue   # perrongerna och deras trappor byggs i hogbana.py
         st = t.get('highway') == 'steps' or t.get('conveying') not in (None, 'no'); y0 = D.fy.get((k, 0)); y1 = D.fy.get((k, 1))
         if y0 is None: continue
         if abs(y0 - float(dem(*xz[0]))) < .5 and abs(y1 - float(dem(*xz[-1]))) < .5 and not st: continue
