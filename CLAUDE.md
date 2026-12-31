@@ -61,6 +61,7 @@
 - Byt aldrig ut `scene.environment` mot en ny textur (alla program byggs om, flera sekunders stopp): återanvänd samma.
 - Tungt arbete per kvarter görs i `chunkWorker.ts`, inte på huvudtråden. `Engine.warm()` bygger grafikprogrammen bakom laddningsbilden.
 - Slumpfrön i shaders måste avrundas (`round(at.y * 16) / 16`): interpolerade tal skiljer sig mellan pixlar och ger flimmer.
+- Hotellens rum-låda kan gå ut under gatan. Bilar inne (bilhallar, garage) måste ha `veh.place = 1`, annars klipps de bort i rummet; på taket och i egna hus är `ROOM.own` 1 och alla bilar syns.
 - Bara ett inomhusrum (`Space`) är aktivt åt gången. Yttre material klipps med `cutInside`, inre med `throughDoor`.
 - Koordinater: origo LV Blvd/Flamingo (36.11478, −115.17279). x = öster, z = **söder**, y = upp, 1 enhet = 1 m, y0 = 630 m. Block om 500 m. `src/core/geo.ts`.
 - Ljusenheter: 1 = 1 klux / 1 knit. Självlysande ytor på natten skalas med `G.lamp` (1 = vitt på skärmen vid nattexponering), på dagen med verkliga knit. Reflekterat stadsljus kommer från ljusfältet (`cityLight`, 2×2 km fönster runt spelaren).
