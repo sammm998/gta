@@ -1,6 +1,6 @@
 """Parkeringsrutor på asfaltplaner där kartan saknar inritade körgångar: rader av rutor med körbana emellan, som på en vanlig amerikansk parkering.
 Läggs i public/world/x/*.bin som 'pk' = [x, z, riktning, antal rutor, rutans mitt i sidled] per rad (heltal). chunkBuild.ts målar rutorna och ställer dit bilar.
-  python tools/map/rutor.py [x0 z0 x1 z1 i km]      # körs efter build.py, efterbygg.py och extra.py. Kan köras om.
+  python tools/map/rutor.py [x0 z0 x1 z1 i km]      # STAD=la för en annan stad; körs efter build.py, efterbygg.py och extra.py. Kan köras om.
 """
 import gzip, json, math, os, pickle, re, sys, glob
 import multiprocessing as mp
@@ -11,7 +11,7 @@ from shapely.geometry import LineString, Point, Polygon
 from shapely.ops import unary_union
 from build_bin import Bin
 from config import *
-OUT = f'{ROOT}/public/world'; S = 50; LOT = 1; W, L, GANG = 2.75, 5.2, 7.2; MOD = 2 * L + GANG
+CACHE = f'{ROOT}/data/cache' if STAD == 'vegas' else f'{ROOT}/data/cache/{STAD}'; S = 50; LOT = 1; W, L, GANG = 2.75, 5.2, 7.2; MOD = 2 * L + GANG
 D = {}
 
 
@@ -20,15 +20,16 @@ def las(p):
 
 
 def init():
-    dem, n, bl, *_ = pickle.load(open(f'{ROOT}/data/cache/prep.pkl', 'rb')); D['bl'] = [b[10] for b in bl]; D['bT'] = STRtree(D['bl'])
+    dem, n, bl, *_ = pickle.load(open(f'{CACHE}/prep.pkl', 'rb')); D['bl'] = [b[10] for b in bl]; D['bT'] = STRtree(D['bl'])
     V = n.ways; e = [(LineString(e['q']), V[e['w']]) for e in n.edges if not V[e['w']]['tunnel'] and len(e['q']) > 1]; D['e'] = e; D['eT'] = STRtree([g for g, _ in e])
     H = json.load(open(f'{OUT}/hotels.json')); fri = []
-    for h in H['hotels']:
+    for h in H.get('landmarks', []) if STAD != 'vegas' else []: fri.append(Polygon(h['p']).buffer(12) if len(h.get('p') or []) > 2 else Point(h['x'], h['z']).buffer(40))
+    for h in H.get('hotels', []):
         if h.get('door'): fri.append(Point(h['door'][0] + h['door'][2] * 14, h['door'][1] + h['door'][3] * 14).buffer(24))
-    C = json.load(open(f'{OUT}/city.json'))
+    C = json.load(open(f'{OUT}/city.json')) if os.path.exists(f'{OUT}/city.json') else {}
     for f in C.get('fuel', []): x, z = (f['x'], f['z']) if isinstance(f, dict) else f[:2]; fri.append(Point(x, z).buffer(22))
     # platser som spelet använder (uppdrag, tävlingar, hamnar, flyg): inga nya bilar där
-    for f in glob.glob(f'{ROOT}/src/game/*.ts') + glob.glob(f'{ROOT}/src/world/*.ts'):
+    for f in glob.glob(f'{ROOT}/src/game/*.ts') + glob.glob(f'{ROOT}/src/world/*.ts') if STAD == 'vegas' else []:
         for a, b in re.findall(r'(-?\d{2,5}(?:\.\d+)?),\s*(-?\d{2,5}(?:\.\d+)?)', open(f).read()):
             a, b = float(a), float(b)
             if abs(a) + abs(b) > 300: fri.append(Point(a, b).buffer(13))

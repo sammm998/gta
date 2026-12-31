@@ -161,6 +161,10 @@ D = None
 def init(d):
     global D
     D = d; import duckdb
+    # stränder och pirer ur kartan: pirerna blir fast mark i vattnet, stranden sand
+    W2 = lambda w: shapely.transform(shapely.from_wkb(w), lambda a: np.stack(ll2xz(a[:, 0], a[:, 1]), 1)); C_ = duckdb.connect()
+    D.sand = [g.buffer(0) for g in (W2(w) for w, in C_.execute(f"SELECT wkb FROM '{RAW}/ov_land.parquet' WHERE class IN ('beach', 'sand', 'dune')").fetchall()) if g.geom_type.endswith('Polygon')]
+    D.pir = [g.buffer(0) for g in (W2(w) for w, in C_.execute(f"SELECT wkb FROM '{RAW}/ov_infrastructure.parquet' WHERE class='pier'").fetchall()) if g.geom_type.endswith('Polygon') and g.area > 250]
     cluster_id = _bygg().cluster_id
     p = f'{RAW}/lotter.parquet'; D.lott = None
     if os.path.exists(p):
@@ -182,7 +186,7 @@ def mark(R, X0, Z0, foot, bg):
     if NYC:
         if om in ('fidi', 'tribeca', 'soho', 'flatiron', 'chelsea', 'garment', 'hudson', 'midtown', 'dtbk', 'lic'): return [(PATH, R)]
         L.append((GRASS, foot.buffer(16).intersection(R))); L.append((PATH, foot.buffer(34).intersection(R))); L.append((DIRT if om in ('nj', 'bronx', 'wburg') else GRASS, R)); return L
-    hus = [b[10] for b in bg if (b[3] in ('house', 'detached', 'residential', 'bungalow', 'apartments') or not b[3] and b[10].area < 420)]; hem = unary_union([g for g in hus if g.is_valid]) if hus else Polygon()
+    hus = [b[10] for b in bg if not butik(b[10].centroid) and (b[3] in ('house', 'detached', 'residential', 'bungalow', 'apartments') or not b[3] and b[10].area < 420)]; hem = unary_union([g for g in hus if g.is_valid]) if hus else Polygon()
     if not hem.is_empty: L.append((GRASS, hem.buffer(13 if om != 'hills' else 7).intersection(R)))
     if om == 'hills': L.append((DESERT, R)); return L
     L.append((PATH, foot.buffer(20).intersection(R))); L.append((GRAVEL if om in ('vernon', 'arts', 'lax') else GRASS, R)); return L
@@ -214,7 +218,11 @@ def props(out, cx, cz, R, RM, rel, U, LU, W_, med, foot, inf, strip, dt, urban, 
     T_ = set()
     def tree(t, x, z, s=1.0):
         k = (round(x / 3.2), round(z / 3.2))
-        if inR(x, z) and k not in T_ and not over.contains(Point(x, z)) and not vat.contains(Point(x, z)): T_.add(k); tr.append([t, *rel((x, z)), int(round(s * 100)), int(rnd.integers(65536))])
+        if inR(x, z) and k not in T_ and not over.contains(Point(x, z)) and not vat.contains(Point(x, z)) and not any(l.contains(Point(x, z)) for l, _ in D.tomt): T_.add(k); tr.append([t, *rel((x, z)), int(round(s * 100)), int(rnd.integers(65536))])
+    TS = dict(T_PLAT=T_PLAT, T_LOCUST=T_LOCUST, T_EK=T_EK)
+    for l in D.ttrad:   # trädgårdarna vid husen som är till salu
+        for t, x, z, s in l:
+            if inR(x, z): tr.append([TS[t] if t in TS else getattr(B_, t), *rel((x, z)), int(round(s * 100)), int(rnd.integers(65536))])
     lamps, hyd = [], []
     for g in inf:
         if g[-1].geom_type != 'Point': continue

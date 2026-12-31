@@ -1,6 +1,6 @@
 /** Material för mark, vägmarkeringar och vatten. Allt räknas i världsmeter så att skalan alltid stämmer. */
 import { Color, DataTexture, MeshStandardNodeMaterial, Vector4 } from 'three/webgpu';
-import { abs, atan, attribute, cameraPosition, clamp, dot, exp, float, floor, fract, fwidth, int, length, max, min, mix, mod, mx_noise_float, normalize, normalWorldGeometry, positionWorld, positionLocal, pow, reflect, roughness, sin, smoothstep, specularColor, specularColorBlended, specularF90, sqrt, step, texture, transformNormalToView, uniform, renderGroup, uniformArray, uv, vec2, vec3, vec4 } from 'three/tsl';
+import { abs, atan, attribute, cameraPosition, clamp, cos, dot, exp, float, floor, fract, fwidth, int, length, max, min, mix, mod, mx_noise_float, normalize, normalWorldGeometry, positionWorld, positionLocal, pow, reflect, roughness, sin, smoothstep, specularColor, specularColorBlended, specularF90, sqrt, step, texture, transformNormalToView, uniform, renderGroup, uniformArray, uv, vec2, vec3, vec4 } from 'three/tsl';
 import { skyRadiance, G, cityLight, cityDir, lfOut, TABS } from './globals'; import { PROBE, envF, probeLight, probeFull } from './probe';
 import { LIB, MEAN, TEX } from './textures'; import { CITY, VEGAS } from '../core/cities';
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -27,7 +27,7 @@ const GM: [number, number, string, number, number][] = [
   [TEX.whitetile, 1.4, '86ccd4', .5, .4], [TEX.sand, 5, 'd0b993', 1, .8], [TEX.grass, 2.6, '5d7c38', 1, .8], [TEX.concrete, 5, '918e89', .95, .7], [TEX.gravel, 1.8, '8a8279', 1, 1.2], [TEX.dry, 4, '4d5a56', .6, .6], [TEX.concrete, 2.6, 'aea698', .95, .8], [TEX.grass, 3, '6b7f41', 1, .8],
   [TEX.gravel, 3.7, 'ad9275', 1, 1], [TEX.conc2, 2.2, 'c0bab0', .95, .7], [TEX.conc2, 3.4, 'bbb5aa', .95, .9], [TEX.conc2, 3, 'c3bdb3', .95, .8], [TEX.corr, 2, 'a4a7a9', .8, .25], [TEX.rock, 9, 'a4745a', 1, 1.2],
 ];
-/* gårdarna i New York och Los Angeles är gjuten betong, inte singel */ if (!VEGAS) GM[14] = [TEX.conc2, 2.4, 'a8a298', .97, .55];
+/* gårdarna i New York och Los Angeles är gjuten betong, inte singel */ if (!VEGAS) { GM[14] = [TEX.conc2, 2.4, 'a8a298', .97, .55]; /* havsstrandens sand är blek */ GM[9] = [TEX.sand, 5, 'dfdccf', 1, .4]; }
 /* kullarna i Los Angeles: torrt gräs och tät buskmark (chaparral), inte ökengrus */ const LA = CITY.id === 'la'; if (LA) { GM[6] = [TEX.grass, 3.1, '97885c', 1, 1]; GM[16] = [TEX.gravel, 3.7, 'a08a68', 1, 1]; }
 const gA = uniformArray(GM.map(m => new Vector4(...lin(m[2]), m[0]))), gB = uniformArray(GM.map(m => new Vector4(1 / m[1], m[3], m[4], 0))); (gA as N).setGroup(TABS); (gB as N).setGroup(TABS);
 /** Lampljus från staden på en yta med given albedo (klux -> knit). */
@@ -126,11 +126,14 @@ export function decalMaterial(): MeshStandardNodeMaterial {
   const wob = noise(q.mul(2.2)).mul(.09), ed = max(abs(u).sub(hw), abs(v).sub(hl)).add(.12).add(wob.mul(.6)), A5 = smoothstep(.02, -.02, ed).mul(.93), rim5 = smoothstep(.045, .015, abs(ed.add(.03))), C5 = mix(vec3(.062, .062, .061).mul(at.y.mul(.8).add(.65)).mul(noise(q.mul(11)).mul(.25).add(noise(q.mul(1.3)).mul(.2)).add(1)).mul(grit()), vec3(.014, .014, .014), rim5.mul(.8));
   const rr = length(U), ring = smoothstep(.36, .35, rr), A6 = smoothstep(.47, .46, rr), pt = step(.45, fract(u.mul(9))).mul(step(.45, fract(v.mul(9)))), C6 = mix(vec3(.17, .165, .16), mix(vec3(.05, .048, .045), vec3(.12, .115, .11), pt), ring).mul(smoothstep(.02, .0, abs(rr.sub(.36))).mul(-.7).add(1));
   const A7 = smoothstep(1, .25, length(U.div(vec2(hw, hl))).add(noise(q.mul(1.6)).mul(.6))).mul(at.y.mul(.32).add(.12)), C7 = vec3(.016, .014, .012);
+  /* Hollywood Walk of Fame (8): mörk terrazzo med en rosa stjärna med mässingskant, ett runt märke och namnet i mässing. at.y = åt vilket håll spetsen pekar */
+  const su = u.mul(at.y) as N, sa = abs(mod(atan(v, su).add(.62832), 1.25664).sub(.62832)) as N, spx = rr.mul(cos(sa)) as N, spy = rr.mul(sin(sa)) as N, RS = .43, ix = RS * .382 * Math.cos(.62832), iy = RS * .382 * Math.sin(.62832), nl8 = Math.hypot(ix - RS, iy), sd = spx.sub(RS).mul(iy / nl8).sub(spy.mul((ix - RS) / nl8)) as N; const f8 = max(fw, fv) as N, inS = smoothstep(f8, f8.negate(), sd) as N, kant = smoothstep(f8.add(.009), float(.009), abs(sd)) as N, mark8 = smoothstep(f8.add(.05), float(.05), length(vec2(su.add(.02), v))) as N, namn8 = step(abs(su.sub(.12)), .016).mul(step(abs(v), hash1(floor(q.x.div(1.83)).add(3)).mul(.07).add(.06))).mul(step(.3, fract(v.mul(31)))).mul(smoothstep(.012, .004, f8)) as N, brass = max(max(kant, mark8), namn8) as N;
+  const sp8 = hashV(floor(q.mul(150))) as N, korn = sp8.x.mul(.5).add(.75) as N, near8 = smoothstep(.012, .003, f8) as N, sten8 = mix(float(1), korn, near8) as N, fog8 = max(smoothstep(.012, .004, hw.sub(abs(u))), smoothstep(.012, .004, hl.sub(abs(v)))) as N; const C8 = mix(mix(vec3(.050, .047, .049), vec3(.52, .235, .20), inS).mul(sten8), vec3(.50, .36, .14), brass).mul(fog8.mul(-.45).add(1)).mul(noise(q.mul(.8)).mul(.14).add(1)) as N;
   const white = vec3(.70, .70, .67);
-  const col = col0.mul(T(0)).add(white.mul(T(1).add(T(2)).add(T(4)))).add(C3.mul(T(3))).add(C5.mul(T(5))).add(C6.mul(T(6))).add(C7.mul(T(7)));
-  const al = A0.mul(T(0)).add(A1.mul(T(1))).add(A2.mul(T(2))).add(A3.mul(T(3))).add(A4.mul(T(4))).add(A5.mul(T(5))).add(A6.mul(T(6))).add(A7.mul(T(7)));
+  const col = col0.mul(T(0)).add(white.mul(T(1).add(T(2)).add(T(4)))).add(C3.mul(T(3))).add(C5.mul(T(5))).add(C6.mul(T(6))).add(C7.mul(T(7))).add(LA ? C8.mul(T(8)) : vec3(0));
+  const al = A0.mul(T(0)).add(A1.mul(T(1))).add(A2.mul(T(2))).add(A3.mul(T(3))).add(A4.mul(T(4))).add(A5.mul(T(5))).add(A6.mul(T(6))).add(A7.mul(T(7))).add(LA ? T(8) : float(0));
   const far = smoothstep(700, 420, length(positionWorld.sub(cameraPosition))); const cc = col.mul(mix(float(1), float(.6), G.wet as N));
-  m.colorNode = cc; m.opacityNode = clamp(al, 0, 1).mul(far); m.roughnessNode = mix(mix(float(.82), float(.42), T(6).add(T(7).mul(.5))), float(.12), (G.wet as N).mul(.8)); m.metalnessNode = T(6).mul(.6); m.emissiveNode = cityE(cc, float(1)); return m;
+  m.colorNode = cc; m.opacityNode = clamp(al, 0, 1).mul(far); m.roughnessNode = mix(mix(float(.82), float(.42), T(6).add(T(7).mul(.5)).add(LA ? T(8).mul(.85) : float(0))), float(.12), (G.wet as N).mul(.8)); m.metalnessNode = T(6).mul(.6); m.emissiveNode = cityE(cc, float(1)); return m;
 }
 
 /** Vattenyta: sjö, pool, fontän. at.x = M.WATER eller M.POOL. Poolen är genomskinlig, sjön djup och mörk. */

@@ -57,6 +57,8 @@ LA = [
     S('monument', bay=3.4, fh=5.2, w=.44, h=.66, sill=.16, layer='conc2', wall='e0d8c6', over=.4, sock=3, list=.4, pier=.7, acc='c9bfa9', lit=.35, kul=[20, 22, 18, 63]),
     S('bungalow', bay=3.6, fh=3.0, w=.36, h=.42, sill=.32, layer='plaster', wall='e3cdb4', sid=.5, bage=1, acc='efece2', lit=.42, kul=[22, 47, 51, 52, 53, 20, 46, 49, 24, 60, 33]),
     S('hyreshotell', bay=3.3, fh=3.05, w=.72, h=.60, sill=.2, gf=5, layer='plaster', wall='d9d5cb', glass='34505e', mirror=.36, acc='8a857c', lit=.45, kul=[22, 24, 18, 63, 28]),
+    # låga butikshus längs avenyerna: skyltfönster i gatuplan. Väljs i stadshus.ts för putsade hus med butik, inte i kartan
+    S('butikshus', bay=3.0, fh=3.3, w=.5, h=.5, sill=.26, gf=4.3, layer='plaster', wall='e8e0d0', acc='b8ab93', lit=.35, list=.22, kul=[20, 63]),
 ]
 if __name__ == '__main__':
     p = os.path.join(ROOT, 'src', 'data', 'stilar.json'); json.dump(dict(kulor=KULOR, nyc=NYC, la=LA), open(p, 'w'), separators=(',', ':')); print(p, len(NYC), len(LA))

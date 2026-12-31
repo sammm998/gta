@@ -1,9 +1,9 @@
 /** Fler landmärken i Los Angeles: stadshuset, U.S. Bank Tower, Wilshire Grand, Dodger Stadium, Coliseum och SoFi Stadium. Lägen och konturer ur kartan (tools/map/marken.py). */
 import type { MeshStandardNodeMaterial } from 'three/webgpu'; import { HB, type LandmarkDef, ST } from './hotelkit'; import type { Kit, V3 } from './kit'; import type { Pt } from './meshbuild'; import { type Built, finish } from './hotels'; import { TEX } from '../gfx/textures'; import { rekt, skiva, valv, yta } from './nyc'; import { arena, baseboll, mur, type Rad, ritaBas, ut } from './arena';
 type M = { build: MeshStandardNodeMaterial }; type F = (l: LandmarkDef, m: M) => Built; const TAU = Math.PI * 2;
-const lada = (b: HB, r: Pt[], y0: number, y1: number, sty: number, tak: number, solid = y0 < 1): void => { let per = 0; r.forEach((A, i) => { const E = r[(i + 1) % r.length]!; mur(b, A, E, y0, y1, sty, y1, { per, solid }); per += Math.hypot(E[0] - A[0], E[1] - A[1]); }); b.roof(r, y1, tak); };
-const mitt = (r: Pt[]): Pt => { let a = 0, x = 0, z = 0; r.forEach((A, i) => { const E = r[(i + 1) % r.length]!, c = A[0] * E[1] - E[0] * A[1]; a += c; x += (A[0] + E[0]) * c; z += (A[1] + E[1]) * c; }); return [x / (3 * a), z / (3 * a)]; };
-const krymp = (r: Pt[], c: Pt, f: number): Pt[] => r.map(p => [c[0] + (p[0] - c[0]) * f, c[1] + (p[1] - c[1]) * f]);
+export const lada = (b: HB, r: Pt[], y0: number, y1: number, sty: number, tak: number, solid = y0 < 1): void => { let per = 0; r.forEach((A, i) => { const E = r[(i + 1) % r.length]!; mur(b, A, E, y0, y1, sty, y1, { per, solid }); per += Math.hypot(E[0] - A[0], E[1] - A[1]); }); b.roof(r, y1, tak); };
+export const mitt = (r: Pt[]): Pt => { let a = 0, x = 0, z = 0; r.forEach((A, i) => { const E = r[(i + 1) % r.length]!, c = A[0] * E[1] - E[0] * A[1]; a += c; x += (A[0] + E[0]) * c; z += (A[1] + E[1]) * c; }); return [x / (3 * a), z / (3 * a)]; };
+export const krymp = (r: Pt[], c: Pt, f: number): Pt[] => r.map(p => [c[0] + (p[0] - c[0]) * f, c[1] + (p[1] - c[1]) * f]);
 
 /** STADSHUSET: vit granit, låga flyglar, ett slankt torn med lodräta fönsterband, kolonnad och trappstegspyramid med lykta. */
 const cityhall: F = (l, m) => {

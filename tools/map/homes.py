@@ -1,6 +1,7 @@
 """Hus och lägenheter som går att köpa. Väljer riktiga tomter i kartan och skriver public/world/homes.json (tomter) och
 tools/map/homes.json (hus som ersätts, tomtens yta och poolen; läses av build.py).
-  python tools/map/homes.py
+  python tools/map/homes.py            Las Vegas
+  STAD=la python tools/map/homes.py    Los Angeles (skriver public/la/homes.json och tools/map/homes_la.json), STAD=nyc likadant
 """
 import json, math, os, pickle, sys
 import numpy as np, shapely
@@ -8,12 +9,18 @@ from shapely import LineString, Point, STRtree
 from config import *
 from build import CACHE, polys
 
-OUT = os.path.join(ROOT, 'public', 'world')
+if STAD == 'vegas': OUT = os.path.join(ROOT, 'public', 'world')
+HQ = f'{ROOT}/tools/map/homes.json' if STAD == 'vegas' else f'{ROOT}/tools/map/homes_{STAD}.json'
 # id, plan, namn, område, mitt (x, z), största avstånd, hus (bredd, djup), tomt (vänster, höger, fram, bak räknat från huset), pool (x, z, b, d) i husets mått, minsta höjd över havet i spelet
 S = [
     ('casa', 'familj', 'PALO VERDE LANE 1184', 'Spring Valley', (-5200, 1500), 4200, (17.6, 13.4), (2.2, 2.2, 7.2, 9.5), (-3.2, 18.9, 6.4, 3.4), -1e9),
     ('mesa', 'lyx', 'BELFAIR COURT 7', 'Anthem, Henderson', (10500, 12600), 3800, (30.0, 19.0), (5, 5, 11, 17), (2.0, 26.5, 15.0, 5.0), 60),
 ]
+if STAD != 'vegas':   # namnet blir gatans riktiga namn och numret
+    P_ = lambda la, lo: tuple(ll2xz(lo, la)); FAM, LYX = ('familj', (17.6, 13.4), (2.2, 2.2, 7.2, 9.5), (-3.2, 18.9, 6.4, 3.4)), ('lyx', (30.0, 19.0), (5, 5, 11, 17), (2.0, 26.5, 15.0, 5.0))
+    S = [(i, F[0], nr, omr, P_(*m), r, *F[1:], lag) for i, F, nr, omr, m, r, lag in dict(
+        la=[('la_casa', FAM, 2847, 'Cheviot Hills', (34.041, -118.411), 3500, 1), ('la_mesa', LYX, 624, 'Beverly Hills', (34.079, -118.405), 2600, 30)],
+        nyc=[('ny_casa', FAM, 7114, 'Queens', (40.745, -73.885), 6000, .5)])[STAD]]
 
 # mark och växter i husets mått: (material, x0, z0, x1, z1), först vinner. Material: 2 betong, 3 stenplattor, 4 gräs, 5 grus
 MARK = {
@@ -29,8 +36,11 @@ TRAD = {
 }
 
 
+BYT = {} if STAD != 'nyc' else dict(T_PALM='T_LOCUST', T_DATE='T_EK', T_AGAVE='T_SHRUB', T_OLEA='T_PLAT')   # New York har inga palmer
+
+
 def main():
-    dem, n, bl, *_ = pickle.load(open(f'{CACHE}/prep.pkl', 'rb')); used = {i for u in json.load(open(f'{ROOT}/tools/map/hotels.json')) for i in u['ids']}
+    dem, n, bl, *_ = pickle.load(open(f'{CACHE}/prep.pkl', 'rb')); used = {i for u in json.load(open(f'{ROOT}/tools/map/hotels.json' if STAD == 'vegas' else f'{ROOT}/tools/map/marken_{STAD}.json')) for i in u['ids']}
     T = STRtree([b[10] for b in bl]); E = [(LineString(e['q']), n.ways[e['w']]) for e in n.edges if not n.ways[e['w']]['tunnel']]; ET = STRtree([l for l, _ in E]); res = []; ut = []
     gata = [(l, w) for l, w in E if 8 <= w['cid'] <= 11]; GT = STRtree([l for l, _ in gata]); H = lambda x, z: float(dem(x, z))
     for id_, plan, namn, omr, mitt, R, (W, D), (lv, lh, lf, lb), pool, lag in S:
@@ -57,11 +67,12 @@ def main():
             if best is None or s < best[0]: best = (s, k, fr, nn, left, tomt, max(hh), lut, gy, w['nm'], inne, dist, loc)
         if not best: print('INGEN TOMT', namn); continue
         s, k, fr, nn, left, tomt, y, lut, gy, nm, inne, dist, loc = best; y = gy + .06   # tomten jämnas ut i nivå med gatan (build.py)
+        if isinstance(namn, int): namn = f'{(nm or omr).upper()} {namn}'
         px, pz, pw, pd = pool; ring = [loc(px - pw / 2, pz - pd / 2), loc(px + pw / 2, pz - pd / 2), loc(px + pw / 2, pz + pd / 2), loc(px - pw / 2, pz + pd / 2)]
         r2 = lambda q: [[round(float(a), 2), round(float(b), 2)] for a, b in q]
         ut.append(dict(id=id_, plan=plan, name=namn, area=omr, street=nm, y=round(y, 2), gy=round(gy, 2), door=[round(float(fr[0]), 2), round(float(fr[1]), 2), round(float(nn[0]), 4), round(float(nn[1]), 4), W], W=W, D=D, lot=[lv, lh, lf, lb], pool=pool))
-        res.append(dict(id=id_, ids=[bl[i][0] for i in inne], y=round(y, 2), lot=r2(tomt.exterior.coords[:-1]), pool=r2(ring), mark=[[m, r2([loc(a, c), loc(e, c), loc(e, f), loc(a, f)])] for m, a, c, e, f in MARK[id_]], trad=[[t, *map(lambda v: round(float(v), 2), loc(x, z)), s] for t, x, z, s in TRAD[id_]])); print(namn, nm, fr.round(), nn.round(2), 'y', round(y, 1), 'lutning', round(lut, 2), 'gata', round(gy, 1), 'hus', round(bl[k][10].area), 'ersätter', len(inne), 'avst', round(dist, 1))
-    json.dump(dict(homes=ut), open(f'{OUT}/homes.json', 'w'), separators=(',', ':'), ensure_ascii=False); json.dump(res, open(f'{ROOT}/tools/map/homes.json', 'w'))
+        res.append(dict(id=id_, ids=[bl[i][0] for i in inne], y=round(y, 2), lot=r2(tomt.exterior.coords[:-1]), pool=r2(ring), mark=[[m, r2([loc(a, c), loc(e, c), loc(e, f), loc(a, f)])] for m, a, c, e, f in MARK[{'familj': 'casa', 'lyx': 'mesa'}[plan]]], trad=[[BYT.get(t, t), *map(lambda v: round(float(v), 2), loc(x, z)), s] for t, x, z, s in TRAD[{'familj': 'casa', 'lyx': 'mesa'}[plan]]])); print(namn, nm, fr.round(), nn.round(2), 'y', round(y, 1), 'lutning', round(lut, 2), 'gata', round(gy, 1), 'hus', round(bl[k][10].area), 'ersätter', len(inne), 'avst', round(dist, 1))
+    json.dump(dict(homes=ut), open(f'{OUT}/homes.json', 'w'), separators=(',', ':'), ensure_ascii=False); json.dump(res, open(HQ, 'w'))
     print('block', sorted({(math.floor(x / CHUNK), math.floor(z / CHUNK)) for r in res for x, z in r['lot']}))
 
 

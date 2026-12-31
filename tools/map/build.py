@@ -143,7 +143,7 @@ def init():
         for h in json.load(open(hp)):
             for k in h['ids']: D.hot[k] = h['id']
         if STOR: Y = [h for h in json.load(open(hp)) if h.get('fri')]; D.fri = unary_union([Polygon(h['fri']) for h in Y]) if Y else Polygon(); D.dem = LotDem(D.dem, [(Polygon(h['fri']).buffer(-h.get('in', 0)), h['y']) for h in Y if h.get('y') is not None])   # planer och isbanor: jämn mark, inga träd
-    hq = f'{ROOT}/tools/map/homes.json' if not STOR else '-'; D.tomt = []; D.tmark = []; D.ttrad = []   # hus som går att köpa: egna byggen, egen pool, inga gamla träd på tomten
+    hq = f'{ROOT}/tools/map/homes.json' if not STOR else f'{ROOT}/tools/map/homes_{STAD}.json'; D.tomt = []; D.tmark = []; D.ttrad = []   # hus som går att köpa: egna byggen, egen pool, inga gamla träd på tomten
     if os.path.exists(hq):
         for h in json.load(open(hq)):
             for k in h['ids']: D.hot[k] = h['id']
@@ -268,6 +268,11 @@ def block(cx, cz, M=60.0):
     if STOR: urban = nb > 3 or bool(road)
     if fram and not foot.is_empty: walk.append(unary_union(fram).intersection(foot.buffer(6.5)))   # i New York går trottoaren ända in till husväggen
     W_ = unary_union(walk).difference(unary_union([U, LU])) if walk and urban else Polygon()
+    if STOR:
+        for g in D.sand:
+            if g.intersects(RM): fills.append((SAND, g, 2))
+        for g in D.pir:
+            if g.intersects(RM): wat = [(m, w.difference(g)) for m, w in wat]; fills.append((PATH, g, 1))
     # ---- partition i prioritetsordning; varje punkt på marken får exakt ett material
     layers = [(ROAD, U)]
     if not med.is_empty: layers.append((MEDIAN, med))

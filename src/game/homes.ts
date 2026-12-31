@@ -1,7 +1,7 @@
 /** Bostäder: visning, köp kontant eller med lån, sälja, hyra ut, inreda, laga mat och bada. Garaget hemma sköts i shop.ts. */
 import { CITY } from '../core/cities';
 import type { Game } from './game'; import type { HotelDef } from '../world/hotelkit'; import type { Choice } from '../ui/panel'; import type { Item } from '../world/ib'; import { HOMEINFO, LAYOUT, type HomePlan } from '../world/home'; import { STYLENAME, type HomeStyle } from '../world/homefurn'; import { topFloor } from '../world/space'; import { usd, type OwnHome } from './store'; import type { Place } from '../ui/map'; import { good } from './goods';
-export const HOMEPRICE: Record<string, number> = { meridian: 189000, tessera: 420000, casa: 465000, mesa: 1850000, halcyon: 3400000 };
+export const HOMEPRICE: Record<string, number> = { meridian: 189000, tessera: 420000, casa: 465000, mesa: 1850000, halcyon: 3400000, la_casa: 1680000, la_mesa: 9400000, ny_casa: 1290000 };
 /** Vad som går att laga: råvaror som behövs och hur mätt man blir. */
 const DISH: { id: string; name: string; need: string[]; health: number; info: string }[] = [{ id: 'omelett', name: 'Omelet', need: ['agg'], health: .4, info: 'Three eggs and butter' }, { id: 'pastat', name: 'Pasta with tomato sauce', need: ['pasta', 'gronsaker'], health: .6, info: 'Garlic, basil, chili' }, { id: 'gryta', name: 'Chicken stew', need: ['kyckling', 'gronsaker'], health: .8, info: 'With bell pepper and lime' }, { id: 'stek', name: 'Ribeye with vegetables', need: ['biff', 'gronsaker'], health: 1, info: 'Pink in the middle' }, { id: 'carbonara', name: 'Pasta with egg and beef', need: ['pasta', 'agg', 'biff'], health: 1, info: 'Keeps you going all day' }];
 const wait = (s: number): Promise<void> => new Promise(r => setTimeout(r, s * 1000)), kop = (n: number): number => Math.round(n / 100) * 100;
@@ -15,7 +15,7 @@ export class Homes {
   private get def(): HotelDef | null { const h = this.g.inside.hotel; return h && HOMEPRICE[h.id] ? h : null; }
   plan(h: HotelDef): HomePlan { return h.condo ?? this.g.city.homes.find(b => b.id === h.id)!.raw.plan; }
   own(id: string): OwnHome | undefined { return this.g.store.d.homes[id]; } price(id: string): number { return HOMEPRICE[id]!; }
-  style(id: string): HomeStyle { return this.own(id)?.style ?? ({ meridian: 'varm', tessera: 'ljus', casa: 'varm', mesa: 'ljus', halcyon: 'mork' } as Record<string, HomeStyle>)[id] ?? 'ljus'; }
+  style(id: string): HomeStyle { return this.own(id)?.style ?? ({ meridian: 'varm', tessera: 'ljus', casa: 'varm', mesa: 'ljus', la_casa: 'ljus', la_mesa: 'mork', ny_casa: 'varm', halcyon: 'mork' } as Record<string, HomeStyle>)[id] ?? 'ljus'; }
   /** Våningen där lägenheten ligger. */
   level(h: HotelDef): number { const T = topFloor(h); return Math.max(2, Math.min(T, Math.round(2 + (T - 2) * (h.cfl ?? .6)))); }
   /** Får man gå in? Egen bostad som inte är uthyrd, eller på visning. */

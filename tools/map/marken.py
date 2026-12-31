@@ -14,12 +14,13 @@ HUS = dict(nyc=[
     ('wtc', 'One World Trade Center', 'wtc', '619188bb', True), ('msg', 'Madison Square Garden', 'msg', '5beba8e9', True), ('fn', 'United Nations', 'fn', '99616dbe', True), ('yankee', 'Yankee Stadium', 'yankee', '83a19a4a', True)], la=[
     ('griffith', 'Griffith Observatory', 'griffith', '1c0a59c3', True), ('capitol', 'Capitol Tower', 'capitol', 'e8847ee8', True), ('chinese', 'Chinese Theatre', 'chinese', 'd0b30210', True), ('disney', 'Walt Disney Concert Hall', 'disney', '82281e34', True),
     ('theme', 'LAX Theme Building', 'theme', '4ce83a70', True), ('cityhall', 'Los Angeles City Hall', 'cityhall', '99869fd6', True), ('usbank', 'U.S. Bank Tower', 'usbank', 'cafec995', True), ('wilshire', 'Wilshire Grand Center', 'wilshire', '38e468b7', True),
-    ('dodger', 'Dodger Stadium', 'dodger', 'fc25e543', True), ('coliseum', 'Memorial Coliseum', 'coliseum', '957e6c2c', True), ('sofi', 'SoFi Stadium', 'sofi', 'e8b61bf0', True)])
+    ('dodger', 'Dodger Stadium', 'dodger', 'fc25e543', True), ('coliseum', 'Memorial Coliseum', 'coliseum', '957e6c2c', True), ('sofi', 'SoFi Stadium', 'sofi', 'e8b61bf0', True),
+    ('union', 'Union Station', 'union', '0b4cd310', True), ('forum', 'The Forum', 'forum', 'dbf739e2', True), ('eastern', 'Eastern Columbia Building', 'eastern', 'c9458fc6', True), ('downtown', 'Downtown Arena', 'downtown', '4f35699b', True), ('bluewhale', 'Pacific Design Center', 'bluewhale', 'd7f24fa3', True), ('munk', 'Big Ring Donuts', 'munk', '1eb66cd9', True)])
 # platser utan hus: namn, byggare, punkter (x, z) på marken
 # mark som ska vara jämn och fri från träd: hur långt innanför husets kontur den börjar, höjd (None = som den är)
 FRI = dict(nyc=dict(yankee=(22, 7.1), rink=(0, None)), la=dict(dodger=(4, 153.2, (9109, 3063, 78)), coliseum=(26, 54.0), sofi=(30, 33.0)))   # tredje talet: en rund plan (x, z, radie) i stället för husets kontur
 TILL = dict(sofi=['05c438c5'])   # fler hus som hör till landmärket
-PLATSER = dict(nyc=[('rink', 'The Rink at Rockefeller Center', 'rink', [(586, -78)])], la=[('hollywood', 'Hollywood Sign', 'hollywood', [(1527 + i * 13.1, -3600.5 - i * 1.35) for i in range(9)]), ('pier', 'Santa Monica Pier', 'pier', 'bana')])
+PLATSER = dict(nyc=[('rink', 'The Rink at Rockefeller Center', 'rink', [(586, -78)])], la=[('hollywood', 'Hollywood Sign', 'hollywood', [(1527 + i * 13.1, -3600.5 - i * 1.35) for i in range(9)]), ('pier', 'Santa Monica Pier', 'pier', 'bana'), ('pylons', 'Airport Light Pylons', 'pylons', [(-5368, 17275)])])
 # broar: namn, byggare, torn (x, z), tornens höjd, sidospannens längd, brons halva bredd
 BROAR_ = dict(nyc=[
     ('brooklyn', 'Brooklyn Bridge', 'brooklyn', [(-747.5, 5985), (-1083.5, 5634)], 82.9, 284, 14.8), ('manhattan', 'Manhattan Bridge', 'manhattan', [(-505.5, 5462), (-332.5, 5873)], 102, 221, 21.6),
@@ -62,9 +63,14 @@ def main():
             L = [np.array(T(w).coords)[:, :2] for w, in c.execute(f"SELECT wkb FROM '{RAW}/ov_infrastructure.parquet' WHERE class='roller_coaster'").fetchall()]; L = [q for q in L if q[0, 0] < -14000]; R = [L.pop(0)]
             while L: e = R[-1][-1]; i = min(range(len(L)), key=lambda j: min(np.hypot(*(L[j][0] - e)), np.hypot(*(L[j][-1] - e)))); q = L.pop(i); R.append(q if np.hypot(*(q[0] - e)) <= np.hypot(*(q[-1] - e)) else q[::-1])
             Q = [tuple(p) for q in R for p in q]; y = [0.] * len(Q)
+            # hela piren: fast däck 6,4 m över vattnet, husen på den ritas av la.ts
+            O = shapely.unary_union([g.buffer(.5) for g in (T(w) for w, in c.execute(f"SELECT wkb FROM '{RAW}/ov_infrastructure.parquet' WHERE class='pier'").fetchall()) if g.geom_type.endswith('Polygon') and g.distance(shapely.Point(*Q[0])) < 120]); O = max(O.geoms, key=lambda g: g.area) if O.geom_type == 'MultiPolygon' else O; O = shapely.Polygon(O.exterior).simplify(.5); H_ = [(i, h, T(w)) for i, h, w in c.execute(f"SELECT id,height,wkb FROM '{RAW}/ov_building.parquet'").fetchall()]; H_ = [(i, h, g) for i, h, g in H_ if O.contains(g.centroid)]
+            pir = dict(p=ring(O), delar=[dict(h=round(min(h or 5, 12), 1), r=ring(g.simplify(.4))) for i, h, g in H_ if g.geom_type == 'Polygon' and g.area > 180 and (h or 5) < 13]); bort.append(dict(id=id_, ids=[i for i, _, _ in H_], fri=pir['p'], y=6.24)); X = O.bounds
+            for a in range(math.floor(X[0] / CHUNK), math.floor(X[2] / CHUNK) + 1):
+                for b in range(math.floor(X[1] / CHUNK), math.floor(X[3] / CHUNK) + 1): block.add((a, b))
         else: m = [mark(math.floor(x / 10) * 10, math.floor(z / 10) * 10, 2, 2)['h'] for x, z in Q]; y = [round(sum(h) / 4, 2) for h in m]
         if id_ in FRI[STAD]: x, z = Q[0]; u = np.array([.476, -.879]) if STAD == 'nyc' else np.array([1, 0]); v = np.array([-u[1], u[0]]); bort.append(dict(id=id_, ids=[], fri=[[round(float(a), 2) for a in np.array([x, z]) + u * s + v * t] for s, t in ((-27, -18), (27, -18), (27, 18), (-27, 18))], y=FRI[STAD][id_][1])); block.add((math.floor(x / CHUNK), math.floor(z / CHUNK)))
-        x, z = np.mean([p[0] for p in Q]), np.mean([p[1] for p in Q]); lm.append(dict(id=id_, name=namn, k=k, x=round(float(x), 2), z=round(float(z), 2), y=round(float(np.median(y)), 2), p=None, pkt=[[round(float(a), 2), h, round(float(b), 2)] for (a, b), h in zip(Q, y)]))
+        x, z = np.mean([p[0] for p in Q]), np.mean([p[1] for p in Q]); lm.append(dict(id=id_, name=namn, k=k, x=round(float(x), 2), z=round(float(z), 2), y=round(float(np.median(y)), 2), pkt=[[round(float(a), 2), h, round(float(b), 2)] for (a, b), h in zip(Q, y)], **(pir if id_ == 'pier' else dict(p=None))))
     if BROAR_[STAD]:
         TORN = [(i, T(w)) for i, w in c.execute(f"SELECT id,wkb FROM '{RAW}/ov_building.parquet' WHERE class='bridge_structure'").fetchall()]
         d = pickle.load(open(f'{ROOT}/data/cache/{STAD}/prep.pkl', 'rb')); n = [v for v in (d if isinstance(d, (tuple, list)) else d.values()) if hasattr(v, 'edges')][0]
