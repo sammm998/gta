@@ -14,7 +14,7 @@ from net import Dem, all_net, CLS, num, wkt_pts, FOOT
 
 STOR = STAD != 'vegas'         # New York och Los Angeles: egna husstilar (stadshus.py), trottoarer och träd
 CACHE = os.path.join(ROOT, 'data', 'cache') if not STOR else os.path.join(ROOT, 'data', 'cache', STAD); Q = 50.0           # 2 cm upplösning
-if STOR: import stadshus, gator
+if STOR: import stadshus, gator, byggplats
 STRIP = LineString([ll2xz(-115.1733, 36.0800), ll2xz(-115.1728, 36.1147), ll2xz(-115.1690, 36.1290), ll2xz(-115.1560, 36.1475)]).buffer(520)
 DOWNTOWN = LineString([ll2xz(-115.1475, 36.1725), ll2xz(-115.1360, 36.1655)]).buffer(380)
 if STOR: STRIP = DOWNTOWN = Polygon()
@@ -348,6 +348,7 @@ def block(cx, cz, M=60.0):
         if hb: out.put('hb', np.array(hb, np.int32).ravel()); out.put('hv', np.concatenate(hv).astype(np.int16).ravel())
     else: buildings(out, bg, bi, R, rel, lo, strip, dt)
     (gator.props if STOR else props)(out, cx, cz, R, RM, rel, U, LU, W_, med, foot, inf, strip, dt, urban, rnd, ei, P_)
+    if STOR: byggplats.ut(out, D, R, RM, rel, U, W_, foot, LU)
     # räls
     tb, tv, te = [], [], []
     for k in D.rT.query(R, predicate='intersects'):
@@ -376,16 +377,49 @@ def footbridges(hi, R, rel, lo):
         st = t.get('highway') == 'steps' or t.get('conveying') not in (None, 'no'); y0 = D.fy.get((k, 0)); y1 = D.fy.get((k, 1))
         if y0 is None: continue
         if abs(y0 - float(dem(*xz[0]))) < .5 and abs(y1 - float(dem(*xz[-1]))) < .5 and not st: continue
-        q = np.asarray(L.segmentize(14).coords); s = np.r_[0, np.cumsum(np.hypot(*np.diff(q, axis=0).T))]; s /= s[-1]
-        wd = num(t.get('width')) or (2.4 if st else 5.0)
-        fb.append([1 if t.get('conveying') not in (None, 'no') else 2 if st else 0, round(min(wd, 9) * 100), len(q)]); fv.append(np.c_[rel(q), np.round((y0 + (y1 - y0) * s - lo) * 50)])
+        q = np.asarray(L.segmentize(14).coords); wd = num(t.get('width')) or (2.4 if st else 2.6 if k in D.trott else 5.0)
+        fb.append([1 if t.get('conveying') not in (None, 'no') else 2 if st else 0, round(min(wd, 9) * 100), len(q)]); fv.append(np.c_[rel(q), np.round((foty(k, q) - lo) * 50)])
     return fb, fv
+
+
+def brotrottoar(hiw):
+    """Trottoarer på vägbroar: kartan har dem ofta som egna gångvägar bredvid körbanan. De ska ligga i höjd med bron, inte sväva över den. Ger gångväg -> vägbitarna den följer."""
+    n = D.n; T = {}
+    for k in hiw:
+        L = D.fL[k]; t = n.foot[k][1]
+        if L.length < 5 or 'Promenade' in (t.get('name') or '') or 'Brooklyn Bridge' in (t.get('name') or ''): continue
+        tr = 0; I = set(); F = (.12, .35, .5, .65, .88)
+        for f in F:
+            p = L.interpolate(f, normalized=True); a = L.interpolate(max(0, f - .08), normalized=True); b = L.interpolate(min(1, f + .08), normalized=True); d = np.array([b.x - a.x, b.y - a.y]); d /= max(np.hypot(*d), 1e-6); hit = False
+            for i in D.eT.query(p.buffer(24), predicate='intersects'):
+                e = n.edges[i]; w = n.ways[e['w']]
+                if w['tunnel'] or w['cid'] > 14 or not (w['bridge'] or w['layer'] > 0) or D.eL[i].distance(p) > w['w'] / 2 + 6.5: continue
+                s = D.eL[i].project(p); u, v = D.eL[i].interpolate(max(0, s - 3)), D.eL[i].interpolate(s + 3); c = np.array([v.x - u.x, v.y - u.y]); c /= max(np.hypot(*c), 1e-6)
+                if abs(float(c @ d)) > .93: hit = True; I.add(int(i))
+            tr += hit
+        if tr >= 3: T[k] = sorted(I)
+    print('trottoarer på broar', len(T), 'av', len(hiw), 'höga gångvägar', flush=True); return T
+
+
+def foty(k, P):
+    """Höjden längs en gångväg i bronätet, i punkterna P."""
+    n = D.n; P = np.asarray(P, float)
+    if k not in D.trott:
+        d = np.r_[0, np.cumsum(np.hypot(*np.diff(P, axis=0).T))]; s = d / max(d[-1], 1e-6); return D.fy[(k, 0)] * (1 - s) + D.fy[(k, 1)] * s
+    y = []
+    for x, z in P:
+        p = Point(x, z); i = min(D.trott[k], key=lambda i: D.eL[i].distance(p)); e = n.edges[i]; s = D.eL[i].project(p) / max(D.eL[i].length, 1e-6); y.append(max(n.y[e['a']] * (1 - s) + n.y[e['b']] * s, float(D.dem(x, z)) - .05) + .02)
+    return np.array(y)
 
 
 def foot_heights():
     """Höjder i gångbronätet: bro = 6,3 m över högsta vägen under, trappor binder ihop med marken."""
     n, dem = D.n, D.dem; key = lambda q: (round(q[0], 2), round(q[1], 2)); high = {}; D.fy = {}
     hiw = [k for k, (w, t, _, xz) in enumerate(n.foot) if (t.get('bridge') not in (None, 'no') or (num(t.get('layer'), 0) or 0) > 0) and t.get('indoor') != 'yes' and t.get('highway') != 'steps' and not t.get('conveying')]
+    D.trott = brotrottoar(hiw) if STOR else {}; hiw = [k for k in hiw if k not in D.trott]
+    for k in D.trott:
+        y = foty(k, np.asarray(n.foot[k][3], float)); D.fy[(k, 0)], D.fy[(k, 1)] = float(y[0]), float(y[-1])
+        for q, v in zip(n.foot[k][3], y): high[key(q)] = float(v)
     lev = {}
     for k in hiw:
         L = D.fL[k]; m = float(max(dem(*np.asarray(L.coords).T))); 
@@ -630,13 +664,15 @@ if __name__ == '__main__':
             hj = json.load(open(f'{OUT}/hotels.json')); hs = hj['hotels'] + [dict(id=l['id'], pod=l.get('all') or [[[l['x'], l['z']]]], tow=[]) for l in hj['landmarks'] if l.get('k')]; only = set(sys.argv[2].split(',')) if len(sys.argv) > 2 else None; V = [v for h in hs if not only or h['id'] in only for q in h['pod'] + [t['p'] for t in h['tow']] for v in q]
             jobs = sorted({(math.floor(x / CHUNK), math.floor(z / CHUNK)) for x, z in V})
         jobs.sort(key=lambda a: math.hypot(a[0] + .5, a[1] + .5))
-        import multiprocessing as mp; mp.set_start_method('fork'); k = 0; tot = 0
+        import multiprocessing as mp; mp.set_start_method('fork'); k = 0; tot = 0; miss = []
         with mp.Pool(int(os.environ.get('NP', 3))) as p:
             for r in p.imap_unordered(run, jobs, chunksize=4):
                 k += 1
                 if isinstance(r[2], str):
+                    miss.append((r[0], r[1]))
                     er = globals().setdefault('_er', set()); m = r[2][-160:]
                     if m not in er: er.add(m); print(r[0], r[1], r[2], flush=True)
                 else: tot += r[2]
                 if k % 200 == 0: print(k, '/', len(jobs), 'byggnader', tot, round(time.time() - t), 's', flush=True)
-        ex = sorted(f[:-4] for f in os.listdir(f'{OUT}/c')); ix['chunks'] = ex; json.dump(ix, open(f'{OUT}/index.json', 'w'), separators=(',', ':')); print('klart', len(ex), 'block', round(time.time() - t), 's')
+        ex = sorted(f[:-4] for f in os.listdir(f'{OUT}/c')); ix['chunks'] = ex; json.dump(ix, open(f'{OUT}/index.json', 'w'), separators=(',', ':')); print('klart', len(ex), 'block', round(time.time() - t), 's', *(['MISSLYCKADES:', len(miss), miss[:20]] if miss else []))
+        if miss: sys.exit(1)

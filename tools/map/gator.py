@@ -72,7 +72,7 @@ def stod(bl):
 # ------------------------------------------------------------------ bredder och broar
 BROAR = {   # namn: (körbanans höjd mitt på, lutning på ramperna)
     'nyc': {'Brooklyn Bridge': (41, .045), 'Manhattan Bridge': (41, .045), 'Williamsburg Bridge': (41, .042), 'Ed Koch Queensboro Bridge': (40, .042), 'George Washington Bridge': (64, .03), 'Robert F. Kennedy Bridge': (43, .04), 'Kosciuszko Bridge': (29, .035), 'Pulaski Bridge': (13, .035)},
-    'la': {'6th Street': (13, .04), 'East 4th Street': (12, .04), 'East 1st Street': (12, .04)},
+    'la': {'East 4th Street': (12, .04), 'East 1st Street': (12, .04)},
 }.get(STAD, {})
 
 
@@ -134,6 +134,48 @@ def bredder(n, dem):
 
 
 def valv(t, H, g, y0, y1, s0, s1): return -3.5 * math.log(math.exp(-H / 3.5) + math.exp(-(y0 + g * (t - s0)) / 3.5) + math.exp(-(y1 + g * (s1 - t)) / 3.5))
+
+
+def dika(n, dem):
+    """Motorvägar i dike: höjdkartan är utsmetad och diket för grunt, så gatorna som går över lyftes till puckelbroar. Här grävs diket så djupt att gatan kan gå plant."""
+    from shapely import STRtree, LineString
+    W = n.ways; lines = [LineString(e['q']) for e in n.edges]; ner = [i for i, e in enumerate(n.edges) if W[e['w']]['cid'] <= 3 and not W[e['w']]['tunnel'] and not W[e['w']]['bridge'] and W[e['w']]['layer'] <= 0]
+    T = STRtree([lines[i] for i in ner]); C = np.zeros_like(dem.g); ss = lambda a, b, v: (lambda t: t * t * (3 - 2 * t))(np.clip((v - a) / (b - a), 0, 1)); N_ = 0; K = []
+    bro_ = lambda i: (W[n.edges[i]['w']]['bridge'] or W[n.edges[i]['w']]['layer'] > 0) and not W[n.edges[i]['w']]['tunnel'] and 4 <= W[n.edges[i]['w']]['cid'] <= 13
+    def langd(i):
+        """Hela brons längd: en kort bro ligger i gatans höjd, en lång är en viadukt som ska upp i luften."""
+        sedd = {i}; ko = [i]; L = 0.
+        while ko and L < 400:
+            q = ko.pop(); L += n.edges[q]['L']
+            for k in (n.edges[q]['a'], n.edges[q]['b']):
+                for o, _ in n.adj[k]:
+                    if o not in sedd and bro_(o): sedd.add(o); ko.append(o)
+        return L
+    for i, e in enumerate(n.edges):
+        if not bro_(i): continue
+        for j in T.query(lines[i], predicate='intersects'):
+            f = n.edges[ner[j]]; v = W[f['w']]
+            if {e['a'], e['b']} & {f['a'], f['b']}: continue
+            p = np.array(lines[i].intersection(lines[ner[j]]).centroid.coords[0]); d = lines[i].project(Point(*p)); a, b = (np.array(lines[i].interpolate(min(max(d + o, 0), lines[i].length)).coords[0]) for o in (-3, 3)); u = (b - a) / (np.hypot(*(b - a)) or 1)
+            H = min(max(float(dem(*(p + u * sg * (v['w'] / 2 + o)))) for o in (10, 18, 26, 36, 46)) for sg in (-1, 1)); drop = H - float(dem(*p)); djup = 5.5 - drop
+            if drop < -1.5 or drop < 1.0 and langd(i) > 130: continue
+            djup = min(djup, 6.5, float(dem(*p)) - HAV - .6)
+            if djup < .25: continue
+            K.append((p, v['w'] / 2, djup, ner[j], i, H)); N_ += 1
+    for p, hw, djup, j, _, _ in K:
+        R = 160; i0, i1 = (int((p[0] + o - dem.x0) // dem.STEP) for o in (-R, R)); k0, k1 = (int((p[1] + o - dem.z0) // dem.STEP) for o in (-R, R)); i0, k0 = max(i0, 0), max(k0, 0); i1, k1 = min(i1, dem.nx - 1), min(k1, dem.nz - 1)
+        if i1 <= i0 or k1 <= k0: continue
+        X, Z = np.meshgrid(dem.x0 + np.arange(i0, i1 + 1) * dem.STEP, dem.z0 + np.arange(k0, k1 + 1) * dem.STEP); u = LineString(n.edges[j]['q']); near = shapely.union_all([lines[ner[q]] for q in T.query(Point(*p).buffer(R), predicate='intersects')] + [u])
+        t = shapely.distance(near, shapely.points(X, Z)); r = np.hypot(X - p[0], Z - p[1]); np.maximum(C[k0:k1 + 1, i0:i1 + 1], djup * (1 - ss(22, R - 10, r)) * (1 - ss(hw + 1, hw + 13, t)), out=C[k0:k1 + 1, i0:i1 + 1])
+    y0 = dem(n.pos[:, 0], n.pos[:, 1]).astype(float); dem.g -= C.astype(np.float32); n.y = dem(n.pos[:, 0], n.pos[:, 1]).astype(float)
+    # stadens gator behåller sin höjd: broarna över diket, gatorna längs kanten och korsningarna där påfarterna börjar
+    n.niva = {}
+    for k in np.nonzero(y0 - n.y > .12)[0]:
+        if any(W[n.edges[o]['w']]['cid'] >= 4 and not W[n.edges[o]['w']]['tunnel'] for o, _ in n.adj[k]): n.niva[int(k)] = float(y0[k])
+    for p, hw, djup, j, i, H in K:
+        for k in (n.edges[i]['a'], n.edges[i]['b']):
+            if np.hypot(*(n.pos[k] - p)) < hw + 14 and H > n.niva.get(k, n.y[k]) + .1: n.niva[k] = H
+    print('diken', N_, 'grävda, djupast', round(float(C.max()), 1), flush=True)
 
 
 def brohojd(n, x, z):
@@ -234,7 +276,7 @@ def butik(c, p=None):
 def props(out, cx, cz, R, RM, rel, U, LU, W_, med, foot, inf, strip, dt, urban, rnd, ei, P_):
     B_ = _bygg()
     rng, facing, near_nodes, cluster_id, P_LAMP, P_LAMP2, P_SIGNAL, P_STOP, P_HYDRANT, P_BIN, P_BENCH, P_BUS, P_POLE, P_TOWER, P_UTIL, P_SPEED, P_BOLLARD, P_NEWS, P_PARKED, P_ATM, T_PALM, T_DATE, T_MESQ, T_PINE, T_SHRUB, T_AGAVE, T_CREO, T_ROCK, T_OLEA, WATER, POOL, RUNWAY, BALLAST = (getattr(B_, k) for k in ['rng', 'facing', 'near_nodes', 'cluster_id', 'P_LAMP', 'P_LAMP2', 'P_SIGNAL', 'P_STOP', 'P_HYDRANT', 'P_BIN', 'P_BENCH', 'P_BUS', 'P_POLE', 'P_TOWER', 'P_UTIL', 'P_SPEED', 'P_BOLLARD', 'P_NEWS', 'P_PARKED', 'P_ATM', 'T_PALM', 'T_DATE', 'T_MESQ', 'T_PINE', 'T_SHRUB', 'T_AGAVE', 'T_CREO', 'T_ROCK', 'T_OLEA', 'WATER', 'POOL', 'RUNWAY', 'BALLAST'])
-    P_SOPOR, P_VAGN, P_BREV, P_CYKEL, P_GRIND = 22, 23, 24, 25, 26; T_PLAT, T_LOCUST, T_EK, T_HOG, T_JAC, T_FIK = 11, 12, 13, 14, 15, 16
+    P_SOPOR, P_VAGN, P_BREV, P_CYKEL, P_GRIND, P_BORD = 22, 23, 24, 25, 26, 27; T_PLAT, T_LOCUST, T_EK, T_HOG, T_JAC, T_FIK = 11, 12, 13, 14, 15, 16
     n, dem = D.n, D.dem; pr, tr = [], []; X0, Z0 = cx * CHUNK, cz * CHUNK; om = omrade(X0 + 250, Z0 + 250)
     inR = lambda x, z: X0 <= x < X0 + CHUNK and Z0 <= z < Z0 + CHUNK
     import hogbana
@@ -387,6 +429,23 @@ def props(out, cx, cz, R, RM, rel, U, LU, W_, med, foot, inf, strip, dt, urban, 
             elif m == GRASS: t = T_SHRUB if q < .42 else T_FIK if q < .56 else T_EK if q < .64 else T_JAC if q < .7 else T_PALM if q < .8 else T_OLEA if q < .94 else T_AGAVE
             else: t = T_SHRUB if q < .5 else T_AGAVE if q < .7 else T_ROCK
             tree(t, x, z, .55 + rnd.random() * .65)
+    # kafébord och stolar på torgen, i små grupper
+    if NYC:
+        for m, p in P_:
+            if m != B_.PLAZA or p.area < 220 or omrade(p.centroid.x, p.centroid.y) not in ('midtown', 'garment', 'flatiron', 'hudson', 'fidi', 'dtbk', 'chelsea', 'gramercy', 'hells'): continue
+            fri = p.buffer(-2.2).difference(foot.buffer(3.2)); a = fri.area
+            if a < 60: continue
+            r = np.random.default_rng([int(abs(p.centroid.x)), int(abs(p.centroid.y)), 5]); x0, z0, x1, z1 = fri.bounds; satt = []; mal = min(46, int(a / (34 if math.hypot(p.centroid.x, p.centroid.y) < 320 else 85))); shapely.prepare(fri)
+            for _ in range(60):
+                if len(satt) >= mal: break
+                cx_, cz_ = x0 + r.random() * (x1 - x0), z0 + r.random() * (z1 - z0)
+                if not shapely.contains_xy(fri, cx_, cz_): continue
+                for _ in range(int(r.integers(3, 8))):
+                    x, z = cx_ + r.normal() * 3.6, cz_ + r.normal() * 3.6
+                    if shapely.contains_xy(fri, x, z) and all(math.hypot(x - q, z - w) > 2.5 for q, w in satt) and all(math.hypot(x - X0 - q[1] / 50, z - Z0 - q[2] / 50) > 1.9 for q in pr if q[0] not in (P_LAMP2,)): satt.append((x, z)); add(P_BORD + int(r.random() < .3), x, z, r.random() * 6.28)
+        if math.hypot(X0 + 250, Z0 + 250) < 700:   # Times Square: inga träd mitt på torget
+            A, E = np.array([-112., 205.]), np.array([101., -256.]); u = (E - A) / np.hypot(*(E - A)); lång = np.hypot(*(E - A))
+            mitt = lambda q: (lambda dx, dz: -10 < dx * u[0] + dz * u[1] < lång + 10 and abs(u[0] * dz - u[1] * dx) < 42)(X0 + q[1] / 50 - A[0], Z0 + q[2] / 50 - A[1]); tr[:] = [q for q in tr if not mitt(q)]
     if not getattr(D, 'fri', Polygon()).is_empty and D.fri.intersects(R):   # på planen, isen och förplatserna står inga träd eller lyktor
         f = D.fri; ok = lambda p: not f.contains(Point(X0 + p[1] / 50, Z0 + p[2] / 50)); pr[:] = [p for p in pr if ok(p)]; tr[:] = [p for p in tr if ok(p)]
     if pr: out.put('pp', np.array(pr, np.int64).astype(np.int32).ravel())

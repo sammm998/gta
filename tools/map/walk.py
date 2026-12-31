@@ -40,7 +40,7 @@ def main():
             if i == len(xz) - 1 or cnt[(round(xz[i][0], 1), round(xz[i][1], 1))] > 1:
                 P += list(np.asarray(LineString(xz[last:i + 1]).simplify(.3).coords)[1:]); last = i
         P = np.asarray(P); d = np.r_[0, np.cumsum(np.hypot(*np.diff(P, axis=0).T))]; s = d / max(d[-1], 1e-6)
-        y = D.fy[(k, 0)] * (1 - s) + D.fy[(k, 1)] * s if (k, 0) in D.fy else dem(P[:, 0], P[:, 1]) + .15
+        y = build.foty(k, P) if (k, 0) in D.fy else dem(P[:, 0], P[:, 1]) + .15
         inS = STRIP.contains(Point(P[0])) or DOWNTOWN.contains(Point(P[0])); hw = min(4., (num(t.get('width')) or (3.4 if inS else 1.9)) / 2 - .35); hw = 1.0 if kind == CROSS else .55 if kind == STAIR else max(.35, hw)
         for i in range(1, len(P)): segs.append((*P[i - 1], y[i - 1], *P[i], y[i], kind, hw, -1))
     print('delar från OSM', len(segs), round(time.time() - t0), 's', flush=True)

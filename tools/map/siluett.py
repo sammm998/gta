@@ -18,4 +18,11 @@ if __name__ == '__main__':
             s = p.simplify(1.2 if p.area < 1500 else 2); s = s if s.geom_type == 'Polygon' and s.is_valid and len(s.exterior.coords) > 3 else p; s = shapely.geometry.polygon.orient(s, 1.0)
             if len(s.exterior.coords) > 14: s = shapely.geometry.polygon.orient(s.simplify(3.5), 1.0)
             c = np.round(np.asarray(s.exterior.coords)[:-1] * 10).clip(-32000, 32000).astype(np.int16); R.append([cx, cz, r[0], r[1], r[2] & 255, r[3], r[4], r[5], r[6], len(c)]); V.append(c)
+    # delar som börjar högt upp men vars stöd är för smalt för siluetten skulle sväva i luften: de dras ner till det som finns under dem
+    P = [Polygon(v / 10. + [r[0] * 500., r[1] * 500.]).buffer(0) for r, v in zip(R, V)]; T = shapely.STRtree(P); sv = 0
+    for i in sorted((i for i, r in enumerate(R) if r[6] > 15), key=lambda i: R[i][6]):
+        r = R[i]; und = [R[k] for k in T.query(P[i], predicate='intersects') if k != i and R[k][6] < r[6] - 10 and P[k].intersection(P[i]).area > .15 * P[i].area]
+        if any(o[5] >= r[6] - 20 for o in und): continue
+        sv += 1; r = list(r); r[6] = int(max([min(o[5], r[6]) for o in und] or [0])); R[i] = r
+    print('utan stöd', sv)
     b = Bin(); b.put('s', np.array(R, np.int16)); b.put('p', np.concatenate(V)); b.save(f'{OUT}/far.bin'); print(alla, 'hus,', len(R), 'i siluetten,', sum(map(len, V)), 'hörn', round(os.path.getsize(f'{OUT}/far.bin') / 1e6, 2), 'MB')

@@ -161,6 +161,7 @@ def elevate(n, dem):
     n.air = [k for k in air if y[k] > g0[k]]
     if getattr(n, 'bro', None): n.bro(n)
     ground = n.y.copy()
+    for k, v in getattr(n, 'niva', {}).items(): y[k] = max(y[k], v)
     need = {}
     base = [None] * len(n.edges)
     for it in range(3):
@@ -173,7 +174,7 @@ def elevate(n, dem):
                     p = l.intersection(lines[j]); p = p.centroid
                     s = lines[j].project(p) / f['L']; yo = y[f['a']] * (1 - s) + y[f['b']] * s
                     if not v['bridge'] and v['layer'] <= 0: yo = float(dem(p.x, p.y)); 
-                    gap = 6.1
+                    gap = 6.1 if STAD == 'vegas' or w['cid'] < 4 else 5.4
                 else:
                     if STAD != 'vegas' and w['cid'] >= 4: continue   # stadsgator går plant över spår som ligger i dike
                     p = l.intersection(railL[jx - len(main)]).centroid; yo = float(dem(p.x, p.y)); gap = 8.2
@@ -296,7 +297,9 @@ def trims(n):
 def all_net(dem, efter=None):
     n = load(dem)
     if efter: efter(n, dem)          # storstäderna: bredder mätta mellan husen, höga broar delas upp
-    graph(n, dem); elevate(n, dem); clusters(n); trims(n)
+    graph(n, dem)
+    if STAD != 'vegas': import gator; gator.dika(n, dem)
+    elevate(n, dem); clusters(n); trims(n)
     return n
 
 

@@ -20,7 +20,7 @@ HUS = dict(nyc=[
 # mark som ska vara jämn och fri från träd: hur långt innanför husets kontur den börjar, höjd (None = som den är)
 FRI = dict(nyc=dict(yankee=(22, 7.1), rink=(0, None)), la=dict(dodger=(4, 153.2, (9109, 3063, 78)), coliseum=(26, 54.0), sofi=(30, 33.0)))   # tredje talet: en rund plan (x, z, radie) i stället för husets kontur
 TILL = dict(sofi=['05c438c5'])   # fler hus som hör till landmärket
-PLATSER = dict(nyc=[('rink', 'The Rink at Rockefeller Center', 'rink', [(586, -78)])], la=[('hollywood', 'Hollywood Sign', 'hollywood', [(1527 + i * 13.1, -3600.5 - i * 1.35) for i in range(9)]), ('pier', 'Santa Monica Pier', 'pier', 'bana'), ('pylons', 'Airport Light Pylons', 'pylons', [(-5368, 17275)])])
+PLATSER = dict(nyc=[('rink', 'The Rink at Rockefeller Center', 'rink', [(586, -78)])], la=[('hollywood', 'Hollywood Sign', 'hollywood', [(1527 + i * 13.1, -3600.5 - i * 1.35) for i in range(9)]), ('pier', 'Santa Monica Pier', 'pier', 'bana'), ('sjatte', 'Sixth Street Viaduct', 'sjatte', 'viadukt'), ('pylons', 'Airport Light Pylons', 'pylons', [(-5368, 17275)])])
 # broar: namn, byggare, torn (x, z), tornens höjd, sidospannens längd, brons halva bredd
 BROAR_ = dict(nyc=[
     ('brooklyn', 'Brooklyn Bridge', 'brooklyn', [(-747.5, 5985), (-1083.5, 5634)], 82.9, 284, 14.8), ('manhattan', 'Manhattan Bridge', 'manhattan', [(-505.5, 5462), (-332.5, 5873)], 102, 221, 21.6),
@@ -68,6 +68,11 @@ def main():
             pir = dict(p=ring(O), delar=[dict(h=round(min(h or 5, 12), 1), r=ring(g.simplify(.4))) for i, h, g in H_ if g.geom_type == 'Polygon' and g.area > 180 and (h or 5) < 13]); bort.append(dict(id=id_, ids=[i for i, _, _ in H_], fri=pir['p'], y=6.24)); X = O.bounds
             for a in range(math.floor(X[0] / CHUNK), math.floor(X[2] / CHUNK) + 1):
                 for b in range(math.floor(X[1] / CHUNK), math.floor(X[3] / CHUNK) + 1): block.add((a, b))
+        elif Q == 'viadukt':   # körbanans mittlinje över Los Angeles River, var tionde meter, med höjd
+            d = pickle.load(open(f'{ROOT}/data/cache/{STAD}/prep.pkl', 'rb')); n = [v for v in d if hasattr(v, 'edges')][0]; Q, y = [], []
+            for e in sorted((e for e in n.edges if n.ways[e['w']]['bridge'] and n.ways[e['w']]['nm'] in ('Whittier Boulevard', 'East 6th Street') and e['L'] > 200 and 9900 < e['q'][0][0] < 10900), key=lambda e: -e['q'][0][0]):
+                G = shapely.LineString(e['q']); m = round(G.length / 10)
+                for i in range(1 if Q else 0, m + 1): p = G.interpolate(i / m, normalized=True); Q.append((p.x, p.y)); y.append(round(float(n.y[e['a']] + (n.y[e['b']] - n.y[e['a']]) * i / m), 2))
         else: m = [mark(math.floor(x / 10) * 10, math.floor(z / 10) * 10, 2, 2)['h'] for x, z in Q]; y = [round(sum(h) / 4, 2) for h in m]
         if id_ in FRI[STAD]: x, z = Q[0]; u = np.array([.476, -.879]) if STAD == 'nyc' else np.array([1, 0]); v = np.array([-u[1], u[0]]); bort.append(dict(id=id_, ids=[], fri=[[round(float(a), 2) for a in np.array([x, z]) + u * s + v * t] for s, t in ((-27, -18), (27, -18), (27, 18), (-27, 18))], y=FRI[STAD][id_][1])); block.add((math.floor(x / CHUNK), math.floor(z / CHUNK)))
         x, z = np.mean([p[0] for p in Q]), np.mean([p[1] for p in Q]); lm.append(dict(id=id_, name=namn, k=k, x=round(float(x), 2), z=round(float(z), 2), y=round(float(np.median(y)), 2), pkt=[[round(float(a), 2), h, round(float(b), 2)] for (a, b), h in zip(Q, y)], **(pir if id_ == 'pier' else dict(p=None))))
