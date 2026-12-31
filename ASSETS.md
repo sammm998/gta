@@ -4,6 +4,8 @@
 | Vägar, byggnader, vatten, spår, gatunamn | OpenStreetMap via Daylight v1.58 och Overture Maps 2026-12-16.0 (AWS Open Data) | ODbL – "© OpenStreetMap contributors" visas i spelet | `public/world/c`, `nav.bin`, `hotels.json`, `lamps.bin`, `auto.bin` |
 | Terräng | USGS 3DEP 1/3" | Public domain | `terrain.bin`, blockens höjder |
 | Satellitbild (fjärrterräng) | Sentinel-2 L2A 2024-06-28 (AWS Open Data) | "Contains modified Copernicus Sentinel data 2024" | `public/world/sat` |
+| New York och Los Angeles: vägar, hus, vatten, spår, höjder | samma tre källor som ovan (OpenStreetMap via Overture Maps, USGS 3DEP, Sentinel-2) | samma villkor | `public/nyc`, `public/la` |
+| Reklambilder på Times Square | egna, ritade av `tools/assets/storads.cjs` | egna | `public/tex/reklam.ktx2` |
 | Material (asfalt, betong, puts, mattor …) | Poly Haven, namnen finns i `tools/assets/layers.json` | CC0 | `public/tex` |
 | Modeller (möbler, växter, gatusaker …) | Poly Haven, namnen finns i `tools/assets/fetch_models.py` | CC0 | `public/models` |
 | Lejon, frihetsgudinna, sfinx | Egna, skulpterade av `tools/assets/sculpt.py` | Eget arbete | `public/models` |

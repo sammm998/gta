@@ -1,7 +1,7 @@
 /** Huvudmått per figur, räknat från huvudbenet: halv bredd, mitt och halvt djup vid pannan (med hår), hjässans höjd, ögonens höjd, framkant och halva avstånd. Skapad av tools/assets/heads.py. */
 export type Head = [number, number, number, number, number, number, number];
 export const HEAD: Record<string, Head> = {
-  cole: [0.089, 0.013, 0.1165, 0.1786, 0.0407, 0.1048, 0.0319],
+  cole: [0.089, 0.013, 0.1166, 0.1786, 0.0407, 0.1048, 0.0319],
   cole_bar: [0.0898, 0.0205, 0.1093, 0.1684, 0.0407, 0.1048, 0.0319],
   cole_jacket: [0.0898, 0.0205, 0.1093, 0.1684, 0.0407, 0.1048, 0.0319],
   cole_sport: [0.0898, 0.0205, 0.1093, 0.1684, 0.0407, 0.1048, 0.0319],
@@ -25,6 +25,7 @@ export const HEAD: Record<string, Head> = {
   mara_sport: [0.0871, 0.0168, 0.1001, 0.1672, 0.034, 0.094, 0.0304],
   mara_suit: [0.0871, 0.0168, 0.1001, 0.1672, 0.034, 0.094, 0.0304],
   mara_tee: [0.0871, 0.0168, 0.1001, 0.1672, 0.034, 0.094, 0.0304],
+  prov: [0.089, 0.013, 0.1166, 0.1786, 0.0407, 0.1048, 0.0319],
   rosa: [0.0704, -0.0125, 0.1001, 0.1574, 0.0406, 0.0874, 0.0298],
   v1: [0.0775, 0.0098, 0.1025, 0.1637, 0.0419, 0.1081, 0.0325],
   v2: [0.0795, -0.0017, 0.1058, 0.1798, 0.0423, 0.1042, 0.0318],

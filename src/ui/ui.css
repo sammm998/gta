@@ -56,6 +56,7 @@ kbd{font:600 15px/1 var(--typ);min-width:26px;padding:6px 7px 5px;text-align:cen
 .titel{font-weight:600;font-size:clamp(52px,7vw,92px);line-height:.86;letter-spacing:-.005em;margin:0 0 26px;color:var(--ljus)}
 .titel span{display:block;color:var(--barnsten)}
 .meny h2{font-weight:500;font-size:34px;margin:0 0 14px}
+.stad{margin:-14px 0 22px;font-size:26px;color:var(--ljus);opacity:.82}
 .meny button.val{all:unset;cursor:pointer;font-size:28px;line-height:1.15;padding:5px 0;color:var(--dov);width:max-content;max-width:100%;transition:color .12s,transform .12s}
 .meny button.val:hover,.meny button.val:focus-visible,.meny button.val.vald{color:var(--ljus);transform:translateX(8px)}
 .meny button.val:focus-visible{outline:2px solid var(--barnsten);outline-offset:4px}

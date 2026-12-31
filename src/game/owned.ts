@@ -6,13 +6,15 @@ export class OwnCars {
   live = new Map<OwnCar, Car>(); private show: Veh[] = []; constructor(readonly g: Game) { }
   get list(): OwnCar[] { return this.g.store.d.cars; } get home(): OwnCar[] { return this.list.filter(c => c.home); }
   /** Bilarna i ett visst garage, och hur många som får plats. */
-  inn(h: HotelDef): OwnCar[] { return this.home.filter(c => h.kind === 'garage' ? !c.at : c.at === h.id); } cap(h: HotelDef): number { if (h.kind === 'garage') return 5; const b = this.g.city.homes.find(q => q.id === h.id); return b ? b.ports.length : 0; } full(h: HotelDef): boolean { return this.inn(h).length >= this.cap(h); }
+  inn(h: HotelDef): OwnCar[] { return this.home.filter(c => h.kind === 'garage' ? !c.at : c.at === h.id); } cap(h: HotelDef): number { if (h.kind === 'garage') return 5; const b = this.g.city.homes.find(q => q.id === h.id); return b ? b.ports.length : 0; } full(h: HotelDef | undefined): boolean { return !h || this.inn(h).length >= this.cap(h); }
   of(c: Car | null): OwnCar | null { if (c) for (const [o, x] of this.live) if (x === c) return o; return null; }
   /** Nära garageporten: där bilar ställs in och kommer ut. */
-  get garage(): HotelDef { return this.g.city.shops.find(s => s.kind === 'garage')!; }
+  /** Voss Garage ligger i Las Vegas. I andra städer finns inget. */ get garage(): HotelDef | undefined { return this.g.city.shops.find(s => s.kind === 'garage'); }
   put(o: OwnCar, x: number, z: number, yaw: number, y?: number): Car | null { const c = this.g.garage.spawn(o.type, x, z, yaw, { color: o.color, ...(o.color2 ? { color2: o.color2 } : {}), dirt: o.dirt ?? .1, plate: o.plate }, y); if (!c) return null; c.owned = true; c.tag = 'egen'; c.fuel = o.fuel; c.health = o.health ?? 1; c.wreck = c.health <= 0; o.home = false; delete o.at; this.live.set(o, c); return c; }
   /** Sätter ut alla egna bilar som står ute (nytt eller laddat spel). */
-  sync(): void { for (const c of this.live.values()) this.g.garage.remove(c); this.live.clear(); for (const o of this.list) if (!o.home && !o.wait && o.x !== undefined) this.put(o, o.x, o.z!, o.yaw ?? 0, o.y); }
+  sync(): void { for (const c of this.live.values()) this.g.garage.remove(c); this.live.clear(); for (const o of this.list) if (!o.home && !o.wait && o.x !== undefined && !this.live.has(o)) this.put(o, o.x, o.z!, o.yaw ?? 0, o.y); }
+  /** Bilar som just kommit till stan har ingen plats än: de ställs vid trottoaren nära Cole. */
+  place(): void { const p = this.g.player.pos; for (const o of this.list) if (!o.home && !o.wait && o.x === undefined) { const q = this.g.missions.curb(p.x, p.z, 4); o.x = q.x; o.z = q.z; o.yaw = q.yaw; delete o.y; this.put(o, q.x, q.z, q.yaw); } }
   /** Ställer fram egna bilar som inte kunde visas förut, till exempel för att modellen inte hunnit laddas. */
   late(): void { for (const o of this.list) if (!o.home && !o.wait && o.x !== undefined && !this.live.has(o)) this.put(o, o.x, o.z!, o.yaw ?? 0, o.y); this.g.inside.refill(); }
   /** Skriver in lägen före sparning. */

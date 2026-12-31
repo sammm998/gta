@@ -1,4 +1,5 @@
 /** Bostäder: visning, köp kontant eller med lån, sälja, hyra ut, inreda, laga mat och bada. Garaget hemma sköts i shop.ts. */
+import { CITY } from '../core/cities';
 import type { Game } from './game'; import type { HotelDef } from '../world/hotelkit'; import type { Choice } from '../ui/panel'; import type { Item } from '../world/ib'; import { HOMEINFO, LAYOUT, type HomePlan } from '../world/home'; import { STYLENAME, type HomeStyle } from '../world/homefurn'; import { topFloor } from '../world/space'; import { usd, type OwnHome } from './store'; import type { Place } from '../ui/map'; import { good } from './goods';
 export const HOMEPRICE: Record<string, number> = { meridian: 189000, tessera: 420000, casa: 465000, mesa: 1850000, halcyon: 3400000 };
 /** Vad som går att laga: råvaror som behövs och hur mätt man blir. */
@@ -26,7 +27,7 @@ export class Homes {
   signs(): void { this.up = true; const c = this.g.col; for (const b of this.g.city.homes) { b.forSale = !this.own(b.id); const l = 'skylt-' + b.id, q = b.signAt, d = b.def!.door; c.dropStatic(l); if (b.forSale) c.addStatic(l, { solids: [q[0] - d[3] * .6, q[1] + d[2] * .6, q[0] + d[3] * .6, q[1] - d[2] * .6, b.oy - .5, b.oy + 2] }); } } private up = false;
   // --- paneler
   /** Mäklarens lista. */
-  agent(): void { const g = this.g; g.panel.show({ title: 'Silver Palm Realty', sub: 'Homes in Las Vegas', text: `You have ${usd(g.store.money)}. The down payment is ten percent, you can borrow the rest.`, list: this.all.map(h => { const o = this.own(h.id), I = HOMEINFO[this.plan(h)]; return { label: h.name, info: `${I.typ}, ${I.area}, ${h.sub}`, right: o ? 'yours' : usd(this.price(h.id)), run: () => this.card(h, () => this.agent()) }; }) }); }
+  agent(): void { const g = this.g; g.panel.show({ title: 'Silver Palm Realty', sub: `Homes in ${CITY.name}`, text: `You have ${usd(g.store.money)}. The down payment is ten percent, you can borrow the rest.`, list: this.all.map(h => { const o = this.own(h.id), I = HOMEINFO[this.plan(h)]; return { label: h.name, info: `${I.typ}, ${I.area}, ${h.sub}`, right: o ? 'yours' : usd(this.price(h.id)), run: () => this.card(h, () => this.agent()) }; }) }); }
   /** En bostad: uppgifter, visning, köp, eller skötsel om man äger den. */
   card(h: HotelDef, back?: () => void): void {
     const g = this.g, S = g.store, o = this.own(h.id), I = HOMEINFO[this.plan(h)], pr = this.price(h.id), dn = this.down(h.id), here = this.def?.id === h.id, L: Choice[] = []; const again = () => this.card(h, back);

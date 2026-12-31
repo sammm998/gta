@@ -1,5 +1,5 @@
 # PLAN – NEON MIRAGE
-Senast uppdaterad 31 december: fas A–F klara, fas G och H byggda och i slutprov, designen görs om efter riktiga foton.
+Senast uppdaterad 31 december: fas A–F klara, fas G och H byggda och i slutprov, designen görs om efter riktiga foton. New York är öppet, Los Angeles byggs.
 
 ## Läge
 - [x] **A** Projekt, kartimport, testverktyg
@@ -129,6 +129,15 @@ Senast uppdaterad 31 december: fas A–F klara, fas G och H byggda och i slutpro
   - *Statyer* (`tools/assets/staty.py`): draperad kvinna, kejsare, kvinna med kruka och farao i stället för runda dockor. Fyra står på Roman Plaza.
   - *Venetian:* kanalen med smidesräcken och lyktor, golvets kubmönster, dogepalatsets rosa rutor och spetsbågar, Campanilen i tegel. *Hotelltorn:* fönsterpelare och balkonger efter de verkliga.
 - **Hattar och kläder:** kepsar och hattar var vända inåt, satt för högt och solglasögonen satt i pannan; nu inpassade per figur. Cole har kläder utan fastsydd keps (`cole_bar`) när han bär hatt. Hud som stack igenom tröjor på axlarna är borta. Prov: `tools/test/hattar.cjs`, `tests/svarv.test.ts`.
+
+- **Flera städer (31 december, ägarens önskemål: Las Vegas, New York och Los Angeles):**
+  - En stad i taget är laddad. `src/core/cities.ts` = städerna (`open: false` tills kartan är klar), `src/data/stad.ts` = platser per stad (polis, sjukhus, hamnar, lopp, sevärdheter), `src/data/tal.ts` = repliker och texter per stad, `src/world/names2.ts` = husnamn.
+  - Man reser genom telefonen (T, Flights) eller väljer stad i menyn. Pengar, kläder och väska följer med, bilar och bostäder väntar kvar (`src/game/travel.ts`). Prov: `tools/test/resa.cjs`.
+  - **New York:** 1 700 rutor à 500 m efter verklig karta och höjd: Manhattan, Brooklyn, Bronx, Queens, New Jersey och hamnen. Husen har egna fasader per kvarter (`src/data/stilar.json`, `src/gfx/stadfasad.ts`), vattentorn, brandtrappor, gula taxibilar. Kända hus och broar byggs i `src/world/nyc.ts`: Frihetsgudinnan, Empire State, Chrysler, Grand Central, St. Patrick's, Guggenheim, Oculus, Vessel, bågen på Washington Square, trappan på Times Square och sex hängbroar. Stadens silhuett på långt håll: `src/world/siluett.ts`.
+  - Kvar i New York: butiker och hus att gå in i, uppdrag, flygplats, upphöjd tunnelbana, fler kända hus (Flatiron, Madison Square Garden, FN, Rockefeller Center).
+  - **Los Angeles:** kartan byggs, sju landmärken är ritade i `src/world/la.ts` men inte provade på bild. Går inte att resa till än.
+- **Cole har fått en mänsklig kropp:** sluttande axlar, midja, muskler och ett linne som följer kroppen. Alla sex klädbyten är ombyggda (`human.py`, `posera.py`). Titta: `python tools/assets/look_human.py`.
+- **Vatten** utanför Las Vegas speglar himlen på håll (`waterMaterial` i `worldmat.ts`), förut syntes rutor.
 
 ## Bygga om kartdata (behövs normalt inte, resultatet ligger i public/world)
 `cd tools/map; python fetch_osm.py; fetch_dem.py; fetch_sat.py; build.py; hotels.py; rail.py; extra.py stad; streets.py; airport.py; efterbygg.py; lampspill.py`, sedan `node tools/map/entretak.mjs` från projektets mapp (behöver duckdb, shapely, numpy, scipy, rasterio, pillow). Rådata hamnar i `data/raw` (ej i Git).

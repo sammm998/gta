@@ -30,7 +30,7 @@ def covered(P, N, I, R, J, W, head, joints, edge=.025, reach=.05):
     return hid
 
 def trim(h, a):
-    P, N = a['P'].reshape(-1, 3).astype(float), a['N'].reshape(-1, 3).astype(float); N = N / np.maximum(np.linalg.norm(N, axis=1), 1e-6)[:, None]; I = a['I'].reshape(-1, 3); hid = covered(P, N, I, a['R'], a['J'].reshape(-1, 4), a['W'].reshape(-1, 4), h['bones'].index('head'), [a['B'].reshape(-1, 3)[h['bones'].index('upperarm_' + q)] for q in 'lr']); k = hid[I].sum(1); keep = ~((k == 3) | (k == 2) & (abs(P[I].mean(1)[:, 0]) > .1) & (a['R'][I] == 0).all(1)); a['I'] = I[keep].reshape(-1).copy(); return int((~keep).sum())
+    P, N = a['P'].reshape(-1, 3).astype(float), a['N'].reshape(-1, 3).astype(float); N = N / np.maximum(np.linalg.norm(N, axis=1), 1e-6)[:, None]; I = a['I'].reshape(-1, 3); hid = covered(P, N, I, a['R'], a['J'].reshape(-1, 4), a['W'].reshape(-1, 4), h['bones'].index('head'), [a['B'].reshape(-1, 3)[h['bones'].index('upperarm_' + q)] for q in 'lr'], h.get('edge', .025)); k = hid[I].sum(1); keep = ~((k == 3) | (k == 2) & (abs(P[I].mean(1)[:, 0]) > .1) & (a['R'][I] == 0).all(1)); a['I'] = I[keep].reshape(-1).copy(); return int((~keep).sum())
 
 if __name__ == '__main__':
     for f in ([f'data/cache/human/{n}.bin' for n in sys.argv[1:]] or sorted(glob.glob('data/cache/human/*.bin'))):  # figurer utan ansiktsrörelser (gamla) hoppas över

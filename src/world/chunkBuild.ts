@@ -1,11 +1,11 @@
 /** Bygger all geometri för ett 500 m-block. Körs i en arbetartråd (och i testerna). */
 import earcut from 'earcut';
 import { M, P, TREE, type Packed } from './format';
-import { CHUNK } from '../core/geo'; import { Geo, type GeoData, type Pt, area2, inRing, mulberry } from './meshbuild'; import { type CityBit, details, type GlyphW, type Hus } from './detail'; import type { AutoRow, Chain } from './auto';
+import { CHUNK } from '../core/geo'; import { Geo, type GeoData, type Pt, area2, inRing, mulberry } from './meshbuild'; import { type CityBit, details, type GlyphW, type Hus } from './detail'; import type { AutoRow, Chain } from './auto'; import { CITY } from '../core/cities'; import spann from '../data/spann.json'; import { stadshus } from './stadshus';
 
 export interface ChunkOut {
   key: string; lo: number; hi: number; h: Float32Array; urban: boolean; strip: boolean; dt: boolean;
-  ground: GeoData; decal?: GeoData; build?: GeoData; water?: GeoData; kit?: GeoData; text?: GeoData; wires?: Int32Array | undefined; props: Float32Array; trees: Float32Array; light: Float32Array; /** Ljusfältet som halvflyttal, klart att skickas till grafikkortet. */ half?: Uint16Array; buildings: BInfo[]; solids: Float32Array; surf?: Uint8Array | undefined; decks: Float32Array; waters: { y: number; b: number; r: Pt[] }[];
+  ground: GeoData; decal?: GeoData; build?: GeoData; water?: GeoData; kit?: GeoData; text?: GeoData; /** Räcken, brandtrappor, staket. */ iron?: GeoData | undefined; /** Reklamskärmar. */ led?: GeoData | undefined; wires?: Int32Array | undefined; props: Float32Array; trees: Float32Array; light: Float32Array; /** Ljusfältet som halvflyttal, klart att skickas till grafikkortet. */ half?: Uint16Array; buildings: BInfo[]; solids: Float32Array; surf?: Uint8Array | undefined; decks: Float32Array; waters: { y: number; b: number; r: Pt[] }[];
 }
 /** f = väggen (kantnummer) som vetter mot gatan, -1 om ingen. */
 export interface BInfo { t: number; h: number; y: number; r: Pt[]; f?: number }
@@ -24,7 +24,7 @@ export function buildChunk(key: string, d: Packed, lod = 0, doors: number[][] = 
     return (H[o]! * (1 - u) + H[o + 1]! * u) * (1 - v) + (H[o + NG]! * (1 - u) + H[o + NG + 1]! * u) * v;
   };
   const nAt = (x: number, z: number): [number, number, number] => { const e = 7, gx = (hAt(x + e, z) - hAt(x - e, z)) / (Math.min(500, x + e) - Math.max(0, x - e)), gz = (hAt(x, z + e) - hAt(x, z - e)) / (Math.min(500, z + e) - Math.max(0, z - e)), l = 1 / Math.hypot(gx, 1, gz); return [-gx * l, l, -gz * l]; };
-  const G = new Geo(), D = new Geo(4), B = new Geo(4), W = new Geo();
+  const G = new Geo(), D = new Geo(4), B = new Geo(4), W = new Geo(), J = new Geo(), Y = new Geo();
   const light = new Float32Array(LFN * LFN * 4); const lamp = (x: number, z: number, r: number, c: readonly [number, number, number], y: number, hgt = 8) => {
     const R = Math.ceil(r / 2), ix = Math.floor(x / 2), iz = Math.floor(z / 2);
     for (let j = Math.max(0, iz - R); j <= Math.min(LFN - 1, iz + R); j++) for (let i = Math.max(0, ix - R); i <= Math.min(LFN - 1, ix + R); i++) {
@@ -70,7 +70,7 @@ export function buildChunk(key: string, d: Packed, lod = 0, doors: number[][] = 
     for (let k = 0; k < pr[i]!; k++) { const n = pc[ri++]!, r: Pt[] = []; for (let j = 0; j < n; j++, vi++) r.push([pv[vi * 2]! * S, pv[vi * 2 + 1]! * S]); rings.push(r); }
     raster(rings, m);
     if (m === M.POOL || m === M.WATER) {
-      let mn = 1e9; for (const p of rings[0]!) mn = Math.min(mn, hAt(p[0], p[1])); const big = Math.abs(area2(rings[0]!)) > 3e6; const wy = mn + (m === M.POOL ? -.02 : big ? .05 : -.35), by = wy - (m === M.POOL ? 1.6 : 2.5);
+      let mn = 1e9; for (const p of rings[0]!) mn = Math.min(mn, hAt(p[0], p[1])); const big = Math.abs(area2(rings[0]!)) > 3e6, hav = m === M.WATER && CITY.sea !== null && mn < CITY.sea + 3.2; const wy = hav ? CITY.sea! : mn + (m === M.POOL ? -.02 : big ? .05 : -.35), by = wy - (m === M.POOL ? 1.6 : hav ? 6 : 2.5);
       waters.push({ y: wy, b: by, r: rings[0]! }); surface(W, rings, () => wy, m, 50, true); surface(G, rings, () => by, m === M.POOL ? M.POOL : M.DIRT, 50, true);
       const lake = m === M.WATER && Math.abs(area2(rings[0]!)) > 6e4; for (const r of rings) skirt(r, (x, z) => hAt(x, z) + CAP, () => by, m === M.POOL ? M.CONC : lake ? M.DIRT : M.CURB); continue;
     }
@@ -150,6 +150,8 @@ export function buildChunk(key: string, d: Packed, lod = 0, doors: number[][] = 
   // ------------------------------------------------------------ broar och gångbroar
   /** Leder trappan upp någonstans? Kartans småtrappor där marken är plan i vår höjddata blir annars räcken utan steg mitt på ett torg. */
   const climbs = (q: [number, number, number][]): boolean => { let L = 0, lo = 1e9, hi = -1e9; q.forEach((p, i) => { lo = Math.min(lo, p[2]); hi = Math.max(hi, p[2]); if (i) L += Math.hypot(p[0] - q[i - 1]![0], p[1] - q[i - 1]![1]); }); return hi - lo > .3 && (hi - lo) / Math.max(1, L) > .1 || q.some(p => p[2] - hAt(p[0], p[1]) > .8); };
+  /** Hänger körbanan i kablar här (de stora broarna)? Då står inga pelare under. */
+  const SP = (spann as unknown as Record<string, number[][]>)[CITY.id] ?? [], [kx, kz] = key.split('_').map(Number) as [number, number]; const hanger = (x: number, z: number): boolean => SP.some(([X, Z, ux, uz, L]) => { const dx = x + kx * CHUNK - X!, dz = z + kz * CHUNK - Z!; return Math.abs(dx * ux! + dz * uz!) < L! - 8 && Math.abs(dz * ux! - dx * uz!) < 26; });
   const deck = (q: [number, number, number][], w: number, kind: number) => { // kind 0 väg, 1 gångbro, 2 trappa, 3 rulltrappa
     const Q = q, hw = w / 2, th = kind === 0 ? 1.35 : .55, top = kind === 0 ? M.ROAD : M.CONC; const L: Pt[] = [], R: Pt[] = [], Y: number[] = [], V: number[] = [];
     strips(Q, hw, (l, r, y, v) => { L.push(l); R.push(r); Y.push(y + (kind ? .15 : 0)); V.push(v); });
@@ -163,7 +165,7 @@ export function buildChunk(key: string, d: Packed, lod = 0, doors: number[][] = 
         const bw = kind === 0 ? .32 : .06, bh = kind === 0 ? .86 : 1.12, mx = (A[0] + E[0]) / 2 - nx * (bw / 2 + .05), mz = (A[1] + E[1]) / 2 - nz * (bw / 2 + .05); if (rise > .5 || kind) { const i1 = G.n, rot = Math.atan2(tx, tz); G.box(mx, Math.min(y0, y1), mz, bw, bh, tl + .06, rot, kind === 0 ? M.BARRIER : M.METAL); for (let c = i1; c < G.n; c++) { const px = G.pos[c * 3]! - mx, pz = G.pos[c * 3 + 2]! - mz, t = .5 + (px * tx + pz * tz) / (tl * tl); G.pos[c * 3 + 1]! += (y0 + (y1 - y0) * t) - Math.min(y0, y1); } } };
       side(l0, l1, 1); side(r0, r1, -1);
       const j = G.n; for (const [p, y] of [[l0, y0], [r0, y0], [r1, y1], [l1, y1]] as const) G.v(p[0], y - th, p[1], 0, -1, 0, p[0], p[1], M.CONC); G.q(j, j + 3, j + 2, j + 1);
-      if (rise > 3.2 && rise < 75 && (i % 2 === 1) && inside(l0[0], l0[1])) { const mx = (l0[0] + r0[0]) / 2, mz = (l0[1] + r0[1]) / 2, tx = l1[0] - l0[0], tz = l1[1] - l0[1], rot = Math.atan2(tx, tz); const onRoad = roadPolys.some(p => inRing(mx, mz, p[0]!) && !p.slice(1).some(h => inRing(mx, mz, h))); if (!onRoad) { const g = hAt(mx, mz) - .5; if (kind === 0) { G.box(mx, y0 - th - 1.3, mz, Math.min(w * .9, 30), 1.3, 1.6, rot, M.CONC); const c = Math.max(1, Math.round(w / 9)); for (let k = 0; k < c; k++) { const u = (k - (c - 1) / 2) * w * .7 / Math.max(1, c - 1 || 1); G.box(mx + Math.cos(rot) * u, g, mz - Math.sin(rot) * u, 1.3, y0 - th - 1.2 - g, 1.3, rot, M.CONC); } } else G.box(mx, g, mz, .7, y0 - th - g, .7, rot, M.CONC); } }
+      if (rise > 3.2 && rise < 75 && (i % 2 === 1) && inside(l0[0], l0[1]) && !hanger(l0[0], l0[1])) { const mx = (l0[0] + r0[0]) / 2, mz = (l0[1] + r0[1]) / 2, tx = l1[0] - l0[0], tz = l1[1] - l0[1], rot = Math.atan2(tx, tz); const onRoad = roadPolys.some(p => inRing(mx, mz, p[0]!) && !p.slice(1).some(h => inRing(mx, mz, h))); if (!onRoad) { const g = hAt(mx, mz) - .5; if (kind === 0) { G.box(mx, y0 - th - 1.3, mz, Math.min(w * .9, 30), 1.3, 1.6, rot, M.CONC); const c = Math.max(1, Math.round(w / 9)); for (let k = 0; k < c; k++) { const u = (k - (c - 1) / 2) * w * .7 / Math.max(1, c - 1 || 1); G.box(mx + Math.cos(rot) * u, g, mz - Math.sin(rot) * u, 1.3, y0 - th - 1.2 - g, 1.3, rot, M.CONC); } } else G.box(mx, g, mz, .7, y0 - th - g, .7, rot, M.CONC); } }
     }
   };
   const lines = (b?: Int32Array, v?: Int32Array, w = 4) => { const r: { h: number[]; q: [number, number, number][] }[] = []; if (!b || !v) return r; let k = 0; const ni = w === 13 ? 8 : 2; for (let i = 0; i < b.length; i += w) { const q: [number, number, number][] = []; for (let j = 0; j < b[i + ni]!; j++, k++) q.push([v[k * 3]! * S, v[k * 3 + 1]! * S, lo + v[k * 3 + 2]! * S]); r.push({ h: [...b.subarray(i, i + w)], q }); } return r; };
@@ -216,9 +218,9 @@ export function buildChunk(key: string, d: Packed, lod = 0, doors: number[][] = 
     for (const q of cell.values()) { if (q.length < 5) continue; const n = q.length; let mx = 0, mz = 0; for (const i of q) { mx += props[i + 1]! / n; mz += props[i + 3]! / n; } q.sort((a, b) => Math.hypot(props[a + 1]! - mx, props[a + 3]! - mz) - Math.hypot(props[b + 1]! - mx, props[b + 3]! - mz)); for (const i of q.slice(0, 6)) { const r = props[i + 4]!, s = Math.sin(r), c = Math.cos(r), x = props[i + 1]! + s * 2.75 + c * 1.35, z = props[i + 3]! + c * 2.75 - s * 1.35; if (x < 1 || z < 1 || x > 499 || z > 499 || on.some(o => Math.hypot(o[0] - x, o[1] - z) < 27) || wide(x, z, .5) || front(x, z, .5) || q.some(j => Math.hypot(props[j + 1]! - x, props[j + 3]! - z) < 1.5) || hus.some(h => inRing(x, z, h.rings[0]!))) continue; on.push([x, z]); props.push(P.LAMP2, x, hAt(x, z) + CAP, z, r, 0); lamp(x + s * 2, z + c * 2, 44, [.024, .024, .023], 0, 16); break; } } }
   const tr = a.tr as Int32Array | undefined, tl: number[] = [];
   if (tr) for (let i = 0; i < tr.length; i += 5) { const x = tr[i + 1]! * S, z = tr[i + 2]! * S; if (front(x, z, .5) || road(x, z)) continue; tl.push(tr[i]!, x, hAt(x, z) + CAP - .04, z, tr[i + 3]! / 100 + Math.floor(tr[i + 4]! / 64) * 10); if (strip && tr[i] === TREE.PALM) lamp(x, z, 7, [.03, .023, .013], 0, 2.2); }
-  const ex = details({ lod, urban, cx, cz, B, G, hAt, lamp, solids, props, hus, road, front, x: extra, city, W: glyph, blades, auto: AU.filter(r => r[7]), chains });
+  const ex = details({ lod, urban, cx, cz, B, G, hAt, lamp, solids, props, hus, road, front, x: extra, city, W: glyph, blades, auto: AU.filter(r => r[7]), chains, stad: a.hb ? (K, T) => stadshus(a, { lod, nyc: CITY.id !== 'la', cx, cz, B, I: J, Y, led: CITY.led ?? [], K, T, hAt, road, lamp, solids, infos, cuts, skip: blocks }) : undefined });
   const trees = new Float32Array(tl); let hi = -1e9; for (const y of H) hi = Math.max(hi, y); for (let i = 3; i < light.length; i += 4) { const k = (i - 3) / 4; light[i] = hAt((k % LFN) * 2 + 1, Math.floor(k / LFN) * 2 + 1); }
-  return { key, lo, hi, h: H, urban, strip, dt, ground: G.out(), decal: D.n && !lod ? D.out(lag) : undefined, build: B.n ? B.out() : undefined, water: W.n ? W.out() : undefined, kit: ex.kit.n ? ex.kit.out() : undefined, text: ex.text.n ? ex.text.out() : undefined, wires: extra?.a.pw as Int32Array | undefined, props: new Float32Array(props), trees, light, buildings: infos, solids: new Float32Array(solids), surf, decks: new Float32Array(decks), waters };
+  return { key, lo, hi, h: H, urban, strip, dt, ground: G.out(), decal: D.n && !lod ? D.out(lag) : undefined, build: B.n ? B.out() : undefined, water: W.n ? W.out() : undefined, kit: ex.kit.n ? ex.kit.out() : undefined, text: ex.text.n ? ex.text.out() : undefined, iron: J.n ? J.out() : undefined, led: Y.n ? Y.out() : undefined, wires: extra?.a.pw as Int32Array | undefined, props: new Float32Array(props), trees, light, buildings: infos, solids: new Float32Array(solids), surf, decks: new Float32Array(decks), waters };
 }
 
 const DOORH = 3.7;

@@ -116,7 +116,7 @@ def graph(n, dem):
     use = defaultdict(int)
     for w in n.ways:
         ks = [key(q) for q in w['p']]; w['k'] = ks
-        for i, k in enumerate(ks): use[k] += 1 if 0 < i < len(ks) - 1 else 1
+        for i, k in enumerate(ks): use[k] += 2 if w.get('del') else 1   # del: höga broar delas i korta bitar så att de kan välva sig
         use[ks[0]] += 1; use[ks[-1]] += 1            # ändpunkter är alltid noder
     nodes = {}; pos = []; E_ = []
     def nid(k, q):

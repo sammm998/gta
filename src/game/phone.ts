@@ -1,11 +1,12 @@
 /** Telefonen (T), vinka (G) och polissirenen (J). */
+import { CITIES, CITY, VEGAS } from '../core/cities'; import { TOWNS } from './travel';
 import { BLUE } from './blue'; import { dist } from './gps'; import type { Game } from './game'; import type { Choice } from '../ui/panel'; import type { OwnCar } from './store'; import * as P from '../anim/pose'; import { usd } from './store'; import { RACES } from './races'; import type { Driver } from './traffic';
-const wrap = (a: number): number => Math.atan2(Math.sin(a), Math.cos(a)), FEE = 80, two = (n: number) => String(Math.floor(n)).padStart(2, '0'), SKY: Record<string, string> = { klart: 'Done', moln: 'Cloudy', regn: 'Rain', damm: 'Sandstorm' };
+const wrap = (a: number): number => Math.atan2(Math.sin(a), Math.cos(a)), FEE = 80, two = (n: number) => String(Math.floor(n)).padStart(2, '0'), SKY: Record<string, string> = { klart: 'Clear', moln: 'Cloudy', regn: 'Rain', damm: 'Sandstorm' };
 export class Phone {
   private wt = 0; private cab: Driver | null = null; private cabT = 0; private asked = false;
   constructor(readonly g: Game) { g.player.post = (T, dt) => { if (this.wt > 0) { this.wt -= dt; const t = 1.7 - this.wt, s = Math.sin(t * 13) * 20, r = g.player.fig.rig; P.arm(r, T, 'r', 26, 142, 0, 34 + s, 0); P.hand(r, T, 'r', .04); P.addB(r, T, 'head', -4, 6, 0); } }; }
   /** Grader ute, Celsius. */
-  get temp(): number { const h = this.g.eng.hour, k = this.g.wx.now; return Math.round(31 + 7 * Math.cos((h - 16) / 24 * 2 * Math.PI) - (k === 'regn' ? 8 : k === 'moln' ? 3 : 0)); }
+  get temp(): number { const h = this.g.eng.hour, k = this.g.wx.now; return Math.round((CITY.id === 'nyc' ? 23 : CITY.id === 'la' ? 21 : 31) + (VEGAS ? 7 : 4.5) * Math.cos((h - 16) / 24 * 2 * Math.PI) - (k === 'regn' ? 8 : k === 'moln' ? 3 : 0)); }
   update(dt: number): void {
     const g = this.g, I = g.input, p = g.player; if (dt <= 0) return; const free = !g.panel.open && !g.modal && !g.cutscene && g.state === 'play';
     if (free && I.pressed('phone')) { I.eat('phone'); this.open(); return; } if (free && I.pressed('wave') && p.mode === 'foot' && this.wt <= 0) { I.eat('wave'); this.wave(); }
@@ -23,6 +24,7 @@ export class Phone {
     const L: Choice[] = []; if (R) L.push({ label: R.m.job ? 'End your shift' : R.m.side ? 'Quit the race' : 'Cancel the mission', info: R.m.title, tone: 'fara', run: () => { g.panel.close(); g.missions.quit(); } }); else if (m) L.push({ label: m.title, info: `${m.who} is waiting. ${m.at.name}`, right: 'Show me the way', run: () => go(m.at.x, m.at.z, m.at.name) }, ...(m.far || Math.hypot(m.at.x - g.player.pos.x, m.at.z - g.player.pos.z) > 1500 ? [{ label: `Ask ${m.who} to pick you up`, info: 'You ride straight to the meeting point', off: g.wanted > 0 || g.player.mode !== 'foot' || g.inside.inside, run: () => { g.panel.close(); void g.missions.lift(); } }] : []));
     L.push({ label: 'Neon Market', info: 'Cars, homes, weapons, aircraft', run: () => { g.panel.close(); g.market.open(); } }); L.push({ label: 'Work', info: 'Drive a taxi or deliver food', run: () => g.jobs.menu(() => this.open()) }); L.push({ label: 'Messages', info: n ? g.missions.smsLog[0]!.text.slice(0, 46) + (g.missions.smsLog[0]!.text.length > 46 ? '…' : '') : 'None yet', right: String(n), off: !n, run: () => this.sms() }, { label: 'Call Gus: bring my car', info: 'He parks it at the nearest curb', right: usd(FEE), off: !this.garage().length || !!R || g.inside.inside || g.wanted > 0, run: () => this.cars() }, { label: 'Races', info: `${RACES.filter(r => g.races.medal(r) > 0).length} of ${RACES.length} with a medal`, run: () => this.races(go) }, { label: 'Map', info: 'Places, directions and taxi', run: () => { g.panel.close(); g.openMap(); } });
     if (g.store.has('kamera')) L.push({ label: 'Camera', info: 'Take a picture', off: g.player.mode !== 'foot', run: () => { g.panel.close(); g.bag.use('kamera'); } });
+    L.push({ label: 'Flights', info: `To ${TOWNS.filter(k => k !== CITY.id).map(k => CITIES[k].name).join(' and ')}`, run: () => g.travel.page(() => this.open()) });
     g.panel.show({ title: 'Phone', sub: `${two(g.eng.hour)}:${two(g.eng.hour % 1 * 60)}, day ${g.store.d.day}. ${SKY[g.wx.now]}, ${this.temp}°.`, list: L });
   }
   private sms(): void { const g = this.g; g.panel.show({ title: 'Messages', list: [...g.missions.smsLog.map(s => ({ label: s.from, info: s.text, right: `${two(s.hour)}:${two(s.hour % 1 * 60)}`, run: () => {} })), { label: 'Back', run: () => this.open() }] }); }

@@ -1,6 +1,7 @@
 """Bygger människor ur MakeHuman/MPFB:s grundpaket (CC0): kropp ur formmål, kläder, hår, skelett och en gemensam texturatlas.
 python tools/assets/human.py <sökväg till paketen> [namn ...]  ->  data/cache/human/{namn}.bin + _c.png (färg+alfa) + _n.png (normal xy, råhet).
-Sedan: node tools/assets/pack_humans.mjs  ->  public/models/human/"""
+Sedan: node tools/assets/pack_humans.mjs  ->  public/models/human/
+TEX=512 = snabbt prov av formen (10 s, grova bilder), NAMN=prov = skriv till ett annat namn."""
 import sys, os, json, gzip, re, colorsys, numpy as np; from PIL import Image, ImageDraw, ImageFilter
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '../map')); from build_bin import Bin; sys.path.insert(0, os.path.dirname(__file__)); import garment as sy, garment2 as s2; from ao import ao, spread, decal
 PK = sys.argv[1]; HI = os.environ.get('HI', PK + '/../dl/ara/package/assets/textures')  # samma bilder i full storlek: npm ara3d-data 1.4.0 (CC0), textures/
@@ -123,7 +124,7 @@ for i in BODY:
 # Ansiktets rörelser: hopp i meter vid full styrka (samma tal i src/gfx/figures.ts)
 FACE = dict(blink=(.02, {'eye-left-closure': 1, 'eye-right-closure': 1}), jaw=(.045, {'mouth-open': 1}), smile=(.02, {'mouth-corner-puller': .72, 'mouth-retraction': .35, 'mouth-elevation': .15, 'eye-left-slit': .25, 'eye-right-slit': .25}), brow=(.012, {'eyebrows-left-inner-up': 1, 'eyebrows-right-inner-up': 1, 'eyebrows-left-up': .8, 'eyebrows-right-up': .8, 'eyebrows-left-extern-up': .3, 'eyebrows-right-extern-up': .3}))
 def build(name, s):
-    S = s.get('tex', 1024); H = S // 2; A = np.zeros((2 * S, 2 * S, 4), np.float32); N = np.zeros((2 * S, 2 * S, 3), np.float32); N[..., :2] = .5; N[..., 2] = .8; A[..., 3] = 1
+    S = int(os.environ.get('TEX', s.get('tex', 1024))); H = S // 2; A = np.zeros((2 * S, 2 * S, 4), np.float32); N = np.zeros((2 * S, 2 * S, 3), np.float32); N[..., :2] = .5; N[..., 2] = .8; A[..., 3] = 1
     P = body(s); parts = []; dele = np.zeros(len(V), bool); fl = P[BODY and sorted({v for f in BODY for v in F[f]})]; y0 = fl[:, 1].min(); sc = s['cm'] / 100 / (fl[:, 1].max() - y0)
     def put(x, y, z, c, n, r):  # lägger en bild i atlasen
         A[y:y + z, x:x + z] = c
@@ -131,7 +132,7 @@ def build(name, s):
         N[y:y + z, x:x + z, 2] = r
     def place(uv, x, y, z): q = np.clip(uv, .002, .998); return np.stack([(x + q[:, 0] * z) / (2 * S), (y + (1 - q[:, 1]) * z) / (2 * S)], 1)
     # hud: finporer ur bildens högfrekvens
-    Z = 2048; sk = img(f"{MH}/skins/{s['skin']}", Z); sk[..., 3] = 1; tone = np.array(s.get('tone', [1, 1, 1])); u8 = Image.fromarray((np.clip(sk[..., :3], 0, 1) * 255).astype(np.uint8)); bl = np.asarray(u8.filter(ImageFilter.GaussianBlur(Z / 500)), np.float32) / 255; sk[..., :3] += (sk[..., :3] - bl) * .6  # skärpa
+    Z = min(2048, S * 2) if 'TEX' in os.environ else 2048; sk = img(f"{MH}/skins/{s['skin']}", Z); sk[..., 3] = 1; tone = np.array(s.get('tone', [1, 1, 1])); u8 = Image.fromarray((np.clip(sk[..., :3], 0, 1) * 255).astype(np.uint8)); bl = np.asarray(u8.filter(ImageFilter.GaussianBlur(Z / 500)), np.float32) / 255; sk[..., :3] += (sk[..., :3] - bl) * .6  # skärpa
     nz, n2, n3 = np.moveaxis(flecks(Z), -1, 0); sk[..., :3] *= 1 + nz[..., None] * [.10, .17, .19] + n2[..., None] * [.05, .09, .10]  # fläckig hudton
     sk[..., :3] = np.clip(sk[..., :3] * tone, 0, 1); L = lum(sk); b = np.asarray(Image.fromarray((L * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(Z / 380)), np.float32) / 255; h = np.clip((L - b) * 5, -1, 1) + n3 * .5 + n2 * .25
     n = np.stack([.5 - np.gradient(h, axis=1) * .6, .5 + np.gradient(h, axis=0) * .6], -1).clip(0, 1); rough = np.clip(.52 - (L - b) * .8, .36, .7)
@@ -148,10 +149,10 @@ def build(name, s):
     def sew(c, C, N_, ro, m, reg, slot):
         x, y = slot; m3 = m[..., None]; A[y:y + S, x:x + S] = np.where(m3, C, A[y:y + S, x:x + S]); N[y:y + S, x:x + S, :2] = np.where(m3, N_ if N_ is not None else .5, N[y:y + S, x:x + S, :2]); N[y:y + S, x:x + S, 2] = np.where(m, ro, N[y:y + S, x:x + S, 2]); parts.append((c.p, c.w, c.tri.tolist(), c.tt.tolist(), place(c.uv, x, y, S), np.full(len(c.p), reg, np.uint8), None))
     ix = lambda f: np.array([i for i, b_ in enumerate(ORD) if f(b_)]); arm = ix(lambda b_: b_.startswith(('lowerarm', 'hand', 'thumb', 'index', 'middle', 'ring', 'pinky')) or b_ in ('head', 'neck_01')); far = ix(lambda b_: b_.startswith(('upperarm', 'lowerarm', 'hand', 'thumb', 'index', 'middle', 'ring', 'pinky')))
-    hem = last = None; last_tuck = False
+    hem = last = None; last_tuck = False; edge = .025
     for it in s.get('sew', []):
         k, a = it[0], it[1] if len(it) > 1 else {}
-        if k == 'tank': c, *o = sy.tank(P, W, VT, bf, bt, JJ, S, ix(lambda b_: b_.startswith(('lowerarm', 'hand', 'thumb', 'index', 'middle', 'ring', 'pinky')) or b_ == 'head'), **a); sew(c, *o, 1, (S, 0)); dele |= (c.field(P, W) > .28) & ((W[:, far].sum(1) < .3) | (P[:, 1] > JJ['upperarm_l'][1] - 1.7))
+        if k == 'tank': c, *o = sy.tank(P, W, VT, bf, bt, JJ, S, ix(lambda b_: b_.startswith(('lowerarm', 'hand', 'thumb', 'index', 'middle', 'ring', 'pinky')) or b_ == 'head'), **a); sew(c, *o, 1, (S, 0)); edge = .05; dele |= (c.field(P, W) > .62) & ((W[:, far].sum(1) < .3) | (P[:, 1] > JJ['upperarm_l'][1] - 1.7))
         elif k == 'shorts': c, *o = sy.shorts(P, W, VT, bf, bt, JJ, S, far, **a); sew(c, *o, 2, (S, S)); dele |= c.field(P, W) > .5
         elif k == 'cap': c, *o, under = sy.cap(P, W, VT, bf, bt, JJ, hb, S, **a); sew(c, *o, 7, (S, 0)); dele |= (c.field(P, W) > .3)
         elif k == 'capf':  # keps med skärmen fram: samma keps, kroppen vänd ett halvt varv
@@ -215,8 +216,8 @@ def build(name, s):
     q0 = q; px = np.full((2 * S, 2 * S), -1.); ok = ~np.isin(cR[cI[:, 0]], (4, 6)); spread(px, cU * (2 * S) - .5, cI[ok], q, 2 * S); px = np.where(px < 0, 1, px); q = np.asarray(Image.fromarray((px * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(S / 700)), np.float32) / 255; mc, (mq, mp) = P[CUBE['joint-mouth']].mean(0), (np.ones(len(cP)), cP / sc + [0, y0, 0]); lipz = P[[v for v in SKINUV if abs(P[v, 0]) < .1 and abs(P[v, 1] - mc[1] + .35) < .12]][:, 2].max(); inne = (cR == 0) & (np.abs(mp[:, 0]) < .42) & (np.abs(mp[:, 1] - mc[1] + .3) < .42) & (mp[:, 2] < lipz - .13) & (q0 < .10); mq[inne] = .22; pm = np.full((2 * S, 2 * S), -1.); spread(pm, cU * (2 * S) - .5, cI[cR[cI[:, 0]] == 0], mq, 2 * S); A[..., :3] *= np.where(pm < 0, 1, pm)[..., None].astype(np.float32); print('munhåla', inne.sum())
     reg = np.full((2 * S, 2 * S), .72, np.float32); reg[:S, :S] = .5; reg[S + H:S + H + H // 2, :H // 2] = .28; reg[S + H:S + H + H // 2, H // 2:H] = .40; q = np.clip(q * 1.12, .12, 1) ** 1.05; k = (1 - reg * (1 - q))[..., None]; A[..., :3] *= np.where((np.arange(2 * S)[:, None] < S) & (np.arange(2 * S)[None] < S), 1, 0)[..., None] * (k ** np.array([.72, 1.05, 1.1]) - k) + k
     J, T = joints(P); b = Bin(); b.put('P', np.concatenate(oP).astype(np.float32)); b.put('N', np.concatenate(oN).astype(np.float32)); b.put('U', np.concatenate(oU).astype(np.float32)); b.put('J', np.concatenate(oJ).astype(np.uint8)); b.put('W', np.concatenate(oW).clip(0, 255).astype(np.uint8)); b.put('R', np.concatenate(oR)); mm = np.concatenate(oM); print(name, 'ansiktsrörelser', np.abs(mm.reshape(-1, 4, 3)).max((0, 2)).round(2)); b.put('M', np.round(mm.clip(-1, 1) * 127).astype(np.int8)); b.put('I', np.concatenate(oI).astype(np.uint32)); b.put('B', ((J - [0, y0, 0]) * sc).astype(np.float32)); b.put('T', ((T - [0, y0, 0]) * sc).astype(np.float32))
-    b.save(f'{OUT}/{name}.bin', bones=ORD, parent=[ORD.index(RIG[x]['parent']) if RIG[x]['parent'] else -1 for x in ORD], gender=s['g'], hero=bool(s.get('hero')), lods=s.get('lods', [14000, 4500, 1200])); Image.fromarray((A * 255).clip(0, 255).astype(np.uint8)).save(f'{OUT}/{name}_c.png', compress_level=1); Image.fromarray((N * 255).clip(0, 255).astype(np.uint8)).save(f'{OUT}/{name}_n.png', compress_level=1); print(name, base, 'hörn', len(np.concatenate(oI)) // 3, 'trianglar', flush=True)
+    b.save(f'{OUT}/{name}.bin', bones=ORD, parent=[ORD.index(RIG[x]['parent']) if RIG[x]['parent'] else -1 for x in ORD], gender=s['g'], hero=bool(s.get('hero')), edge=edge, lods=s.get('lods', [14000, 4500, 1200])); Image.fromarray((A * 255).clip(0, 255).astype(np.uint8)).save(f'{OUT}/{name}_c.png', compress_level=1); Image.fromarray((N * 255).clip(0, 255).astype(np.uint8)).save(f'{OUT}/{name}_n.png', compress_level=1); print(name, base, 'hörn', len(np.concatenate(oI)) // 3, 'trianglar', flush=True)
     from trim import read, write, trim; h_, a_ = read(f'{OUT}/{name}.bin'); trim(h_, a_); write(f'{OUT}/{name}.bin', h_, a_)  # hud under kläderna
 from human_list import LIST
 if __name__ == '__main__':
-    for n in sys.argv[2:] or LIST: build(n, LIST[n])
+    for n in sys.argv[2:] or LIST: build(os.environ.get('NAMN', n), LIST[n])

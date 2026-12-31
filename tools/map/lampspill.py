@@ -5,7 +5,7 @@ Rad (int16): kvarter x, z, läge x, z i decimeter räknat från det kvarterets h
 import glob, gzip, json, math, os
 import numpy as np
 from config import *
-OUT = f'{ROOT}/public/world'; S = 50
+from config import OUT; S = 50
 
 
 def main():

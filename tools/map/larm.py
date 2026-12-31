@@ -1,11 +1,11 @@
 """Var utryckningsfordon står: framför brandstationerna, och på parkeringarna vid sjukhus och polisstationer.
-Skriver src/game/depots.ts. python tools/map/larm.py   (körs om bara om kartan ändras)"""
+Skriver src/data/brand.json. STAD=nyc python tools/map/larm.py   (körs om bara om kartan ändras)"""
 import json, math, pickle, sys
 import numpy as np, pyarrow.parquet as pq, shapely
 from shapely import STRtree
 from shapely.geometry import LineString, Point, Polygon
 from config import *
-dem, n, bl, *_ = pickle.load(open(f'{ROOT}/data/cache/prep.pkl', 'rb')); B = [b[10] for b in bl]; T = STRtree(B); V = n.ways
+dem, n, bl, *_ = pickle.load(open(f'{ROOT}/data/cache/' + ('' if STAD == 'vegas' else STAD + '/') + 'prep.pkl', 'rb')); B = [b[10] for b in bl]; T = STRtree(B); V = n.ways
 E = [(LineString(e['q']), V[e['w']]) for e in n.edges if not V[e['w']]['tunnel'] and len(e['q']) > 1]; ET = STRtree([g for g, _ in E])
 P = pq.ParquetFile(f'{RAW}/ov_building.parquet').read(columns=['class', 'name', 'wkb']).to_pydict(); st = []
 for k, nm, w in zip(P['class'], P['name'], P['wkb']):
@@ -30,4 +30,4 @@ for g in st:
     for q in best[1:]:
         if len(take) < 2 and abs(q[3] - s[3]) < .1 and 4.4 < math.hypot(q[1] - s[1], q[2] - s[2]) < 9: take.append(q)
     out.append([[round(q[1], 1), round(q[2], 1), round(q[3], 2)] for q in take]); print(round(g.centroid.x), round(g.centroid.y), out[-1], round(s[0]))
-open(f'{ROOT}/src/game/depots.ts', 'w').write('/** Brandstationernas uppställningsplatser: x, z, riktning. Skapad av tools/map/larm.py ur OpenStreetMap. */\nexport const FIRE: [number, number, number][][] = ' + json.dumps(out, separators=(',', ':')) + ';\n'); print(len(out), 'stationer')
+F = f'{ROOT}/src/data/brand.json'; J = json.load(open(F)); J[STAD] = out; json.dump(J, open(F, 'w'), separators=(',', ':')); print(len(out), 'stationer')

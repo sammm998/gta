@@ -1,4 +1,4 @@
-import { BackSide, Color, DirectionalLight, Mesh, MeshBasicNodeMaterial, PMREMGenerator, Scene, SphereGeometry, Vector3, WebGPURenderer, type RenderTarget } from 'three/webgpu';
+import { CITY } from '../core/cities'; import { BackSide, Color, DirectionalLight, Mesh, MeshBasicNodeMaterial, PMREMGenerator, Scene, SphereGeometry, Vector3, WebGPURenderer, type RenderTarget } from 'three/webgpu';
 import { clean } from '../gfx/clean'; import { now as atOnce } from '../gfx/live';
 import { renderGroup, Fn, clamp, dot, exp, float, floor, fract, fog, max, mix, mx_noise_float, normalize, positionLocal, pow, sin, smoothstep, step, uniform, vec2, vec3, vec4 } from 'three/tsl';
 import { sunPosition, sunVector } from '../core/geo';
@@ -45,7 +45,7 @@ export class Sky {
         if (!forEnv) {
           const sp = vec2(d.x, d.z).div(d.y.add(1.05)).mul(330); const id = floor(sp); const h = hash2(id);
           const st = smoothstep(.42, .0, fract(sp).sub(.5).length()).mul(step(.9905, h)).mul(hash2(id.add(7)).pow(3)).mul(night).mul(smoothstep(.08, .5, d.y)).mul(cov.oneMinus());
-          c.addAssign(vec3(1, .95, .88).mul(st).mul(.012));
+          c.addAssign(vec3(1, .95, .88).mul(st).mul(CITY.dry > .9 ? .012 : .0022));
           // solskiva + aureol
           const disc = smoothstep(.99994, .999965, sd); c.addAssign(vec3(G.sunCol as N).mul(disc).mul(90).mul(cov.oneMinus().pow(3)));
           c.addAssign(vec3(G.sunCol as N).mul(pow(max(sd, 0), 900)).mul(.35).mul(cov.oneMinus()));
@@ -99,7 +99,7 @@ export class Sky {
     const m = Math.max(...sl);
     if (this.elevation > -.012 && m > 1e-4) { this.sun.color.setRGB(sl[0] / m, sl[1] / m, sl[2] / m); this.sun.intensity = m; }
     else { this.sun.color.setRGB(.62, .74, 1); this.sun.intensity = .00035 * (1 - cloud); }
-    const g = .0010 * night * (1 + cloud * .35 + dust * 2); (G.glow.value as Color).setRGB(g * 1.0, g * .62, g * .46);
+    /* storstädernas himmel är mycket ljusare om natten än öknens */ const g = (CITY.dry > .9 ? .0010 : .0034) * night * (1 + cloud * .35 + dust * 2); (G.glow.value as Color).setRGB(g * 1.0, g * .62, g * .46);
     // irradians från himlen -> markreflex och exponering
     let E = [0, 0, 0];
     for (let a = 0; a < 8; a++) for (let e = 0; e < 5; e++) { const el = (e + .5) / 5 * Math.PI / 2, c = sampleLut(lutData, (a + .5) / 8 * Math.PI, el); for (let k = 0; k < 3; k++) E[k]! += c[k]! * Math.sin(el) * Math.cos(el) * (Math.PI / 10) * (2 * Math.PI / 8); }

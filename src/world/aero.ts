@@ -1,4 +1,5 @@
 /** Flygplatser (banor med målning, taxilinjer, ljus), helikopterplattor och bryggor. Data: public/world/aero.json. */
+import { LOCAL } from '../data/stad';
 import { geodata } from '../core/cities';
 import { once } from '../gfx/textures'; import { AdditiveBlending, BufferAttribute, BufferGeometry, CanvasTexture, StaticDrawUsage, Group, InstancedBufferAttribute, InstancedBufferGeometry, InstancedMesh, LinearFilter, LinearMipmapLinearFilter, Matrix4, Mesh, MeshBasicNodeMaterial, MeshStandardNodeMaterial, PlaneGeometry, Quaternion, SRGBColorSpace, Vector3 } from 'three/webgpu';
 import { abs, attribute, cameraPosition, clamp, cross, float, floor, fract, fwidth, length, max, min, mix, normalWorld, normalize, positionGeometry, positionLocal, positionWorld, sin, smoothstep, step, texture, uv, vec2, vec3, vec4 } from 'three/tsl';
@@ -6,7 +7,7 @@ import { G } from '../gfx/globals'; import { cityE, noise, type N } from '../gfx
 interface Data { run: { p: number[]; w: number; ref: string }[]; taxi: { p: number[]; k: number; ref: string }[]; pads: number[][]; piers: { p: number[]; w: number }[]; stands: [number, number, number][] }
 export interface Pad { x: number; z: number; r: number; a: number; y: number; ready: boolean } export interface Runway { x0: number; z0: number; x1: number; z1: number; w: number; L: number; ref: [string, string] } export interface Dock { x: number; z: number; y: number; w: number; a: number; len: number }
 /** Flygfält med namn, för kartan. */
-export const FIELDS: { id: string; name: string; x: number; z: number }[] = [{ id: 'harry', name: 'Harry Reid International', x: 2000, z: 3900 }, { id: 'north', name: 'North Las Vegas Airport', x: -1950, z: -10600 }, { id: 'hend', name: 'Henderson Executive', x: 3460, z: 15800 }, { id: 'nellis', name: 'Nellis Air Force Base', x: 12500, z: -13500 }, { id: 'boulder', name: 'Boulder City Airport', x: 28100, z: 18600 }];
+export const FIELDS: { id: string; name: string; x: number; z: number }[] = LOCAL?.fields ?? [{ id: 'harry', name: 'Harry Reid International', x: 2000, z: 3900 }, { id: 'north', name: 'North Las Vegas Airport', x: -1950, z: -10600 }, { id: 'hend', name: 'Henderson Executive', x: 3460, z: 15800 }, { id: 'nellis', name: 'Nellis Air Force Base', x: 12500, z: -13500 }, { id: 'boulder', name: 'Boulder City Airport', x: 28100, z: 18600 }];
 const lift = (): N => { const p = positionLocal as N; return p.add(vec3(0, length((cameraPosition as N).sub(p)).mul(.0011).min(6), 0)); };
 /** Punktljus som syns på långt håll: banljus, plattor, bryggor. */
 export class Glints {

@@ -51,7 +51,7 @@ def husrader(c, wkb_xz):
 
 # ------------------------------------------------------------------ bredder och broar
 BROAR = {   # namn: (körbanans höjd mitt på, lutning på ramperna)
-    'nyc': {'Brooklyn Bridge': (41, .036), 'Manhattan Bridge': (41, .034), 'Williamsburg Bridge': (41, .033), 'Ed Koch Queensboro Bridge': (40, .038), 'George Washington Bridge': (64, .03), 'Robert F. Kennedy Bridge': (43, .035), 'Kosciuszko Bridge': (29, .035), 'Pulaski Bridge': (13, .035)},
+    'nyc': {'Brooklyn Bridge': (41, .045), 'Manhattan Bridge': (41, .045), 'Williamsburg Bridge': (41, .042), 'Ed Koch Queensboro Bridge': (40, .042), 'George Washington Bridge': (64, .03), 'Robert F. Kennedy Bridge': (43, .04), 'Kosciuszko Bridge': (29, .035), 'Pulaski Bridge': (13, .035)},
     'la': {'6th Street': (13, .04), 'East 4th Street': (12, .04), 'East 1st Street': (12, .04)},
 }.get(STAD, {})
 
@@ -113,6 +113,17 @@ def bredder(n, dem):
     n.bro = bro
 
 
+def valv(t, H, g, y0, y1, s0, s1): return -3.5 * math.log(math.exp(-H / 3.5) + math.exp(-(y0 + g * (t - s0)) / 3.5) + math.exp(-(y1 + g * (s1 - t)) / 3.5))
+
+
+def brohojd(n, x, z):
+    """Körbanans höjd på en av de stora broarna vid (x, z), None om punkten inte ligger på någon."""
+    for h in n.hogbro.values():
+        dx, dz = x - h['c'][0], z - h['c'][1]; s, t = dx * h['u'][0] + dz * h['u'][1], dz * h['u'][0] - dx * h['u'][1]
+        if h['s0'] < s < h['s1'] and abs(t) < 24: return valv(s, h['H'], h['g'], h['y0'], h['y1'], h['s0'], h['s1'])
+    return None
+
+
 def bro(n):
     """Sätter höjden på de stora broarna: ramper upp från land, jämn böj högst mitt över vattnet."""
     n.hogbro = {}
@@ -120,9 +131,9 @@ def bro(n):
         E = [e for e in n.edges if n.ways[e['w']]['bridge'] and n.ways[e['w']]['cid'] <= 11 and n.ways[e['w']]['nm'].startswith(nm)]
         if not E: print('bro saknas:', nm); continue
         K = sorted({k for e in E for k in (e['a'], e['b'])}); P = n.pos[K]; c = P.mean(0); u = np.linalg.svd(P - c)[2][0]; s = (P - c) @ u; s0, s1 = s.min(), s.max(); a = np.argsort(s); y0 = float(np.median(n.y[np.array(K)[a[:2]]])); y1 = float(np.median(n.y[np.array(K)[a[-2:]]]))
-        f = lambda t: -6 * math.log(math.exp(-H / 6) + math.exp(-(y0 + g * (t - s0)) / 6) + math.exp(-(y1 + g * (s1 - t)) / 6))
+        f = lambda t: valv(t, H, g, y0, y1, s0, s1)
         for k, t in zip(K, s): n.y[k] = max(n.y[k], f(t))
-        n.hogbro[nm] = dict(c=c.tolist(), u=u.tolist(), s0=float(s0), s1=float(s1), y0=y0, y1=y1, H=H, topp=float(max(n.y[K]))); print('bro', nm, round(s1 - s0), 'm, högst', round(max(n.y[K]), 1), flush=True)
+        n.hogbro[nm] = dict(g=g, c=c.tolist(), u=u.tolist(), s0=float(s0), s1=float(s1), y0=y0, y1=y1, H=H, topp=float(max(n.y[K]))); print('bro', nm, round(s1 - s0), 'm, högst', round(max(n.y[K]), 1), flush=True)
 
 
 def _rita(dem, g, v, A):
@@ -209,9 +220,27 @@ def props(out, cx, cz, R, RM, rel, U, LU, W_, med, foot, inf, strip, dt, urban, 
         if g[-1].geom_type != 'Point': continue
         x, z = g[-1].x, g[-1].y
         if not inR(x, z): continue
+        if g[1] == 'subway_station': continue
         t = {'street_lamp': P_LAMP, 'fire_hydrant': P_HYDRANT, 'waste_basket': P_BIN, 'bench': P_BENCH, 'bus_stop': P_BUS, 'power_tower': P_TOWER, 'power_pole': P_POLE, 'utility_pole': P_POLE, 'bollard': P_BOLLARD, 'transformer': P_UTIL, 'post_box': P_BREV, 'bicycle_parking': P_CYKEL, 'bicycle_rental': P_CYKEL}.get(g[1])
         if t is None or U.contains(g[-1]) or foot.contains(g[-1]): continue
         add(t, x, z, facing(x, z)); (lamps if t == P_LAMP else hyd if t == P_HYDRANT else []).append((x, z))
+    # nedgångar till tunnelbanan: trappor på trottoaren vid hörnen närmast stationen
+    if NYC:
+        ups = [D.rL[k] for k in D.rT.query(R.buffer(60)) if n.rail[k][1].get('railway') in ('subway', 'rail') and n.rail[k][1].get('bridge') not in (None, 'no')]
+        for g in inf:
+            if g[1] != 'subway_station' or g[-1].geom_type != 'Point' or any(l.distance(g[-1]) < 35 for l in ups): continue
+            ned = []; near = sorted((D.eL[i].distance(g[-1]), i) for i in D.eT.query(g[-1].buffer(110)) if 4 <= n.ways[n.edges[i]['w']]['cid'] <= 11 and not D.elev[i] and not n.ways[n.edges[i]['w']]['tunnel'])
+            for dd, i in near:
+                e = n.edges[i]; L = D.eL[i]; hw = n.ways[e['w']]['w'] / 2
+                for en in (0, 1):
+                    if e['L'] < 34 or len(ned) >= 4: continue
+                    d = e['t'][en] + 11; p = L.interpolate(d if en == 0 else e['L'] - d); q = L.interpolate(min(e['L'], (d if en == 0 else e['L'] - d) + 1)); tx, tz = q.x - p.x, q.y - p.y; l = math.hypot(tx, tz)
+                    if l < .1: continue
+                    tx /= l; tz /= l
+                    for side in (1, -1):
+                        x, z = p.x - tz * side * (hw + 1.75), p.y + tx * side * (hw + 1.75)
+                        if len(ned) < 4 and all(math.hypot(x - a, z - b) > 14 for a, b in ned) and not solid.intersects(LineString([(x - tx * 2.4, z - tz * 2.4), (x + tx * 2.4, z + tz * 2.4)]).buffer(1.2)):
+                            ned.append((x, z)); sg = -1 if en == 0 else 1; add(P_GRIND, x, z, math.atan2(tx * sg, tz * sg)); lamps.append((x, z)); hyd.append((x, z))
     kart = [(D.ld[k][-1].x, D.ld[k][-1].y, D.ld[k]) for k in D.ldT.query(R, predicate='intersects') if D.ld[k][-1].geom_type == 'Point' and D.ld[k][1] in ('tree', 'shrub')]
     for x, z, l in kart:
         if solid.contains(Point(x, z)): continue

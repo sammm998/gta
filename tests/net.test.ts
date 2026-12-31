@@ -23,5 +23,9 @@ describe('online', () => {
     // logga in igen med lösenord och med kvitto
     const c = await open(); c.send({ t: 'in', name: 'Desert Fox', pw: 'fel fel' }); expect((await c.next('out')).m).toMatch(/Wrong/); c.send({ t: 'hi', token: A.token }); expect((await c.next('ok') as unknown as { name: string }).name).toBe('Desert Fox'); c.w.close(); a.w.close();
   }, 20000);
+  it('bara de som är i samma stad ser varandra', async () => {
+    const a = await open(), b = await open(), c = await open(); a.send({ t: 'new', name: 'Vega One', pw: 'hemligt3', city: 'vegas' }); await a.next('ok'); b.send({ t: 'new', name: 'York One', pw: 'hemligt3', city: 'nyc' }); const B = await b.next('ok') as unknown as { id: number; l: unknown[] }; expect(B.l).toHaveLength(0); c.send({ t: 'new', name: 'York Two', pw: 'hemligt3', city: 'nyc' }); const C = await c.next('ok') as unknown as { l: { id: number }[] }; expect(C.l.map(q => q.id)).toEqual([B.id]);
+    await b.next('join'); for (const q of [a, b, c]) q.send(at('g', 5, 5)); await pause(300); a.got.length = 0; const w = await c.next('w') as unknown as { l: number[][] }; expect(w.l.map(q => q[0])).toEqual([B.id]); b.send({ t: 'chat', m: 'hello city' }); await c.next('chat'); await pause(200); expect(a.got.some(m => ['w', 'chat', 'join'].includes(m.t))).toBe(false); for (const q of [a, b, c]) q.w.close();
+  }, 20000);
   it('släpper inte in andra sidor och tål skräp', async () => { await expect(open('https://example.com')).rejects.toThrow(); const a = await open(); a.w.send('inte json'); a.w.send('[1,2]'); a.send({ t: 'constructor' }); a.send({ t: 'hi', token: 'a.b' }); expect((await a.next('out')).m).toMatch(/log in/); a.w.close(); });
 });

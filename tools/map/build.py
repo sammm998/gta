@@ -75,7 +75,9 @@ def prep():
 def far(dem):
     """Fjärrterräng: 40 m-höjder, satellitfärg, och nattljus."""
     from PIL import Image
-    g = dem.g[::4, ::4]; lo = float(g.min()); st = 0.03
+    g = dem.g[::4, ::4]
+    if STOR: g = np.where(dem.vat[::4, ::4], gator.HAV - 4, g).astype(np.float32)   # havsbottnen: vattenytan ritas för sig i spelet
+    lo = float(g.min()); st = 0.03
     b = Bin(); b.put('h', np.clip((g - lo) / st, 0, 65535).astype(np.uint16)); b.save(f'{OUT}/terrain.bin', nx=g.shape[1], nz=g.shape[0], x0=dem.x0, z0=dem.z0, step=40, lo=lo, scale=st)
     im = Image.open(f'{RAW}/sat.png'); W_, H_ = im.size; x0, z0 = ll2xz(W, N); x1, z1 = ll2xz(E, S)
     fx = lambda x: (x - x0) / (x1 - x0) * W_; fz = lambda z: (z - z0) / (z1 - z0) * H_
@@ -218,6 +220,7 @@ def block(cx, cz, M=60.0):
         s, cl, nm, g = D.lu[k]
         m = {'grass': GRASS, 'park': GRASS, 'garden': GRASS, 'fairway': GREEN, 'green': GREEN, 'tee': GREEN, 'golf_course': GRASS, 'rough': GRASS, 'driving_range': GREEN, 'bunker': SAND, 'pedestrian': PLAZA, 'pitch': FIELD, 'cemetery': GRASS, 'dog_park': GRASS, 'recreation_ground': GRASS,
              'flowerbed': GRASS, 'meadow': GRASS, 'construction': DIRT, 'brownfield': DIRT, 'quarry': DIRT, 'playground': SAND, 'golf_hole': None}.get(cl)
+        if STOR and m == GRASS and g.area < 90: continue   # en rabatt runt en staty mitt på torget blir annars en grön fyrkant
         if m is not None and g.geom_type.endswith('Polygon'): fills.append((m, g.buffer(0), 1 if cl in ('golf_course', 'park', 'recreation_ground', 'construction', 'brownfield', 'quarry') else 2))
     wat = []
     for k in D.waT.query(RM, predicate='intersects'):
@@ -310,7 +313,7 @@ def block(cx, cz, M=60.0):
         if not R.contains(D.eL[i].interpolate(.5, normalized=True)): continue
         q = np.asarray(D.eL[i].segmentize(18).coords); y = profile(n, e, dem, q)
         fr = lambda k: int(len(n.adj[k]) >= 3)
-        db.append([w['cid'], round(w['w'] * 100), len(q), fr(e['a']) | fr(e['b']) << 1]); dv.append(np.c_[rel(q), np.round((y - lo) * 50)])
+        db.append([w['cid'], round(w['w'] * 100), len(q), fr(e['a']) | fr(e['b']) << 1 | (4 if STOR and w.get('del') else 0)]); dv.append(np.c_[rel(q), np.round((y - lo) * 50)])
     # gångbroar, trappor och rulltrappor
     fb, fv = footbridges(hi, R, rel, lo)
     if db: out.put('db', np.array(db, np.int32).ravel()); out.put('dv', np.concatenate(dv).astype(np.int32).ravel())
@@ -334,11 +337,13 @@ def block(cx, cz, M=60.0):
     tb, tv = [], []
     for k in D.rT.query(R, predicate='intersects'):
         _, t, xz = n.rail[k]; ty = t.get('railway'); el = t.get('bridge') not in (None, 'no') or ty in ('monorail',)
-        if ty not in ('rail', 'light_rail', 'narrow_gauge', 'monorail') or t.get('tunnel') not in (None, 'no'): continue
+        if ty not in ('rail', 'light_rail', 'narrow_gauge', 'monorail') + (('subway',) if STOR else ()) or t.get('tunnel') not in (None, 'no') or STOR and (num(t.get('layer'), 0) or 0) < 0: continue
         x = D.rL[k].intersection(R)
         for s in ([x] if x.geom_type == 'LineString' else getattr(x, 'geoms', [])):
             if s.geom_type != 'LineString' or s.length < 1: continue
-            q = np.asarray(s.segmentize(12).coords); y = dem(q[:, 0], q[:, 1]) + (8.5 if el else 0); tb.append([1 if ty == 'monorail' else 0, int(el), len(q)]); tv.append(np.c_[rel(q), np.round((y - lo) * 50)])
+            q = np.asarray(s.segmentize(12).coords); y = dem(q[:, 0], q[:, 1]) + (8.5 if el else 0)
+            if STOR and el: y = np.array([max(b, gator.brohojd(n, *p) or 0) for p, b in zip(q, y)])
+            tb.append([1 if ty == 'monorail' else 0, int(el), len(q)]); tv.append(np.c_[rel(q), np.round((y - lo) * 50)])
     if tb: out.put('tb', np.array(tb, np.int32).ravel()); out.put('tv', np.concatenate(tv).astype(np.int32).ravel())
     out.save(f'{OUT}/c/{cx}_{cz}.bin', **meta)
     return cx, cz, nb
@@ -594,6 +599,7 @@ def run(a):
 if __name__ == '__main__':
     cmd = sys.argv[1]
     if cmd == 'prep': prep()
+    elif cmd == 'far': init(); far(D.dem)   # bara fjärrterrängen
     elif cmd in ('chunks', 'hotell'):   # hotell = bara blocken där hotellen står
         t = time.time(); init(); foot_heights(); cluster_id(0); near_nodes((0, 0), 1); print('init', round(time.time() - t), flush=True)
         ix = json.load(open(f'{OUT}/index.json'))

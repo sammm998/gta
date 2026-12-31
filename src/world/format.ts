@@ -16,5 +16,5 @@ export async function loadPacked(url: string): Promise<Packed> {
 }
 /** Markmaterial, samma ordning som i build.py + egna. */
 export const M = { ROAD: 0, LOT: 1, WALK: 2, PLAZA: 3, GRASS: 4, GRAVEL: 5, DESERT: 6, MEDIAN: 7, POOL: 8, SAND: 9, GREEN: 10, RUNWAY: 11, BALLAST: 12, WATER: 13, PATH: 14, FIELD: 15, DIRT: 16, CURB: 17, CONC: 18, BARRIER: 19, METAL: 20, CLIFF: 21 } as const;
-export const P = { LAMP: 0, LAMP2: 1, SIGNAL: 2, STOP: 3, HYDRANT: 4, BIN: 5, BENCH: 6, BUS: 7, POLE: 8, TOWER: 9, UTIL: 10, SPEED: 11, NAME: 12, BOLLARD: 13, NEWS: 14, BILL: 15, PARKED: 16, ATM: 17, CONE: 18, PALMLIGHT: 19 } as const;
-export const TREE = { PALM: 0, DATE: 1, MESQ: 2, PINE: 3, SHRUB: 4, AGAVE: 5, JOSH: 6, CREO: 7, ROCK: 8, CACT: 9, OLEA: 10 } as const;
+export const P = { LAMP: 0, LAMP2: 1, SIGNAL: 2, STOP: 3, HYDRANT: 4, BIN: 5, BENCH: 6, BUS: 7, POLE: 8, TOWER: 9, UTIL: 10, SPEED: 11, NAME: 12, BOLLARD: 13, NEWS: 14, BILL: 15, PARKED: 16, ATM: 17, CONE: 18, PALMLIGHT: 19, /* New York och Los Angeles (tools/map/gator.py) */ SOPOR: 22, VAGN: 23, BREV: 24, CYKEL: 25, GRIND: 26 } as const;
+export const TREE = { PALM: 0, DATE: 1, MESQ: 2, PINE: 3, SHRUB: 4, AGAVE: 5, JOSH: 6, CREO: 7, ROCK: 8, CACT: 9, OLEA: 10, PLAT: 11, LOCUST: 12, EK: 13, HOG: 14, JAC: 15, FIK: 16 } as const;

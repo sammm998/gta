@@ -7,6 +7,7 @@ from shapely import Polygon, Point
 from shapely.geometry.polygon import orient
 from config import *
 
+from kanda import tabell; KAND = tabell(STAD)
 J = json.load(open(os.path.join(ROOT, 'src', 'data', 'stilar.json'))); KUL = J['kulor']; STIL = J.get(STAD, []); SI = {s['id']: i for i, s in enumerate(STIL)}
 RGB = np.array([[int(h[i:i + 2], 16) for i in (0, 2, 4)] for h in KUL], float)
 NAMN = dict(white='f2f0ea', black='1c1c1e', gray='8a8a88', grey='8a8a88', silver='b8bcc0', darkgray='6a6a6a', darkgrey='6a6a6a', lightgray='c8c8c6', lightgrey='c8c8c6', dimgray='606060', brown='6e4a34', red='8f3a2a', maroon='6a2a22', beige='d8c8a8', tan='c8ae88', yellow='d8bc6a', orange='b8703a', green='4a6a52', blue='4a6a8a', navy='28344e', pink='d8a898', gold='b89a50', bronze='7a5e3e', cream='e8dcc0', ivory='ece4d0', sandybrown='c89a68', sienna='94573a', saddlebrown='6e4426', wheat='dccaa0', lightblue='9ab4c4', darkblue='26344e', darkred='6e2a22', firebrick='8a3428', rosybrown='b08a82', teal='4a7472', darkgreen='34503e', lightgreen='a8c0a0', olive='6e6a3e', purple='5e466e')
@@ -186,8 +187,11 @@ def hus(D, bg, bi, R, rel, lo, dem, over):
             fri = part or not len(T.query(p.buffer(1.2), predicate='intersects')) > 1
             ar, kl = D.lott(c.x, c.y, b) if getattr(D, 'lott', None) else (0, '')
             st = globals()[STAD](b, a2, hx, q, om, r, fri, ar, kl)
-            if b[3] in ('roof', 'canopy', 'carport', 'shelter') and not part: st = 'laghus'; mh = max(mh, h - .5) if h > 2.6 else 0
+            if b[3] in ('roof', 'canopy', 'carport', 'shelter') and not part: st = 'laghus' if 'laghus' in SI else 'stuckatur'; mh = max(mh, h - .5) if h > 2.6 else 0
+            kd = KAND.get(b[1] or '') if h > 12 or a > 900 else None   # kända hus: rätt material och färg
+            if kd: st = kd[0]
             S = STIL[SI[st]]; K = S['kul']; f = farg(b[11] if len(b) > 11 else None); fv = K[int(r() * r() * len(K) * .999)] if K and r() > .12 else K[int(r() * len(K))] if K else 0
+            if kd: f = farg(kd[1])
             if f is not None: fv = f
             if st in ('trahus', 'bungalow', 'spansk') and not b[7] and (fri or STAD == 'la'): tak = (1 if r() < .45 else 2) if q > .55 and (STAD == 'la' or a < 150) and a < 900 else 0
             tf = farg(b[16] if len(b) > 16 else None)

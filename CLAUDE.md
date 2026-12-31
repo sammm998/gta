@@ -36,6 +36,10 @@
 - Försvinner någons överkropp? `tools/test/kropp.cjs` (`DEL=resa,vild,bil`) kontrollerar benen hos alla i bild, varje bildruta. Dela aldrig med `dt` utan att pröva `dt > 0`: rutan efter en resa har tiden 0.
 - Butiksgatorna i hotellen (tavla, handla, beställa, sitta vid bord, gondoltur): `tools/test/hotellgata.cjs` (`HOTELL=venetian`, `DEL=tavla,butik,mat,bord,gondol,folk`, `BILD=1`), körs med `play.cjs` eller `oppen.cjs`.
 - Bilhall och superbilar: `tools/test/bilhall.cjs`, `superbil.cjs`.
+- **Städer:** karta per stad i `public/nyc`, `public/la` (Las Vegas ligger i `public/world`). Bygg med `cd tools/map; STAD=nyc NP=2 python build.py chunks lista.json` (lista = `[[cx, cz], …]`), sedan `STAD=nyc python stadsdata.py`, `lampspill.py`, `streets.py`, `walk.py`, `aero.py`, `larm.py`, `siluett.py`. Kända hus: `kanda.py` (namn → fasad), `marken.py` (landmärken: skriver `hotels.json`, tar bort kartans egna hus, säger vilka block som ska byggas om). Prov: `STAD=nyc npx vitest run tests/stad.test.ts`.
+- Bilder i en stad: `node tools/test/stadvy.cjs 800 450` håller en vy öppen på port 5301 (`curl "localhost:5301/bild?ut=…&x=…"`, `/om`, `/slut`). Resan mellan städer: `tools/test/resa.cjs` (`DEL=ut,ny,hem`, `TILL=la`).
+- I New York och Los Angeles är husens fasad en annan (`cityFacade`, `src/data/stilar.json`). `ST()` fungerar bara i `facadeMaterial()`, som landmärkena får i `city.ts`.
+- Hål i en skiva (`skiva()` i `nyc.ts`): portar som når marken blir en del av ytterkonturen, annars fylls hålet igen.
 - F3 i spelet visar bilder/s och vad som orsakade senaste hacken. Samma siffror skickas anonymt till `/perf` på vår server och syns i Railways logg som rader med `PERF` (kan stängas av i menyn).
 - Vapenaffär och skjutbana: `tools/test/vapen.cjs` (`DEL=affar,bana,kop,ute`).
 - Online med två webbläsare: `npm run build`, `PORT=5188 npm start`, `URL=http://localhost:5188 node tools/test/online.cjs utmapp` (`DEL=chatt,rum,bil,tom,skott`). Ändras vapnens siffror i `gundefs.ts` ska `server/arms.mjs` ändras likadant (testas).

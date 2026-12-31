@@ -7,7 +7,7 @@ import { loadPacked } from './format'; import { stubborn } from '../core/retry';
 export const [CX0, CZ0, CNX, CNZ] = CITY.grid; // block-index för världens nordvästra hörn
 const TS = 1024 * 9; void TS;
 export class Terrain {
-  readonly group = new Group(); readonly mask = new Uint8Array(CNX * CNZ); private maskTex: DataTexture; private h!: Uint16Array; private nx = 0; private nz = 0; private x0 = 0; private z0 = 0; private lo = 0; private st = 1; private tiles: { cx: number; cz: number; i: number; j: number; lod: number; mesh?: Mesh; mat: MeshStandardNodeMaterial; tex?: Texture; low: Texture }[] = []; private W = 0; private D = 0;
+  readonly group = new Group(); readonly mask = new Uint8Array(CNX * CNZ); readonly maskTex: DataTexture; private h!: Uint16Array; private nx = 0; private nz = 0; private x0 = 0; private z0 = 0; private lo = 0; private st = 1; private tiles: { cx: number; cz: number; i: number; j: number; lod: number; mesh?: Mesh; mat: MeshStandardNodeMaterial; tex?: Texture; low: Texture }[] = []; private W = 0; private D = 0;
   constructor() { this.maskTex = new DataTexture(this.mask, CNX, CNZ, RedFormat, UnsignedByteType); this.maskTex.minFilter = this.maskTex.magFilter = NearestFilter; this.maskTex.wrapS = this.maskTex.wrapT = ClampToEdgeWrapping; this.maskTex.needsUpdate = true; }
   async load(): Promise<void> {
     const p = await loadPacked(geodata('terrain.bin')), m = p.meta as Record<string, number>; this.h = p.a.h as Uint16Array; this.nx = m.nx!; this.nz = m.nz!; this.x0 = m.x0!; this.z0 = m.z0!; this.lo = m.lo!; this.st = m.scale!; this.W = (this.nx - 1) * 40; this.D = (this.nz - 1) * 40;

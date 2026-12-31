@@ -1,8 +1,9 @@
 /** Tävlingar vid sidan av berättelsen: gatlopp mot tre förare, och tidslopp med båt, flygplan och jetpack. */
+import { LOCAL } from '../data/stad';
 import type { Game } from './game'; import type { Mission, Run } from './missions'; import type { Place } from '../ui/map'; import { Wheelman } from './wheelman'; import { Boat, Plane } from './craft'; import type { Mark3 } from '../gfx/marker'; import { usd } from './store';
 type V3 = [number, number, number]; type P2 = [number, number];
 export interface Race { id: string; name: string; sub: string; kind: 'bil' | 'bat' | 'plan' | 'jet'; x: number; z: number; /** Gatlopp: hörn längs vägen. */ via?: P2[]; loop?: boolean; /** Övriga: ringar, höjd över marken. */ ring?: V3[]; r: number; /** Sekunder för guld, silver och brons. */ t?: V3; prize: V3; v?: number }
-export const RACES: Race[] = [
+export const RACES: Race[] = LOCAL?.races ?? [
   { id: 'strip', name: 'Strip Sprint', sub: 'The whole Strip, from the sign to Sahara', kind: 'bil', x: 6, z: 3300, via: [[2, 1500], [0, 0], [220, -1050], [720, -1900], [1330, -3140]], r: 11, prize: [5000, 2500, 1000], v: 29 },
   { id: 'centrum', name: 'Neon Loop', sub: 'Two laps around Downtown', kind: 'bil', x: 2623, z: -5524, via: [[2828, -5911], [3024, -6305], [3179, -6223], [3143, -6023], [2939, -5634], [2783, -5439], [2603, -5512], [2828, -5911], [3024, -6305], [3179, -6223], [3143, -6023], [2939, -5634], [2783, -5439], [2623, -5524]], r: 10, prize: [4000, 2000, 800], v: 25 },
   { id: 'redrock', name: 'To the Red Rocks', sub: 'Charleston out to Red Rock', kind: 'bil', x: -16151, z: -4912, via: [[-17180, -4467], [-19451, -3316], [-22378, -1865]], r: 12, prize: [5000, 2500, 1000], v: 33 },
