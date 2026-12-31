@@ -34,6 +34,7 @@
 - **Snabba prov:** `tools/test/oppen.cjs` håller en webbläsare med spelet öppen; kör manus och ta bilder med `curl localhost:5300/kor?f=…&ut=…` på några sekunder i stället för en minut.
 - Livet på gatan (bänk, bankomat, tidning, buss, barer på Roman Plaza): `node tools/test/play.cjs "q=low&still" tools/test/ute.cjs 640 360` (`DEL=bank,atm,tidning,buss,bar,stol`, `BILD=1`). Körs mot dev-servern.
 - Försvinner någons överkropp? `tools/test/kropp.cjs` (`DEL=resa,vild,bil`) kontrollerar benen hos alla i bild, varje bildruta. Dela aldrig med `dt` utan att pröva `dt > 0`: rutan efter en resa har tiden 0.
+- Butiksgatorna i hotellen (tavla, handla, beställa, sitta vid bord, gondoltur): `tools/test/hotellgata.cjs` (`HOTELL=venetian`, `DEL=tavla,butik,mat,bord,gondol,folk`, `BILD=1`), körs med `play.cjs` eller `oppen.cjs`.
 - Bilhall och superbilar: `tools/test/bilhall.cjs`, `superbil.cjs`.
 - F3 i spelet visar bilder/s och vad som orsakade senaste hacken. Samma siffror skickas anonymt till `/perf` på vår server och syns i Railways logg som rader med `PERF` (kan stängas av i menyn).
 - Vapenaffär och skjutbana: `tools/test/vapen.cjs` (`DEL=affar,bana,kop,ute`).
@@ -53,6 +54,9 @@
 - `gfx/live.ts`: grafikprogram byggs asynkront, nya former skickas i portioner (`stage`, `feed`). Engångsbilder (speglar, PMREM) måste köras med `now()` eller `whole()`. Bakom svart skärm: `sendAll` + `LIVE.limit = false`.
 - Rummens mönster (`gfx/art.ts`, nummer i `gfx/pat.ts`) ligger i äkta if-grenar med fyra färger per rad (`ib.art`, högst 15 rader per rum, `setPals`). Hotellens utseende ändras i `inrelook.ts` eller i `tools/assets/inre_gen.py` (skapar `inrerest.ts`). Ytor skrivs `"mönster:färger:råhet:ljus:skala:metall"`.
 - Hotellens planlösning: `inreplaner.ts` (en per hotell) byggs av `inreplan.ts`. Allt som bara ritas får hoppas över i torrkörningen, men väggar, folk, saker, ljuszoner måste bli lika (testas). Rummets färglista (`ib.pals`) tas alltid från tråden.
+- Planprov: `npx vitest run tests/plan.test.ts tests/torr tests/sikt.test.ts` (30 s).
+- Butiksgator i hotell: `inrestreet.ts` (sevärdheter `grandcanal`, `marco`, `rue`, `nystreet`, `forumstreet`, `mall`, `foodhall`, `dining`), lokalerna i `butik.ts` (`strip` lägger dem på rad, `TENANTS` = namn). Slump för logik och slump för dekor är två olika (`r` och `v`), annars skiljer sig torrkörningen. Saker som rör sig i ett rum: `ib.movers` (egna delar i `Space.parts`), rörelsen i `gondol.ts`.
+- Rum som inte syns ritas inte (`world/sight.ts`). Varje bit i ett entréplan vet sitt rum (`userData.rum`), därför måste ljuszoner skapas medan just det rummet byggs (`zof` i `inreplan.ts`). `Space.sees(x, y, z)` svarar om en plats syns.
 - `sheet()` i `inrebits.ts`: framsidan är du × dv, `flip` vänder. En vägg som börjar på y ≤ 0 går av sig själv ner till lägsta marken (`HB.low`), en som börjar på podietaket (`onPod`) gör det där den hänger utanför podiet.
 - Ansikten: `M0..M2` i figurfilen = fyra rörelser (ögonlock, käke, leende, bryn) à tre tal; ögonens egna hörn använder plats 1 och 2 till blickens vridning. Styrkorna ligger i figurens rad i tabellen (`NB*3+5`, `NB*3+6`). Ny figurfil måste ha dem. Hudbildens alfa = brynens mask på folk som färgas om. Full storlek på bilderna läses ur `HI` i `human.py` (npm-paketet i `ASSETS.md`), annars de små.
 - Ogiltiga tal (NaN) måste stoppas med `clean()` i `gfx/clean.ts` (läser bitarna; vanliga jämförelser räknas bort på Apple).

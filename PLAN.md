@@ -115,6 +115,13 @@ Senast uppdaterad: fas A–F klara, fas G och H byggda och i slutprov.
 - Omprovat den 29 december: alla tio uppdrag, turerna, telefonen, siren, vinka in bil, loppen strip, tak, damm och mead. Inga fel (på mead hann testföraren inte få medalj).
 
 - **Bilen försvann när man körde (rättat):** 24 av 100 hotell har ett entréplan som går ut under gatan (Venetian under 360 m väg). Bilar i den lådan klipptes bort. Nu vet varje bil var den hör hemma (`Veh.place`: 1 = står inne, annars gatan; spelarens bil = `Vehicles.mine`), rummet släcks helt när man är ute och mer än 9 m från dörren (`Space.dark`), gästerna där inne syns bara genom dörrhålet (`peep`), och en full lista av bilar ger en enklare bil i stället för ingen. Kameran lyfts om en vägg trycker in den i bilens kaross. Prov: `tools/test/bilsyns.cjs` (bild), `bilhall.cjs`, `inne.cjs`.
+- **Butiksgator, restauranger och kanalen i hotellen** (`src/world/inrestreet.ts` gatorna, `butik.ts` en lokal med hyresgäst, `src/game/gondol.ts` båtarna):
+  - Venetian: The Grand Canal med vatten som krusar sig, två stenbroar man går över, tre gondoler med gondoljär som ror, duckar under broarna och sjunger, tur för $39 (två minuter), samt PIAZZA med klocktorn, kolonner, sångerska och violinist. Paris: Le Boulevard med gatsten och franska hus. New York-New York: gatan i Village med tegelhus och brandtrappor. Caesars: The Forum med statyer, fontän och målad himmel. Övriga: gallerior och mathallar i egen stil.
+  - 105 nya rum i 71 hotell: butiksgång (`mall`) och restaurangsal (`dining`: stekhus, buffé, diner, ostronbar, mexikanskt, asiatiskt; eget namn och meny i listan `DINE`). Platserna i `EXTRA` i `inreplaner.ts` är uträknade så att inget rum krockar.
+  - Man går in i butikerna, handlar i kassan (`hbutik`), beställer vid disk eller sätter sig vid ett ledigt bord och beställer.
+  - Informationstavla bredvid ingången (E): välj ett ställe och bli visad dit (`dir` i planen, `directory()` i `shop.ts`). Finns i 91 av 100 hotell; i resten var det för trångt vid dörren.
+  - Bara rum som syns från kameran ritas (`src/world/sight.ts`, `Space.trim`): från rummet man står i, genom varje öppning. Venetians kasino: 1 052 000 → 350 000 trianglar åt ett håll, folk 84 → 32. Prov: `tests/sikt.test.ts` (fri sikt i alla 100 hotell).
+  - Prov: `tools/test/hotellgata.cjs`.
 
 ## Bygga om kartdata (behövs normalt inte, resultatet ligger i public/world)
 `cd tools/map; python fetch_osm.py; fetch_dem.py; fetch_sat.py; build.py; hotels.py; rail.py; extra.py stad; streets.py; airport.py; efterbygg.py; lampspill.py`, sedan `node tools/map/entretak.mjs` från projektets mapp (behöver duckdb, shapely, numpy, scipy, rasterio, pillow). Rådata hamnar i `data/raw` (ej i Git).
