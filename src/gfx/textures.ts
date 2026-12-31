@@ -17,14 +17,15 @@ export function once<T extends Texture>(t: T): T { t.onUpdate = () => { const c 
 const NONE = new Uint8Array(0);
 class Ktx extends KTX2Loader { override load(url: string, ok: (t: CompressedTexture) => void, prog?: (e: ProgressEvent) => void, bad?: (e: unknown) => void): void { super.load(url, t => ok(t.isCompressedTexture ? lean(t) : t), prog, bad); } }
 export const ktx2 = (r: WebGPURenderer): KTX2Loader => ktx ??= new Ktx().setTranscoderPath('/basis/').setWorkerLimit(4).detectSupport(r as never);
+/** Lägger lika stora bilder på hög i ett texturfält. skip = hoppa över de största storlekarna. */
+export function stack(ts: CompressedTexture[], srgb: boolean, skip = 0): CompressedArrayTexture {
+    const t0 = ts[0]!, from = Math.min(skip, t0.mipmaps!.length - 1); const mips = t0.mipmaps!.slice(from).map((m, l) => { const n = m.data.byteLength, d = new Uint8Array(n * ts.length); ts.forEach((t, i) => { const s = t.mipmaps![l + from]!.data as Uint8Array; d.set(new Uint8Array(s.buffer, s.byteOffset, s.byteLength), i * n); }); return { data: d, width: m.width, height: m.height }; });
+    const o = new CompressedArrayTexture(mips as never, mips[0]!.width, mips[0]!.height, ts.length, t0.format, t0.type); o.wrapS = o.wrapT = RepeatWrapping; o.minFilter = LinearMipmapLinearFilter; o.magFilter = LinearFilter; o.anisotropy = 8; o.colorSpace = srgb ? SRGBColorSpace : NoColorSpace; o.needsUpdate = true; return lean(o as never);
+}
 export interface Lib { a: CompressedArrayTexture; b: CompressedArrayTexture }
 export let LIB: Lib;
 export async function loadLibrary(r: WebGPURenderer, progress: (f: number) => void, skip = 0): Promise<Lib> {
   const L = ktx2(r); let done = 0; const one = async (n: string) => { const t = await L.loadAsync(`/tex/${n}.ktx2`) as CompressedTexture; progress(++done / LAYERS / 2); return t; };
-  const stack = (ts: CompressedTexture[], srgb: boolean): CompressedArrayTexture => {
-    const t0 = ts[0]!, from = Math.min(skip, t0.mipmaps!.length - 1); const mips = t0.mipmaps!.slice(from).map((m, l) => { const n = m.data.byteLength, d = new Uint8Array(n * ts.length); ts.forEach((t, i) => { const s = t.mipmaps![l + from]!.data as Uint8Array; d.set(new Uint8Array(s.buffer, s.byteOffset, s.byteLength), i * n); }); return { data: d, width: m.width, height: m.height }; });
-    const o = new CompressedArrayTexture(mips as never, mips[0]!.width, mips[0]!.height, ts.length, t0.format, t0.type); o.wrapS = o.wrapT = RepeatWrapping; o.minFilter = LinearMipmapLinearFilter; o.magFilter = LinearFilter; o.anisotropy = 8; o.colorSpace = srgb ? SRGBColorSpace : NoColorSpace; o.needsUpdate = true; return lean(o as never);
-  };
   const id = Array.from({ length: LAYERS }, (_, i) => String(i).padStart(2, '0')); const [A, B] = await Promise.all([Promise.all(id.map(i => one('a' + i))), Promise.all(id.map(i => one('b' + i)))]);
-  LIB = { a: stack(A, true), b: stack(B, false) }; return LIB;
+  LIB = { a: stack(A, true, skip), b: stack(B, false, skip) }; return LIB;
 }

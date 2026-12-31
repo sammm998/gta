@@ -1,7 +1,7 @@
 """Skulpterar egna statyer med avståndsfunktioner (SDF) och marching cubes: lejon, sfinx och frihetsgudinna.
 Kör: python tools/assets/sculpt.py [namn ...]  ->  public/models/{namn}.glb med noderna L0, L1, L2."""
 import sys, numpy as np, trimesh, fast_simplification as fs; from skimage.measure import marching_cubes
-from scipy.ndimage import map_coordinates
+from scipy.ndimage import gaussian_filter, map_coordinates
 V = np.array
 class S:
     """Rutnät med en ackumulerad SDF och färg per punkt."""
@@ -55,15 +55,27 @@ def sphinx():  # Luxors sfinx: 33 m hög, tittar mot +z, rygg och tassar längs 
     f = lin('d3a873'); s.add(s.ell([0, 25, 7.0], [4.3, 5.7, 4.2]), f, .3); s.add(s.cap([0, 26.6, 10.9], [0, 24.6, 11.9], .55, .85), f, .5); s.add(s.ell([0, 22.35, 10.7], [1.5, .42, .6]), lin('a8664a'), .25); s.add(s.ell([0, 20.8, 10], [1.5, 1.1, 1.1]), f, .5); s.add(s.cap([0, 20, 10.4], [0, 16.4, 11.2], .75, 1.0), B, .15)
     for q in (-1, 1): s.sub(s.ell([q * 1.75, 26.3, 10.9], [1.1, .6, .7]), .3); s.add(s.ell([q * 1.75, 26.3, 10.15], [.95, .5, .55]), lin('f2ece0'), .05); s.add(s.ell([q * 1.75, 26.3, 10.6], [.4, .42, .25]), lin('1d1a18'), .03); s.add(s.cap([q * .8, 27.6, 10.9], [q * 3.1, 27.6, 9.7], .24, .16), lin('1f3560'), .1); s.add(s.ell([q * 4.4, 25.4, 6.9], [.5, 1.5, 1.0]), f, .2)
     s.add(np.maximum(np.abs(y - 29.4 + .25 * (z - 8)) - .5, s.ell([0, 26.2, 5.2], [6.1, 7.6, 6.2])), Y, .1); s.add(s.cap([0, 29.5, 10.1], [0, 32, 10.9], .5, .6), Y, .2); s.add(s.ell([0, 15.6, 8.9], [6.2, 3.2, 2.2]) + .15 * np.sin(np.hypot(x, y - 21) * 5), Y, .3); return s, (.72, .12)
-def export(n, s, mat):
-    v, f, c = s.mesh(); sc = trimesh.Scene(); print(n, 'rå', len(f))
-    for i, T in enumerate((26000, 6000, 1200)):
-        vv, ff = fs.simplify(v.astype(np.float32), f.astype(np.int32), target_reduction=max(0, 1 - T / len(f))); m = trimesh.Trimesh(vv, ff, process=True); m.fix_normals()
-        ix = ((m.vertices - s.lo) / s.d).T; cc = np.stack([map_coordinates(s.c[..., k], ix, order=1, mode='nearest') for k in range(4)], -1)
+def export(n, s, mat, nivaer=(26000, 6000, 1200)):  # s kan vara flera delar: [(rutnät, andel av trianglarna), ...]
+    sc = trimesh.Scene(); L_ = [(q, k, *q.mesh()) for q, k in (s if isinstance(s, list) else [(s, 1)])]; print(n, 'rå', [len(q[3]) for q in L_])
+    for i, T in enumerate(nivaer):
+        ms, cs = [], []
+        for s, k, v, f, c in L_:
+            vv, ff = fs.simplify(v.astype(np.float32), f.astype(np.int32), target_reduction=max(0, 1 - T * k / len(f))); m = trimesh.Trimesh(vv, ff, process=True)
+            if len(L_) == 1: m.fix_normals()
+            else:  # normaler ur själva avståndsfältet: mjuk skuggning även med få trianglar
+                if m.volume < 0: m.invert()
+                q = ((m.vertices - s.lo) / s.d).T; G_ = [map_coordinates(gaussian_filter(np.gradient(s.f, axis=i), .6), q, order=1, mode='nearest') for i in range(3)]; w = np.stack(G_, -1); w /= np.maximum(np.linalg.norm(w, axis=1, keepdims=True), 1e-6); w = np.where((w * m.vertex_normals).sum(1, keepdims=True) < .15, m.vertex_normals, w); m = trimesh.Trimesh(m.vertices, m.faces, vertex_normals=w, process=False)
+            ms.append(m)
+            ix = ((m.vertices - s.lo) / s.d).T; cs.append(np.stack([map_coordinates(s.c[..., q], ix, order=1, mode='nearest') for q in range(4)], -1))
+            if len(L_) > 1:  # mörkare i djupa veck: hur fritt det är en bit utanför ytan
+                ao = np.mean([np.clip(np.min([map_coordinates(b.f, ((m.vertices + m.vertex_normals * d - b.lo) / b.d).T, order=1, mode='constant', cval=9.) for b, *_ in L_], axis=0) / d, 0, 1) for d in (.012, .025, .05)], 0); cs[-1][:, :3] *= (.30 + .70 * ao)[:, None]
+        nn = np.concatenate([m.vertex_normals for m in ms]); m = trimesh.util.concatenate(ms) if len(ms) > 1 else ms[0]; cc = np.concatenate(cs)
+        if len(ms) > 1: m = trimesh.Trimesh(m.vertices, m.faces, vertex_normals=nn, process=False)
         m.visual = trimesh.visual.ColorVisuals(m, vertex_colors=np.clip(cc[:, :4] * [255, 255, 255, 127], 0, 255).astype(np.uint8)); sc.add_geometry(m, node_name=f'L{i}', geom_name=f'L{i}')
     b = sc.export(file_type='glb', include_normals=True); import json, struct
     L = struct.unpack('<I', b[12:16])[0]; j = json.loads(b[20:20 + L]); j['materials'] = [{'name': n, 'pbrMetallicRoughness': {'roughnessFactor': mat[0], 'metallicFactor': mat[1]}}]
     for m in j['meshes']: 
         for p in m['primitives']: p['material'] = 0
     t = json.dumps(j).encode(); t += b' ' * (-len(t) % 4); r = b[20 + L:]; open(f'public/models/{n}.glb', 'wb').write(struct.pack('<4sII', b'glTF', 2, 20 + len(t) + len(r)) + struct.pack('<I4s', len(t), b'JSON') + t + r)
-for n in sys.argv[1:] or ['lion', 'liberty', 'sphinx']: export(n, *globals()[n]())
+if __name__ == '__main__':
+    for n in sys.argv[1:] or ['lion', 'liberty', 'sphinx']: export(n, *globals()[n]())

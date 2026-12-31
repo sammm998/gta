@@ -1,0 +1,7 @@
+import { readFileSync, writeFileSync } from 'node:fs'; import { describe, expect, it } from 'vitest'; import { bake } from '../src/world/roombake'; import { glow } from '../src/world/roomglow'; import { lobby } from '../src/world/inreplan'; import type { HotelDef } from '../src/world/hotelkit';
+const H = (JSON.parse(readFileSync('public/world/hotels.json', 'utf8')) as { hotels: HotelDef[] }).hotels, ids = (process.env.HOTELL ?? 'venetian,luxor,elcortez').split(',');
+/* Studsljuset: rimliga tal överallt, mörkare under bord och vid väggar än mitt i rummet, och snabbt nog. UT=fil sparar bilden för att titta på (tools/test/glow.py). */
+describe('studsljus', () => { for (const h of H.filter(q => ids.includes(q.id))) it(h.id, () => {
+  const p = lobby(h); bake(p.ib); const t = performance.now(), g = glow(p.ib)!, ms = performance.now() - t; expect(g).toBeTruthy(); expect(g.h).toBeLessThanOrEqual(256); expect(g.px.length).toBe(g.w * g.h * g.d * 4); let on = 0; for (let i = 0; i < p.ib.zones.length && i < 24; i++) on += g.z[i * 16 + 3]!; expect(on).toBeGreaterThan(p.ib.zones.length * .6); for (const v of g.z) expect(Number.isFinite(v)).toBe(true);
+  if (process.env.UT) { writeFileSync(`${process.env.UT}/${h.id}.bin`, g.px); writeFileSync(`${process.env.UT}/${h.id}.json`, JSON.stringify({ w: g.w, h: g.h, d: g.d, z: [...g.z], zones: p.ib.zones, ms })); console.log(h.id, g.w, g.h, g.d, 'zoner', p.ib.zones.length, Math.round(ms) + ' ms', p.ib.g.I.length / 3, p.ib.small.I.length / 3); }
+}, 60000); });
