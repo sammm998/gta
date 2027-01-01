@@ -55,6 +55,8 @@ export class Collide {
     }
     g.y = best; g.m = m; return g;
   }
+  /** Finns det ett tak (ett våningsplan) högst h meter över punkten? */
+  tak(x: number, z: number, y: number, h: number): boolean { for (const n of this.bins(x, z, this.tmp, y)) for (const f of n.floor) if (f.y > y + 1.9 && f.y < y + h && x > f.x0 && x < f.x1 && z > f.z0 && z < f.z1 && inRing(x, z, f.r) && !(f.hole && inRing(x, z, f.hole))) return true; return false; }
   /** Skjuter ut en cylinder ur väggar och stolpar. Ger antal träffar; p ändras. */
   push(p: { x: number; z: number }, y: number, r: number, h = 1.75, step = .45): number {
     let hits = 0; for (let it = 0; it < 3; it++) { let any = false; for (const b of this.bins(p.x, p.z, this.tmp, y + .05)) {

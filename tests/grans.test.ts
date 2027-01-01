@@ -14,3 +14,12 @@ describe('resan på kartan', () => {
   const ring = (r: number, y: number, n = 16): number[] => Array.from({ length: n }, (_, i) => [i, i + 1].flatMap(k => [250 + Math.sin(k / n * 2 * Math.PI) * r, 250 + Math.cos(k / n * 2 * Math.PI) * r]).concat([0, y])).flat();
   it('man hamnar aldrig i en vägg, på en bassängkant eller instängd i bassängen', () => { const v = varld(), C = new Collide(v.w as never); v.add(block(0, 0, 0, [], [...ring(6, .8), ...ring(6.5, .8)])); for (const [x, z] of [[250, 250], [256.2, 250], [250, 243.8], [254, 254]] as const) { const q = C.plats(x, z); expect(Math.hypot(q.x - 250, q.z - 250)).toBeGreaterThan(6.67); expect(Math.hypot(q.x - 250, q.z - 250)).toBeLessThan(14); } expect(C.plats(262, 250)).toEqual({ x: 262, z: 250 }); });
 });
+describe.each(['la', 'nyc'])('marken vid landmärkena i %s', stad => {
+  /* byggs ett kvarter om utan sina grannar kan marken få en kant mitt i gatan (hände vid Ovation Hollywood) */
+  it('har samma höjd på båda sidor om varje kvartersgräns', async () => {
+    const { readFileSync, existsSync } = await import('fs'), { gunzipSync } = await import('zlib'), M = new Map<string, Float64Array | null>();
+    const las = (x: number, z: number): Float64Array | null => { const k = `${x}_${z}`, c = M.get(k); if (c !== undefined) return c; const f = `public/${stad}/c/${k}.bin`; let r: Float64Array | null = null; if (existsSync(f)) { const b = gunzipSync(readFileSync(f)), n = b.readUInt32LE(0), h = JSON.parse(b.toString('utf8', 4, 4 + n)) as { a: Record<string, [string, number, number]>; lo: number }, o = 4 + n + h.a.h![1]; r = Float64Array.from({ length: 2601 }, (_, i) => h.lo + b.readUInt16LE(o + i * 2) * .02); } M.set(k, r); return r; };
+    const fel: string[] = []; for (const l of (JSON.parse(readFileSync(`public/${stad}/hotels.json`, 'utf8')) as { landmarks: { id: string; x: number; z: number }[] }).landmarks) for (let i = -1; i < 1; i++) for (let j = -1; j < 1; j++) { const x = Math.floor(l.x / 500) + i, z = Math.floor(l.z / 500) + j, a = las(x, z), o = las(x + 1, z), s = las(x, z + 1); for (let q = 0; q < 51 && a; q++) { if (o && Math.abs(a[q * 51 + 50]! - o[q * 51]!) > .1) fel.push(`${l.id} ${x}_${z} öster`); if (s && Math.abs(a[50 * 51 + q]! - s[q]!) > .1) fel.push(`${l.id} ${x}_${z} söder`); } }
+    expect([...new Set(fel)]).toEqual([]);
+  }, 60000);
+});

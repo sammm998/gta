@@ -115,13 +115,28 @@ def main():
                 for e in [(key[0] + x, key[1] + y) for x in (-1, 0, 1) for y in (-1, 0, 1)]: near.setdefault(e, []).append((n, (float(m[0]), float(m[1]))))
                 out.append([round(m[0] * 100), round(m[1] * 100), round(math.atan2(nn[0], nn[1]) * 1e4), round(g[1] * 100), n, round((full + h - g[1]) * 10), si, key[0], key[1]]); stat[k[0]] = stat.get(k[0], 0) + 1; k[0] in gles and gles[k[0]].append((float(m[0]), float(m[1])))
                 if not big: t += W + 1.1 + (20 if ty == 3 and L > 60 else 0)
-    out.sort(key=lambda s: (s[7], s[8])); open(f'{OUT}/auto.bin', 'wb').write(gzip.compress(np.array(out, '<i4').tobytes(), 9, mtime=0)); json.dump(dict(n=len(out), chains=[dict(kind=k[0], name=k[1], sub=k[2], w=k[3], col=k[4], **({'like': k[5]} if k[5] else {}), **({'big': 1} if k[7] == 'S' else {})) for k in C], streets=list(streets)), open(f'{OUT}/auto.json', 'w'), separators=(',', ':'), ensure_ascii=False)
+    out.sort(key=lambda s: (s[7], s[8])); out = np.array(out)[glesa(np.array(out), [k[3] for k in C])].tolist(); open(f'{OUT}/auto.bin', 'wb').write(gzip.compress(np.array(out, '<i4').tobytes(), 9, mtime=0)); json.dump(dict(n=len(out), chains=[dict(kind=k[0], name=k[1], sub=k[2], w=k[3], col=k[4], **({'like': k[5]} if k[5] else {}), **({'big': 1} if k[7] == 'S' else {})) for k in C], streets=list(streets)), open(f'{OUT}/auto.json', 'w'), separators=(',', ':'), ensure_ascii=False)
     print(len(out), 'butiker', stat, len(streets), 'gator', os.path.getsize(f'{OUT}/auto.bin') // 1024, 'kB'); x = np.array(out)[:, :2] / 100; print('inom 600 m från the Strip/centrum', int((shapely.distance(shapely.points(x), STRIP) < 600).sum()))
+
+
+def glesa(b, w):
+    """Butiker som ligger delvis i varandra (hus vägg i vägg, husdelar i samma vägg): behåll en. b = raderna, w = kedjornas bredd. Svaret är vilka rader som ska vara kvar."""
+    from scipy.spatial import cKDTree
+    P = b[:, :2] / 100; a = b[:, 2] / 1e4; n = np.c_[np.sin(a), np.cos(a)]; w = np.array(w)[b[:, 4]]; i, j = cKDTree(P).query_pairs(25, output_type='ndarray').T; v = P[j] - P[i]
+    bad = ((n[i] * n[j]).sum(1) > .95) & (np.abs((v * n[i]).sum(1)) < 2.5) & ((w[i] + w[j]) / 2 - np.abs(v[:, 0] * n[i][:, 1] - v[:, 1] * n[i][:, 0]) > .5); E = list(zip(i[bad].tolist(), j[bad].tolist())); bort = set()
+    while True:
+        cnt = {}
+        for e in E:
+            if e[0] in bort or e[1] in bort: continue
+            for x in e: cnt[x] = cnt.get(x, 0) + 1
+        if not cnt: break
+        bort.add(max(cnt, key=lambda q: (cnt[q], w[q], q)))
+    k = np.ones(len(b), bool); k[list(bort)] = False; return k
 
 
 def bara_bort():
     """BARA=bort: tar bort dörrarna i auto_bort ur den färdiga listan utan att räkna om allt (annars flyttar nya butiker in på platserna)."""
-    b = np.frombuffer(gzip.decompress(open(f'{OUT}/auto.bin', 'rb').read()), '<i4').reshape(-1, 9); X = set(map(tuple, json.load(open(BORT)))); k = np.array([(round(r[0] / 100), round(r[1] / 100)) not in X and (math.floor(r[0] / 100 + .5), math.floor(r[1] / 100 + .5)) not in X for r in b]); J = json.load(open(f'{OUT}/auto.json')); J['n'] = int(k.sum())
+    b = np.frombuffer(gzip.decompress(open(f'{OUT}/auto.bin', 'rb').read()), '<i4').reshape(-1, 9); X = set(map(tuple, json.load(open(BORT)))); k = np.array([(round(r[0] / 100), round(r[1] / 100)) not in X and (math.floor(r[0] / 100 + .5), math.floor(r[1] / 100 + .5)) not in X for r in b]); J = json.load(open(f'{OUT}/auto.json')); q = np.where(k)[0]; k[q[~glesa(b[q], [c['w'] for c in J['chains']])]] = False; J['n'] = int(k.sum())
     open(f'{OUT}/auto.bin', 'wb').write(gzip.compress(b[k].tobytes(), 9, mtime=0)); json.dump(J, open(f'{OUT}/auto.json', 'w'), separators=(',', ':'), ensure_ascii=False); print(len(b), '->', J['n'], 'butiker')
 
 

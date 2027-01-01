@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'; import { describe, expect, it } from 'vitest'; import { DRY } from '../src/world/dry'; import { bake } from '../src/world/roombake'; import { shopDef, shopPlan, type ShopRaw } from '../src/world/shops'; import { DEALS, GOODS, MENU, SHELF } from '../src/game/goods'; import { STOCK } from '../src/game/stock'; import { JOBS } from '../src/anim/work'; import { Collide } from '../src/physics/collide';
 /* Butikerna: går att rita, ser likadana ut i båda räkningarna, och allt man kan trycka på går att gå fram till. */
-const RAW = (JSON.parse(readFileSync('public/world/shops.json', 'utf8')) as { shops: ShopRaw[] }).shops; type P2 = [number, number];
+const RAW = ['world', 'nyc', 'la'].flatMap(c => (JSON.parse(readFileSync(`public/${c}/shops.json`, 'utf8')) as { shops: ShopRaw[] }).shops); type P2 = [number, number];
 const CODE = ['src/game/shop.ts', 'src/game/life.ts', 'src/game/inside.ts', 'src/game/range.ts', 'src/game/homes.ts'].map(f => readFileSync(f, 'utf8')).join('\n');
 describe('butikerna', () => {
   it('många och av alla sorter', () => { expect(RAW.length).toBeGreaterThanOrEqual(100); const K = new Set(RAW.map(s => s.kind)); for (const k of ['klader', 'mat', 'diner', 'elektronik', 'inredning', 'frisor', 'bil', 'verkstad', 'vapen', 'klubb', 'kapell', 'gym', 'arkad', 'juvel', 'pant', 'bank', 'klinik', 'tatuering', 'bio', 'cirkus']) expect(K.has(k), k).toBe(true); expect(new Set(RAW.map(s => s.id)).size).toBe(RAW.length); expect(new Set(RAW.map(s => s.name)).size).toBe(RAW.length); });
