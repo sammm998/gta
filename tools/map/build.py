@@ -15,6 +15,7 @@ from net import Dem, all_net, CLS, num, wkt_pts, FOOT
 
 STOR = STAD != 'vegas'         # New York och Los Angeles: egna husstilar (stadshus.py), trottoarer och träd
 CACHE = os.path.join(ROOT, 'data', 'cache') if not STOR else os.path.join(ROOT, 'data', 'cache', STAD); Q = 50.0           # 2 cm upplösning
+import gravar
 if STOR: import stadshus, gator, byggplats
 STRIP = LineString([ll2xz(-115.1733, 36.0800), ll2xz(-115.1728, 36.1147), ll2xz(-115.1690, 36.1290), ll2xz(-115.1560, 36.1475)]).buffer(520)
 DOWNTOWN = LineString([ll2xz(-115.1475, 36.1725), ll2xz(-115.1360, 36.1655)]).buffer(380)
@@ -229,7 +230,7 @@ def block(cx, cz, M=60.0):
     fills = []
     for k in D.luT.query(RM, predicate='intersects'):
         s, cl, nm, g = D.lu[k]
-        m = {'grass': GRASS, 'park': GRASS, 'garden': GRASS, 'fairway': GREEN, 'green': GREEN, 'tee': GREEN, 'golf_course': GRASS, 'rough': GRASS, 'driving_range': GREEN, 'bunker': SAND, 'pedestrian': PLAZA, 'pitch': FIELD, 'cemetery': GRASS, 'dog_park': GRASS, 'recreation_ground': GRASS,
+        m = {'grass': GRASS, 'park': GRASS, 'garden': GRASS, 'fairway': GREEN, 'green': GREEN, 'tee': GREEN, 'golf_course': GRASS, 'rough': GRASS, 'driving_range': GREEN, 'bunker': SAND, 'pedestrian': PLAZA, 'pitch': FIELD, 'cemetery': GRASS, 'grave_yard': GRASS, 'dog_park': GRASS, 'recreation_ground': GRASS,
              'flowerbed': GRASS, 'meadow': GRASS, 'construction': DIRT, 'brownfield': DIRT, 'quarry': DIRT, 'playground': SAND, 'golf_hole': None}.get(cl)
         if STOR and m == GRASS and g.area < 90: continue   # en rabatt runt en staty mitt på torget blir annars en grön fyrkant
         if m is not None and g.geom_type.endswith('Polygon'): fills.append((m, g.buffer(0), 1 if cl in ('golf_course', 'park', 'recreation_ground', 'construction', 'brownfield', 'quarry') else 2))
@@ -360,6 +361,7 @@ def block(cx, cz, M=60.0):
     else: buildings(out, bg, bi, R, rel, lo, strip, dt)
     (gator.props if STOR else props)(out, cx, cz, R, RM, rel, U, LU, W_, med, foot, inf, strip, dt, urban, rnd, ei, P_)
     if STOR: byggplats.ut(out, D, R, RM, rel, U, W_, foot, LU)
+    gravar.ut(out, D, R, RM, rel, foot, P_, STAD == 'la')
     # räls
     tb, tv, te = [], [], []
     for k in D.rT.query(R, predicate='intersects'):

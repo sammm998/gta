@@ -6,7 +6,7 @@
 | Satellitbild (fjärrterräng) | Sentinel-2 L2A 2024-06-28 (AWS Open Data) | "Contains modified Copernicus Sentinel data 2024" | `public/world/sat` |
 | Berg och land utanför kartan, alla tre städerna | Höjder: USGS 3DEP 1" (bucket `prd-tnm`). Färg: Sentinel-2 L2A, maj–september 2024 (AWS Open Data, `sentinel-cogs`), rutorna står i `SCEN` i `tools/map/horisont.py` | Public domain / "Contains modified Copernicus Sentinel data 2024" | `horisont.bin`, `sat/horisont.webp` i `public/world`, `public/nyc`, `public/la` |
 | New York och Los Angeles: vägar, hus, vatten, spår, höjder | samma tre källor som ovan (OpenStreetMap via Overture Maps, USGS 3DEP, Sentinel-2) | samma villkor | `public/nyc`, `public/la` |
-| Reklambilder på Times Square | egna, ritade av `tools/assets/storads.cjs` | egna | `public/tex/reklam.ktx2` |
+| Reklambilder på Times Square | egna, ritade av `tools/assets/storads.cjs` | egna | `public/tex/reklam.ktx2`, `reklam2.ktx2` |
 | Material (asfalt, betong, puts, mattor …) | Poly Haven, namnen finns i `tools/assets/layers.json` | CC0 | `public/tex` |
 | Modeller (möbler, växter, gatusaker …) | Poly Haven, namnen finns i `tools/assets/fetch_models.py` | CC0 | `public/models` |
 | Trädens blad och bark i de tre städerna | Poly Haven: bladbilder ur modellerna `jacaranda_tree` och `island_tree_01`, bark `japanese_sycamore`, `bark_brown_01`, `bark_brown_02`, `palm_tree_bark`. Kvistarna och palmbladen är egna, satta ihop av `tools/assets/trad.py` | CC0 | `public/tex/trad` |

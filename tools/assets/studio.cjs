@@ -4,6 +4,7 @@ const { chromium } = require('playwright'), fs = require('fs'), path = require('
 const S = [
   ['mode1', 'fig=w1:g1.2&fd=3.4&fy=14&ph=.1', 'e8c21c', 1.05, 34, 700, 980], ['mode2', 'fig=w3:idle1&fd=3.0&fy=-22', 'd9d4cb', 1.18, 30, 700, 980], ['mode3', 'fig=m2:g1.3&fd=3.4&fy=-18&ph=.55', '1f3fd0', 1.02, 34, 700, 980], ['kostym', 'fig=m5:idle2&fd=2.6&fy=20', '3a3d42', 1.3, 30, 700, 980],
   ['ansikte1', 'fig=w2:idle0&fd=1.25&fy=16', 'f0b7ae', 1.55, 26, 700, 980], ['ansikte2', 'fig=w5:idle0&fd=1.3&fy=-14', '0d0f16', 1.55, 26, 700, 980], ['lopare', 'fig=w4:run&fd=4&fy=50&ph=.2', 'f2551f', .95, 32, 980, 700], ['trio', 'fig=w1:idle1,m2:idle2,w4:idle0&fd=3.6&fs=.62&fy=6', 'efeae0', 1.12, 36, 980, 700], ['dans', 'fig=w3:g2.2&fd=3.4&fy=60&ph=.3', '7a1fb8', 1.05, 34, 980, 700],
+  /* till ark 2 */ ['sang', 'fig=w7:g2.1&fd=3.0&fy=10&ph=.35', 'ff3a5a', 1.12, 32, 700, 980], ['par', 'fig=m3:idle2,w6:idle1&fd=3.1&fs=.6&fy=8', 'e8e2d6', 1.15, 36, 980, 700],
 ];
 const CARS = [['bil1', 'fiamma', 2, '15171b'], ['bil2', 'hyper', 3, 'c9ced6'], ['bil3', 'gt', 6, 'b9a98c'], ['bil4', 'sedan', 1, '23415e']];
 (async () => {

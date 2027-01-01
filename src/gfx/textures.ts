@@ -24,9 +24,9 @@ export function stack(ts: CompressedTexture[], srgb: boolean, skip = 0): Compres
 }
 export interface Lib { a: CompressedArrayTexture; b: CompressedArrayTexture }
 export let LIB: Lib;
-/** Storstädernas reklambilder (tools/assets/storads.cjs): 12 stående och 6 liggande. */ export const POSTERS: { t?: CompressedTexture } = {};
+/** Storstädernas reklambilder (tools/assets/storads.cjs): två ark med 12 stående och 6 liggande var. */ export const POSTERS: { t?: CompressedTexture; t2?: CompressedTexture } = {};
 export async function loadLibrary(r: WebGPURenderer, progress: (f: number) => void, skip = 0): Promise<Lib> {
   const L = ktx2(r); let done = 0; const one = async (n: string) => { const t = await L.loadAsync(`/tex/${n}.ktx2`) as CompressedTexture; progress(++done / LAYERS / 2); return t; };
   const id = Array.from({ length: LAYERS }, (_, i) => String(i).padStart(2, '0')); const [A, B] = await Promise.all([Promise.all(id.map(i => one('a' + i))), Promise.all(id.map(i => one('b' + i)))]);
-  LIB = { a: stack(A, true, skip), b: stack(B, false, skip) }; if (!VEGAS) try { const t = await L.loadAsync('/tex/reklam.ktx2') as CompressedTexture; t.name = 'reklam'; t.colorSpace = 'srgb'; t.anisotropy = 4; POSTERS.t = t; } catch (e) { console.warn('reklam', e); } return LIB;
+  LIB = { a: stack(A, true, skip), b: stack(B, false, skip) }; if (!VEGAS) try { const [t, t2] = await Promise.all(['reklam', 'reklam2'].map(async n => { const q = await L.loadAsync(`/tex/${n}.ktx2`) as CompressedTexture; q.name = n; q.colorSpace = 'srgb'; q.anisotropy = 4; return q; })); POSTERS.t = t!; POSTERS.t2 = t2!; } catch (e) { console.warn('reklam', e); } return LIB;
 }
