@@ -11,7 +11,7 @@ KANDA = dict(nyc={
     'terrass a86a50': 'General Electric Building|Verizon Building|32 Avenue of the Americas|JW Marriott Essex House|Chanin Building|ITT-American Building|Daily Commerce Building|The Benjamin',
     'terrass 37595c': 'McGraw-Hill Building',
     'glas 7f93a0': 'One World Trade Center|3 World Trade Center|Central Park Tower|Bank of America Tower|The Spiral|Jenga Building|Goldman Sachs Tower|One Madison|50 West Street|One Vanderbilt|Bloomberg Tower|Brooklyn Point|19 Dutch',
-    'glas a7b3b8': '4 World Trade Center|7 World Trade Center|2 World Trade Center|425 Park Avenue|One Manhattan Square|Sutton 58|15 Hudson Yards|IAC Building',
+    'glas a7b3b8': 'Terminal B|Western Concourse|Eastern Concourse|Terminal B West Pedestrian Bridge|Terminal B East Pedestrian Bridge|Terminal C|4 World Trade Center|7 World Trade Center|2 World Trade Center|425 Park Avenue|One Manhattan Square|Sutton 58|15 Hudson Yards|IAC Building',
     'glas 5d7688': '30 Hudson Yards|10 Hudson Yards|55 Hudson Yards|35 Hudson Yards|Hearst Tower|Skyline Tower|New York Marriott Marquis|250 West 55th Street|11 Times Square|4 Times Square',
     'glas 45627a': 'One57|One Manhattan West|Two Manhattan West|Deutsche Bank Center|53 West 53|The Westin|138 East 50th Street',
     'glas 6f9091': 'United Nations Secretariat Building|United Nations Headquarters|Lever House|One United Nations Plaza|Two United Nations Plaza',
@@ -30,8 +30,10 @@ KANDA = dict(nyc={
     'monument dcd2bc': 'Stephen A. Schwarzman Building|Metropolitan Museum of Art|New York City Hall|New York Stock Exchange|Federal Hall|Brooklyn Museum|American Museum of Natural History|James A. Farley Building|Brooklyn Borough Hall|New York County Supreme Court|Low Memorial Library|Alexander Hamilton U.S. Custom House|Cathedral of Saint John the Divine',
     'terrass e8e4da': 'The Plaza|The Dakota|The Ansonia',
 }, la={
+    # flygplatsen LAX: låga ljusa terminaler med fönsterband, glas i de nya delarna
+    'wilshire d9d5cb': 'Terminal 1|Terminal 1.5|Terminal 2|Terminal 3|Terminal 4|Terminal 5|Terminal 6|Terminal 7|Terminal 8|American Eagle Terminal|Terminal 4 modernization',
+    'glas a7b3b8': 'Midfield Satellite Concourse|T3-TBIT Connector|T4-TBIT Connector|Tom Bradley International Terminal|Ernst & Young Plaza|Ritz-Carlton/Marriott Marquis Los Angeles|Century City Center|Constellation Place|Loews Hollywood Hotel|The Grand by Gehry',
     'glas 7f93a0': 'Wilshire Grand Building|Metropolis Residential Tower I|Metropolis Residential Tower II|Metropolis Residential Tower III|Circa LA Apartments|Oceanwide Plaza I|Olympic and Hill|825 South Hill|Hope + Flower|Figueroa Eight|The Beaudry Apartments|Ten Thousand',
-    'glas a7b3b8': 'Ernst & Young Plaza|Ritz-Carlton/Marriott Marquis Los Angeles|Century City Center|Constellation Place|Loews Hollywood Hotel|The Grand by Gehry',
     'granit e0d8c6': 'U.S. Bank Tower|777 Tower|Figueroa at Wilshire|801 Tower|SunAmerica Center|AT&T Switching Center',
     'granit cfa98a': 'Gas Company Tower|One California Plaza|Two California Plaza|Los Angeles County Metropolitan Transportation Authority Headquarters',
     'granit a86a50': 'Wells Fargo Tower|KPMG Tower|Chase, BNY Mellon',

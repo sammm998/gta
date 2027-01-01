@@ -1,5 +1,5 @@
-import { DataTexture, FloatType, HalfFloatType, LinearFilter, RepeatWrapping, RGBAFormat, Vector2, Vector3, Color, ClampToEdgeWrapping } from 'three/webgpu';
-import { Fn, atan, cameraPosition, exp, float, max, min, mix, positionWorld, positionWorldDirection, pow, sign, smoothstep, sqrt, abs, texture, uniform, renderGroup, sharedUniformGroup, vec2, vec3, acos, clamp, dot, asin } from 'three/tsl';
+import { DataTexture, FloatType, HalfFloatType, LinearFilter, RepeatWrapping, RGBAFormat, Vector2, Vector3, Vector4, Color, ClampToEdgeWrapping } from 'three/webgpu';
+import { Fn, atan, cameraPosition, exp, float, max, min, mix, positionWorld, positionWorldDirection, pow, sign, sin, smoothstep, sqrt, abs, texture, uniform, renderGroup, sharedUniformGroup, vec2, vec3, acos, clamp, dot, asin } from 'three/tsl';
 import { LUT_H, LUT_W } from '../world/atmosphere';
 import { CITY } from '../core/cities';
 
@@ -50,13 +50,16 @@ export const VAL = { nx: 294, nz: 180, m: 250, x0: -31000, z0: -24500 }, valData
 valTex.minFilter = valTex.magFilter = LinearFilter; valTex.wrapS = valTex.wrapT = ClampToEdgeWrapping; valTex.needsUpdate = true;
 /** 0 i ljusfältets fönster, 1 utanför. */
 export const lfOut = (p: N): N => smoothstep(860, 1010, max(abs(p.x.sub((G.lfc as N).x)), abs(p.z.sub((G.lfc as N).y))));
+/** Ljuset från LED-taket över Fremont Street, som byter färg med bilden: a = grundfärg och styrka på färgvågen, b = vågens takt längs gatan och läge. Sätts varje bildruta av canopy() i landmarks.ts. */
+export const LEDTAK = { A: [2399, -6303.9], E: [2772.8, -6106.4], a: uniform(new Vector4(0, 0, 0, 0)).setGroup(renderGroup as never) as N, b: uniform(new Vector2(0, 0)).setGroup(renderGroup as never) as N };
+const ledtak = (p: N): N => { const [ax, az] = LEDTAK.A as [number, number], [ex, ez] = LEDTAK.E as [number, number], L = Math.hypot(ex - ax, ez - az), dx = (ex - ax) / L, dz = (ez - az) / L, u = p.x.sub(ax).mul(dx).add(p.z.sub(az).mul(dz)) as N, v = abs(p.x.sub(ax).mul(dz).sub(p.z.sub(az).mul(dx))) as N; return vec3(LEDTAK.a.xyz).add(sin(vec3(0, 2.09, 4.19).add(u.mul(LEDTAK.b.x)).add(LEDTAK.b.y)).mul(.5).add(.5).mul(LEDTAK.a.w)).mul(smoothstep(21, 11, v)).mul(smoothstep(-9, 6, u)).mul(smoothstep(L + 9, L - 6, u)).mul(smoothstep(30, 16, p.y.add(15))); };
 /** Upplysning (klux) från stadens lampor vid en världspunkt. */
 export const cityLight = Fn(([p]: [N]) => {
   const t = texture(lfTex, vec2(p.x, p.z).div(LF * LF_M));
   const h = max(p.y.sub(t.a), 0);
   /* hela stadens dis lyser svagt även högt upp, på tak och torn */ const val = texture(valTex, vec2(p.x.sub(VAL.x0).div(VAL.nx * VAL.m), p.z.sub(VAL.z0).div(VAL.nz * VAL.m))) as N, warm = CITY.id === 'vegas' ? vec3(1, .76, .47) : vec3(1, .87, .69), c = mix(t.rgb.mul(exp(h.mul(CITY.id === 'vegas' ? -.11 : -.155))), warm.mul(val.r), lfOut(p)).add(warm.mul(val.g).mul(CITY.id === 'vegas' ? 1 : .42).mul(exp(h.mul(-.006)))) as N, e = mix(vec3(dot(c, vec3(.2126, .7152, .0722))).mul(vec3(1.02, 1, .96)), c, .62).mul(G.night).mul(/* i storstäderna ska det bli ljuspölar under lyktorna och mörkare emellan */ CITY.id === 'vegas' ? 3.4 : 1.45) as N;
   // mjukt tak: rakt under en lykta blir ytan ljus men inte utbränd
-  return e.div(dot(e, vec3(.2126, .7152, .0722)).div((G.lamp as N).mul(1.9)).add(1));
+  const ut = e.div(dot(e, vec3(.2126, .7152, .0722)).div((G.lamp as N).mul(1.9)).add(1)) as N; return CITY.id === 'vegas' ? ut.add(ledtak(p).mul(G.night).mul(G.lamp as N)) : ut;
 }) as unknown as (p: N) => N;
 
 /** Riktningen till det starkaste ljuset i närheten (vågrätt), längd 0..1. Ger form åt bilar, folk och stolpar på natten. */

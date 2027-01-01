@@ -144,7 +144,7 @@ def init():
     if os.path.exists(hp):
         for h in json.load(open(hp)):
             for k in h['ids']: D.hot[k] = h['id']
-        if STOR: Y = [h for h in json.load(open(hp)) if h.get('fri')]; D.fri = unary_union([Polygon(h['fri']) for h in Y]) if Y else Polygon(); D.dem = LotDem(D.dem, [(Polygon(h['fri']).buffer(-h.get('in', 0)), h['y']) for h in Y if h.get('y') is not None])   # planer och isbanor: jämn mark, inga träd
+        if STOR: Y = [h for h in json.load(open(hp)) if h.get('fri')]; D.fri = unary_union([Polygon(h['fri']) for h in Y]) if Y else Polygon(); D.dem = LotDem(D.dem, [(Polygon(h['fri']).buffer(-h.get('in', 0)), h['y']) for h in Y if h.get('y') is not None]); D.golv = [(h['golv'], Polygon(h['fri'])) for h in Y if h.get('golv')]   # planer och isbanor: jämn mark, inga träd. golv = stenlagt
     hq = f'{ROOT}/tools/map/homes.json' if not STOR else f'{ROOT}/tools/map/homes_{STAD}.json'; D.tomt = []; D.tmark = []; D.ttrad = []   # hus som går att köpa: egna byggen, egen pool, inga gamla träd på tomten
     if os.path.exists(hq):
         for h in json.load(open(hq)):
@@ -285,6 +285,7 @@ def block(cx, cz, M=60.0):
     if not med.is_empty: layers.append((MEDIAN, med))
     layers += [(m, g) for m, g in wat]
     if D.rann: ov, kant = flod.lager(RM); layers += ov; fills += kant
+    if STOR: layers += [(m, g) for m, g in D.golv if g.intersects(R)]
     layers += [(m, g) for m, g, p in fills if p >= 4]
     layers += [(LOT, LU), (WALK, W_)]
     for pr in (3, 2, 1): layers += [(m, g) for m, g, p in fills if p == pr]
@@ -376,6 +377,7 @@ def footbridges(hi, R, rel, lo):
     for k in hi:
         wid, t, _, xz = n.foot[k]; L = D.fL[k]
         if not R.contains(L.interpolate(.5, normalized=True)) or t.get('area') == 'yes': continue
+        if STOR and any(g.contains(L.interpolate(.5, normalized=True)) for _, g in D.golv): continue   # landmärket har egna trappor
         if STOR and hogbana.perrongvag(L): continue   # perrongerna och deras trappor byggs i hogbana.py
         st = t.get('highway') == 'steps' or t.get('conveying') not in (None, 'no'); y0 = D.fy.get((k, 0)); y1 = D.fy.get((k, 1))
         if y0 is None: continue

@@ -139,7 +139,7 @@ Senast uppdaterad 1 januari: fas A–F klara, fas G och H byggda och i slutprov,
   - **Upphöjda tunnelbanan i New York (31 december):** 22 linjer på sina riktiga platser, 6 040 stålportaler, 180 perronger, 122 trappor (hiss på trottoaren där ingen trappa får plats). Tåg med åtta vagnar går efter klockan och stannar vid varje station. Man går upp, betalar $3, åker med och ser staden genom fönstret, kliver av. Prov: `tools/test/tunnelbana.cjs` (allt OK).
   - **Fler hustyper i New York:** stenpalats med valv i Wall Street, gjutjärnshus i SoHo, lägenhetshus med butiker i gatuplan, kontorshus på pelare, pelarfronter på domstolar och banker. Gatsten där kartan säger gatsten. Hus-delar som svävade är sänkta till marken (138 st), underjordiska stationer ritas inte längre som hus.
   - **Motorvägsdiken, byggplatser, torg (31 december):** motorvägar som går i dike under gatorna är nu nedgrävda (302 ställen, upp till 6,5 m) i stället för att gatan blev en puckel. 542 trottoarer på broar svävade 6 m över vägen, nu ligger de jämsides. Byggarbetsplatser har plank, halvfärdiga betonghus, glasfasad på väg upp, kranar och material (`src/world/byggplats.ts`). Torgen på Manhattan har röda kafébord och parasoller. Vattentornens ben syns på alla avstånd (tunnorna svävade), inga höga hus-delar svävar i fjärran. Dubbelt så mycket folk på Times Square och i Midtown.
-  - Kvar i New York: flygplats, Flatiron, lägenheter att köpa på Manhattan, fler broar och pirer. Trottoarerna går nu ända in till husväggen i hela staden.
+  - Kvar i New York: lägenheter att köpa på Manhattan, fler broar och pirer. Trottoarerna går nu ända in till husväggen i hela staden.
   - **Los Angeles:** 3 224 rutor à 500 m (754 000 hus) från Santa Monica till centrum, Hollywood Hills till LAX. 20 landmärken i `src/world/la.ts`, `la2.ts`, `la3.ts`: Hollywoodskylten, Griffith-observatoriet, Capitol Records, Chinese Theatre, Disney Concert Hall, LAX Theme Building och ljuspelarna, Santa Monica Pier (hela piren med pariserhjul, bergbana och bodar), stadshuset, US Bank Tower, Wilshire Grand, Dodger Stadium, Coliseum, SoFi, Union Station, The Forum, Eastern Columbia, arenan i centrum, Pacific Design Center, den stora munken. 34 335 butiker att gå in i, varje dörr provad. Sandstränder och pirer ur kartan. **Walk of Fame:** stjärnor i trottoaren längs hela Hollywood Boulevard (`chunkBuild.ts`, dekal 8 i `decalMaterial`, inga riktiga namn). 68 000 parkeringsrutor på asfaltplanerna (`STAD=la python tools/map/rutor.py`). Provat i webbläsare: resan dit, folk och trafik, köpa och köra superbil, teleport, fyra butiker (in, titta, ut), köpa villa med lån och bo i den (`tools/test/hem.cjs`, `HUS=la_casa`, `BILD=0` går mycket fortare).
   - **Husen i städerna har djup** (`src/world/husdetaljer.ts`): balkonger, utskott i andra färger, bilplatser under husen, garageuppfarter med bilar, takpannor, järnbalkonger, luftkylare, buskar längs väggen, helikopterplattor på skyskraporna i Los Angeles. Trästolpar med elledningar längs småhusgatorna. Olika stora fönster och tvåfärgade putshus (`src/gfx/stadfasad.ts`). Man ser in i parkeringshusen.
   - Bostäder att köpa: två i Los Angeles (Westside och Beverly Hills) och ett i Queens i New York (`STAD=la python tools/map/homes.py`).
@@ -164,8 +164,30 @@ Senast uppdaterad 1 januari: fas A–F klara, fas G och H byggda och i slutprov,
   - **Butiksdörrar vid kvartersgränser:** provet ser nu också grannkvarterets väggar. 9 dörrar i New York och 3 i Los Angeles stod bakom en grannvägg och är borttagna.
   - Hotelltaken i Las Vegas är ljusgrå som i verkligheten (förut samma starka färg som listerna).
 
+- **The Strip närmare verkligheten (1 januari, efter foton):**
+  - *Hotellens skyltar* var samma platta på 35 ställen, sex svävade och en stod i sjön. Nu har 21 hotell egna former (Bellagios klocktorn, Luxors obelisk, Excaliburs borgtorn, Flamingos fjädrar, Mandalays pagod …) i `src/world/skyltar.ts`, och `tools/map/skyltar.py` hittar en ledig plats på riktig markhöjd och vänder dem tvärs över gatan.
+  - *Strålkastare på natten:* varje hotell har sin egen färg och styrka (`NATT` i `hotelkit.ts`).
+  - *Bellagios strandpromenad* (`src/world/promenad.ts`): kajmur, balustrad med svarvade pelare, lyktor. Går inte att gå igenom.
+  - *The Venetian:* ny Rialtobro med trappor att gå över, sex bågar per sida och port i mitten; klocktorn med guldur och klocka; belyst Campanile.
+  - *Wynn:* kopparspegelglas, det skogsklädda konstgjorda berget mot gatan (riktig terräng, gå upp i skogen) och vattenfallen i Lake of Dreams. *The Mirage:* vulkanen ombyggd i sten med vattenfall i två våningar, lagunen runt om med stenar längs stranden. Klippor och vattenfall: `src/world/klippa.ts`.
+  - *Taken* från luften har sektioner, lagningar, fogar och mörka fläckar efter regnvatten, i stället för helt tomma vita ytor.
+  - *Fremont Street:* ljustaket färgar gatan, husen och folket (`LEDTAK` i `globals.ts`). Golden Nugget är vit marmor med förgyllda kapitäl. Metall speglar omgivningen i ljusa och mörka fält på natten (`kitMaterial`), förut lyste guld jämnt som senapsgul målarfärg.
+  - Provat: gå över Rialtobron, upp på berget, mot räcket och mot lagunen i spelet; alla prov gröna.
+
+- **Nya landmärken (1 januari):**
+  - *Flatiron Building* i New York (`src/world/nyc3.ts`): kartans kontur, sockel i kalksten, burspråk, bågar och tung gesims, glaskuren i spetsen.
+  - *Urban Light* i Los Angeles (`urban` i `la3.ts`): 202 gatlyktor att gå mellan, tända på natten.
+  - *Hollywood Bowl* (`src/world/la4.ts`): scenen med bågar i bågar, ljusring, orkesterns stolar, skärmar, och 79 bänkrader som följer kartans riktiga gångar och backen.
+  - Tak utan väggar (mackar, entréer, omkring 1 400 i New York och Los Angeles) svävade utan stolpar. Nu har de stolpar, balkar och lampor (`takstolpar` i `husdetaljer.ts`).
+  - Hollywoodbergen och andra kullar i Los Angeles har tätt buskage (chaparral) på sluttningarna, tätast mot norr (`worldmat.ts`).
+- **Flygplatserna i New York och Los Angeles (1 januari):**
+  - LaGuardia och LAX var tomma. Nu står 64 respektive 121 trafikplan vid kartans riktiga gater med passagerarbryggor, och fem–sex plan i taget landar, taxar, parkerar och startar på rätt banor (LAX: fyra banor, allt västerut mot havet). Stora långdistansplan vid den internationella terminalen. `tools/map/airport.py` (`FALT`), `src/world/airport.ts`.
+  - *LAX kontrolltorn*, *Tom Bradley-terminalen* och *satelliten* med sina vågformade tak (`tower`, `tbit`, `msc` i `la4.ts`) efter foton. Övriga terminaler har fått ljusa väggar med fönsterband, LaGuardias är av glas.
+  - Småplanen stod bland trafikflyget på LAX. Nu står de på Santa Monicas flygfält och vid affärsflygets platta. Byggplank mitt på plattorna är borta (`FLYG` i `byggplats.py`).
+  - Prov: `npx vitest run tests/flygplats.test.ts` (plan som krockar, plan inne i terminaler, om landning–taxning–start ryms i ett varv).
+
 ## Bygga om kartdata (behövs normalt inte, resultatet ligger i public/world)
-`cd tools/map; python fetch_osm.py; fetch_dem.py; fetch_sat.py; build.py; hotels.py; rail.py; extra.py stad; streets.py; airport.py; efterbygg.py; lampspill.py; fjarrhus.py; horisont.py`, sedan `node tools/map/entretak.mjs` från projektets mapp (behöver duckdb, shapely, numpy, scipy, rasterio, pillow). Rådata hamnar i `data/raw` (ej i Git).
+`cd tools/map; python fetch_osm.py; fetch_dem.py; fetch_sat.py; build.py; hotels.py; rail.py; extra.py stad; streets.py; airport.py; efterbygg.py; skyltar.py; lampspill.py; fjarrhus.py; horisont.py`, sedan `node tools/map/entretak.mjs` från projektets mapp (behöver duckdb, shapely, numpy, scipy, rasterio, pillow). Rådata hamnar i `data/raw` (ej i Git).
 
 ## Testa på bygget
 `npm run build`, `npx vite preview --port 5174`, sedan `URL=http://localhost:5174`. Högst två testwebbläsare samtidigt (minne). Starta dev-servern med `NOHMR=1 npm run dev` när kod ändras medan tester går. För bilder med speglingar (`q=medium` och upp): `RUTOR=9`, annars är spegelkuben inte klar. Kontrollvyn `view.html` tar `inn=<hotell>&rum=lobby|standard|svit|penthouse|tak&ix=&iz=&iyaw=&tom`.

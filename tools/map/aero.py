@@ -63,6 +63,9 @@ if __name__ == '__main__':
     from config import xz2ll
     lines = [LineString(np.array(t['p']).reshape(-1, 2)) for t in taxi] + [LineString(np.array(r['p']).reshape(-1, 2)).buffer(r['w'] / 2 + 45) for r in run]; TL = STRtree(lines); PL = [Point(p[0], p[1]) for p in pads]; TP = STRtree(PL); stands = []
     ok = lambda c: (c[0] < 520 and -200 < c[0] and 2900 < c[1] < 4250) or c[1] < -9500 and c[0] < 0 or c[1] > 14000
+    if os.environ.get('STAD', 'world') in ('nyc', 'la'): ok = lambda c: True   # alla flygfält med plattor, som Santa Monica och Teterboro
+    # LaGuardia och LAX: inga småplan bland trafikflyget, bara en rad vid affärsflygets platta
+    stor = dict(la=(-9400, 16200, -3400, 19100), nyc=(8200, -3500, 11400, -600)).get(os.environ.get('STAD', 'world')); liten = dict(la=(-4900, 17700, -3600, 18150)).get(os.environ.get('STAD', 'world')); i_ = lambda P, q: q is not None and q[0] < P[0] < q[2] and q[1] < P[1] < q[3]
     for g in ap:
         c = g.centroid.coords[0]
         if not ok(c) or g.area < 900: continue
@@ -70,6 +73,7 @@ if __name__ == '__main__':
         for i in np.arange(-R0, R0, 13.):
             for j in np.arange(-R0, R0, 26.):
                 P = np.array(c) + u * i + n_ * j; pt = Point(P)
+                if i_(P, stor) and not i_(P, liten): continue
                 if not inn.contains(pt) or TL.query(pt.buffer(12.5), predicate='intersects').size or TP.query(pt.buffer(16), predicate='intersects').size: continue
                 lo, la = xz2ll(P[0], P[1]); r = 9 / 90000
                 if T.query(shapely.box(lo - r, la - r, lo + r, la + r)).size: continue

@@ -1,8 +1,13 @@
 """Byggarbetsplatser: planket runt tomten och hur högt det halvfärdiga huset hunnit. Ritas i src/world/byggplats.ts."""
 import hashlib
 import numpy as np, shapely
+from config import STAD
 from shapely import Polygon
 from shapely.geometry.polygon import orient
+
+
+# de stora flygplatsernas plattor: kartan har byggen där som skulle ställa plank mitt bland planen
+FLYG = dict(la=[(-7500, 16850, -5250, 18250)], nyc=[(9000, -2250, 10950, -950)])
 
 
 def _ytor(g):
@@ -18,7 +23,7 @@ def ut(out, D, R, RM, rel, U, gang, foot, park):
         for p in _ytor(shapely.difference(g.buffer(0).intersection(RM), upptaget).buffer(-1.5).buffer(1.2, join_style='mitre')):
             if p.area < 220 or not R.contains(p.centroid): continue
             r = orient(Polygon(p.exterior).simplify(.5), 1.0); q = r.buffer(-3.2, join_style='mitre').simplify(1.0); q = max(_ytor(q), key=lambda a: a.area, default=None)
-            if r.is_empty or not r.is_valid: continue
+            if r.is_empty or not r.is_valid or any(a <= r.centroid.x <= c and b <= r.centroid.y <= d for a, b, c, d in FLYG.get(STAD, [])): continue
             h = int(hashlib.md5(f'{r.centroid.x:.0f},{r.centroid.y:.0f}'.encode()).hexdigest()[:6], 16); v = 0; hv = []
             if q is not None and q.area > 160 and q.is_valid and q.area / q.minimum_rotated_rectangle.area > .55 and q.area < 9000:
                 N = [D.bl[i][4] or 0 for i in D.bT.query(r.buffer(70)) if (D.bl[i][4] or 0) > 5]; m = float(np.percentile(N, 75)) if N else 9

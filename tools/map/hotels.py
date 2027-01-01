@@ -21,7 +21,7 @@ H = [
  ('resorts', 'RESORTS WORLD', 'Las Vegas', 'rött glas och LED-fasad', 'glass', 'flat', ['5a1d20', '6e2a2a', 'd4483c', 'ff4a3c'], ['76835a4e'], [], dict(feature='led', star=[582, -2282, 27, 206, [(-152, 28), (104, 130)]], hp=20)),
  ('trump', 'TRUMP', 'International Hotel', 'guldglas', 'glass', 'cornice', ['b48a3e', 'a37a30', 'e2bd6a', 'ffcf6b'], [], ['67cafaa0'], dict(ht=190, hp=12)),
  ('encore', 'ENCORE', 'Las Vegas', 'svept bronsglas', 'bands', 'slope', ['e9dcc6', '6b3f26', 'e9dcc6', 'ffb873'], ['ccf87370'], ['516e1050'], dict(hp=16)),
- ('wynn', 'WYNN', 'Las Vegas', 'svept bronsglas', 'bands', 'slope', ['e9dcc6', '6b3f26', 'e9dcc6', 'ffb873'], ['d2c10c70', '722c8442'], ['15c05719'], dict(hp=16)),
+ ('wynn', 'WYNN', 'Las Vegas', 'svept bronsglas', 'bands', 'slope', ['e9dcc6', '6b3f26', 'e9dcc6', 'ffb873'], ['d2c10c70', '722c8442'], ['15c05719'], dict(hp=16, feature='wynn')),
  ('fashion', 'FASHION SHOW', 'Shopping', 'molnet av stål', 'screen', 'flat', ['d6d6d4', '4a5660', 'c8ccd0', 'ffffff'], ['d8a2af03'], [], dict(feature='cloud', at=[330, -1375], hp=17, shop=1)),
  ('ti', 'TREASURE ISLAND', 'TI', 'terrakotta och lagun med skepp', 'grid', 'cornice', ['e2a184', '5a5a60', 'f3dcc6', 'ff7d4a'], ['c2c92b08'], [], dict(feature='ships', at=[205, -1075], star=[98, -1112, 23, 108, [(52, -58), (22, 74), (-74, -18)]], hp=15)),
  ('palazzo', 'THE PALAZZO', 'at The Venetian', 'italiensk kalksten', 'classic', 'cornice', ['e6d6b6', '5a6468', 'cdb88e', 'ffd48a'], ['29f4c55c'], ['91f655d5'], dict(hp=22)),
