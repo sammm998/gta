@@ -1,5 +1,5 @@
 """Gator, trottoarer, vatten, broar, träd och gatumöbler i New York och Los Angeles. Används av build.py när STAD inte är vegas."""
-import math, os
+import json, math, os
 import numpy as np, shapely
 from collections import defaultdict
 from shapely import STRtree, LineString, Point, Polygon, box, unary_union
@@ -292,6 +292,7 @@ def butik(c, p=None):
 
 
 # ------------------------------------------------------------------ gatumöbler, träd, parkerade bilar
+EXTRATRAD = json.load(open(f'{ROOT}/tools/map/extratrad.json')).get(STAD, []) if os.path.exists(f'{ROOT}/tools/map/extratrad.json') else []
 def props(out, cx, cz, R, RM, rel, U, LU, W_, med, foot, inf, strip, dt, urban, rnd, ei, P_):
     B_ = _bygg()
     rng, facing, near_nodes, cluster_id, P_LAMP, P_LAMP2, P_SIGNAL, P_STOP, P_HYDRANT, P_BIN, P_BENCH, P_BUS, P_POLE, P_TOWER, P_UTIL, P_SPEED, P_BOLLARD, P_NEWS, P_PARKED, P_ATM, T_PALM, T_DATE, T_MESQ, T_PINE, T_SHRUB, T_AGAVE, T_CREO, T_ROCK, T_OLEA, WATER, POOL, RUNWAY, BALLAST = (getattr(B_, k) for k in ['rng', 'facing', 'near_nodes', 'cluster_id', 'P_LAMP', 'P_LAMP2', 'P_SIGNAL', 'P_STOP', 'P_HYDRANT', 'P_BIN', 'P_BENCH', 'P_BUS', 'P_POLE', 'P_TOWER', 'P_UTIL', 'P_SPEED', 'P_BOLLARD', 'P_NEWS', 'P_PARKED', 'P_ATM', 'T_PALM', 'T_DATE', 'T_MESQ', 'T_PINE', 'T_SHRUB', 'T_AGAVE', 'T_CREO', 'T_ROCK', 'T_OLEA', 'WATER', 'POOL', 'RUNWAY', 'BALLAST'])
@@ -308,7 +309,9 @@ def props(out, cx, cz, R, RM, rel, U, LU, W_, med, foot, inf, strip, dt, urban, 
     def tree(t, x, z, s=1.0):
         k = (round(x / 3.2), round(z / 3.2))
         if inR(x, z) and k not in T_ and not over.contains(Point(x, z)) and not vat.contains(Point(x, z)) and not any(l.contains(Point(x, z)) for l, _ in D.tomt): T_.add(k); tr.append([t, *rel((x, z)), int(round(s * 100)), int(rnd.integers(65536))])
-    TS = dict(T_PLAT=T_PLAT, T_LOCUST=T_LOCUST, T_EK=T_EK)
+    TS = dict(T_PLAT=T_PLAT, T_LOCUST=T_LOCUST, T_EK=T_EK, T_HOG=T_HOG, T_JAC=T_JAC, T_FIK=T_FIK)
+    for t, x, z, s in EXTRATRAD:   # planteringar som kartan saknar (tools/map/extratrad.json, skrivs av trad_runt.py)
+        if inR(x, z): tr.append([TS[t] if t in TS else getattr(B_, t), *rel((x, z)), int(round(s * 100)), int(rnd.integers(65536))])
     for l in D.ttrad:   # trädgårdarna vid husen som är till salu
         for t, x, z, s in l:
             if inR(x, z): tr.append([TS[t] if t in TS else getattr(B_, t), *rel((x, z)), int(round(s * 100)), int(rnd.integers(65536))])

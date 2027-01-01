@@ -1,1 +1,1 @@
-{"shops":[]}
+{"shops":[{"id":"anhem","kind":"inredning","name":"VERDI & WEST HOME","sub":"Furniture","w":15,"h":69,"col":["d8d1c1","23473a","ffe9c4"],"street":"Highland Avenue","y":22.81,"door":[310.95,-2462.67,0.9769,0.2139,16.4]},{"id":"ankafe","kind":"diner","name":"ARIA CAFE","sub":"Coffee","w":14,"h":69,"col":["d8d1c1","23473a","ffe6b8"],"street":"Highland Avenue","y":22.7,"door":[304.43,-2432.87,0.9769,0.2139,15.4],"like":"kaffe"}]}

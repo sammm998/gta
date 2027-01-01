@@ -2,8 +2,8 @@
 import { readFileSync, existsSync } from 'fs'; import { describe, expect, it, vi } from 'vitest'; import type { Mesh } from 'three';
 /* statyerna är modellfiler som bara kan läsas i webbläsaren */ vi.mock('../src/gfx/models', async orig => ({ ...await orig<object>(), loadModel: () => new Promise(() => {}) }));
 const tom = new Proxy(function () {}, { get: (_t, k) => k === 'measureText' ? (q: string) => ({ width: q.length * 60 }) : k === Symbol.toPrimitive ? () => 0 : k === 'length' ? 0 : tom, apply: () => tom, set: () => true }) as never; (globalThis as { document?: unknown }).document ??= { createElement: () => tom };
-const { LA } = await import('../src/world/la'), { LA2 } = await import('../src/world/la2'), { LA3 } = await import('../src/world/la3'), { LA4 } = await import('../src/world/la4'), { LA5 } = await import('../src/world/la5'), { LA6, TAK_NYC } = await import('../src/world/la6'), { LA7 } = await import('../src/world/la7'), { LA8 } = await import('../src/world/la8'), { NYC } = await import('../src/world/nyc'), { NYC2 } = await import('../src/world/nyc2'), { NYC3 } = await import('../src/world/nyc3'), { NYC4 } = await import('../src/world/nyc4'), { NYC5 } = await import('../src/world/nyc5'), { NYC6 } = await import('../src/world/nyc6'), { NYC7 } = await import('../src/world/nyc7'), { NYC8 } = await import('../src/world/nyc8'), { NYC9 } = await import('../src/world/nyc9'), { LA9 } = await import('../src/world/la9'), { LA10 } = await import('../src/world/la10');
-const B = { ...NYC, ...NYC2, ...NYC3, ...NYC4, ...NYC5, ...NYC6, ...NYC7, ...NYC8, ...NYC9, ...LA, ...LA2, ...LA3, ...LA4, ...LA5, ...LA6, ...LA7, ...LA8, ...LA9, ...LA10, ...TAK_NYC } as unknown as Record<string, (l: never, m: never) => { group: { traverse: (f: (o: Mesh) => void) => void }; near: { traverse: (f: (o: Mesh) => void) => void }; solids: number[] }>;
+const { STADSMARKEN } = await import('../src/world/stadsmarken');
+const B = STADSMARKEN as unknown as Record<string, (l: never, m: never) => { group: { traverse: (f: (o: Mesh) => void) => void }; near: { traverse: (f: (o: Mesh) => void) => void }; solids: number[] }>;
 describe.each(['nyc', 'la'])('landmärken i %s', stad => {
   const D = JSON.parse(readFileSync(`public/${stad}/hotels.json`, 'utf8')) as { landmarks: { id: string; k: string; x: number; z: number }[] };
   it.each(D.landmarks.map(l => [l.id, l] as const))('%s', (_id, l) => {
@@ -15,7 +15,22 @@ describe.each(['nyc', 'la'])('ramper i %s', stad => {
   const f = `public/${stad}/aero.json`, D = existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) as { gang?: number[][]; piers: { p: number[]; w: number }[] } : { piers: [] };
   it('går från land till en brygga', () => { const G = D.gang ?? []; expect(G.length).toBeGreaterThan(20); let bra = 0; for (const [ax, az, bx, bz] of G as [number, number, number, number][]) { const L = Math.hypot(bx - ax, bz - az); expect(L).toBeGreaterThan(5); expect(L).toBeLessThan(27); let d = 1e9; for (const p of D.piers) if (p.w) for (let i = 0; i + 3 < p.p.length; i += 2) { const x = p.p[i]!, z = p.p[i + 1]!, dx = p.p[i + 2]! - x, dz = p.p[i + 3]! - z, t = Math.max(0, Math.min(1, ((bx - x) * dx + (bz - z) * dz) / (dx * dx + dz * dz || 1))); d = Math.min(d, Math.hypot(bx - x - dx * t, bz - z - dz * t) - p.w / 2); } if (d < 1.4) bra++; } expect(bra / G.length).toBeGreaterThan(.95); });
 });
-describe('butikerna i Ovation Hollywood', () => {
-  const S = (JSON.parse(readFileSync('public/la/shops.json', 'utf8')) as { shops: { name: string; y: number; door: number[] }[] }).shops, L = (JSON.parse(readFileSync('public/la/hotels.json', 'utf8')) as { landmarks: { id: string; y: number }[] }).landmarks.find(l => l.id === 'ovation')!;
-  it('väggens hål ligger precis vid butikens dörr och golv', async () => { const { OV_DORR } = await import('../src/world/la10'); expect(S.length).toBe(OV_DORR.length); S.forEach((s, i) => { const [x, z, nx, nz, y] = OV_DORR[i]!; expect(Math.hypot(s.door[0]! - x, s.door[1]! - z), s.name).toBeLessThan(.1); expect(Math.hypot(s.door[2]! - nx, s.door[3]! - nz), s.name).toBeLessThan(.01); expect(Math.abs(s.y - L.y - y), s.name).toBeLessThan(.06); }); });
+describe('butikerna i Los Angeles landmärken', () => {
+  const S = (JSON.parse(readFileSync('public/la/shops.json', 'utf8')) as { shops: { id: string; name: string; y: number; door: number[] }[] }).shops, M = (JSON.parse(readFileSync('public/la/hotels.json', 'utf8')) as { landmarks: { id: string; y: number }[] }).landmarks;
+  it('väggens hål ligger precis vid butikens dörr och golv', async () => {
+    const { OV_DORR } = await import('../src/world/la10'), { FN_DORR } = await import('../src/world/la11'), D = [...OV_DORR.map(d => ['ovation', d] as const), ...FN_DORR.map(d => ['fnbank', d] as const)]; expect(S.length).toBe(D.length);
+    for (const [i, s] of S.entries()) { const [id, [x, z, nx, nz, y]] = D[i]!, L = M.find(l => l.id === id)!; expect(Math.hypot(s.door[0]! - x, s.door[1]! - z), s.name).toBeLessThan(.1); expect(Math.hypot(s.door[2]! - nx, s.door[3]! - nz), s.name).toBeLessThan(.01); expect(Math.abs(s.y - L.y - y), s.name).toBeLessThan(.06); }
+  });
+});
+describe('fasadens höjd', () => {
+  it('når alltid väggens topp, annars saknas fönster på de övre våningarna', async () => {
+    const { HB } = await import('../src/world/hotelkit'), b = new HB(0, 0, 0, 1); b.wall([[0, 0], [0, 20], [20, 20], [20, 0]], 30, 80, 0, 50, 30); b.wall([[0, 0], [0, 20], [20, 20], [20, 0]], 30, 80, 0);
+    const { at, n } = b.fac; expect(n).toBeGreaterThanOrEqual(32); for (let i = 0; i < n; i++) expect(at[i * 4 + 2]).toBe(50);
+  });
+});
+describe('torg och gårdar', () => {
+  it('stengolv och gräs får sin egen yta, bara grusade tak ser ut som tak', async () => {
+    const { HB } = await import('../src/world/hotelkit'), { yta } = await import('../src/world/nyc'), { TEX } = await import('../src/gfx/textures'), R: [number, number][] = [[0, 0], [0, 9], [9, 9], [9, 0]];
+    const del = (lager: number): number => { const b = new HB(0, 0, 0, 1); b.roof(R, 1, yta('a8a8a8', lager, 0)); return b.fac.at[3]!; }; expect(del(TEX.tiles)).toBe(7); expect(del(TEX.grass)).toBe(7); expect(del(TEX.gravconc)).toBe(1);
+  });
 });
