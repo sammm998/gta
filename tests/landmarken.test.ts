@@ -7,8 +7,8 @@ const B = STADSMARKEN as unknown as Record<string, (l: never, m: never) => { gro
 describe.each(['nyc', 'la'])('landmärken i %s', stad => {
   const D = JSON.parse(readFileSync(`public/${stad}/hotels.json`, 'utf8')) as { landmarks: { id: string; k: string; x: number; z: number }[] };
   it.each(D.landmarks.map(l => [l.id, l] as const))('%s', (_id, l) => {
-    const b = B[l.k]!(l as never, { build: {} } as never); let n = 0, fel = 0; for (const g of [b.group, b.near]) g.traverse(o => { if (!o.isMesh) return; const p = o.geometry.getAttribute('position').array, q = o.geometry.getAttribute('normal').array; for (let i = 0; i < p.length; i++) if (!Number.isFinite(p[i]!) || !Number.isFinite(q[i]!)) fel++; n += (o.geometry.index?.count ?? p.length / 3) / 3; });
-    expect(fel, 'ogiltiga tal').toBe(0); expect(n).toBeGreaterThan(20); expect(n, 'trianglar').toBeLessThan(220000); expect(b.solids.every(Number.isFinite)).toBe(true);
+    const b = B[l.k]!(l as never, { build: {} } as never); let n = 0, fel = 0; const sett = new Set<unknown>(); for (const g of [b.group, b.near]) g.traverse(o => { if (!o.isMesh || sett.has(o)) return; sett.add(o); const p = o.geometry.getAttribute('position').array, q = o.geometry.getAttribute('normal').array; for (let i = 0; i < p.length; i++) if (!Number.isFinite(p[i]!) || !Number.isFinite(q[i]!)) fel++; n += (o.geometry.index?.count ?? p.length / 3) / 3; });
+    expect(fel, 'ogiltiga tal').toBe(0); expect(n).toBeGreaterThan(20); expect(n, 'trianglar').toBeLessThan(150000); expect(b.solids.every(Number.isFinite)).toBe(true);
   });
 });
 describe.each(['nyc', 'la'])('ramper i %s', stad => {
