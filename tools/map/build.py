@@ -10,6 +10,7 @@ from shapely import STRtree, LineString, Polygon, MultiPolygon, Point, box, unar
 from shapely.geometry.polygon import orient
 from shapely.ops import substring
 from config import *
+import flod
 from net import Dem, all_net, CLS, num, wkt_pts, FOOT
 
 STOR = STAD != 'vegas'         # New York och Los Angeles: egna husstilar (stadshus.py), trottoarer och träd
@@ -67,7 +68,7 @@ def prep():
     print('dolda garagevägar', hid)
     os.makedirs(CACHE, exist_ok=True)
     for w in n.ways: w.pop('k', None); w.pop('p', None)
-    if STOR: gator.vatten(dem, wa, ld)
+    if STOR: gator.vatten(dem, wa, ld); gator.dack(n, dem)
     pickle.dump((dem, n, bl, lu, wa, ld, inf), open(f'{CACHE}/prep.pkl', 'wb'), 5); print('sparat', round(time.time() - t), flush=True)
     far(dem); nav(n, dem)
 
@@ -133,7 +134,7 @@ def init():
     D.elev = np.zeros(len(n.edges), bool)
     for i, e in enumerate(n.edges):
         w = n.ways[e['w']]; D.elev[i] = (w['bridge'] or w['layer'] > 0) and not e.get('low') or n.y[e['a']] - n.ground[e['a']] > .3 or n.y[e['b']] - n.ground[e['b']] > .3
-    D.bT = STRtree([b[10] for b in bl]); D.lu = lu; D.luT = STRtree([x[-1] for x in lu]); D.wa = wa; D.waT = STRtree([x[-1] for x in wa])
+    D.bT = STRtree([b[10] for b in bl]); D.lu = lu; D.luT = STRtree([x[-1] for x in lu]); D.wa = wa; D.waT = STRtree([x[-1] for x in wa]); D.rann = flod.init(wa, dem) if STAD == 'la' else set()
     D.ld = ld; D.ldT = STRtree([x[-1] for x in ld]); D.inf = inf; D.infT = STRtree([x[-1] for x in inf])
     D.fL = [LineString(f[3]) for f in n.foot]; D.fT = STRtree(D.fL)
     D.rL = [LineString(r[2]) for r in n.rail]; D.rT = STRtree(D.rL); D.aL = [LineString(a[2]) for a in n.aero]; D.aT = STRtree(D.aL)
@@ -230,6 +231,7 @@ def block(cx, cz, M=60.0):
     wat = []
     for k in D.waT.query(RM, predicate='intersects'):
         s, cl, nm, g = D.wa[k]
+        if k in D.rann: continue   # betongrännorna i Los Angeles läggs av flod.py
         if g.geom_type.endswith('Polygon'):
             if cl in ('basin', 'wastewater') and g.area > 4000 and s == 'reservoir' and cl == 'basin': fills.append((DIRT, g.buffer(0), 2)); continue   # torra regnbassänger
             wat.append((POOL if cl in ('swimming_pool', 'fountain') else WATER, g.buffer(0)))
@@ -282,6 +284,7 @@ def block(cx, cz, M=60.0):
     layers = [(SETT, unary_union([g for q, g in sett if q == k]).intersection(U)) for k in sorted({q for q, _ in sett})] + [(ROAD, U)]   # en yta per gata: raderna läggs tvärs över just den gatan
     if not med.is_empty: layers.append((MEDIAN, med))
     layers += [(m, g) for m, g in wat]
+    if D.rann: ov, kant = flod.lager(RM); layers += ov; fills += kant
     layers += [(m, g) for m, g, p in fills if p >= 4]
     layers += [(LOT, LU), (WALK, W_)]
     for pr in (3, 2, 1): layers += [(m, g) for m, g, p in fills if p == pr]
@@ -508,7 +511,7 @@ def props(out, cx, cz, R, RM, rel, U, LU, W_, med, foot, inf, strip, dt, urban, 
     inR = lambda x, z: X0 <= x < X0 + CHUNK and Z0 <= z < Z0 + CHUNK
     over = unary_union([D.eL[i].buffer(n.ways[n.edges[i]['w']]['w'] / 2 + .9) for i in D.eT.query(R.buffer(30)) if D.elev[i] and not n.ways[n.edges[i]['w']]['tunnel']] or [Polygon()]); shapely.prepare(over)   # under broar växer inget
     solid = unary_union([U, LU, foot.buffer(.6), *[l for l, _ in D.tomt if l.intersects(RM)]]); shapely.prepare(solid); shapely.prepare(foot); shapely.prepare(U)
-    hard = unary_union([p for m, p in P_ if m in (WATER, POOL, RUNWAY, BALLAST)]).buffer(.3) if P_ else Polygon(); shapely.prepare(hard)
+    hard = unary_union([p for m, p in P_ if m in (WATER, POOL, RUNWAY, BALLAST, flod.KANAL, flod.RANN)]).buffer(.3) if P_ else Polygon(); shapely.prepare(hard)
     def add(t, x, z, a, v=0):
         if inR(x, z): pr.append([t, *rel((x, z)), int(round((a % (2 * math.pi)) / (2 * math.pi) * 65535)), int(v)])
     def tree(t, x, z, s=1.0):

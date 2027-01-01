@@ -1,7 +1,7 @@
 /** Stadens siluett: höga hus långt bort, där de riktiga kvarteren inte är laddade. far.bin skrivs av tools/map/siluett.py ur samma hus, så färg och form stämmer när kvarteret byts in.
  *  Varje hörn vet vilket kvarter huset hör till (piv): är det laddat (terrängens mask) viks huset ihop. */
 import { BufferAttribute, BufferGeometry, Group, Mesh, MeshStandardNodeMaterial, type DataTexture } from 'three/webgpu'; import { attribute, cameraPosition, clamp, float, floor, fract, int, ivec2, length, mix, normalWorldGeometry, positionLocal, positionWorld, smoothstep, step, textureLoad, vec2, vec3 } from 'three/tsl'; import earcut from 'earcut';
-import { CITY, geodata } from '../core/cities'; import { CHUNK } from '../core/geo'; import { G } from '../gfx/globals'; import { cityE, hash2, matte, type N } from '../gfx/worldmat'; import { loadPacked } from './format'; import { KULOR, stilar } from './stadshus';
+import { CITY, geodata } from '../core/cities'; import { CHUNK } from '../core/geo'; import { G } from '../gfx/globals'; import { cityE, gnistra, hash2, matte, type N } from '../gfx/worldmat'; import { loadPacked } from './format'; import { KULOR, stilar } from './stadshus';
 const TILE = 3000, lin = (h: string): [number, number, number] => [0, 2, 4].map(i => (parseInt(h.slice(i, i + 2), 16) / 255) ** 2.2) as [number, number, number];
 interface Hog { cx: number; cz: number; s: number; k: number; f: number; h: number; mh: number; tak: number; th: number; o: number; n: number }
 
@@ -34,6 +34,6 @@ export class Siluett {
     const seed = floor(at.x.add(.5)) as N, c = floor(uv.div(vec2(3.1, 3.7))) as N, d = length((cameraPosition as N).sub(positionWorld)) as N, fade = smoothstep(900, 2600, d) as N, r = hash2(vec2(c.x.add(seed.mul(7)), c.y.add(seed.mul(3)))) as N, wall = topp.lessThan(.5) as N, w = wall.select(float(1), float(0)) as N;
     const f = fract(uv.div(vec2(3.1, 3.7))).sub(.5).abs() as N, win = step(f.x.max(f.y.mul(.94)), at.y.sqrt().mul(.5)) as N, cov = mix(win, at.y, fade).mul(w) as N, wc = W.rgb.mul(W.rgb).mul(r.mul(.10).add(.93)).mul(at.w.mul(-.42).add(1)) as N, gc = Gl.rgb.mul(Gl.rgb).mul(mix(r.mul(.5).add(.6), float(.62), fade)).mul(at.w.mul(-.35).add(1)) as N; const col = mix(wc, gc, cov) as N; m.colorNode = col; m.roughnessNode = mix(float(.86), mix(float(.42), float(.16), at.w), cov) as never;
     const night = G.night as N, bus = step(at.w, .5).oneMinus() as N, floorR = hash2(vec2(c.y, seed)) as N, lit = step(mix(r, r.mul(.5).add(floorR.mul(.5)), bus), at.z.mul(.85)) as N, av = at.z.mul(.85) as N, warm = mix(vec3(1, .78, .50), vec3(.92, .95, 1), bus.mul(.75).add(step(.8, r).mul(.2))) as N;
-    m.emissiveNode = warm.mul(mix(lit.mul(win), av.mul(at.y), fade)).mul(w).mul(night).mul(G.lamp as N).mul(.5).add(cityE(col, (normalWorldGeometry as N).y)); return m;
+    m.emissiveNode = warm.mul(mix(lit.mul(win), av.mul(at.y).mul(gnistra(uv, seed, d)).mul(.62), fade)).mul(w).mul(night).mul(G.lamp as N).mul(.5).add(cityE(col, (normalWorldGeometry as N).y).mul(mix(float(1), float(.45), fade))); return m;
   }
 }

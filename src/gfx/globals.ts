@@ -54,7 +54,7 @@ export const lfOut = (p: N): N => smoothstep(860, 1010, max(abs(p.x.sub((G.lfc a
 export const cityLight = Fn(([p]: [N]) => {
   const t = texture(lfTex, vec2(p.x, p.z).div(LF * LF_M));
   const h = max(p.y.sub(t.a), 0);
-  /* hela stadens dis lyser svagt även högt upp, på tak och torn */ const val = texture(valTex, vec2(p.x.sub(VAL.x0).div(VAL.nx * VAL.m), p.z.sub(VAL.z0).div(VAL.nz * VAL.m))) as N, warm = vec3(1, .76, .47), c = mix(t.rgb.mul(exp(h.mul(CITY.id === 'vegas' ? -.11 : -.155))), warm.mul(val.r), lfOut(p)).add(warm.mul(val.g).mul(CITY.id === 'vegas' ? 1 : .42).mul(exp(h.mul(-.006)))) as N, e = mix(vec3(dot(c, vec3(.2126, .7152, .0722))).mul(vec3(1.02, 1, .96)), c, .62).mul(G.night).mul(/* i storstäderna ska det bli ljuspölar under lyktorna och mörkare emellan */ CITY.id === 'vegas' ? 3.4 : 1.45) as N;
+  /* hela stadens dis lyser svagt även högt upp, på tak och torn */ const val = texture(valTex, vec2(p.x.sub(VAL.x0).div(VAL.nx * VAL.m), p.z.sub(VAL.z0).div(VAL.nz * VAL.m))) as N, warm = CITY.id === 'vegas' ? vec3(1, .76, .47) : vec3(1, .87, .69), c = mix(t.rgb.mul(exp(h.mul(CITY.id === 'vegas' ? -.11 : -.155))), warm.mul(val.r), lfOut(p)).add(warm.mul(val.g).mul(CITY.id === 'vegas' ? 1 : .42).mul(exp(h.mul(-.006)))) as N, e = mix(vec3(dot(c, vec3(.2126, .7152, .0722))).mul(vec3(1.02, 1, .96)), c, .62).mul(G.night).mul(/* i storstäderna ska det bli ljuspölar under lyktorna och mörkare emellan */ CITY.id === 'vegas' ? 3.4 : 1.45) as N;
   // mjukt tak: rakt under en lykta blir ytan ljus men inte utbränd
   return e.div(dot(e, vec3(.2126, .7152, .0722)).div((G.lamp as N).mul(1.9)).add(1));
 }) as unknown as (p: N) => N;

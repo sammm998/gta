@@ -218,6 +218,19 @@ def vatten(dem, wa, ld):
     dem.g = np.where(dem.vat, LAND, np.maximum(dem.g, LAND)).astype(np.float32); dem.g[dem.vat & (dem.g < LAND + .01)] = LAND
 
 
+def dack(n, dem):
+    """Gångvägar som går ut över vattnet utan att kartan har någon pir där: de får ett fast däck. Annars går folk på havsbottnen."""
+    import duckdb; from scipy.ndimage import binary_erosion
+    W2 = lambda w: shapely.transform(shapely.from_wkb(w), lambda a: np.stack(ll2xz(a[:, 0], a[:, 1]), 1)); P = [W2(w) for w, in duckdb.connect().execute(f"SELECT wkb FROM '{RAW}/ov_infrastructure.parquet' WHERE class='pier'").fetchall()]
+    T = STRtree([g.buffer(1 if g.geom_type.endswith('Polygon') else 4) for g in P]); V = binary_erosion(dem.vat); o = []
+    for t in n.foot:
+        if t[1].get('bridge') not in (None, 'no', '') or len(t[3]) < 2: continue
+        L = LineString(t[3]); s = np.arange(0, L.length + 3.9, 4.); q = shapely.get_coordinates(shapely.line_interpolate_point(L, np.minimum(s, L.length))); j = ((q[:, 0] - dem.x0) / 10).astype(int); i = ((q[:, 1] - dem.z0) / 10).astype(int); ok = (i >= 0) & (j >= 0) & (i < V.shape[0]) & (j < V.shape[1]); ok[ok] = V[i[ok], j[ok]]
+        if ok.any(): ok[ok] = [not len(T.query(Point(p), predicate='intersects')) for p in q[ok]]
+        if ok.sum() > 1: k = s[ok]; o.append(shapely.ops.substring(L, max(0, k.min() - 14), min(L.length, k.max() + 14)).buffer(2.6))
+    U = unary_union(o) if o else Polygon(); n.dack = [g for g in getattr(U, 'geoms', [U]) if not g.is_empty]; print('däck över vatten', len(n.dack), 'st', round(U.area), 'm2', flush=True)
+
+
 # ------------------------------------------------------------------ mark
 D = None
 def init(d):
@@ -226,7 +239,7 @@ def init(d):
     # stränder och pirer ur kartan: pirerna blir fast mark i vattnet, stranden sand
     W2 = lambda w: shapely.transform(shapely.from_wkb(w), lambda a: np.stack(ll2xz(a[:, 0], a[:, 1]), 1)); C_ = duckdb.connect()
     D.sand = [g.buffer(0) for g in (W2(w) for w, in C_.execute(f"SELECT wkb FROM '{RAW}/ov_land.parquet' WHERE class IN ('beach', 'sand', 'dune')").fetchall()) if g.geom_type.endswith('Polygon')]
-    D.pir = [g.buffer(0) for g in (W2(w) for w, in C_.execute(f"SELECT wkb FROM '{RAW}/ov_infrastructure.parquet' WHERE class='pier'").fetchall()) if g.geom_type.endswith('Polygon') and g.area > 250]
+    D.pir = [g.buffer(0) for g in (W2(w) for w, in C_.execute(f"SELECT wkb FROM '{RAW}/ov_infrastructure.parquet' WHERE class IN ('pier', 'heliport')").fetchall()) if g.geom_type.endswith('Polygon') and g.area > 250] + list(getattr(D.n, 'dack', []))
     cluster_id = _bygg().cluster_id
     p = f'{RAW}/lotter.parquet'; D.lott = None
     if os.path.exists(p):
@@ -282,7 +295,7 @@ def props(out, cx, cz, R, RM, rel, U, LU, W_, med, foot, inf, strip, dt, urban, 
     import hogbana
     over = unary_union([D.eL[i].buffer(n.ways[n.edges[i]['w']]['w'] / 2 + .9) for i in D.eT.query(R.buffer(30)) if D.elev[i] and not n.ways[n.edges[i]['w']]['tunnel']] + hogbana.skugga(R) or [Polygon()]); shapely.prepare(over)   # inga träd under broar och högbanor
     solid = unary_union([U, LU, foot.buffer(.7)]); shapely.prepare(solid); shapely.prepare(foot); shapely.prepare(U)
-    vat = unary_union([p for m, p in P_ if m in (WATER, POOL, RUNWAY, BALLAST)] or [Polygon()]).buffer(.6); shapely.prepare(vat)
+    vat = unary_union([p for m, p in P_ if m in (WATER, POOL, RUNWAY, BALLAST, 24, 25)] or [Polygon()]).buffer(.6); shapely.prepare(vat)
     def add(t, x, z, a, v=0):
         if inR(x, z) and not vat.contains(Point(x, z)): pr.append([t, *rel((x, z)), int(round((a % (2 * math.pi)) / (2 * math.pi) * 65535)), int(v)])
     T_ = set()

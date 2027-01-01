@@ -1,5 +1,5 @@
 # PLAN – NEON MIRAGE
-Senast uppdaterad 31 december: fas A–F klara, fas G och H byggda och i slutprov, designen görs om efter riktiga foton. New York och Los Angeles är öppna.
+Senast uppdaterad 1 januari: fas A–F klara, fas G och H byggda och i slutprov, designen görs om efter riktiga foton. New York och Los Angeles är öppna.
 
 ## Läge
 - [x] **A** Projekt, kartimport, testverktyg
@@ -139,7 +139,7 @@ Senast uppdaterad 31 december: fas A–F klara, fas G och H byggda och i slutpro
   - **Upphöjda tunnelbanan i New York (31 december):** 22 linjer på sina riktiga platser, 6 040 stålportaler, 180 perronger, 122 trappor (hiss på trottoaren där ingen trappa får plats). Tåg med åtta vagnar går efter klockan och stannar vid varje station. Man går upp, betalar $3, åker med och ser staden genom fönstret, kliver av. Prov: `tools/test/tunnelbana.cjs` (allt OK).
   - **Fler hustyper i New York:** stenpalats med valv i Wall Street, gjutjärnshus i SoHo, lägenhetshus med butiker i gatuplan, kontorshus på pelare, pelarfronter på domstolar och banker. Gatsten där kartan säger gatsten. Hus-delar som svävade är sänkta till marken (138 st), underjordiska stationer ritas inte längre som hus.
   - **Motorvägsdiken, byggplatser, torg (31 december):** motorvägar som går i dike under gatorna är nu nedgrävda (302 ställen, upp till 6,5 m) i stället för att gatan blev en puckel. 542 trottoarer på broar svävade 6 m över vägen, nu ligger de jämsides. Byggarbetsplatser har plank, halvfärdiga betonghus, glasfasad på väg upp, kranar och material (`src/world/byggplats.ts`). Torgen på Manhattan har röda kafébord och parasoller. Vattentornens ben syns på alla avstånd (tunnorna svävade), inga höga hus-delar svävar i fjärran. Dubbelt så mycket folk på Times Square och i Midtown.
-  - Kvar i New York: uppdrag, flygplats, Flatiron, lägenheter att köpa på Manhattan, fler broar och pirer. Trottoarerna går nu ända in till husväggen i hela staden.
+  - Kvar i New York: flygplats, Flatiron, lägenheter att köpa på Manhattan, fler broar och pirer. Trottoarerna går nu ända in till husväggen i hela staden.
   - **Los Angeles:** 3 224 rutor à 500 m (754 000 hus) från Santa Monica till centrum, Hollywood Hills till LAX. 20 landmärken i `src/world/la.ts`, `la2.ts`, `la3.ts`: Hollywoodskylten, Griffith-observatoriet, Capitol Records, Chinese Theatre, Disney Concert Hall, LAX Theme Building och ljuspelarna, Santa Monica Pier (hela piren med pariserhjul, bergbana och bodar), stadshuset, US Bank Tower, Wilshire Grand, Dodger Stadium, Coliseum, SoFi, Union Station, The Forum, Eastern Columbia, arenan i centrum, Pacific Design Center, den stora munken. 34 335 butiker att gå in i, varje dörr provad. Sandstränder och pirer ur kartan. **Walk of Fame:** stjärnor i trottoaren längs hela Hollywood Boulevard (`chunkBuild.ts`, dekal 8 i `decalMaterial`, inga riktiga namn). 68 000 parkeringsrutor på asfaltplanerna (`STAD=la python tools/map/rutor.py`). Provat i webbläsare: resan dit, folk och trafik, köpa och köra superbil, teleport, fyra butiker (in, titta, ut), köpa villa med lån och bo i den (`tools/test/hem.cjs`, `HUS=la_casa`, `BILD=0` går mycket fortare).
   - **Husen i städerna har djup** (`src/world/husdetaljer.ts`): balkonger, utskott i andra färger, bilplatser under husen, garageuppfarter med bilar, takpannor, järnbalkonger, luftkylare, buskar längs väggen, helikopterplattor på skyskraporna i Los Angeles. Trästolpar med elledningar längs småhusgatorna. Olika stora fönster och tvåfärgade putshus (`src/gfx/stadfasad.ts`). Man ser in i parkeringshusen.
   - Bostäder att köpa: två i Los Angeles (Westside och Beverly Hills) och ett i Queens i New York (`STAD=la python tools/map/homes.py`).
@@ -152,8 +152,20 @@ Senast uppdaterad 31 december: fas A–F klara, fas G och H byggda och i slutpro
   - Husens smådetaljer ritas bara nära kameran. Trianglar per bild i New York: 6–8 miljoner → 3–5 miljoner.
 - **Vatten** utanför Las Vegas speglar himlen på håll (`waterMaterial` i `worldmat.ts`), förut syntes rutor.
 
+- **Omgång 1 januari (Los Angeles ombyggt, uppdrag i alla tre städerna):**
+  - **Los Angeles River** är nu den riktiga betongrännan: lutande betongsidor, skarvar, rinnstrimmor, övermålat klotter, en smal strimma vatten i mitten. I Glendale Narrows är botten naturlig med buskar och träd. `tools/map/flod.py`, markslag 24 (`KANAL`) och 25 (`RANN`).
+  - **Uppdrag i New York och Los Angeles:** fem i varje stad (`src/game/stories.ts`, `storykit.ts`), med egna tider på dygnet, väder och kläder. En robot spelar dem (`tools/test/stadsuppdrag.cjs`).
+  - **Broar och väggar över kvartersgränser:** förut gällde en bros golv och räcken bara i det kvarter där de byggts, så bilar kunde köra under en lång bro och man kunde falla igenom. Nu gäller allt som sticker över gränsen på båda sidor (`spill` i `src/physics/collide.ts`). Prov: `tests/grans.test.ts`.
+  - **Rättat:** marken blev svart eller försvann under en när man flög fort (kvarteret bytte till ny form men fick vänta på sin tur att ritas). Cole sjönk ner i låga ramper efter en snabbresa.
+  - Nya och rättade landmärken i Los Angeles: Griffith Observatory, Chinese Theatre, Sixth Street Viaduct. Landgångar från kaj till flytbrygga. Helikopterplattor på pålar över vattnet.
+  - **Utsikten från luften:** förut var staden tom utom närmast. Nu syns vartenda hus och träd så långt man ser från helikopter, flygplan, tak och berg (Las Vegas 691 000 hus, Los Angeles 607 000, New York 384 000), och bakom kartan fortsätter de riktiga bergen, kusten och havet. På natten glittrar enskilda fönster på håll i stället för jämna ljusa ytor. `tools/map/fjarrhus.py`, `horisont.py`, `src/world/fjarrhus.ts`, `horisont.ts`. Prov: `tests/utsikt.test.ts`. De enkla husen ritas bara när kameran är över taken, så på gatan kostar de inget.
+  - **Alla 20 uppdrag provspelade av robot:** tio i Las Vegas, fem i New York, fem i Los Angeles, alla går att klara.
+  - **Resor på kartan:** man kunde hamna inne i en vägg eller på en bassängkant (Caesars) och sitta fast. Nu väljs närmaste plats där man kan stå och gå därifrån (`plats()` i `collide.ts`).
+  - **Butiksdörrar vid kvartersgränser:** provet ser nu också grannkvarterets väggar. 9 dörrar i New York och 3 i Los Angeles stod bakom en grannvägg och är borttagna.
+  - Hotelltaken i Las Vegas är ljusgrå som i verkligheten (förut samma starka färg som listerna).
+
 ## Bygga om kartdata (behövs normalt inte, resultatet ligger i public/world)
-`cd tools/map; python fetch_osm.py; fetch_dem.py; fetch_sat.py; build.py; hotels.py; rail.py; extra.py stad; streets.py; airport.py; efterbygg.py; lampspill.py`, sedan `node tools/map/entretak.mjs` från projektets mapp (behöver duckdb, shapely, numpy, scipy, rasterio, pillow). Rådata hamnar i `data/raw` (ej i Git).
+`cd tools/map; python fetch_osm.py; fetch_dem.py; fetch_sat.py; build.py; hotels.py; rail.py; extra.py stad; streets.py; airport.py; efterbygg.py; lampspill.py; fjarrhus.py; horisont.py`, sedan `node tools/map/entretak.mjs` från projektets mapp (behöver duckdb, shapely, numpy, scipy, rasterio, pillow). Rådata hamnar i `data/raw` (ej i Git).
 
 ## Testa på bygget
 `npm run build`, `npx vite preview --port 5174`, sedan `URL=http://localhost:5174`. Högst två testwebbläsare samtidigt (minne). Starta dev-servern med `NOHMR=1 npm run dev` när kod ändras medan tester går. För bilder med speglingar (`q=medium` och upp): `RUTOR=9`, annars är spegelkuben inte klar. Kontrollvyn `view.html` tar `inn=<hotell>&rum=lobby|standard|svit|penthouse|tak&ix=&iz=&iyaw=&tom`.

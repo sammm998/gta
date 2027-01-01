@@ -14,7 +14,7 @@ export class CityLights {
     const sum = new Float32Array(VAL.nx * VAL.nz), glow = (x: number, z: number, w: number) => { const i = Math.floor((x - VAL.x0) / VAL.m), j = Math.floor((z - VAL.z0) / VAL.m); if (i >= 0 && j >= 0 && i < VAL.nx && j < VAL.nz) sum[j * VAL.nx + i]! += w; };
     for (let i = 0; i < nav.n; i++) {
       const e = nav.edge(i); if (e.cls > 11 || e.L < 12) continue; nav.point(e, e.L / 2, mid); const urban = dens.get(key(mid.x, mid.z)) ?? 0; if (urban < (e.cls <= 1 ? 2600 : 1500)) continue;
-      const big = e.cls <= 7, st = e.cls <= 1 ? 72 : big ? 48 : e.cls === 11 ? 95 : 66, w = e.w / 2 + 1.4, cool = r() < .3; let side = r() < .5 ? 1 : -1;
+      const big = e.cls <= 7, st = e.cls <= 1 ? 72 : big ? 48 : e.cls === 11 ? 95 : 66, w = e.w / 2 + 1.4, cool = r() < (TAL ? .5 : .3); let side = r() < .5 ? 1 : -1;
       for (let s = st * (.25 + r() * .5); s < e.L; s += st) { nav.point(e, s, mid); side = -side; const o = side * w; put(mid.x - mid.tz * o, mid.y + (big ? 10.5 : 8), mid.z + mid.tx * o, (big ? 1 : .55) * (.7 + r() * .6) * (cool || r() < .12 ? -1 : 1)); }
       // the Strip och Fremont Street: fasader, skyltar och skärmar lyser upp allt omkring
       const nm = nav.name(e); if (TAL && LOCAL ? TAL.busy.test(nm) && Math.hypot(mid.x - LOCAL.core[0], mid.z - LOCAL.core[1]) < LOCAL.core[2] * 1.6 : /Las Vegas Boulevard South/.test(nm) && Math.abs(mid.z) < 5200 || /^Fremont Street/.test(nm) && Math.hypot(mid.x - 2700, mid.z + 6000) < 900) for (let s = 0; s < e.L; s += 40) { nav.point(e, s, mid); for (const [a, b, w] of [[0, 0, 9], [220, 0, 4], [-220, 0, 4], [0, 220, 4], [0, -220, 4]] as const) glow(mid.x + a, mid.z + b, w * (e.ow ? .5 : 1)); }
@@ -31,8 +31,8 @@ export class CityLights {
     const px = float(2).div((cameraProjectionMatrix as N).element(1).element(1).mul((screenSize as N).y)) as N, rp = max(float(.32).div(d.mul(px)), 1.7) as N; // radie i bildpunkter
     m.vertexNode = vec4(clip.xy.add(c.mul(rp).mul(2).div(screenSize as N).mul(clip.w)), clip.zw) as never;
     const I = a.w.abs(), foot = rp.mul(px).mul(d) as N, haze = exp(d.mul((G.fog as N).mul(-1.4))), tw = sin((G.time as N).mul(2.1).add(a.x.mul(3.7)).add(a.z)).mul(smoothstep(1500, 6000, d)).mul(.16).add(1);
-    const L = min(I.mul(.30).div(foot.mul(foot).mul(1.4)), (G.lamp as N).mul(26)).mul(haze).mul(tw).mul(smoothstep(320, 800, d)).mul(smoothstep(.25, .8, G.night as N));
-    const col = varying(mix(vec3(1, .66, .34), vec3(.86, .93, 1), step(a.w, 0)).mul(L)) as N, u = varying(c) as N; m.colorNode = col.mul(exp(u.dot(u).mul(-3.2)).sub(.04).max(0)); return m;
+    const L = min(I.mul(.30).div(foot.mul(foot).mul(1.4)), (G.lamp as N).mul(26)).mul(haze).mul(tw).mul(/* från luften: som på ett foto med lite längre slutartid */ smoothstep(600, 4000, d).mul(3.5).add(1)).mul(smoothstep(320, 800, d)).mul(smoothstep(.25, .8, G.night as N));
+    const col = varying(mix(TAL ? vec3(1, .82, .6) : vec3(1, .66, .34), vec3(.86, .93, 1), step(a.w, 0)).mul(L)) as N, u = varying(c) as N; m.colorNode = col.mul(exp(u.dot(u).mul(-3.2)).sub(.04).max(0)); return m;
   }
   update(): void { this.group.visible = (G.night.value as number) > .26; }
 }

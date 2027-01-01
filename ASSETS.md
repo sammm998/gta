@@ -4,6 +4,7 @@
 | Vägar, byggnader, vatten, spår, gatunamn | OpenStreetMap via Daylight v1.58 och Overture Maps 2026-12-16.0 (AWS Open Data) | ODbL – "© OpenStreetMap contributors" visas i spelet | `public/world/c`, `nav.bin`, `hotels.json`, `lamps.bin`, `auto.bin` |
 | Terräng | USGS 3DEP 1/3" | Public domain | `terrain.bin`, blockens höjder |
 | Satellitbild (fjärrterräng) | Sentinel-2 L2A 2024-06-28 (AWS Open Data) | "Contains modified Copernicus Sentinel data 2024" | `public/world/sat` |
+| Berg och land utanför kartan, alla tre städerna | Höjder: USGS 3DEP 1" (bucket `prd-tnm`). Färg: Sentinel-2 L2A, maj–september 2024 (AWS Open Data, `sentinel-cogs`), rutorna står i `SCEN` i `tools/map/horisont.py` | Public domain / "Contains modified Copernicus Sentinel data 2024" | `horisont.bin`, `sat/horisont.webp` i `public/world`, `public/nyc`, `public/la` |
 | New York och Los Angeles: vägar, hus, vatten, spår, höjder | samma tre källor som ovan (OpenStreetMap via Overture Maps, USGS 3DEP, Sentinel-2) | samma villkor | `public/nyc`, `public/la` |
 | Reklambilder på Times Square | egna, ritade av `tools/assets/storads.cjs` | egna | `public/tex/reklam.ktx2` |
 | Material (asfalt, betong, puts, mattor …) | Poly Haven, namnen finns i `tools/assets/layers.json` | CC0 | `public/tex` |
