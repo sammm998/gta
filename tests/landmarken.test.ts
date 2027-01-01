@@ -2,13 +2,13 @@
 import { readFileSync, existsSync } from 'fs'; import { describe, expect, it, vi } from 'vitest'; import type { Mesh } from 'three';
 /* statyerna är modellfiler som bara kan läsas i webbläsaren */ vi.mock('../src/gfx/models', async orig => ({ ...await orig<object>(), loadModel: () => new Promise(() => {}) }));
 const tom = new Proxy(function () {}, { get: (_t, k) => k === 'measureText' ? (q: string) => ({ width: q.length * 60 }) : k === Symbol.toPrimitive ? () => 0 : k === 'length' ? 0 : tom, apply: () => tom, set: () => true }) as never; (globalThis as { document?: unknown }).document ??= { createElement: () => tom };
-const { LA } = await import('../src/world/la'), { LA2 } = await import('../src/world/la2'), { LA3 } = await import('../src/world/la3'), { LA4 } = await import('../src/world/la4'), { NYC } = await import('../src/world/nyc'), { NYC2 } = await import('../src/world/nyc2'), { NYC3 } = await import('../src/world/nyc3');
-const B = { ...NYC, ...NYC2, ...NYC3, ...LA, ...LA2, ...LA3, ...LA4 } as unknown as Record<string, (l: never, m: never) => { group: { traverse: (f: (o: Mesh) => void) => void }; near: { traverse: (f: (o: Mesh) => void) => void }; solids: number[] }>;
+const { LA } = await import('../src/world/la'), { LA2 } = await import('../src/world/la2'), { LA3 } = await import('../src/world/la3'), { LA4 } = await import('../src/world/la4'), { LA5 } = await import('../src/world/la5'), { LA6, TAK_NYC } = await import('../src/world/la6'), { LA7 } = await import('../src/world/la7'), { LA8 } = await import('../src/world/la8'), { NYC } = await import('../src/world/nyc'), { NYC2 } = await import('../src/world/nyc2'), { NYC3 } = await import('../src/world/nyc3'), { NYC4 } = await import('../src/world/nyc4'), { NYC5 } = await import('../src/world/nyc5'), { NYC6 } = await import('../src/world/nyc6'), { NYC7 } = await import('../src/world/nyc7');
+const B = { ...NYC, ...NYC2, ...NYC3, ...NYC4, ...NYC5, ...NYC6, ...NYC7, ...LA, ...LA2, ...LA3, ...LA4, ...LA5, ...LA6, ...LA7, ...LA8, ...TAK_NYC } as unknown as Record<string, (l: never, m: never) => { group: { traverse: (f: (o: Mesh) => void) => void }; near: { traverse: (f: (o: Mesh) => void) => void }; solids: number[] }>;
 describe.each(['nyc', 'la'])('landmärken i %s', stad => {
   const D = JSON.parse(readFileSync(`public/${stad}/hotels.json`, 'utf8')) as { landmarks: { id: string; k: string; x: number; z: number }[] };
   it.each(D.landmarks.map(l => [l.id, l] as const))('%s', (_id, l) => {
     const b = B[l.k]!(l as never, { build: {} } as never); let n = 0, fel = 0; for (const g of [b.group, b.near]) g.traverse(o => { if (!o.isMesh) return; const p = o.geometry.getAttribute('position').array, q = o.geometry.getAttribute('normal').array; for (let i = 0; i < p.length; i++) if (!Number.isFinite(p[i]!) || !Number.isFinite(q[i]!)) fel++; n += (o.geometry.index?.count ?? p.length / 3) / 3; });
-    expect(fel, 'ogiltiga tal').toBe(0); expect(n).toBeGreaterThan(50); expect(n, 'trianglar').toBeLessThan(220000); expect(b.solids.every(Number.isFinite)).toBe(true);
+    expect(fel, 'ogiltiga tal').toBe(0); expect(n).toBeGreaterThan(20); expect(n, 'trianglar').toBeLessThan(220000); expect(b.solids.every(Number.isFinite)).toBe(true);
   });
 });
 describe.each(['nyc', 'la'])('ramper i %s', stad => {

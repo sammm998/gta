@@ -27,8 +27,9 @@ def husrader(c, wkb_xz):
     """Hus och husdelar. Rad: id, namn, slag, klass, höjd, våningar, lägsta höjd, takform, har delar, källa, form, färg, material, moderhus (delar), takhöjd, (moderhusets höjd, yta), takfärg."""
     global _H
     if _H is not None: return _H
-    B = c.execute(f"SELECT id,name,subtype,class,height,num_floors,min_height,roof_shape,has_parts,src,wkb,facade_color,facade_material,roof_height,roof_color FROM '{RAW}/ov_building.parquet'").fetchall()
-    P = c.execute(f"SELECT id,building_id,height,num_floors,min_height,roof_shape,wkb,facade_color,facade_material,roof_height,roof_color FROM '{RAW}/ov_building_part.parquet'").fetchall()
+    B = c.execute(f"SELECT id,name,subtype,class,height,num_floors,min_height,roof_shape,has_parts,src,wkb,facade_color,facade_material,roof_height,roof_color,roof_direction FROM '{RAW}/ov_building.parquet'").fetchall()
+    P = c.execute(f"SELECT id,building_id,height,num_floors,min_height,roof_shape,wkb,facade_color,facade_material,roof_height,roof_color,roof_direction FROM '{RAW}/ov_building_part.parquet'").fetchall()
+    form = lambda t, d: f'{t}@{d:.0f}' if t == 'skillion' and d is not None else t   # sneda tak: åt vilket väderstreck de lutar
     M = {}; bl = []
     for b in B:
         g = wkb_xz(b[10])
@@ -46,8 +47,8 @@ def husrader(c, wkb_xz):
             D = [(p, q) for p, q in dl[k] if (p[2] or p[3])]; yta = unary_union([q for _, q in D]).intersection(g).area / max(g.area, 1) if D else 0; top = max([p[2] or p[3] * 3.6 for p, _ in D] or [0]); hel = yta > .55 and top > .55 * (b[4] or 0)
             if hel:
                 ers += 1; H = max(top, b[4] or 0)
-                for p, q in D: bl.append((p[0], b[1], b[2], b[3], p[2] or p[3] * 3.6, p[3], p[4], p[5], False, 'del', q, p[7] or b[11], p[8] or b[12], k, p[9], (H, g.area), p[10] or b[14]))
-        bl.append((b[0], b[1], b[2], b[3], b[4], b[5], b[6], b[7], hel, b[9], g, b[11], b[12], None, b[13], None, b[14]))
+                for p, q in D: bl.append((p[0], b[1], b[2], b[3], p[2] or p[3] * 3.6, p[3], p[4], form(p[5], p[11]), False, 'del', q, p[7] or b[11], p[8] or b[12], k, p[9], (H, g.area), p[10] or b[14]))
+        bl.append((b[0], b[1], b[2], b[3], b[4], b[5], b[6], form(b[7], b[15]), hel, b[9], g, b[11], b[12], None, b[13], None, b[14]))
     stod(bl); print('hus', len(bl), 'ritas av sina delar', ers, flush=True); _H = bl; return bl
 
 
@@ -254,6 +255,9 @@ def init(d):
     D.bost = [(x[1], x[-1]) for x in D.lu if x[1] == 'residential' and x[-1].geom_type.endswith('Polygon')]
 
 
+BETONG = [(-1310, -800)]   # kajer som är gjutna ända ut fast kartan säger park: Pier 86 vid Intrepid
+
+
 def mark(R, X0, Z0, foot, bg):
     """Marken som blir över: gårdar av betong mitt i stan, trädgårdar i villakvarteren, torrt gräs och buskar i bergen."""
     om = omrade(X0 + 250, Z0 + 250); L = []
@@ -266,6 +270,8 @@ def mark(R, X0, Z0, foot, bg):
         if bu: L.append((PATH, unary_union(bu).intersection(R)))
         L.append((GRASS, foot.buffer(16).intersection(R))); L.append((PATH, foot.buffer(34).intersection(R))); L.append((DIRT if om in ('nj', 'bronx', 'wburg') else GRASS, R)); return L
     hus = [b[10] for b in bg if not butik(b[10].centroid, b[10]) and (b[3] in ('house', 'detached', 'residential', 'bungalow', 'apartments') or not b[3] and b[10].area < 420)]; hem = unary_union([g for g in hus if g.is_valid]) if hus else Polygon()
+    brant = unary_union([shapely.box(X0 + i * 25 - .01, Z0 + j * 25 - .01, X0 + i * 25 + 25.01, Z0 + j * 25 + 25.01) for i in range(20) for j in range(20) if stadshus.brant(D.dem, X0 + i * 25 + 12, Z0 + j * 25 + 12) > .12]) if om in ('', 'silver', 'weho', 'hollywood', 'samo', 'hills') else Polygon()   # bergssidor: liten gräsmatta vid huset, annars buskar och träd
+    if not brant.is_empty: L.append((GRASS, hem.buffer(3.5).intersection(R))) if not hem.is_empty else None; L.append((DESERT, brant.intersection(R)))
     if not hem.is_empty: L.append((GRASS, hem.buffer(13 if om != 'hills' else 7).intersection(R)))
     if om == 'hills': L.append((DESERT, R)); return L
     L.append((PATH, foot.buffer(20).intersection(R))); L.append((GRAVEL if om in ('vernon', 'arts', 'lax') else GRASS, R)); return L
@@ -339,7 +345,7 @@ def props(out, cx, cz, R, RM, rel, U, LU, W_, med, foot, inf, strip, dt, urban, 
         if l[1] == 'shrub': t = T_SHRUB
         elif lt == 'palm' or 'washingtonia' in gen or 'phoenix' in gen or 'syagrus' in gen: t = T_HOG if 'washingtonia' in gen else T_PALM if not NYC else T_PLAT
         elif lt == 'needleleaved': t = T_PINE
-        else: t = (T_PLAT if 'platanus' in gen else T_LOCUST if 'gleditsia' in gen else T_EK if 'quercus' in gen else [T_PLAT, T_LOCUST, T_EK, T_PLAT, T_EK][int(rnd.integers(5))]) if NYC else ([T_FIK, T_JAC, T_EK, T_HOG, T_OLEA][int(rnd.integers(5))])
+        else: t = (T_PLAT if 'platanus' in gen else T_LOCUST if 'gleditsia' in gen else T_EK if 'quercus' in gen else [T_PLAT, T_LOCUST, T_EK, T_PLAT, T_EK][int(rnd.integers(5))]) if NYC else ([T_FIK, T_JAC, T_EK, T_HOG if om != 'hills' else T_EK, T_OLEA][int(rnd.integers(5))])
         tree(t, x, z, .75 + rnd.random() * .5)
     city = om in ('fidi', 'tribeca', 'soho', 'flatiron', 'garment', 'hudson', 'midtown', 'dtbk') if NYC else om in ('bunker', 'historic', 'southpark', 'hollywood', 'century')
     for i in ei:
@@ -428,17 +434,21 @@ def props(out, cx, cz, R, RM, rel, U, LU, W_, med, foot, inf, strip, dt, urban, 
             q = Point(c.x + ax[0] * d, c.y + ax[1] * d)
             if p.buffer(-.9).contains(q): tree(T_LOCUST if NYC else T_HOG if rnd.random() < .6 else T_SHRUB, q.x, q.y, .7 + rnd.random() * .4); tree(T_SHRUB, q.x + ax[0] * 4, q.y + ax[1] * 4, .6 + rnd.random() * .4)
     # parker, trädgårdar och bergssidor
+    villa = foot.buffer(32) if not NYC and not foot.is_empty else Polygon(); shapely.prepare(villa)
+    near = foot.buffer(2.6) if not foot.is_empty else Polygon(); shapely.prepare(near); foot32 = foot.buffer(3.2)
     for m, p in P_:
         den = {GRASS: 1 / 105 if NYC else 1 / 120, DESERT: 1 / 46, 7: 0, GRAVEL: 1 / 260, DIRT: 1 / 420}.get(m, 0)
         if m == GRASS and p.area > 9000: den = 1 / 170 if NYC else 1 / 260
         k = int(rnd.poisson(p.area * den)) if den else 0
         if not k: continue
-        k = min(k, 2600); x0, z0, x1, z1 = p.bounds; K = min(20000, int(k * (x1 - x0) * (z1 - z0) / p.area) + 1); xs = x0 + rnd.random(K) * (x1 - x0); zs = z0 + rnd.random(K) * (z1 - z0); near = foot.buffer(2.6) if not foot.is_empty else Polygon(); shapely.prepare(near); shapely.prepare(p)
+        k = min(k, 2600); x0, z0, x1, z1 = p.bounds; K = min(20000, int(k * (x1 - x0) * (z1 - z0) / p.area) + 1); xs = x0 + rnd.random(K) * (x1 - x0); zs = z0 + rnd.random(K) * (z1 - z0); shapely.prepare(p)
         for x, z in zip(xs, zs):
             if not shapely.contains_xy(p, x, z) or shapely.contains_xy(near, x, z): continue
             q = rnd.random()
             if NYC: t = [T_PLAT, T_EK, T_LOCUST][int(q * 9) % 3] if q < .62 else T_SHRUB if q < .93 else T_PINE
+            elif m == DESERT and shapely.contains_xy(villa, x, z): t = T_SHRUB if q < .3 else T_CREO if q < .38 else T_OLEA if q < .56 else T_EK if q < .76 else T_FIK if q < .84 else T_PINE if q < .92 else T_HOG if q < .96 else T_JAC   # mellan villorna på kullarna: tätt med träd
             elif m == DESERT: t = T_CREO if q < .46 else T_OLEA if q < .8 else T_EK if q < .9 else T_SHRUB if q < .97 else T_PINE
+            elif m == GRASS and om == 'hills' and p.area > 3000: t = T_EK if q < .3 else T_OLEA if q < .48 else T_JAC if q < .6 else T_FIK if q < .7 else T_SHRUB if q < .94 else T_AGAVE   # parker uppe på kullarna (Gettys trädgård): inga höga palmer
             elif m == GRASS: t = T_SHRUB if q < .42 else T_FIK if q < .56 else T_EK if q < .64 else T_JAC if q < .7 else T_PALM if q < .8 else T_OLEA if q < .94 else T_AGAVE
             else: t = T_SHRUB if q < .5 else T_AGAVE if q < .7 else T_ROCK
             tree(t, x, z, .55 + rnd.random() * .65)
@@ -446,7 +456,7 @@ def props(out, cx, cz, R, RM, rel, U, LU, W_, med, foot, inf, strip, dt, urban, 
     if NYC:
         for m, p in P_:
             if m != B_.PLAZA or p.area < 220 or omrade(p.centroid.x, p.centroid.y) not in ('midtown', 'garment', 'flatiron', 'hudson', 'fidi', 'dtbk', 'chelsea', 'gramercy', 'hells'): continue
-            fri = p.buffer(-2.2).difference(foot.buffer(3.2)); a = fri.area
+            fri = p.buffer(-2.2).difference(foot32); a = fri.area
             if a < 60: continue
             r = np.random.default_rng([int(abs(p.centroid.x)), int(abs(p.centroid.y)), 5]); x0, z0, x1, z1 = fri.bounds; satt = []; mal = min(46, int(a / (34 if math.hypot(p.centroid.x, p.centroid.y) < 320 else 85))); shapely.prepare(fri)
             for _ in range(60):

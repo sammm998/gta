@@ -13,8 +13,8 @@ if STAD == 'vegas': OUT = os.path.join(ROOT, 'public', 'world')
 HQ = f'{ROOT}/tools/map/homes.json' if STAD == 'vegas' else f'{ROOT}/tools/map/homes_{STAD}.json'
 # id, plan, namn, område, mitt (x, z), största avstånd, hus (bredd, djup), tomt (vänster, höger, fram, bak räknat från huset), pool (x, z, b, d) i husets mått, minsta höjd över havet i spelet
 S = [
-    ('casa', 'familj', 'PALO VERDE LANE 1184', 'Spring Valley', (-5200, 1500), 4200, (17.6, 13.4), (2.2, 2.2, 7.2, 9.5), (-3.2, 18.9, 6.4, 3.4), -1e9),
-    ('mesa', 'lyx', 'BELFAIR COURT 7', 'Anthem, Henderson', (10500, 12600), 3800, (30.0, 19.0), (5, 5, 11, 17), (2.0, 26.5, 15.0, 5.0), 60),
+    ('casa', 'familj', '1184 PALO VERDE LANE', 'Spring Valley', (-5200, 1500), 4200, (17.6, 13.4), (2.2, 2.2, 7.2, 9.5), (-3.2, 18.9, 6.4, 3.4), -1e9),
+    ('mesa', 'lyx', '7 BELFAIR COURT', 'Anthem, Henderson', (10500, 12600), 3800, (30.0, 19.0), (5, 5, 11, 17), (2.0, 26.5, 15.0, 5.0), 60),
 ]
 if STAD != 'vegas':   # namnet blir gatans riktiga namn och numret
     P_ = lambda la, lo: tuple(ll2xz(lo, la)); FAM, LYX = ('familj', (17.6, 13.4), (2.2, 2.2, 7.2, 9.5), (-3.2, 18.9, 6.4, 3.4)), ('lyx', (30.0, 19.0), (5, 5, 11, 17), (2.0, 26.5, 15.0, 5.0))
@@ -67,7 +67,7 @@ def main():
             if best is None or s < best[0]: best = (s, k, fr, nn, left, tomt, max(hh), lut, gy, w['nm'], inne, dist, loc)
         if not best: print('INGEN TOMT', namn); continue
         s, k, fr, nn, left, tomt, y, lut, gy, nm, inne, dist, loc = best; y = gy + .06   # tomten jämnas ut i nivå med gatan (build.py)
-        if isinstance(namn, int): namn = f'{(nm or omr).upper()} {namn}'
+        if isinstance(namn, int): namn = f'{namn} {(nm or omr).upper()}'
         px, pz, pw, pd = pool; ring = [loc(px - pw / 2, pz - pd / 2), loc(px + pw / 2, pz - pd / 2), loc(px + pw / 2, pz + pd / 2), loc(px - pw / 2, pz + pd / 2)]
         r2 = lambda q: [[round(float(a), 2), round(float(b), 2)] for a, b in q]
         ut.append(dict(id=id_, plan=plan, name=namn, area=omr, street=nm, y=round(y, 2), gy=round(gy, 2), door=[round(float(fr[0]), 2), round(float(fr[1]), 2), round(float(nn[0]), 4), round(float(nn[1]), 4), W], W=W, D=D, lot=[lv, lh, lf, lb], pool=pool))

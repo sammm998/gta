@@ -69,15 +69,15 @@ export class Space {
 const PAD = .16;
 /** Högsta tornet och våningarna i det. Hotell utan torn i kartdatan får sin verkliga höjd här. */
 const TOP: Record<string, number> = { nyny: 160, luxor: 107, oyo: 21 }; type Edge = ReturnType<typeof longest>[number];
-export function tower(h: HotelDef): { top: number; e: Edge } { const t = [...h.tow].sort((a, b) => b.h - a.h)[0]; if (t) return { top: t.h, e: longest(t.p, 1, 0)[0]! }; const p = [...h.pod].sort((a, b) => b.length - a.length)[0], [x, z, nx, nz, L] = h.door; return { top: TOP[h.id] ?? h.hp + 14, e: p ? longest(p, 1, 0)[0]! : { x, z, nx, nz, L } }; }
-export const FLH = 3.5; export const floorsOf = (h: HotelDef): number => Math.max(3, Math.floor((tower(h).top - h.hp - 3) / FLH));
+export function tower(h: HotelDef): { top: number; e: Edge } { const t = [...h.tow].sort((a, b) => b.h - a.h)[0]; if (t) { const L = longest(t.p, 99, 0), v = h.vy; return { top: t.h, e: (v && L.find(e => e.nx * v[0] + e.nz * v[1] > .8)) ?? L[0]! }; } const p = [...h.pod].sort((a, b) => b.length - a.length)[0], [x, z, nx, nz, L] = h.door; return { top: TOP[h.id] ?? h.hp + 14, e: p ? longest(p, 1, 0)[0]! : { x, z, nx, nz, L } }; }
+export const FLH = 3.5; export const floorsOf = (h: HotelDef): number => Math.max(3, Math.floor((tower(h).top - h.hp - 3) / (h.flh ?? FLH)));
 /** Bostaden bakom en ytterdörr. */
 export function homeSpace(h: HotelDef, plan: HomePlan, st: HomeStyle): Space { const [x, z, nx, nz] = h.door, o = order({ k: 'home', h, plan, st, floor: 0 }); return new Space('home', o.plan, h, x, h.y + PAD, z, Math.atan2(-nx, -nz), 0, o.baked, o.glow); }
 export function lobbySpace(h: HotelDef, own: string[] = []): Space { const [x, z, nx, nz] = h.door, o = order({ k: 'lobby', h, own }); return new Space('lobby', o.plan, h, x, h.y + PAD, z, Math.atan2(-nx, -nz), 0, o.baked, o.glow); }
 /** Högsta våningens nummer. Första rumsvåningen är 2. */
 export const topFloor = (h: HotelDef): number => floorsOf(h) + 1;
 /** Våningens läge: mitt på tornets längsta fasad. */
-export function floorSpace(h: HotelDef, kind: RoomKind, floor: number, st: HomeStyle = 'ljus'): Space { const { e } = tower(h), yaw = Math.atan2(-e.nx, -e.nz), o = order(h.condo ? { k: 'home', h, plan: h.condo, st, floor } : { k: 'floor', h, kind: kind as HotelRoom, floor, L: e.L }); return new Space('floor', o.plan, h, e.x, h.y + h.hp + 1.2 + (floor - 2) * FLH, e.z, yaw, floor, o.baked, o.glow); }
+export function floorSpace(h: HotelDef, kind: RoomKind, floor: number, st: HomeStyle = 'ljus'): Space { const { e } = tower(h), yaw = Math.atan2(-e.nx, -e.nz), o = order(h.condo ? { k: 'home', h, plan: h.condo, st, floor } : { k: 'floor', h, kind: kind as HotelRoom, floor, L: e.L }); return new Space('floor', o.plan, h, e.x, h.y + h.hp + (h.flh ? .15 : 1.2) + (floor - 2) * (h.flh ?? FLH), e.z, yaw, floor, o.baked, o.glow); }
 /** Hur långt in från kanten taket börjar (brutet tak lutar de första metrarna). */
 export const roofIn = (h: HotelDef): number => h.crown === 'mansard' ? 3.6 : 0;
 export function roofSpace(h: HotelDef, y: number): Space { const { e } = tower(h), yaw = Math.atan2(-e.nx, -e.nz), k = roofIn(h), o = order({ k: 'roof', h }); return new Space('roof', o.plan, h, e.x - e.nx * k, y, e.z - e.nz * k, yaw, 99, o.baked, o.glow); }

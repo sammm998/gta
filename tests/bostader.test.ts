@@ -1,0 +1,19 @@
+import { readFileSync } from 'node:fs'; import { gunzipSync } from 'node:zlib'; import { Mesh, MeshStandardNodeMaterial, Vector3 } from 'three/webgpu'; import { describe, expect, it, vi } from 'vitest';
+/* Bostadshusen i New York och Los Angeles: dörren i gatuplan, inget i körbanan, inga svävande väggar, lägenheten på rätt våning med rätt utsikt. */
+const ctx: unknown = new Proxy({}, { get: (_, k) => k === 'measureText' ? (t: string) => ({ width: t.length * 40 }) : () => ctx, set: () => true }); vi.stubGlobal('document', { createElement: () => ({ width: 0, height: 0, getContext: () => ctx }) });
+vi.mock('../src/gfx/textures', async o => ({ ...await o<object>(), TEX: new Proxy({}, { get: () => 1 }) }));
+import { buildCondo } from '../src/world/bostadshus'; import { HOMEPRICE } from '../src/game/homes'; import { FLH, floorsOf, topFloor, tower } from '../src/world/space'; import { LAYOUT, homeInfo } from '../src/world/home'; import { parsePacked } from '../src/world/format'; import { ALLA } from './husen'; import { ground } from './mark';
+describe.each([['nyc', 'ny_'], ['la', 'la_']])('bostadshusen i %s', (stad, pre) => {
+  const raw = gunzipSync(readFileSync(`public/${stad}/nav.bin`)), nav = parsePacked(raw.buffer.slice(raw.byteOffset, raw.byteOffset + raw.length) as ArrayBuffer), E = nav.a.e as Int32Array, O = nav.a.off as Int32Array, P = nav.a.p as Int32Array;
+  for (const h of ALLA.filter(h => h.id.startsWith(pre))) it(h.id, () => {
+    const b = buildCondo(h, { build: new MeshStandardNodeMaterial() }), [dx, dz, nx, nz] = h.door, v = new Vector3(), G = (x: number, z: number): number => ground(x, z, stad);
+    /* dörren: marken utanför ligger i nivå med golvet, så att man kan gå in */ for (const d of [.5, 2, 4]) expect(Math.abs(G(dx + nx * d, dz + nz * d) - h.y), `marken ${d} m ut`).toBeLessThan(.45);
+    /* gator i närheten */ const S: number[][] = []; for (let i = 0; i < E.length / 6; i++) { const f = E[i * 6 + 2]!; if ((f & 31) > 11 || (f & 31) < 2 || f >> 15 & 1) continue; const w = E[i * 6 + 5]! / 200; for (let k = O[i]! + 1; k < O[i + 1]!; k++) { const s = [P[k * 2 - 2]! / 10, P[k * 2 - 1]! / 10, P[k * 2]! / 10, P[k * 2 + 1]! / 10, w]; if (Math.hypot(s[0]! - dx, s[1]! - dz) < 220) S.push(s); } } expect(S.length).toBeGreaterThan(3);
+    const inne = (x: number, z: number): number => Math.max(...S.map(([ax, az, bx, bz, w]) => { const ux = bx! - ax!, uz = bz! - az!, t = Math.min(1, Math.max(0, ((x - ax!) * ux + (z - az!) * uz) / (ux * ux + uz * uz || 1e-6))); return w! - Math.hypot(x - ax! - ux * t, z - az! - uz * t); })); const bad: string[] = []; let lagst = 1e9, hogst = -1e9;
+    b.group.traverse(o => { const m = o as Mesh; if (!m.isMesh || m.name === 'skyltar') return; const p = m.geometry.getAttribute('position'); for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p as never, i).applyMatrix4(m.matrixWorld); hogst = Math.max(hogst, v.y); lagst = Math.min(lagst, v.y); const up = v.y - G(v.x, v.z); if (up > .12 && up < 4.4 && inne(v.x, v.z) > .5) bad.push(`${v.x.toFixed(1)},${v.z.toFixed(1)}`); } }); expect(bad.slice(0, 3)).toEqual([]);
+    /* väggarna når ner i marken runt hela huset */ for (const t of h.tow) for (const [x, z] of t.p) expect(h.y + Math.min(-1.5, (h.lo ?? 0) - .7)).toBeLessThan(G(x!, z!) + .05);
+    const T = Math.max(...h.tow.map(t => t.h)); expect(hogst - h.y).toBeGreaterThan(T); expect(hogst - h.y).toBeLessThan(T + 14);
+    /* lägenheten: översta våningen ryms under taket, fasaden vetter åt rätt håll och är bred nog */ const e = tower(h).e, L = LAYOUT[h.condo!]; expect(e.nx * h.vy![0] + e.nz * h.vy![1]).toBeGreaterThan(.8); expect(e.L).toBeGreaterThan(L.W - 1); expect(h.hp + .15 + (topFloor(h) - 2) * (h.flh ?? FLH) + L.H).toBeLessThan(T); expect(floorsOf(h)).toBeGreaterThan(8);
+    expect(HOMEPRICE[h.id]).toBeGreaterThan(100000); expect(homeInfo(h.id, h.condo!).info).not.toMatch(/Strip, fire|Downtown with floor/);
+  }, 30000);
+});

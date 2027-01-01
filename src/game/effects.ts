@@ -1,6 +1,6 @@
 /** Var effekterna kommer ifrån: däck, avgaser, propellrar, båtar, jetpack, krockar och bränder. */
-import { Vector3 } from 'three/webgpu'; import type { Game } from './game'; import type { Car } from './cars'; import { Fx, FX, Wakes } from '../gfx/fx'; import { Boat, Craft, Heli, Plane } from './craft'; import { M } from '../world/format'; import { G } from '../gfx/globals';
-const R = Math.random, V = new Vector3(), W = new Vector3(), SOFT = new Set<number>([M.DESERT, M.DIRT, M.SAND, M.GRAVEL]), GRASS = new Set<number>([M.GRASS, M.GREEN]), DUST = [.52, .42, .31] as const, FOAM = [.86, .9, .92] as const, WHITE = [.74, .74, .75] as const;
+import { Vector3 } from 'three/webgpu'; import type { Game } from './game'; import type { Car } from './cars'; import { Fx, FX, Wakes } from '../gfx/fx'; import { Boat, Craft, Heli, Plane } from './craft'; import { M } from '../world/format'; import { G } from '../gfx/globals'; import { CITY } from '../core/cities';
+const R = Math.random, V = new Vector3(), W = new Vector3(), SOFT = new Set<number>([M.DESERT, M.DIRT, M.SAND, M.GRAVEL]), GRASS = new Set<number>([M.GRASS, M.GREEN]), DUST = [.52, .42, .31] as const, FOAM = [.86, .9, .92] as const, WHITE = [.74, .74, .75] as const, STEAM = [.88, .89, .9] as const;
 export class Effects {
   readonly fx: Fx; readonly wakes: Wakes; private acc = new Map<Car, number>(); private seen = new WeakSet<Car>(); private burnt = new Map<Car, number>(); private wasGround = new WeakMap<Car, boolean>();
   constructor(readonly g: Game) {
@@ -12,8 +12,18 @@ export class Effects {
   explode(x: number, y: number, z: number, r = 1.3): void {
     const g = this.g, q = g.col.ground(x, z, y + 1, .5), wet = q.w > y - 1.5; this.fx.blast(x, y + .6, z, r, wet); g.onSound?.('explosion'); g.sound?.boom(x, y, z); const p = g.player, d = Math.hypot(p.pos.x - x, p.pos.y - y, p.pos.z - z); g.cam.shake = Math.max(g.cam.shake, Math.min(3, 40 / (d + 8))); if (d < 11 && p.mode !== 'car') { p.damage(Math.max(.1, 1 - d / 11)); if (p.mode === 'foot') p.fall(2, (p.pos.x - x) / d * 7, 4, (p.pos.z - z) / d * 7); } for (const f of [...g.people.list]) { const e = Math.hypot(f.x - x, f.z - z); if (e < 9 && Math.abs(f.y - y) < 6) g.people.hurt(f, 1 - e / 11, (f.x - x) / (e || 1) * 6, 4, (f.z - z) / (e || 1) * 6); } g.people.scare(x, z, 140, 2); for (const c of g.garage.cars) { const v = c.veh.pos, e = v.distanceTo(V.set(x, y, z)); if (e > 1 && e < 9 && c.body) { const m = c.meta.mass * (1 - e / 9) * 5; c.body.applyImpulse({ x: (v.x - x) / e * m, y: m * .7, z: (v.z - z) / e * m }, true); c.health = Math.max(0, c.health - (1 - e / 9) * .5); if (c.health <= 0) { c.wreck = true; c.engine = false; } } }
   }
+  /** Ånga ur gatubrunnarna på Manhattan söder om 96:e gatan, där stadens fjärrvärme går som ånga under gatan. Ungefär var fjärde brunn ryker, alltid samma. */
+  private ang: { x: number; y: number; z: number; d: number; k: number; sk: number }[] = []; private angT = 0;
+  /** 1 = ett hus står mellan punkten och solen. */
+  private skugga(x: number, y: number, z: number): number { const d = G.sunDir.value as Vector3; return d.y < .02 || this.g.col.ray(x, y, z, x + d.x * 320, y + d.y * 320, z + d.z * 320) < .999 ? 1 : 0; }
+  private skT = 0;
+  private anga(dt: number, cam: Vector3): void {
+    if (CITY.id !== 'nyc' || this.g.inside.inside) return; const F = this.fx, max = F.cap < 300 ? 4 : F.cap < 600 ? 7 : 11;
+    if ((this.angT -= dt) <= 0) { this.angT = 1.2; const L: typeof this.ang = []; for (const c of this.g.eng.world.chunks.values()) { const B = c.out.brunnar; if (!B || cam.x < c.x - 130 || cam.x > c.x + 630 || cam.z < c.z - 130 || cam.z > c.z + 630) continue; for (let i = 0; i < B.length; i += 3) { const x = c.x + B[i]!, z = c.z + B[i + 2]!, d = Math.hypot(x - cam.x, z - cam.z); if (d > 130) continue; const h = Math.abs(Math.sin(x * 12.9898 + z * 78.233) * 43758.5453) % 1, u = x * .485 - z * .875, v = x * .875 + z * .485; if (h < .42 && u < 4100 && v > -1700 && v < 1900) L.push({ x, y: B[i + 1]!, z, d, k: .55 + h * 1.6, sk: 0 }); } } this.ang = L.sort((a, b) => a.d - b.d).slice(0, max); for (const q of this.ang) q.sk = this.skugga(q.x, q.y + 1.5, q.z); }
+    for (const q of this.ang) if (R() < dt * 4.2) { const a = R() * 6.28, s = .2 + R() * .2; F.add({ x: q.x + Math.cos(a) * s, y: q.y + .1, z: q.z + Math.sin(a) * s, vy: (.7 + R() * .8) * q.k, s: .28 + R() * .2, g: .5 * q.k, life: 2.6 + R() * 2.4, a: .34 + R() * .16, c: STEAM, up: .25, drag: .35, floor: q.y, hold: .22, sk: q.sk }); }
+  }
   update(dt: number): void {
-    const g = this.g, F = this.fx, cam = g.eng.camera.position, wd = G.wind.value as unknown as { x: number; y: number }; if (dt <= 0) return; const wet = (G.wet.value as number), P = g.player;
+    const g = this.g, F = this.fx, cam = g.eng.camera.position, wd = G.wind.value as unknown as { x: number; y: number }; if (dt <= 0) return; const wet = (G.wet.value as number), P = g.player; if ((this.skT -= dt) <= 0) { this.skT = .5; F.skugga += (this.skugga(P.pos.x, P.pos.y + 1.2, P.pos.z) - F.skugga) * .7; } this.anga(dt, cam);
     for (const c of g.garage.cars) {
       const q = c.veh.pos, d = Math.hypot(q.x - cam.x, q.y - cam.y, q.z - cam.z); if (d > 260) continue; const m = c.meta; if (c instanceof Craft && !this.seen.has(c)) { this.seen.add(c); c.onWreck = k => { if (!(k instanceof Boat) || k.vel.length() > 12) { const v = k.veh.pos; this.explode(v.x, v.y + .6, v.z, k instanceof Boat || k.meta.kind === 'mc' ? .8 : 1.5); } if (k.owner === 'player' && !(k.meta.kind === 'mc')) P.damage(1); this.burnt.set(k, 45); }; if (c instanceof Heli) c.onStrike = (x, y, z) => F.sparks(x, y, z, 0, 0, 14); }
       // rök från en skadad motor, brand i vrak

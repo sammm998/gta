@@ -6,7 +6,7 @@ import { hogbana } from './hogbana';
 
 export interface ChunkOut {
   key: string; lo: number; hi: number; h: Float32Array; urban: boolean; strip: boolean; dt: boolean;
-  ground: GeoData; decal?: GeoData; build?: GeoData; water?: GeoData; kit?: GeoData | undefined; /** Kvarterets smådelar uppdelade i rutor (arbetartråden, bara nära kvarter). */ kits?: GeoData[]; irons?: GeoData[]; text?: GeoData; /** Räcken, brandtrappor, staket. */ iron?: GeoData | undefined; /** Reklamskärmar. */ led?: GeoData | undefined; wires?: Int32Array | undefined; props: Float32Array; trees: Float32Array; light: Float32Array; /** Ljusfältet som halvflyttal, klart att skickas till grafikkortet. */ half?: Uint16Array; buildings: BInfo[]; solids: Float32Array; surf?: Uint8Array | undefined; decks: Float32Array; waters: { y: number; b: number; r: Pt[] }[];
+  ground: GeoData; decal?: GeoData; build?: GeoData; water?: GeoData; kit?: GeoData | undefined; /** Kvarterets smådelar uppdelade i rutor (arbetartråden, bara nära kvarter). */ kits?: GeoData[]; irons?: GeoData[]; text?: GeoData; /** Räcken, brandtrappor, staket. */ iron?: GeoData | undefined; /** Reklamskärmar. */ led?: GeoData | undefined; wires?: Int32Array | undefined; props: Float32Array; trees: Float32Array; light: Float32Array; /** Ljusfältet som halvflyttal, klart att skickas till grafikkortet. */ half?: Uint16Array; buildings: BInfo[]; solids: Float32Array; surf?: Uint8Array | undefined; decks: Float32Array; waters: { y: number; b: number; r: Pt[] }[]; /** Gatubrunnar: x, y, z i kvarteret (New York: ånga stiger ur en del av dem). */ brunnar?: Float32Array | undefined;
 }
 /** f = väggen (kantnummer) som vetter mot gatan, -1 om ingen. */
 export interface BInfo { t: number; h: number; y: number; r: Pt[]; f?: number }
@@ -24,6 +24,8 @@ export function buildChunk(key: string, d: Packed, lod = 0, doors: number[][] = 
     const fx = Math.min(49.9999, Math.max(0, x / 10)), fz = Math.min(49.9999, Math.max(0, z / 10)), i = fx | 0, j = fz | 0, u = fx - i, v = fz - j, o = j * NG + i;
     return (H[o]! * (1 - u) + H[o + 1]! * u) * (1 - v) + (H[o + NG]! * (1 - u) + H[o + NG + 1]! * u) * v;
   };
+  /** Hur vriden marken är i en ruta om 10 m (m), och hur fint vägen delas där: en plan triangel får ligga högst ett par centimeter fel. `lyft` = så mycket högre måste rännsten och linjer ligga för att inte sjunka ner i vägen. */
+  const vrid = (ix: number, iz: number): number => { const o = Math.min(49, Math.max(0, iz)) * NG + Math.min(49, Math.max(0, ix)); return Math.abs(H[o]! + H[o + NG + 1]! - H[o + 1]! - H[o + NG]!); }, finare = (tw: number): number => tw > 1.1 ? 6 : tw > .42 ? 4 : tw > .1 ? 2 : 1, lyft = (x: number, z: number): number => { const t = vrid(Math.floor(x / 10), Math.floor(z / 10)), n = finare(t); return Math.min(.03, t / (4 * n * n)); };
   const nAt = (x: number, z: number): [number, number, number] => { const e = 7, gx = (hAt(x + e, z) - hAt(x - e, z)) / (Math.min(500, x + e) - Math.max(0, x - e)), gz = (hAt(x, z + e) - hAt(x, z - e)) / (Math.min(500, z + e) - Math.max(0, z - e)), l = 1 / Math.hypot(gx, 1, gz); return [-gx * l, l, -gz * l]; };
   const G = new Geo(), D = new Geo(4), B = new Geo(4), W = new Geo(), J = new Geo(), Y = new Geo();
   const light = new Float32Array(LFN * LFN * 4); const lamp = (x: number, z: number, r: number, c: readonly [number, number, number], y: number, hgt = 8) => {
@@ -40,16 +42,18 @@ export function buildChunk(key: string, d: Packed, lod = 0, doors: number[][] = 
   for (let i = 0; i < spill.length; i += 3) street(spill[i + 2]!, spill[i]!, spill[i + 1]!);
 
   // ------------------------------------------------------------ kollisionsdata
-  const surf = lod ? undefined : new Uint8Array(SN * SN).fill(255), decks: number[] = [], solids: number[] = [], waters: { y: number; b: number; r: Pt[] }[] = [];
+  const surf = lod ? undefined : new Uint8Array(SN * SN).fill(255), decks: number[] = [], brunnar: number[] = [], solids: number[] = [], waters: { y: number; b: number; r: Pt[] }[] = [];
   const raster = (rings: Pt[][], m: number): void => { if (!surf) return; let z0 = 1e9, z1 = -1e9; for (const p of rings[0]!) { z0 = Math.min(z0, p[1]); z1 = Math.max(z1, p[1]); } const xs: number[] = []; for (let j = Math.max(0, Math.floor(z0 * 2)); j <= Math.min(SN - 1, Math.ceil(z1 * 2)); j++) { const z = (j + .5) / 2; xs.length = 0; for (const r of rings) for (let i = 0, k = r.length - 1; i < r.length; k = i++) { const A = r[i]!, E = r[k]!; if ((A[1] > z) !== (E[1] > z)) xs.push(A[0] + (E[0] - A[0]) * (z - A[1]) / (E[1] - A[1])); } xs.sort((p, q) => p - q); for (let i = 0; i + 1 < xs.length; i += 2) { const a0 = Math.max(0, Math.round(xs[i]! * 2)), a1 = Math.min(SN, Math.round(xs[i + 1]! * 2)); if (a1 > a0) surf.fill(m, j * SN + a0, j * SN + a1); } } };
   // ------------------------------------------------------------ mark
   /** Triangulerar en yta och klipper mot 10 m-nätet så att den följer terrängen exakt. */
   const surface = (g: Geo, rings: Pt[][], f: (x: number, z: number) => number, mat: number, cell: number, ny = false) => {
+    const gata = mat === M.ROAD || mat === M.SETT, hard = mat === M.LOT || mat === M.WALK || mat === M.PLAZA || mat === M.PATH || mat === M.CONC;
     let vin = 0; if (mat === M.SETT) { let b = 0; const r = rings[0]!; r.forEach((p, i) => { const q = r[(i + 1) % r.length]!, l = Math.hypot(q[0] - p[0], q[1] - p[1]); if (l > b) { b = l; vin = Math.atan2(q[1] - p[1], q[0] - p[0]); } }); } // gatans riktning
     if (mat === M.KANAL || mat === M.RANN) { /* flodens riktning: alla kanters medelvärde utom de som är kvarterets gräns */ let c = 0, d = 0; const r = rings[0]!; r.forEach((p, i) => { const q = r[(i + 1) % r.length]!; for (const k of [0, 1] as const) if (Math.abs(p[k] - q[k]) < .05 && (p[k] < .1 || p[k] > 499.9)) return; const l = Math.hypot(q[0] - p[0], q[1] - p[1]), t = 2 * Math.atan2(q[1] - p[1], q[0] - p[0]); c += l * Math.cos(t); d += l * Math.sin(t); }); vin = Math.atan2(d, c) / 2; }
     const flat: number[] = [], holes: number[] = []; rings.forEach((r, i) => { if (i) holes.push(flat.length / 2); for (const p of r) flat.push(p[0], p[1]); });
     const tri = earcut(flat, holes.length ? holes : undefined); const vm = new Map<number, number>();
     const vert = (x: number, z: number) => { const k = Math.round(x * 100) * 100003 + Math.round(z * 100); let i = vm.get(k); if (i === undefined) { const n = ny ? [0, 1, 0] as const : nAt(x, z); i = g.v(x, f(x, z), z, n[0], n[1], n[2], x, z, mat, vin); vm.set(k, i); } return i; };
+    /** Hörn närmare än 1 cm slås ihop: pyttesmå skärvor kan då vändas upp och ner, de hoppas över. */ const ratt = (a: number, b: number, c: number): boolean => { const P = g.pos; return (P[b * 3 + 2]! - P[a * 3 + 2]!) * (P[c * 3]! - P[a * 3]!) - (P[b * 3]! - P[a * 3]!) * (P[c * 3 + 2]! - P[a * 3 + 2]!) > 0; };
     const clip = (p: Pt[], ax: 0 | 1, c: number, keepLess: boolean): Pt[] => { const o: Pt[] = []; for (let i = 0; i < p.length; i++) { const A = p[i]!, E = p[(i + 1) % p.length]!, da = A[ax] - c, de = E[ax] - c, ia = keepLess ? da <= 1e-7 : da >= -1e-7, ie = keepLess ? de <= 1e-7 : de >= -1e-7; if (ia) o.push(A); if (ia !== ie) { const t = da / (da - de); const q: Pt = [A[0] + (E[0] - A[0]) * t, A[1] + (E[1] - A[1]) * t]; q[ax] = c; o.push(q); } } return o; };
     for (let i = 0; i < tri.length; i += 3) {
       let p: Pt[] = [0, 1, 2].map(k => [flat[tri[i + k]! * 2]!, flat[tri[i + k]! * 2 + 1]!] as Pt); if (Math.abs(area2(p)) < 1e-4) continue; if (area2(p) > 0) p.reverse();
@@ -59,7 +63,9 @@ export function buildChunk(key: string, d: Packed, lod = 0, doors: number[][] = 
         let z0 = 1e9, z1 = -1e9; for (const v of q) { z0 = Math.min(z0, v[1]); z1 = Math.max(z1, v[1]); }
         for (let iz = Math.floor(z0 / cell + 1e-6); iz * cell < z1 - 1e-6; iz++) {
           let r = q; if (iz * cell > z0) r = clip(r, 1, iz * cell, false); if ((iz + 1) * cell < z1) r = clip(r, 1, (iz + 1) * cell, true); if (r.length < 3) continue;
-          const v0 = vert(r[0]![0], r[0]![1]); let pv = vert(r[1]![0], r[1]![1]); for (let k = 2; k < r.length; k++) { const v = vert(r[k]![0], r[k]![1]); if (v !== pv && v !== v0 && pv !== v0) g.t(v0, pv, v); pv = v; }
+          /* vriden mark (branta gator): rutan delas i 2 × 2 eller 4 × 4, annars går stora plana trianglar genom rännsten och vägmarkeringar */ const tw = cell === 10 ? vrid(ix, iz) : 0, N = gata ? finare(tw) : hard ? tw > .62 ? 4 : tw > .17 ? 2 : 1 : tw > .7 ? 2 : 1;
+          for (let a = 0; a < N; a++) { const ra = N === 1 ? r : clip(clip(r, 0, (ix + a / N) * cell, false), 0, (ix + (a + 1) / N) * cell, true); if (ra.length < 3) continue; for (let b = 0; b < N; b++) { const t = N === 1 ? r : clip(clip(ra, 1, (iz + b / N) * cell, false), 1, (iz + (b + 1) / N) * cell, true); if (t.length < 3) continue;
+            const v0 = vert(t[0]![0], t[0]![1]); let pv = vert(t[1]![0], t[1]![1]); for (let k = 2; k < t.length; k++) { const v = vert(t[k]![0], t[k]![1]); if (v !== pv && v !== v0 && pv !== v0 && ratt(v0, pv, v)) g.t(v0, pv, v); pv = v; } } }
         }
       }
       p = [];
@@ -104,7 +110,7 @@ export function buildChunk(key: string, d: Packed, lod = 0, doors: number[][] = 
     let run = 0;
     for (let j = 0; j < n; j++) {
       const A = r[j]!, E = r[(j + 1) % n]!; const L = Math.hypot(E[0] - A[0], E[1] - A[1]); if (L < .02 || edge0(A, E) || lowEdges.has(ek(E, A))) continue;
-      const oa = off[j]!, oe = off[(j + 1) % n]!; const nx = -(oa[0] + oe[0]) / 2, nz = -(oa[1] + oe[1]) / 2, st = Math.max(1, Math.ceil(L / 10)); const w = urban ? .16 : .7, tint = m === M.ROAD && strip ? (rnd() < .16 ? 1 : 0) : 0;
+      const oa = off[j]!, oe = off[(j + 1) % n]!; const nx = -(oa[0] + oe[0]) / 2, nz = -(oa[1] + oe[1]) / 2, st = Math.max(1, Math.ceil(L / (L > 3 && vrid(Math.floor(A[0] / 10), Math.floor(A[1] / 10)) + vrid(Math.floor(E[0] / 10), Math.floor(E[1] / 10)) > .3 ? 3 : 10))); const w = urban ? .16 : .7, tint = m === M.ROAD && strip ? (rnd() < .16 ? 1 : 0) : 0;
       for (let s = 0; s < st; s++) {
         const t0 = s / st, t1 = (s + 1) / st, P0: Pt = [A[0] + (E[0] - A[0]) * t0, A[1] + (E[1] - A[1]) * t0], P1: Pt = [A[0] + (E[0] - A[0]) * t1, A[1] + (E[1] - A[1]) * t1], o0: Pt = [oa[0] + (oe[0] - oa[0]) * t0, oa[1] + (oe[1] - oa[1]) * t0], o1: Pt = [oa[0] + (oe[0] - oa[0]) * t1, oa[1] + (oe[1] - oa[1]) * t1];
         const y0 = hAt(P0[0], P0[1]), y1 = hAt(P1[0], P1[1]), u0 = run + L * t0, u1 = run + L * t1; const top = CAP + .006, inn = urban ? .02 : 0;
@@ -114,7 +120,7 @@ export function buildChunk(key: string, d: Packed, lod = 0, doors: number[][] = 
         else for (const [p, o, y, u] of [[P0, o0, y0, u0], [P1, o1, y1, u1]] as const) { G.v(p[0], y - .02, p[1], nx, .05, nz, u, 0, curbMat, tint); G.v(p[0] + o[0] * inn, y + (urban ? .125 : .05), p[1] + o[1] * inn, nx * .8, .6, nz * .8, u, .13, curbMat, tint); G.v(p[0] + o[0] * (inn + .03), y + top, p[1] + o[1] * (inn + .03), nx * .2, .98, nz * .2, u, .17, curbMat, tint); G.v(p[0] + o[0] * w, y + top - .003, p[1] + o[1] * w, 0, 1, 0, u, .32, curbMat, tint); }
         for (let k = 0; k < 3; k++) { const a0 = ii + k, a1 = ii + k + 1, b0 = ii + 4 + k, b1 = ii + 5 + k; G.q(a0, a1, b1, b0); }
         if (urban && (m === M.ROAD || m === M.SETT)) { // ränndal av betong
-          const gw = .42; const i = D.n; for (const [p, o, y, u] of [[P0, o0, y0, u0], [P1, o1, y1, u1]] as const) for (const w2 of [0, gw]) { const px = p[0] - o[0] * w2, pz = p[1] - o[1] * w2; D.v(px, y + .014, pz, 0, 1, 0, u, w2, 3, 0, 0, 0); D.e(0, 0, 0, 0); }
+          const gw = .42; const i = D.n; for (const [p, o, y, u] of [[P0, o0, y0, u0], [P1, o1, y1, u1]] as const) for (const w2 of [0, gw]) { const px = p[0] - o[0] * w2, pz = p[1] - o[1] * w2; D.v(px, (w2 ? hAt(px, pz) : y) + .014 + lyft(px, pz), pz, 0, 1, 0, u, w2, 3, 0, 0, 0); D.e(0, 0, 0, 0); }
           D.q(i + 1, i, i + 2, i + 3);
         }
       }
@@ -135,7 +141,7 @@ export function buildChunk(key: string, d: Packed, lod = 0, doors: number[][] = 
   const rb = a.rb as Int32Array | undefined, rv = a.rv as Int32Array | undefined; let o = 0;
   /** Asfaltlagningar ritas först, under linjer och pilar. */ const lag: number[] = [];
   const quad = (x: number, z: number, y: number, tx: number, tz: number, w: number, l: number, type: number, p1: number, p2: number, el: boolean) => { // liten dekal: tx,tz = framåt
-    const i = D.n; for (const [u, v] of [[-1, -1], [1, -1], [1, 1], [-1, 1]] as const) { const px = x - tz * u * w / 2 + tx * v * l / 2, pz = z + tx * u * w / 2 + tz * v * l / 2; D.v(px, gy(px, pz, y, el) + (type === 5 ? .017 : type >= 8 ? .18 : .022), pz, 0, 1, 0, u * w / 2, v * l / 2, type, p1, p2, 0); D.e(w, l, 0, 0); } if (type === 5) lag.push(i, i + 1, i + 2, i, i + 2, i + 3); else D.q(i, i + 1, i + 2, i + 3);
+    const i = D.n; for (const [u, v] of [[-1, -1], [1, -1], [1, 1], [-1, 1]] as const) { const px = x - tz * u * w / 2 + tx * v * l / 2, pz = z + tx * u * w / 2 + tz * v * l / 2; D.v(px, gy(px, pz, y, el) + (type === 5 ? .017 : type >= 8 ? .18 : .022) + (el || lod ? 0 : lyft(px, pz)), pz, 0, 1, 0, u * w / 2, v * l / 2, type, p1, p2, 0); D.e(w, l, 0, 0); } if (type === 5) lag.push(i, i + 1, i + 2, i, i + 2, i + 3); else D.q(i, i + 1, i + 2, i + 3);
   };
   /** Trästolpar med elledningar längs småhusgatorna i Los Angeles: x, z, riktning, slump. */ const stolpar: number[] = [], linor: number[] = [];
   if (rb && rv && !lod) for (let i = 0; i < rb.length; i += 13) {
@@ -143,7 +149,7 @@ export function buildChunk(key: string, d: Packed, lod = 0, doors: number[][] = 
     for (let k = 0; k < n; k++, o++) q.push([rv[o * 3]! * S, rv[o * 3 + 1]! * S, lo + rv[o * 3 + 2]! * S]);
     const ow = !!(fl & 2), el = !!(fl & 4), c0 = fl >> 3 & 3, c1 = fl >> 5 & 3, w = w100 / 100, lw = lw100 / 100; let L = 0; for (let k = 1; k < n; k++) L += Math.hypot(q[k]![0] - q[k - 1]![0], q[k]![1] - q[k - 1]![1]); if (L < 1) continue;
     const Q = dens(q, el ? 10 : 5); let prev = -1; const cols = el ? 1 : Math.max(1, Math.ceil(w / 5)); const mod = 1 + (fl & 1) + (ow ? 2 : 0);
-    strips(Q, w / 2, (l, r, y, v) => { const i0 = D.n; for (let k = 0; k <= cols; k++) { const t = k / cols, X = l[0] + (r[0] - l[0]) * t, Z = l[1] + (r[1] - l[1]) * t; D.v(X, gy(X, Z, y, el) + .02, Z, 0, 1, 0, w * t, v, 0, cls, f, b); D.e(L - v, w, lw, mod + (c0 << 3) + (c1 << 5) + (Math.round(sl100 / 10) << 7)); } if (prev >= 0) for (let k = 0; k < cols; k++) D.q(prev + k, prev + k + 1, i0 + k + 1, i0 + k); prev = i0; void sr100; });
+    strips(Q, w / 2, (l, r, y, v) => { const i0 = D.n; for (let k = 0; k <= cols; k++) { const t = k / cols, X = l[0] + (r[0] - l[0]) * t, Z = l[1] + (r[1] - l[1]) * t; D.v(X, gy(X, Z, y, el) + .02 + (el ? 0 : lyft(X, Z)), Z, 0, 1, 0, w * t, v, 0, cls, f, b); D.e(L - v, w, lw, mod + (c0 << 3) + (c1 << 5) + (Math.round(sl100 / 10) << 7)); } if (prev >= 0) for (let k = 0; k < cols; k++) D.q(prev + k, prev + k + 1, i0 + k + 1, i0 + k); prev = i0; void sr100; });
     const at = (d: number, u: number): [number, number, number, number, number] => { let k = 1, s = 0; for (; k < n - 1; k++) { const e = Math.hypot(q[k]![0] - q[k - 1]![0], q[k]![1] - q[k - 1]![1]); if (s + e > d) break; s += e; } const A = q[k - 1]!, E = q[k]!, e = Math.hypot(E[0] - A[0], E[1] - A[1]) || 1, t = (d - s) / e, tx = (E[0] - A[0]) / e, tz = (E[1] - A[1]) / e, c = u - w / 2; return [A[0] + (E[0] - A[0]) * t - tz * c, A[1] + (E[1] - A[1]) * t + tx * c, A[2] + (E[2] - A[2]) * t, tx, tz]; };
     if (CITY.id === 'la' && !el && (cls === 10 || cls === 11) && L > 46) { const A = q[0]!, E = q[n - 1]!, ns = Math.abs(E[1] - A[1]) > Math.abs(E[0] - A[0]), rad = Math.round(((ns ? A[0] : A[1]) + (ns ? cx : cz) * CHUNK) / 60) + (ns ? 500 : 0) /* hela gatan får samma svar */, h1 = Math.abs(Math.sin(rad * 91.7) * 4375.5) % 1; if (h1 < .6) { const sida = h1 < .3 === (ns ? E[1] > A[1] : E[0] > A[0]) ? -1.25 : w + 1.25, m = Math.max(1, Math.round((L - 22) / 38)); let f: readonly number[] | undefined; for (let k = 0; k <= m; k++) { const [x, z, , tx, tz] = at(11 + (L - 22) * k / m, sida); const p = [x, z, Math.atan2(tx, tz), rnd()]; stolpar.push(...p); if (f) linor.push(Math.round(f[0]! / S), Math.round(f[1]! / S), Math.round(x / S), Math.round(z / S), 1, 1); f = p; } } }
     // Hollywood Walk of Fame: en stjärna var 1,83 m på båda trottoarerna, från La Brea till Gower
@@ -155,7 +161,7 @@ export function buildChunk(key: string, d: Packed, lod = 0, doors: number[][] = 
       if (c0 === 1 && !ow) for (let k = 0; k < b; k++) if (k === 0 || k === b - 1) for (const dd of [7, 22]) { if (L < dd + 8) continue; const [x, z, y, tx, tz] = at(dd, bx(k)); quad(x, z, y, -tx, -tz, 1.5, 3.4, 1, k === 0 ? 1 : 2, 0, el); }
     }
     // lagningar, brunnar, fläckar
-    if (!el && !lod && cls <= 11) { const N = Math.floor(L / (cls <= 9 ? 16 : 26)); for (let k = 0; k < N; k++) { const d = rnd() * L, u = .8 + rnd() * (w - 1.6), [x, z, y, tx, tz] = at(d, u); if (!inside(x, z)) continue; const s = rnd(); if (s < .34) quad(x, z, y, tx, tz, .8 + rnd() * 2.2, 1.2 + rnd() * 5, 5, rnd(), 0, el); else if (s < .52) quad(x, z, y, tx, tz, .95, .95, 6, rnd(), 0, el); else quad(x, z, y, tx, tz, .7 + rnd() * 1.6, .8 + rnd() * 2.4, 7, rnd(), 0, el); } }
+    if (!el && !lod && cls <= 11) { const N = Math.floor(L / (cls <= 9 ? 16 : 26)); for (let k = 0; k < N; k++) { const d = rnd() * L, u = .8 + rnd() * (w - 1.6), [x, z, y, tx, tz] = at(d, u); if (!inside(x, z)) continue; const s = rnd(); if (s < .34) quad(x, z, y, tx, tz, .8 + rnd() * 2.2, 1.2 + rnd() * 5, 5, rnd(), 0, el); else if (s < .52) { quad(x, z, y, tx, tz, .95, .95, 6, rnd(), 0, el); brunnar.push(x, y, z); } else quad(x, z, y, tx, tz, .7 + rnd() * 1.6, .8 + rnd() * 2.4, 7, rnd(), 0, el); } }
     // p-rutor längs parkeringsgångar
     if (cls === 14 && L > 8 && !lod) for (const s of [-1, 1]) for (let d = 3; d < L - 3; d += 2.75) { const [x, z, y, tx, tz] = at(d, w / 2 + s * (w / 2 + 2.6)); if (inside(x, z) && lotPolys.some(p => inRing(x, z, p[0]!) && !p.slice(1).some(h => inRing(x, z, h)))) quad(x, z, y, -tz * s, tx * s, 2.75, 5.2, 4, 0, 0, el); }
     void [t0, t1];
@@ -242,7 +248,7 @@ export function buildChunk(key: string, d: Packed, lod = 0, doors: number[][] = 
   if (rent.length) for (let i = tl.length - 5; i >= 0; i -= 5) for (let k = 0; k < rent.length; k += 5) { const x = tl[i + 1]!, z = tl[i + 3]!, ux = rent[k + 2]! - rent[k]!, uz = rent[k + 3]! - rent[k + 1]!, t = Math.max(0, Math.min(1, ((x - rent[k]!) * ux + (z - rent[k + 1]!) * uz) / (ux * ux + uz * uz || 1))); if (Math.hypot(x - rent[k]! - ux * t, z - rent[k + 1]! - uz * t) < rent[k + 4]!) { tl.splice(i, 5); break; } }
   for (let i = 0; i < busk.length; i += 3) { const x = busk[i]!, z = busk[i + 1]!; if (!front(x, z, 1)) tl.push(TREE.SHRUB, x, hAt(x, z) + CAP - .06, z, busk[i + 2]! + (i / 3 % 5) * 10); }
   const trees = new Float32Array(tl); let hi = -1e9; for (const y of H) hi = Math.max(hi, y); for (let i = 3; i < light.length; i += 4) { const k = (i - 3) / 4; light[i] = hAt((k % LFN) * 2 + 1, Math.floor(k / LFN) * 2 + 1); }
-  return { key, lo, hi, h: H, urban, strip, dt, ground: G.out(), decal: D.n && !lod ? D.out(lag) : undefined, build: B.n ? B.out() : undefined, water: W.n ? W.out() : undefined, kit: ex.kit.n ? ex.kit.out() : undefined, text: ex.text.n ? ex.text.out() : undefined, iron: J.n ? J.out() : undefined, led: Y.n ? Y.out() : undefined, wires: linor.length ? new Int32Array([...(extra?.a.pw as Int32Array | undefined ?? []), ...linor]) : extra?.a.pw as Int32Array | undefined, props: new Float32Array(props), trees, light, buildings: infos, solids: new Float32Array(solids), surf, decks: new Float32Array(decks), waters };
+  return { key, lo, hi, h: H, urban, strip, dt, ground: G.out(), decal: D.n && !lod ? D.out(lag) : undefined, build: B.n ? B.out() : undefined, water: W.n ? W.out() : undefined, kit: ex.kit.n ? ex.kit.out() : undefined, text: ex.text.n ? ex.text.out() : undefined, iron: J.n ? J.out() : undefined, led: Y.n ? Y.out() : undefined, wires: linor.length ? new Int32Array([...(extra?.a.pw as Int32Array | undefined ?? []), ...linor]) : extra?.a.pw as Int32Array | undefined, props: new Float32Array(props), trees, light, buildings: infos, solids: new Float32Array(solids), surf, decks: new Float32Array(decks), waters, brunnar: brunnar.length ? new Float32Array(brunnar) : undefined };
 }
 
 export const DOORH = 3.7;

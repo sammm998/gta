@@ -78,6 +78,19 @@ def omrade(x, z):
     return OMR[min(k)][0] if len(k) else ''
 
 
+_BR = None
+def kulle(dem, x, z):
+    """Står huset på en kulle? Antingen lutar marken under det, eller så lutar det åt nästan alla håll runt om (åsens krön är plant men omgivet av branter)."""
+    return brant(dem, x, z) > .12 or sum(brant(dem, x + 65 * math.cos(a * math.pi / 4), z + 65 * math.sin(a * math.pi / 4)) > .12 for a in range(8)) >= 5
+def brant(dem, x, z):
+    """Hur mycket marken lutar här, utjämnat över 50 m (0,12 = 12 %)."""
+    global _BR
+    while hasattr(dem, 'd'): dem = dem.d   # LotDem ligger utanpå höjddatan
+    if _BR is None:
+        from scipy.ndimage import uniform_filter; gz, gx = np.gradient(dem.g.astype(np.float32), 10.0); _BR = uniform_filter(np.hypot(gx, gz), 5)
+    return float(_BR[min(max(int((z - dem.z0) / 10), 0), _BR.shape[0] - 1), min(max(int((x - dem.x0) / 10), 0), _BR.shape[1] - 1)])
+
+
 def pick(r, L):
     """Väljer ur [(vikt, stil), …] med slumptalet r (0–1)."""
     s = sum(w for w, _ in L) * r
@@ -138,7 +151,7 @@ def nyc(b, a, h, q, om, r, fri, ar, kl):
 
 
 def la(b, a, h, q, om, r, fri, ar, kl):
-    c = b[3]; mat = (b[12] or '').lower() if len(b) > 12 else ''; R = r(); hus = c in ('house', 'detached', 'bungalow', 'semidetached_house', 'residential') or not c and a < 330 and h < 9
+    c = b[3]; mat = (b[12] or '').lower() if len(b) > 12 else ''; R = r(); hus = c in ('house', 'detached', 'bungalow', 'semidetached_house', 'residential') or not c and (a < 330 and h < 9 or om == 'hills' and a < 650 and h < 12)
     if c == 'parking': return 'pdack'
     if c in KYRKA: return 'kyrka'
     if c in PAMPIG: return 'monument'
@@ -162,7 +175,7 @@ def la(b, a, h, q, om, r, fri, ar, kl):
     return pick(R, [(60, 'stuckatur'), (22, 'tegelhus'), (18, 'magasin')])
 
 
-TAK = {'flat': 0, 'hipped': 1, 'pyramidal': 1, 'gabled': 2, 'saltbox': 2, 'gambrel': 2, 'dome': 3, 'onion': 3, 'round': 3, 'cone': 1, 'skillion': 4, 'half-hipped': 1, 'mansard': 5}
+TAK = {'flat': 0, 'hipped': 1, 'pyramidal': 1, 'gabled': 2, 'saltbox': 2, 'gambrel': 2, 'dome': 3, 'onion': 3, 'round': 3, 'cone': 1, 'skillion': 4, 'half-hipped': 1, 'half_hipped': 1, 'mansard': 5}
 STD_H = dict(garage=2.9, garages=2.9, shed=2.6, house=5.2, detached=5.2, residential=7.5, apartments=9.5, terrace=9, retail=5.4, commercial=5.6, office=12, industrial=7.5, warehouse=8, school=9, church=11, hotel=18, roof=4.2, parking=10)
 
 
@@ -182,12 +195,18 @@ def hus(D, bg, bi, R, rel, lo, dem, over):
             if p.is_empty or not p.is_valid or p.geom_type != 'Polygon': continue
             fl = b[5] or 0; mh = b[6] or 0; h = b[4] or 0
             if not h: h = fl * 3.25 + 1 if fl else STD_H.get(b[3], 0) or ((9.5 if a < 260 else 8) if STAD == 'nyc' else 4.8 if a < 330 else 6.2)
-            tak = TAK.get(b[7] or '', 0); rh = b[14] if len(b) > 14 and b[14] else 0
+            form, _, vad = (b[7] or '').partition('@'); tak = TAK.get(form, 0); lut = (int(float(vad)) % 360 + 1) * 8 if vad else 0; rh = b[14] if len(b) > 14 and b[14] else 0
+            lg = 0
+            if not part and h < 40:   # kartans höjd är räknad från medelhöjden runt huset, men i spelet från den högsta marken: på en slänt blev husen annars flera våningar för höga
+                m = [float(dem(q.x, q.y)) for q in (p.exterior.interpolate(t, normalized=True) for t in np.arange(0, 1, 1 / 16))]; lg = max(m) - min(m); d_ = max(m) - sum(m) / len(m)
+                if d_ > .5: h = max(min(h, 3.1), h - d_)
             if h - mh < .4 or h > 600: continue
             if mh > 0 and not part: mh = 0        # lösa hus med lägsta höjd skulle sväva
             om = omrade(c.x, c.y)
+            if STAD == 'la' and om in ('', 'silver', 'weho', 'hollywood', 'samo') and kulle(dem, c.x, c.y): om = 'hills'   # villorna på kullarna
+            if om == 'hills' and not part and a < 620 and h > 9.6: h = 6.1 + 3.4 * (s % 997) / 997; fl = 0   # kartans höjd är mätt från dalens botten: villor på 230 m² blev torn på 28 m. Reglerna i Los Angeles tillåter högst ungefär tre våningar på en slänt
             if STAD == 'nyc' and not part and a < 42 and not b[4] and not fl and om in GAMMAL: continue   # vaktkurer och kiosker på Manhattan: blir annars små tegelhus mitt på gatan
-            q = a / max(p.minimum_rotated_rectangle.area, 1); hx = b[4] or h
+            q = a / max(p.minimum_rotated_rectangle.area, 1); hx = h
             if part: hx, a2 = b[15]                # stilen väljs efter hela huset, inte delen
             else: a2 = a
             fri = part or not len(T.query(p.buffer(1.2), predicate='intersects')) > 1
@@ -204,6 +223,6 @@ def hus(D, bg, bi, R, rel, lo, dem, over):
             if tak in (3, 5) and a > 6000: tak = 0
             rs = [np.asarray(x.coords)[:-1] for x in [p.exterior, *p.interiors]][:5]; rs = [x for x in rs if len(x) > 2]
             fla = (1 if part else 0) | (2 if over(c, p) else 0) | (4 if fri else 0) | (8 if part and len(b) > 17 and mh > 2 else 0)
-            hb.append([SI[st], fv, s & 255, round(h * 10), round(mh * 10), tak, round(rh * 10), 255 if tf is None else tf, fla, len(rs), *[len(x) for x in rs], *([0] * (5 - len(rs)))])
+            hb.append([SI[st], fv, s & 255, round(h * 10), round(mh * 10), tak + (lut if tak == 4 else 0), round(rh * 10), 255 if tf is None else tf, fla, len(rs), *[len(x) for x in rs], *([0] * (5 - len(rs)))])
             for x in rs: hv.append(rel(x))
     return hb, hv

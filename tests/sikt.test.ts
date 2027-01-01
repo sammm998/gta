@@ -1,5 +1,5 @@
-import { readFileSync } from 'node:fs'; import { describe, expect, it } from 'vitest'; import { lobby } from '../src/world/inreplan'; import { visible } from '../src/world/sight'; import { DRY } from '../src/world/dry'; import { mulberry } from '../src/world/meshbuild'; import type { HotelDef } from '../src/world/hotelkit';
-const H = JSON.parse(readFileSync('public/world/hotels.json', 'utf8')).hotels as HotelDef[];
+import { ALLA } from './husen'; import { readFileSync } from 'node:fs'; import { describe, expect, it } from 'vitest'; import { lobby } from '../src/world/inreplan'; import { visible } from '../src/world/sight'; import { DRY } from '../src/world/dry'; import { mulberry } from '../src/world/meshbuild'; import type { HotelDef } from '../src/world/hotelkit';
+const H = ALLA;
 const inside = (R: [number, number][], x: number, z: number): boolean => { let c = false; for (let i = 0, j = R.length - 1; i < R.length; j = i++) { const [ax, az] = R[i]!, [bx, bz] = R[j]!; if (az > z !== bz > z && x < (bx - ax) * (z - az) / (bz - az) + ax) c = !c; } return c; };
 describe('rum som syns', () => {
   it('ett rum man har fri sikt till ritas alltid', () => {

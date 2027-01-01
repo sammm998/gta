@@ -6,7 +6,7 @@ import json, os
 from config import ROOT
 
 # färger: 0 = stilens egen. Tegel, brunsten, kalksten, målat tegel, granit, metall, glas
-KULOR = ['8c8c8c', '7d3b2c', '8f4a36', '9c5a42', '6b3226', 'a86a50', '5a3429', 'b57f63', '74463a', '4f3a33',   # 1-9 rött och brunt tegel
+KULOR = ['8c8c8c', '834b3b', '935a48', 'a0684f', '71443a', 'ab775d', '5f4038', 'b5896d', '785246', '554039',   # 1-9 rött och brunt tegel
          '6a4636', '7a5643', '8a6450', '5e4236',                                                                 # 10-13 brunsten
          'c8b795', 'd4c6a8', 'bda988', 'cfc0a4', 'dcd2bc', 'b39c79', 'e0d8c6', 'a8977c',                         # 14-21 kalksten, gult tegel
          'e8e4da', 'd9d5cb', 'c6c4be', 'b0afab', '97979a', '7d7e81', '5f6164', '47494c', '323437', '1f2124',     # 22-31 vitt till svart
@@ -64,6 +64,8 @@ LA = [
     S('hyreshotell', bay=3.3, fh=3.05, w=.72, h=.60, sill=.2, gf=5, layer='plaster', wall='d9d5cb', glass='34505e', mirror=.36, acc='8a857c', lit=.45, kul=[22, 24, 18, 63, 28]),
     # låga butikshus längs avenyerna: skyltfönster i gatuplan. Väljs i stadshus.ts för putsade hus med butik, inte i kartan
     S('butikshus', bay=3.0, fh=3.3, w=.5, h=.5, sill=.26, gf=4.3, layer='plaster', wall='e8e0d0', acc='b8ab93', lit=.35, list=.22, kul=[20, 63]),
+    # villor på kullarna: stora fönster, bara på väggen mot dalen. Väljs i stadshus.ts
+    S('utsikt', bay=3.3, fh=3.0, w=.84, h=.76, sill=.09, layer='plaster', wall='ece8de', glass='30444e', mirror=.42, acc='34363a', lit=.5, kul=[22, 24]),
 ]
 if __name__ == '__main__':
     p = os.path.join(ROOT, 'src', 'data', 'stilar.json'); json.dump(dict(kulor=KULOR, nyc=NYC, la=LA), open(p, 'w'), separators=(',', ':')); print(p, len(NYC), len(LA))

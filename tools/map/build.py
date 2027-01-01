@@ -137,6 +137,11 @@ def init():
     D.bT = STRtree([b[10] for b in bl]); D.lu = lu; D.luT = STRtree([x[-1] for x in lu]); D.wa = wa; D.waT = STRtree([x[-1] for x in wa]); D.rann = flod.init(wa, dem) if STAD == 'la' else set()
     D.ld = ld; D.ldT = STRtree([x[-1] for x in ld]); D.inf = inf; D.infT = STRtree([x[-1] for x in inf])
     D.fL = [LineString(f[3]) for f in n.foot]; D.fT = STRtree(D.fL)
+    if STOR and os.path.exists(f'{OUT}/aero.json'):   # taxibanor som saknas bland kartans vägar (37 st) finns i Overtures lista: utan dem växer det gräs under den gula linjen
+        har = unary_union([LineString(a[2]).buffer(9) for a in n.aero if a[1].get('aeroway') in ('taxiway', 'taxilane', 'runway')]); shapely.prepare(har); D.extrataxi = []
+        for t in json.load(open(f'{OUT}/aero.json'))['taxi']:
+            L = LineString(np.array(t['p']).reshape(-1, 2))
+            if L.difference(har).length > 15: n.aero.append((0, {'aeroway': 'taxilane' if t['k'] else 'taxiway'}, np.array(t['p']).reshape(-1, 2))); D.extrataxi.append(L)
     D.rL = [LineString(r[2]) for r in n.rail]; D.rT = STRtree(D.rL); D.aL = [LineString(a[2]) for a in n.aero]; D.aT = STRtree(D.aL)
     if STOR: gator.init(D)
     if STOR: import hogbana; globals()['hogbana'] = hogbana; hogbana.init(D)
@@ -279,7 +284,9 @@ def block(cx, cz, M=60.0):
         for g in D.sand:
             if g.intersects(RM): fills.append((SAND, g, 2))
         for g in D.pir:
-            if g.intersects(RM): wat = [(m, w.difference(g)) for m, w in wat]; fills.append((PATH, g, 1))
+            if g.intersects(RM): wat = [(m, w.difference(g)) for m, w in wat]; fills.append((PATH, g, 3 if any(g.contains(Point(q)) for q in gator.BETONG) else 1))
+        vv = [g for m, g in wat if m == WATER]   # havet och floden är flera ytor i kartan: utan hopslagning blir det en kajmur mitt ute i vattnet där de möts
+        if len(vv) > 1: wat = [(m, g) for m, g in wat if m != WATER] + [(WATER, unary_union([g.intersection(RM).buffer(.05) for g in vv]))]
     # ---- partition i prioritetsordning; varje punkt på marken får exakt ett material
     layers = [(SETT, unary_union([g for q, g in sett if q == k]).intersection(U)) for k in sorted({q for q, _ in sett})] + [(ROAD, U)]   # en yta per gata: raderna läggs tvärs över just den gatan
     if not med.is_empty: layers.append((MEDIAN, med))

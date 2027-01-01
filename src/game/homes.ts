@@ -1,7 +1,7 @@
 /** Bostäder: visning, köp kontant eller med lån, sälja, hyra ut, inreda, laga mat och bada. Garaget hemma sköts i shop.ts. */
 import { CITY } from '../core/cities';
-import type { Game } from './game'; import type { HotelDef } from '../world/hotelkit'; import type { Choice } from '../ui/panel'; import type { Item } from '../world/ib'; import { HOMEINFO, LAYOUT, type HomePlan } from '../world/home'; import { STYLENAME, type HomeStyle } from '../world/homefurn'; import { topFloor } from '../world/space'; import { usd, type OwnHome } from './store'; import type { Place } from '../ui/map'; import { good } from './goods';
-export const HOMEPRICE: Record<string, number> = { meridian: 189000, tessera: 420000, casa: 465000, mesa: 1850000, halcyon: 3400000, la_casa: 1680000, la_mesa: 9400000, ny_casa: 1290000 };
+import type { Game } from './game'; import type { HotelDef } from '../world/hotelkit'; import type { Choice } from '../ui/panel'; import type { Item } from '../world/ib'; import { homeInfo, LAYOUT, type HomePlan } from '../world/home'; import { STYLENAME, type HomeStyle } from '../world/homefurn'; import { topFloor } from '../world/space'; import { usd, type OwnHome } from './store'; import type { Place } from '../ui/map'; import { good } from './goods';
+export const HOMEPRICE: Record<string, number> = { meridian: 189000, tessera: 420000, casa: 465000, mesa: 1850000, halcyon: 3400000, la_casa: 1680000, la_mesa: 9400000, ny_casa: 1290000, ny_kaj: 940000, ny_cpw: 2950000, ny_432: 24500000, la_hav: 1080000, la_flower: 865000, la_sierra: 7200000 };
 /** Vad som går att laga: råvaror som behövs och hur mätt man blir. */
 const DISH: { id: string; name: string; need: string[]; health: number; info: string }[] = [{ id: 'omelett', name: 'Omelet', need: ['agg'], health: .4, info: 'Three eggs and butter' }, { id: 'pastat', name: 'Pasta with tomato sauce', need: ['pasta', 'gronsaker'], health: .6, info: 'Garlic, basil, chili' }, { id: 'gryta', name: 'Chicken stew', need: ['kyckling', 'gronsaker'], health: .8, info: 'With bell pepper and lime' }, { id: 'stek', name: 'Ribeye with vegetables', need: ['biff', 'gronsaker'], health: 1, info: 'Pink in the middle' }, { id: 'carbonara', name: 'Pasta with egg and beef', need: ['pasta', 'agg', 'biff'], health: 1, info: 'Keeps you going all day' }];
 const wait = (s: number): Promise<void> => new Promise(r => setTimeout(r, s * 1000)), kop = (n: number): number => Math.round(n / 100) * 100;
@@ -15,7 +15,7 @@ export class Homes {
   private get def(): HotelDef | null { const h = this.g.inside.hotel; return h && HOMEPRICE[h.id] ? h : null; }
   plan(h: HotelDef): HomePlan { return h.condo ?? this.g.city.homes.find(b => b.id === h.id)!.raw.plan; }
   own(id: string): OwnHome | undefined { return this.g.store.d.homes[id]; } price(id: string): number { return HOMEPRICE[id]!; }
-  style(id: string): HomeStyle { return this.own(id)?.style ?? ({ meridian: 'varm', tessera: 'ljus', casa: 'varm', mesa: 'ljus', la_casa: 'ljus', la_mesa: 'mork', ny_casa: 'varm', halcyon: 'mork' } as Record<string, HomeStyle>)[id] ?? 'ljus'; }
+  style(id: string): HomeStyle { return this.own(id)?.style ?? ({ meridian: 'varm', tessera: 'ljus', casa: 'varm', mesa: 'ljus', la_casa: 'ljus', la_mesa: 'mork', ny_casa: 'varm', halcyon: 'mork', ny_432: 'ljus', ny_cpw: 'varm', ny_kaj: 'mork', la_sierra: 'ljus', la_flower: 'mork', la_hav: 'ljus' } as Record<string, HomeStyle>)[id] ?? 'ljus'; }
   /** Våningen där lägenheten ligger. */
   level(h: HotelDef): number { const T = topFloor(h); return Math.max(2, Math.min(T, Math.round(2 + (T - 2) * (h.cfl ?? .6)))); }
   /** Får man gå in? Egen bostad som inte är uthyrd, eller på visning. */
@@ -27,10 +27,10 @@ export class Homes {
   signs(): void { this.up = true; const c = this.g.col; for (const b of this.g.city.homes) { b.forSale = !this.own(b.id); const l = 'skylt-' + b.id, q = b.signAt, d = b.def!.door; c.dropStatic(l); if (b.forSale) c.addStatic(l, { solids: [q[0] - d[3] * .6, q[1] + d[2] * .6, q[0] + d[3] * .6, q[1] - d[2] * .6, b.oy - .5, b.oy + 2] }); } } private up = false;
   // --- paneler
   /** Mäklarens lista. */
-  agent(): void { const g = this.g; g.panel.show({ title: 'Silver Palm Realty', sub: `Homes in ${CITY.name}`, text: `You have ${usd(g.store.money)}. The down payment is ten percent, you can borrow the rest.`, list: this.all.map(h => { const o = this.own(h.id), I = HOMEINFO[this.plan(h)]; return { label: h.name, info: `${I.typ}, ${I.area}, ${h.sub}`, right: o ? 'yours' : usd(this.price(h.id)), run: () => this.card(h, () => this.agent()) }; }) }); }
+  agent(): void { const g = this.g; g.panel.show({ title: 'Silver Palm Realty', sub: `Homes in ${CITY.name}`, text: `You have ${usd(g.store.money)}. The down payment is ten percent, you can borrow the rest.`, list: this.all.map(h => { const o = this.own(h.id), I = homeInfo(h.id, this.plan(h)); return { label: h.name, info: `${I.typ}, ${I.area}, ${h.sub}`, right: o ? 'yours' : usd(this.price(h.id)), run: () => this.card(h, () => this.agent()) }; }) }); }
   /** En bostad: uppgifter, visning, köp, eller skötsel om man äger den. */
   card(h: HotelDef, back?: () => void): void {
-    const g = this.g, S = g.store, o = this.own(h.id), I = HOMEINFO[this.plan(h)], pr = this.price(h.id), dn = this.down(h.id), here = this.def?.id === h.id, L: Choice[] = []; const again = () => this.card(h, back);
+    const g = this.g, S = g.store, o = this.own(h.id), I = homeInfo(h.id, this.plan(h)), pr = this.price(h.id), dn = this.down(h.id), here = this.def?.id === h.id, L: Choice[] = []; const again = () => this.card(h, back);
     if (o) {
       if (h.condo && here && g.inside.cur?.kind === 'lobby') L.push({ label: `Your apartment is on floor ${this.level(h)}`, info: 'The elevators are to the left behind the lobby', off: true, run: () => {} });
       if (o.loan > 0) { const a = Math.min(o.loan, kop(pr * .1)); L.push({ label: `Pay off ${usd(a)}`, info: `Remaining debt ${usd(o.loan)}`, off: S.money < a, run: () => { if (S.pay(a, `Loan payment, ${h.name}`)) { o.loan = Math.max(0, o.loan - a); again(); } } }); if (o.loan > a) L.push({ label: 'Pay off the whole loan', right: usd(o.loan), off: S.money < o.loan, run: () => { if (S.pay(o.loan, `Loan paid off, ${h.name}`)) { o.loan = 0; again(); } } }); }

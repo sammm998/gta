@@ -1,6 +1,6 @@
-import { DRY } from '../src/world/dry'; import { readFileSync } from 'node:fs'; import { describe, expect, it } from 'vitest'; import { lobby } from '../src/world/inreplan'; import { PLANNED } from '../src/world/inreplaner'; import type { HotelDef } from '../src/world/hotelkit'; import { Collide } from '../src/physics/collide';
+import { ALLA } from './husen'; import { DRY } from '../src/world/dry'; import { readFileSync } from 'node:fs'; import { describe, expect, it } from 'vitest'; import { lobby } from '../src/world/inreplan'; import { PLANNED } from '../src/world/inreplaner'; import type { HotelDef } from '../src/world/hotelkit'; import { Collide } from '../src/physics/collide';
 /* Hotellens planer: rummen får inte ligga i varandra, inget får sticka ut genom gatuväggen, och man ska kunna gå från dörren till disken, hissarna, baren och varje rum. */
-const H = (JSON.parse(readFileSync('public/world/hotels.json', 'utf8')) as { hotels: HotelDef[] }).hotels; type P2 = [number, number];
+const H = ALLA; type P2 = [number, number];
 /** Rummen utan det som bara ritas. tests/torrt.ts visar att väggar, golv, folk och saker blir desamma som i det färdiga rummet. */
 const torr = (h: HotelDef) => { DRY.on = true; try { return lobby(h); } finally { DRY.on = false; } };
 const cross = (a: P2[], b: P2[]): boolean => { for (const R of [a, b]) for (let i = 0; i < R.length; i++) { const p = R[i]!, q = R[(i + 1) % R.length]!, nx = q[1] - p[1], nz = p[0] - q[0], l = Math.hypot(nx, nz); if (l < 1e-6) continue; const s = (r: P2[]): P2 => { const v = r.map(k => (k[0] * nx + k[1] * nz) / l); return [Math.min(...v), Math.max(...v)]; }, A = s(a), B = s(b); if (A[1] < B[0] + .2 || B[1] < A[0] + .2) return false; } return true; };

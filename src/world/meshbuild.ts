@@ -47,6 +47,8 @@ export const buffers = (g?: GeoData): ArrayBuffer[] => g ? [g.pos.buffer, g.nor.
 
 /** Deterministisk slump. */
 export const mulberry = (s: number) => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+/** Ett snett tak: hur högt taket är vid en punkt (0 vid nederkanten, 1 vid överkanten) och hur långt det är mellan kanterna. rd = väderstrecket det lutar ner mot. */
+export const lutning = (r: readonly (readonly [number, number])[], rd: number): { at: (p: readonly [number, number]) => number; djup: number; d: [number, number] } => { const a = rd * Math.PI / 180, d: [number, number] = [Math.sin(a), -Math.cos(a)], S = r.map(p => p[0] * d[0] + p[1] * d[1]), lo = Math.min(...S), hi = Math.max(...S), djup = Math.max(hi - lo, .1); return { at: p => (hi - p[0] * d[0] - p[1] * d[1]) / djup, djup, d }; };
 export type Pt = [number, number];
 export const area2 = (r: Pt[]): number => { let a = 0; for (let i = 0, j = r.length - 1; i < r.length; j = i++) a += r[j]![0] * r[i]![1] - r[i]![0] * r[j]![1]; return a; };
 export const inRing = (x: number, z: number, r: Pt[]): boolean => { let k = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const a = r[i]!, b = r[j]!; if ((a[1] > z) !== (b[1] > z) && x < (b[0] - a[0]) * (z - a[1]) / (b[1] - a[1]) + a[0]) k = !k; } return k; };

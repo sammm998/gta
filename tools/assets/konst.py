@@ -41,6 +41,7 @@ else:
         finns = [b for b in LISTA[k] if os.path.exists(fil(b[0]))]
         if not finns: print(k, 'SAKNAS helt', flush=True); continue
         rad = (finns * 4)[:4] if len(finns) < 4 else finns[:4]  # fattas någon bild hänger en av de andra där
+        if len(finns) < len(LISTA[k]): print(k, 'DUBBLETT: bilder saknas, kör hamta och bygg igen', [b[0][:50] for b in LISTA[k] if b not in finns], flush=True)
         L = Image.new('RGB', (1024, 1024)); tak = k.startswith('tak_')
         if tak: L = beskar(finns[0][0], 1, finns[0][1] if len(finns[0]) > 1 else None, (1024, 1024))
         else:

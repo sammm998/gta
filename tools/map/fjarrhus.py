@@ -28,7 +28,7 @@ def block(cx, cz, X, Z):
             if len(p) < 3: continue
             s = STIL[q[0]]; w = KUL[q[1]] if q[1] and s['mode'] != 2 else rgb(s['wall'])
             if s['mode'] == 2: w = [int(i * .45 + j * .55 + 18) for i, j in zip(w, rgb(s['glass']))]
-            rows.append((q[3] / 10, q[6] / 10 if q[5] in (1, 2, 3) else 0, q[5], q[2] & 255, w)); polys.append(shapely.Polygon(p))
+            form = q[5] & 7; rows.append((q[3] / 10 - (q[6] / 20 if form == 4 and q[6] > 150 else 0), q[6] / 10 if form in (1, 2, 3) else 0, form, q[2] & 255, w)); polys.append(shapely.Polygon(p))
     elif 'bb' in a:
         bv = a['bv'].reshape(-1, 2) * .02
         for q in a['bb'].reshape(-1, 10):

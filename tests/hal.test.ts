@@ -1,6 +1,6 @@
-import { readFileSync } from 'node:fs'; import { describe, expect, it } from 'vitest'; import { lobby } from '../src/world/inreplan'; import type { HotelDef } from '../src/world/hotelkit';
+import { ALLA } from './husen'; import { readFileSync } from 'node:fs'; import { describe, expect, it } from 'vitest'; import { lobby } from '../src/world/inreplan'; import type { HotelDef } from '../src/world/hotelkit';
 /* Letar hål: från varje punkt i varje rum på entréplanet ska man se ett tak rakt upp och en vägg åt alla fyra håll. Bara sidor som är vända mot rummet räknas, precis som på skärmen. */
-const H = (JSON.parse(readFileSync('public/world/hotels.json', 'utf8')) as { hotels: HotelDef[] }).hotels, ST = .9;
+const H = ALLA, ST = .9;
 interface G { P: number[]; I: number[] }
 /** Andel strålar längs axeln k (0–2) åt hållet s som inte träffar något, från planet o, i rutan [a0, a1] × [c0, c1]. */
 export function miss(gs: G[], k: number, s: number, o: number, a0: number, a1: number, c0: number, c1: number, ok?: (a: number, c: number) => boolean): [number, number, number[]] {

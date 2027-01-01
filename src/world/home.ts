@@ -25,6 +25,9 @@ export const HOMEINFO: Record<HomePlan, { typ: string; area: string; rum: string
   takvaning: { typ: 'Penthouse', area: '3,230 sq ft', rum: '3 bedrooms', info: 'Top floor on the Strip, fireplace and marble bathroom.' },
   familj: { typ: 'House', area: '2,310 sq ft', rum: '2 bedrooms', info: 'Single-story home with a two-car garage, patio and private pool.' },
   lyx: { typ: 'Villa', area: '5,810 sq ft', rum: '5 bedrooms', info: 'Modern villa in Anthem: glass walls, long pool, wine room and three-car garage.' } };
+/** Egna texter för de bostäder som ligger någon annanstans än i Las Vegas. */
+const OM: Record<string, string> = { ny_432: 'The whole of Central Park below you. One of the tallest homes in the world.', ny_cpw: 'Prewar building across from Central Park, with a doorman and park views.', ny_kaj: 'Waterfront loft by the East River with the Manhattan skyline outside.', ny_casa: 'Brick house on a quiet street in Queens with a garden and garage.', la_sierra: 'Top floor above the Sunset Strip. You see the whole city, all the way to the ocean.', la_flower: 'High up in Downtown with the skyline right outside the window.', la_hav: 'Bright studio in Santa Monica, a short walk from the beach and the pier.', la_mesa: 'Modern villa in Beverly Hills: glass walls, long pool, wine room and three-car garage.', la_casa: 'Single-story home near the studios with a two-car garage, patio and private pool.' };
+export const homeInfo = (id: string, plan: HomePlan): { typ: string; area: string; rum: string; info: string } => ({ ...HOMEINFO[plan], ...(OM[id] ? { info: OM[id] } : {}) });
 /** Bygger allt som är lika i alla hem: väggar, golv, tak, fönster, dörrar och taklampor. */
 class Build {
   readonly b = new IB(); readonly parts: Record<string, IB> = {}; readonly ix = new Map<string, number>(); readonly slides: HomeFloor['slides'] = []; private nd = 0;
