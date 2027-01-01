@@ -7,7 +7,7 @@ export interface Verktyg<H extends HusForm> { dorr?: (x: number, z: number) => b
 const CAP = .15;
 
 /** Samma indelning i fack och våningar som fasadens material räknar fram. */
-export function fack(h: HusForm, w: Vagg): { n: number; bw: number; nf: number; fh: number; gf: number } { const s = h.s, n = Math.max(1, Math.round(w.L / s.bay)), nf = Math.max(1, Math.floor((h.h - s.gf + .6) / s.fh)); return { n, bw: w.L / n, nf, fh: Math.max(h.h - s.gf, 2.4) / nf, gf: s.gf }; }
+export function fack(h: HusForm, w: Vagg): { n: number; bw: number; nf: number; fh: number; gf: number } { const s = h.s, n = Math.max(1, Math.round(w.L / s.bay)), nf = Math.max(1, Math.floor((h.h - s.gf + .604) / s.fh)); return { n, bw: w.L / n, nf, fh: Math.max(h.h - s.gf, 2.4) / nf, gf: s.gf }; }
 
 export function husdetaljer<H extends HusForm>(v: Verktyg<H>) {
   const { K, lod, loc, road, inAny, hAt, iron, quad, solids, golv, gras, kulor } = v; const P = (w: Vagg, x: number, y: number, z: number): V3 => { const q = loc(w, x, z); return [q[0], y, q[1]]; };

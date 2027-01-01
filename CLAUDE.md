@@ -106,6 +106,7 @@
 - Laddade KTX2-bilder släpper sin kopia i datorns minne efter uppladdning (`lean()` i `gfx/textures.ts`): de går inte att klona eller skicka om efteråt.
 - Byt aldrig ut `scene.environment` mot en ny textur (alla program byggs om, flera sekunders stopp): återanvänd samma.
 - Tungt arbete per kvarter görs i `chunkWorker.ts`, inte på huvudtråden. `Engine.warm()` bygger grafikprogrammen bakom laddningsbilden.
+- `floor` och `round` på mått i shaders (våningar, fönsterfack) behöver ett litet tillägg (`.604` i stället för `.6`): jämna mått hamnar annars precis på gränsen och ger brus. Samma tillägg på processorsidan. Prov: `tests/fonster.test.ts`.
 - Slumpfrön i shaders måste avrundas (`round(at.y * 16) / 16`): interpolerade tal skiljer sig mellan pixlar och ger flimmer.
 - Hotellens rum-låda kan gå ut under gatan. Bilar inne (bilhallar, garage) måste ha `veh.place = 1`, annars klipps de bort i rummet; på taket och i egna hus är `ROOM.own` 1 och alla bilar syns.
 - Bara ett inomhusrum (`Space`) är aktivt åt gången. Yttre material klipps med `cutInside`, inre med `throughDoor`.
