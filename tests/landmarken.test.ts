@@ -18,7 +18,7 @@ describe.each(['nyc', 'la'])('ramper i %s', stad => {
 describe('butikerna i Los Angeles landmärken', () => {
   const S = (JSON.parse(readFileSync('public/la/shops.json', 'utf8')) as { shops: { id: string; name: string; y: number; door: number[] }[] }).shops, M = (JSON.parse(readFileSync('public/la/hotels.json', 'utf8')) as { landmarks: { id: string; y: number }[] }).landmarks;
   it('väggens hål ligger precis vid butikens dörr och golv', async () => {
-    const { OV_DORR } = await import('../src/world/la10'), { FN_DORR } = await import('../src/world/la11'), D = [...OV_DORR.map(d => ['ovation', d] as const), ...FN_DORR.map(d => ['fnbank', d] as const)]; expect(S.length).toBe(D.length);
+    const { OV_DORR } = await import('../src/world/la10'), { FN_DORR } = await import('../src/world/la11'), { WL_DORR } = await import('../src/world/la12'), WY = M.find(l => l.id === 'wiltern')!.y, D = [...OV_DORR.map(d => ['ovation', d] as const), ...FN_DORR.map(d => ['fnbank', d] as const), ...WL_DORR.map(([x, z, nx, nz, y]) => ['wiltern', [x, z, nx, nz, y - WY]] as const)]; expect(S.length).toBe(D.length);
     for (const [i, s] of S.entries()) { const [id, [x, z, nx, nz, y]] = D[i]!, L = M.find(l => l.id === id)!; expect(Math.hypot(s.door[0]! - x, s.door[1]! - z), s.name).toBeLessThan(.1); expect(Math.hypot(s.door[2]! - nx, s.door[3]! - nz), s.name).toBeLessThan(.01); expect(Math.abs(s.y - L.y - y), s.name).toBeLessThan(.06); }
   });
 });
