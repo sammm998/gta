@@ -12,7 +12,7 @@ export class Engine {
     await loadLibrary(this.r, f => progress(.05 + f * .35, 'Loading materials'), q === 'low' ? 1 : 0);
     this.sky = new Sky(this.r, this.scene); this.world = new World(this.scene, this.q); progress(.42, 'Loading terrain'); await this.world.init(); this.scene.add(this.lights.group);
     if (this.q.probe) this.probe = new Probe(this.r, this.sky, this.world);
-    const s = this.sky.sun; s.shadow.mapSize.set(this.q.shadowMap, this.q.shadowMap); s.shadow.camera.near = 1; s.shadow.camera.far = 1600; s.shadow.bias = -.00003; s.shadow.normalBias = .06; s.shadow.radius = 2; s.shadow.filterNode = shadowFilter(q === 'low' ? 4 : q === 'medium' ? 5 : 8, q === 'low' ? 0 : q === 'medium' ? .5 : 1);
+    const s = this.sky.sun; s.shadow.mapSize.set(this.q.shadowMap, this.q.shadowMap); s.shadow.camera.near = 1; s.shadow.camera.far = 1600; s.shadow.bias = -.00003; s.shadow.normalBias = .06; s.shadow.radius = 2; s.shadow.filterNode = shadowFilter(q === 'low' ? 4 : q === 'medium' ? 5 : 8, q === 'low' || q === 'medium' ? 0 : .3);
     this.csm = new CSMShadowNode(s, { cascades: this.q.cascades, maxFar: this.q.shadowFar, mode: 'practical', lightMargin: 260 }); this.csm.fade = true; (s.shadow as unknown as { shadowNode: unknown }).shadowNode = this.csm;
     this.post = createPost(this.r, this.scene, this.camera, this.q); addEventListener('resize', () => this.resize());
   }

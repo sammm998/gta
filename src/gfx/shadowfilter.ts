@@ -10,7 +10,7 @@ const slope = (s: LightShadow): N => { let u = lut.get(s); if (!u) { const m = n
 const rs = new WeakMap<LightShadow, N>();
 /** Filtrets radie i skuggbildens mått. */
 const spread = (s: LightShadow): N => { let u = rs.get(s); if (!u) { u = (uniform(new Vector2()) as N).setGroup(renderGroup).onRenderUpdate((_: unknown, n: { value: Vector2 }) => n.value.set(s.radius / s.mapSize.x, s.radius / s.mapSize.y)); rs.set(s, u!); } return u!; };
-/** brus: hur mycket mönstret vrids från bildpunkt till bildpunkt. 0 = jämna kanter, 1 = prickar som TAA sedan jämnar ut. */
+/** brus: hur mycket mönstret vrids från bildpunkt till bildpunkt. 0 = jämna kanter, 1 = prickar som TAA sedan jämnar ut på det som står still. Folk och bilar i rörelse behåller prickarna, därför hålls det lågt. */
 export const shadowFilter = (samples: number, brus = 1): N => (Fn as N)(({ depthTexture, shadowCoord, shadow, depthLayer }: { depthTexture: N; shadowCoord: N; shadow: LightShadow; depthLayer: number }, b: { material: { name: string } }) => {
   const r = spread(shadow); const phi = (interleavedGradientNoise as N)(screenCoordinate.xy.add((G.leaf as N).x)).mul(Math.PI * 2 * brus).add(.6);
   let g: N = vec2(0); if (!BENT.has(b.material?.name)) { const q = slope(shadow).mul(normalWorldGeometry) as N, z = select(q.z.abs().lessThan(1e-9), float(1e-9), q.z) as N; g = vec2(q.x.div(z).negate(), q.y.div(z)); }
