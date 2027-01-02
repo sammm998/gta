@@ -8,9 +8,9 @@ export interface LandmarkDef { id: string; name: string; x: number; z: number; y
 /** Egna teckensnittsval per hotell (inga kopierade logotyper). */
 const FONT: Record<string, string> = { classic: '700 {s}px "Trajan Pro","Cinzel",Georgia,"DejaVu Serif",serif', glass: '300 {s}px "Helvetica Neue","Segoe UI",Arial,"DejaVu Sans",sans-serif', bands: 'italic 600 {s}px "Palatino Linotype",Palatino,Georgia,serif', grid: '900 {s}px "Arial Black",Impact,"DejaVu Sans",sans-serif', deco: '900 {s}px Broadway,Impact,"DejaVu Sans Condensed",sans-serif', terrace: '400 {s}px Futura,"Century Gothic","Trebuchet MS",sans-serif', fins: '400 {s}px Didot,"Bodoni MT",Georgia,serif', screen: '700 {s}px "Trebuchet MS",sans-serif', arch: '700 {s}px Georgia,serif', circus: '900 {s}px "Cooper Black","Bauhaus 93","Arial Black",sans-serif', castle: '700 {s}px "Old English Text MT",Luminari,"Palatino Linotype",serif', script: 'italic 700 {s}px "Brush Script MT","Segoe Script","Snell Roundhand",cursive' };
 const SPECIAL: Record<string, string> = { circus: 'circus', excalibur: 'castle', flamingo: 'script', wynn: 'script', encore: 'script', mirage: 'bands' };
-export const names: string[] = []; const nfont: string[] = []; const COLS = 5, RH = 96, CW = 768;
+export const names: string[] = []; const nfont: string[] = []; const COLS = 6, RH = 96, CW = 768;
 export const nameId = (t: string, f = 'grid'): number => { const k = t + '|' + f; let i = names.indexOf(k); if (i < 0) { i = names.length; if (i >= COLS * ROWS) console.error('För många skyltnamn', t); names.push(k); nfont.push(f); } return i; };
-let atlas: CanvasTexture; const ROWS = 80;
+let atlas: CanvasTexture; const ROWS = 74;
 export function nameAtlas(): CanvasTexture { if (atlas) return atlas; const c = document.createElement('canvas'); c.width = CW * COLS; c.height = RH * ROWS; atlas = new CanvasTexture(c); atlas.format = RedFormat; /* en kanal räcker: en fjärdedel av minnet */ atlas.flipY = false; atlas.minFilter = LinearMipmapLinearFilter; atlas.generateMipmaps = true; atlas.anisotropy = 8; return atlas; }
 /** Bredd/höjd för varje namn så att texten får rätt proportioner. */
 export const aspect: number[] = [];

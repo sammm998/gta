@@ -8,7 +8,8 @@ describe.each(['nyc', 'la'])('landmärken i %s', stad => {
   const D = JSON.parse(readFileSync(`public/${stad}/hotels.json`, 'utf8')) as { landmarks: { id: string; k: string; x: number; z: number }[] };
   it.each(D.landmarks.map(l => [l.id, l] as const))('%s', (_id, l) => {
     const b = B[l.k]!(l as never, { build: {} } as never); let n = 0, fel = 0; const sett = new Set<unknown>(); for (const g of [b.group, b.near]) g.traverse(o => { if (!o.isMesh || sett.has(o)) return; sett.add(o); const p = o.geometry.getAttribute('position').array, q = o.geometry.getAttribute('normal').array; for (let i = 0; i < p.length; i++) if (!Number.isFinite(p[i]!) || !Number.isFinite(q[i]!)) fel++; n += (o.geometry.index?.count ?? p.length / 3) / 3; });
-    expect(fel, 'ogiltiga tal').toBe(0); expect(n).toBeGreaterThan(20); expect(n, 'trianglar').toBeLessThan(150000); expect(b.solids.every(Number.isFinite)).toBe(true);
+    /* smådelar som bara ritas nära: räkna den plats där flest syns samtidigt */ const B2 = (b as unknown as { bitar?: { m: { traverse: (f: (o: Mesh) => void) => void }; x: number; z: number; r: number }[] }).bitar ?? [], tri = (g: { traverse: (f: (o: Mesh) => void) => void }) => { let q = 0; g.traverse(o => { if (o.isMesh) q += (o.geometry.index?.count ?? 0) / 3; }); return q; }; if (B2.length) n += Math.max(...B2.map(c => B2.reduce((q, o) => q + (Math.hypot(o.x - c.x, o.z - c.z) < o.r ? tri(o.m) : 0), 0))) - B2.reduce((q, o) => q + tri(o.m), 0);
+    expect(fel, 'ogiltiga tal').toBe(0); expect(n).toBeGreaterThan(20); /* piren har bergochdalbana, pariserhjul, karusell och elva hus */ expect(n, 'trianglar').toBeLessThan(l.id === 'pier' ? 390000 : 150000); expect(b.solids.every(Number.isFinite)).toBe(true);
   });
 });
 describe.each(['nyc', 'la'])('ramper i %s', stad => {
@@ -18,7 +19,7 @@ describe.each(['nyc', 'la'])('ramper i %s', stad => {
 describe('butikerna i Los Angeles landmärken', () => {
   const S = (JSON.parse(readFileSync('public/la/shops.json', 'utf8')) as { shops: { id: string; name: string; y: number; door: number[] }[] }).shops, M = (JSON.parse(readFileSync('public/la/hotels.json', 'utf8')) as { landmarks: { id: string; y: number }[] }).landmarks;
   it('väggens hål ligger precis vid butikens dörr och golv', async () => {
-    const { OV_DORR } = await import('../src/world/la10'), { FN_DORR } = await import('../src/world/la11'), { WL_DORR } = await import('../src/world/la12'), WY = M.find(l => l.id === 'wiltern')!.y, D = [...OV_DORR.map(d => ['ovation', d] as const), ...FN_DORR.map(d => ['fnbank', d] as const), ...WL_DORR.map(([x, z, nx, nz, y]) => ['wiltern', [x, z, nx, nz, y - WY]] as const)]; expect(S.length).toBe(D.length);
+    const { OV_DORR } = await import('../src/world/la10'), { FN_DORR } = await import('../src/world/la11'), { WL_DORR } = await import('../src/world/la12'), { PIR_DORR } = await import('../src/world/la'), WY = M.find(l => l.id === 'wiltern')!.y, PY = 6.43 - M.find(l => l.id === 'pier')!.y, D = [...OV_DORR.map(d => ['ovation', d] as const), ...FN_DORR.map(d => ['fnbank', d] as const), ...WL_DORR.map(([x, z, nx, nz, y]) => ['wiltern', [x, z, nx, nz, y - WY]] as const), ...PIR_DORR.map(([x, z, nx, nz]) => ['pier', [x!, z!, nx!, nz!, PY]] as const)]; expect(S.length).toBe(D.length);
     for (const [i, s] of S.entries()) { const [id, [x, z, nx, nz, y]] = D[i]!, L = M.find(l => l.id === id)!; expect(Math.hypot(s.door[0]! - x, s.door[1]! - z), s.name).toBeLessThan(.1); expect(Math.hypot(s.door[2]! - nx, s.door[3]! - nz), s.name).toBeLessThan(.01); expect(Math.abs(s.y - L.y - y), s.name).toBeLessThan(.06); }
   });
 });

@@ -193,6 +193,7 @@ def main():
         s, k, m, nn, L, gy, h, nm, d, pol = best; rum_ += ytor(m, nn, W + 1.6, D)
         out.append(dict(id=f'{typ}{i}', kind=typ, name=namn, sub=sub, w=W, h=round(h, 1), col=col, street=nm, y=round(gy, 2), door=[round(float(m[0]), 2), round(float(m[1]), 2), round(float(nn[0]), 4), round(float(nn[1]), 4), round(float(L), 1)], **({'like': like[0]} if like else {})))
         print(f'{namn:24s} {typ:10s} {(nm or "")[:24]:24s} {m.round()} hus {pol.area:.0f} m2 h {h:.1f} fasad {L:.0f} väg {d:.0f} m, {P.distance(Point(m)):.0f} m från mål')
+    from linq import butiker; out = [s for s in out if not s['id'].startswith('lq')] + butiker()  # LINQ Promenade: dörrarna sitter i landmärkets väggar
     json.dump(dict(shops=out), open(f'{OUT}/shops.json', 'w'), separators=(',', ':'), ensure_ascii=False)
 
 

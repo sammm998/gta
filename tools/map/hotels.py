@@ -29,8 +29,8 @@ H = [
  ('expo', 'VENETIAN EXPO', 'Convention', 'mässhallar', 'grid', 'flat', ['d9cbb0', '4c565c', 'c0ac86', 'ffd48a'], ['0a0ea620'], [], dict(hp=16, shop=2)),
  ('mirage', 'THE MIRAGE', 'Las Vegas', 'vitt och guld, tre vingar, vulkan', 'bands', 'flat', ['f4f1ea', 'a9843c', 'd9b257', 'ffc24d'], ['080cfc4c'], [], dict(feature='volcano', at=[12, -745], star=[-226, -737, 24, 112, [(-122, 8), (76, -66), (66, 88)]], hp=12)),
  ('harrahs', "HARRAH'S", 'Las Vegas', 'beige med karnevalslila', 'grid', 'cornice', ['e6d7bd', '55606a', '7a3f9a', 'b06bff'], ['b5d5e425'], ['8e0bd4a0', 'a0e9b6ef'], dict(hp=15)),
- ('linq', 'THE LINQ', 'Hotel + Experience', 'vitt och färgat ljus', 'grid', 'flat', ['ededec', '3c4654', 'ff4f9a', 'ff4f9a'], ['672dbc1f'], ['27ef9622'], dict(hp=14)),
- ('flamingo', 'FLAMINGO', 'Las Vegas', 'rosa neonfjädrar', 'bands', 'flat', ['efe6e2', '8a5560', 'ff5f9e', 'ff4f8f'], ['5ffdf798', '4d4c3b23', 'b43aad8f'], ['806e178e'], dict(feature='feathers', hp=11)),
+ ('linq', 'THE LINQ', 'Hotel + Experience', 'vitt och färgat ljus', 'grid', 'flat', ['ededec', '3c4654', 'ff4f9a', 'ff4f9a'], ['672dbc1f'], ['3047a565'], dict(hp=14, th=60)),
+ ('flamingo', 'FLAMINGO', 'Las Vegas', 'rosa neonfjädrar', 'bands', 'flat', ['efe6e2', '8a5560', 'ff5f9e', 'ff4f8f'], ['5ffdf798', '4d4c3b23'], ['806e178e', '27ef9622'], dict(feature='feathers', hp=11)),
  ('caesars', 'CAESARS PALACE', 'Las Vegas', 'romerska kolonner och frontoner', 'classic', 'pediment', ['efe8d8', '55707e', 'f6f1e4', 'ffbf4a'], ['5fb05de4', 'fdc351e5'], ['0e46b94e', 'db9b4937', 'cd2609aa', '7a758c27', 'a4d609e9', 'e8e044cb', '7d94cb45'], dict(hp=17, feature='caesars', at=[-60, -205], pyl=[-35.5, -177, 1.577])),
  ('horseshoe', 'HORSESHOE', 'Las Vegas', 'ljusgrått med blått', 'grid', 'flat', ['cfd0ce', '3c4a5a', '3a5fa8', '5a9bff'], ['b2944a12'], ['38e29ccf'], dict(hp=14, gen=[[420, 60, 86, 22, 0, 82]])),
  ('bellagio', 'BELLAGIO', 'Las Vegas', 'svept krämfärgat torn, toskansk by och fontänsjö', 'classic', 'cornice', ['e8d5b0', '64685f', 'c98f5e', 'ffd08a'], ['77b75bba'], ['8c869b37', 'bc559cff'], dict(hp=15, feature='bellagio')),
@@ -127,7 +127,7 @@ DOOR = dict(luxor=(-172.5, 2112, 1, 0, 20))          # egen entrébyggnad: x, z,
 ENT = dict(club36=(1470, 1308), hiltonlake=(21755, 1415), mirage=(-60, -740), bellagio=(-234, 265), caesars=(-130, -150), venetian=(205, -760), mgm=(60, 1300), circus=(890, -2480), aria=(-330, 770), mandalay=(-226, 2410), plaza=(2375, -6270), cosmo=(-60, 540), excalibur=(-170, 1790), wynn=(500, -1320), encore=(640, -1640), ti=(150, -1000), harrahs=(60, -500), paris=(40, 330), luxor=(-190, 2143))
 
 # Landmärken som inte är hotell: id, namn, x, z, OSM-byggnader som ersätts
-LM = [('sphere', 'SPHERE', 965, -717, ['579c1e8d']), ('allegiant', 'ALLEGIANT STADIUM', -949, 2668, ['d8257eab']), ('roller', 'HIGH ROLLER', *map(round, ll2xz(-115.16815, 36.11741)), []),
+LM = [('sphere', 'SPHERE', 965, -717, ['579c1e8d']), ('allegiant', 'ALLEGIANT STADIUM', -949, 2668, ['d8257eab']), ('roller', 'HIGH ROLLER', *map(round, ll2xz(-115.16815, 36.11741)), ['faa57bc8']), ('linqprom', 'LINQ PROMENADE', 190, -310, ['b43aad8f', '5ae275e7', '505227aa', '7066c713', 'e02e72a7', 'ad7667ec']),
       ('welcome', 'WELCOME', *map(round, ll2xz(-115.17278, 36.08206)), []), ('canopy', 'FREMONT STREET EXPERIENCE', 2585, -6205, ['29dd6642'])]
 # Särskilda platser: id, namn, byggare i places.ts, x, z, byggnader som ersätts, höjd, övrigt
 PL = [('t1', 'TERMINAL 1', 'terminal', 2021, 3325, ['7949278e', 'a6955a59'], 13, dict(dir=[.8, -.6])), ('t3', 'TERMINAL 3', 'terminal', 3234, 3183, ['7e27e3f0'], 18, dict(dir=[0, -1])), ('ga', 'A GATES', 'terminal', 1749, 3223, ['649439e8'], 10.5, {}), ('gb', 'B GATES', 'terminal', 1884, 3503, ['a7c1076e'], 10.5, {}), ('gc', 'C GATES', 'terminal', 2293, 3692, ['0db1d073'], 10.5, {}), ('gd', 'D GATES', 'terminal', 3164, 3667, ['0434d0c6'], 13, {}),

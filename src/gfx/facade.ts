@@ -14,7 +14,7 @@ export const GENERIC: Style[] = [
   S({ bay: 60, fh: 60, w: 0, h: 0, lit: 0 }), S({ bay: 60, fh: 60, w: 0, h: 0, lit: 0, layer: TEX.conc2, wall: 'cdb79c', pal: .35 }), // 12 slät puts till tillbyggnader, 13 tomtmur av betongsten
 ];
 export const STYLES: Style[] = [...GENERIC];
-export const MAXSTY = 480;
+export const MAXSTY = 560; /* 6 × 16 byte var: gruppen får vara högst 64 kB tillsammans med de andra tabellerna */
 const PALETTE = ['d9c7ab', 'cdb798', 'e3d6c0', 'c4a988', 'd6bca0', 'e8dfcf', 'b99c7e', 'cfae94', 'ddcdb8', 'd2b48f', 'c9bda9', 'ead9bd', 'bfa48c', 'd8c4b0', 'e0cbb0', 'cbb59d',
   /* New York: tegel, brunsten, kalksten */ '8c4a36', '6e3b2e', 'a5674a', 'c9b79a', '7a5a48', 'b8a68c', '94573f', '5d4a42'];
 const tab = uniformArray(Array.from({ length: MAXSTY * 6 }, () => new Vector4())); (tab as unknown as { setGroup(g: unknown): void }).setGroup(TABS);

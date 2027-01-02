@@ -1,9 +1,11 @@
 /** Fysikalisk atmosfär (Rayleigh, Mie, ozon) på CPU: ger himmels-LUT, solfärg och dis.
  *  Enheter: 1 = 1 kilolux / 1 kilonit. Solen är 128 klux ovanför atmosfären. */
 const RG = 6360, RT = 6460;
-const BR = [5.802e-3, 13.558e-3, 33.1e-3], HR = 8, HM = 1.2;
-const OZ = [0.650e-3, 1.881e-3, 0.085e-3];
-export const SUN_LUX = 128;
+/* Värdena är anpassade till skärmens röda, gröna och blå, inte till 680/550/440 nm: annars blir himlen för mättat blå och horisonten grön. Mål på dagen: himlen högt upp 0,62/1/1,8, horisonten 1/1/1,04, solen 1/0,9/0,8. */
+const BR = [7.6e-3, 13.7e-3, 26.8e-3], HR = 8, HM = 1.2;
+const OZ = [2.6e-3, 2.0e-3, 0.31e-3];
+/** Solen utanför luften är 5 800 K: lite varmare än skärmens vita. */
+export const SUN_LUX = 128; const SOL = [1.109 * SUN_LUX, .976 * SUN_LUX, .916 * SUN_LUX];
 const ALT = 0.63; // Las Vegas ligger på ca 630 m
 
 function raySphere(r: number, mu: number, R: number): number {
@@ -28,12 +30,27 @@ function optical(r: number, mu: number, air: Air, out: number[], n = 14): boolea
 export function sunLight(el: number, air: Air): [number, number, number] {
   const o = [0, 0, 0]; const r = RG + ALT;
   if (!optical(r, Math.sin(el), air, o, 24)) return [0, 0, 0];
-  const k = SUN_LUX * Math.min(1, Math.max(0, (el + 0.0095) / 0.012));
-  return [o[0]! * k, o[1]! * k, o[2]! * k];
+  const k = Math.min(1, Math.max(0, (el + 0.0095) / 0.012));
+  return [o[0]! * SOL[0]! * k, o[1]! * SOL[1]! * k, o[2]! * SOL[2]! * k];
 }
 export const LUT_W = 64, LUT_H = 48;
 /** v 0..1 -> elevation, tätare mot horisonten. */
 export const vToEl = (v: number) => { const q = v * 2 - 1; return Math.sign(q) * q * q * Math.PI / 2; };
+
+/** Ljuset som studsat två gånger eller mer i luften (Hillaire 2020): en tabell över höjd och solhöjd. Utan den blir horisonten grönaktig mitt på dagen, för det blå ljuset studsar mest. Räknas om bara när dammet ändras. */
+const MH = 10, MM = 24, MARK = [.27, .24, .20], psi = new Float32Array(MH * MM * 3); let psiMie = -1;
+function studs(air: Air, sunT: (h: number, mu: number, c: number) => number): void {
+  if (psiMie === air.mie) return; psiMie = air.mie; const NT = 10, NP = 4, NS = 10, od = [0, 0, 0], L = [0, 0, 0], f = [0, 0, 0];
+  for (let i = 0; i < MH; i++) for (let j = 0; j < MM; j++) {
+    const r0 = RG + (i / (MH - 1)) ** 2 * 60 + .01, ms = -.3 + 1.3 * j / (MM - 1), ss = Math.sqrt(Math.max(0, 1 - ms * ms)); L.fill(0); f.fill(0);
+    for (let a = 0; a < NT; a++) { const mu = -1 + (a + .5) * 2 / NT, si = Math.sqrt(1 - mu * mu), q = r0 * r0 * (mu * mu - 1) + RG * RG, mark = mu < 0 && q > 0, D = Math.min(400, mark ? -r0 * mu - Math.sqrt(q) : raySphere(r0, mu, RT));
+      for (let b = 0; b < NP; b++) { const cp = Math.cos((b + .5) / NP * Math.PI), w = 1 / (NT * NP); od.fill(0);
+        for (let k = 0; k < NS; k++) { const t0 = (k / NS) ** 2 * D, t1 = ((k + 1) / NS) ** 2 * D, t = (t0 + t1) / 2, dt = t1 - t0, r = Math.sqrt(r0 * r0 + t * t + 2 * r0 * mu * t), h = r - RG, smu = (ms * (r0 + t * mu) + t * si * cp * ss) / r, dR = Math.exp(-h / HR), dM = Math.exp(-h / HM), dO = Math.max(0, 1 - Math.abs(h - 25) / 15);
+          for (let c = 0; c < 3; c++) { const sca = BR[c]! * dR + air.mie * air.mieAlbedo[c]! * dM, ext = BR[c]! * dR + air.mie * 1.11 * dM + OZ[c]! * dO, T = Math.exp(-(od[c]! + ext * dt * .5)); od[c]! += ext * dt; f[c]! += w * T * sca * dt; L[c]! += w * T * sca * dt * sunT(h, smu, c) / (4 * Math.PI); } }
+        if (mark) { const smu = (ms * (r0 + D * mu) + D * si * cp * ss) / RG; if (smu > 0) for (let c = 0; c < 3; c++) L[c]! += w * Math.exp(-od[c]!) * MARK[c]! / Math.PI * smu * sunT(0, smu, c); } } }
+    for (let c = 0; c < 3; c++) psi[(i * MM + j) * 3 + c] = L[c]! / (1 - Math.min(.95, f[c]!)); }
+}
+const psiAt = (h: number, mu: number, c: number): number => { const fi = Math.min(MH - 1.001, Math.sqrt(Math.max(0, h) / 60) * (MH - 1)), fj = Math.min(MM - 1.001, Math.max(0, (mu + .3) / 1.3 * (MM - 1))), i = fi | 0, j = fj | 0, u = fi - i, v = fj - j, k = (a: number, b: number): number => psi[(a * MM + b) * 3 + c]!; return (k(i, j) * (1 - v) + k(i, j + 1) * v) * (1 - u) + (k(i + 1, j) * (1 - v) + k(i + 1, j + 1) * v) * u; };
 
 /** Beräknar himlens strålning. Bredd = vinkel från solens azimut (0..pi), höjd = elevation. */
 export function skyLut(el: number, air: Air, out: Float32Array): void {
@@ -50,7 +67,7 @@ export function skyLut(el: number, air: Air, out: Float32Array): void {
     const i = fi | 0, j = fj | 0, u = fi - i, v = fj - j, k = (a: number, b: number) => tab[(a * 32 + b) * 3 + c]!;
     return (k(i, j) * (1 - v) + k(i, j + 1) * v) * (1 - u) + (k(i + 1, j) * (1 - v) + k(i + 1, j + 1) * v) * u;
   };
-  const ms = 0.055 + 0.03 * Math.max(0, sy); // ungefärlig multipelspridning
+  studs(air, sunT);
   for (let y = 0; y < LUT_H; y++) {
     const e = vToEl((y + .5) / LUT_H), mu = Math.sin(e), ce = Math.cos(e);
     const hitG = mu < 0; const L = hitG && raySphere(r0, mu, RG) !== -1 && r0 * Math.sqrt(1 - mu * mu) < RG
@@ -70,8 +87,8 @@ export function skyLut(el: number, air: Air, out: Float32Array): void {
         for (let c = 0; c < 3; c++) {
           const sR = BR[c]! * dR, sM = air.mie * air.mieAlbedo[c]! * dM, ext = sR + air.mie * 1.11 * dM + OZ[c]! * dO;
           const T = Math.exp(-(od[c]! + ext * dt * .5)); od[c]! += ext * dt;
-          const sun = sunT(h, smu, c), glow = sunT(h, Math.max(smu, 0.02 + smu * .3), c) * Math.min(1, Math.max(0, (el + .31) / .31) ** 3);
-          S[c]! += T * dt * SUN_LUX * (sun * (sR * pR + sM * pM) + glow * ms * (sR + sM));
+          const sun = sunT(h, smu, c);
+          S[c]! += T * dt * SOL[c]! * (sun * (sR * pR + sM * pM) + psiAt(h, smu, c) * (sR + sM));
         }
       }
       const o = (y * LUT_W + x) * 4; out[o] = S[0]!; out[o + 1] = S[1]!; out[o + 2] = S[2]!; out[o + 3] = 1;
