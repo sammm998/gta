@@ -1,0 +1,5 @@
+#!/bin/bash
+# Titta på insidan av en butik eller ett museum utan webbläsare: tools/form/rum.sh museum met ut.png "x y z yaw pitch fov" [w h]. Dörren ligger i origo, z inåt, x åt vänster; yaw 0 = rakt in, 90 = åt vänster. "-" i stället för met = ingen stil. PLAN=1 skriver också väggar och platser till <temp>/form/rum_…plan.
+cd "$(dirname "$0")/../.." || exit 1; T=${TMPDIR:-/tmp}/form; mkdir -p "$T"
+if [ -z "$FORM_FARDIG" ]; then npx esbuild tools/form/rum.ts --bundle --platform=node --format=cjs --outfile="$T/rum.cjs" --define:import.meta.env='{"BASE_URL":"/"}' --define:import.meta.url='"file:///x"' --log-level=error --banner:js='const _c=new Proxy(function(){},{get:(t,k)=>k==="measureText"?(q=>({width:q.length*60})):k===Symbol.toPrimitive?(()=>0):k==="length"?0:_c,apply:()=>_c,set:()=>true});globalThis.document={createElement:()=>_c};' || exit 1; fi
+U="$T/rum_$1_$2"; NODE_PATH=node_modules node "$T/rum.cjs" "$U" "$1" "$2" || exit 1; python3 tools/form/rita.py "$U" "$3" $4 ${5:-900} ${6:-560}

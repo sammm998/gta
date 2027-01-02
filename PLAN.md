@@ -1,5 +1,5 @@
 # PLAN – NEON MIRAGE
-Senast uppdaterad 1 januari: fas A–F klara, fas G och H byggda och i slutprov, designen görs om efter riktiga foton. New York och Los Angeles är öppna.
+Senast uppdaterad 2 januari: fas A–F klara, fas G och H byggda och i slutprov, designen görs om efter riktiga foton. New York och Los Angeles är öppna.
 
 ## Läge
 - [x] **A** Projekt, kartimport, testverktyg
@@ -246,6 +246,9 @@ Senast uppdaterad 1 januari: fas A–F klara, fas G och H byggda och i slutprov,
 - **LINQ Promenade (2 januari, `linq.ts`, `tools/map/linq.py`):** gågatan mellan LINQ och Flamingo med egna fasader, åtta butiker att gå in i, träd, vagnar, fontän och porten mot the Strip.
 - **Himlen räknas rätt (2 januari, `atmosphere.ts`):** ljuset som studsar flera gånger i luften saknades, så horisonten var grönaktig mitt på dagen och solnedgången för röd. Nu är horisonten nästan vit, himlen rätt blå och skymningen djupare. Gäller alla städer, prov `tests/himmel.test.ts`.
 - **Fremont Street lutar (2 januari):** gatan sluttar fyra meter men scener, kiosker och ljustaket låg plant, så en del svävade. Allt följer nu gatan (`luta()` i `slotzilla.ts`).
+- **Fyra konstmuseer att gå in i (2 januari, `museum.ts`, `nyc14.ts`, `tavlor.ts`):** *The Met* (stora hallen med kupoler, grekiska salen, europeiska salar, det egyptiska templet), *Brooklyn Museum* (nytt hus med pelarfront, trettio statyer och glaspaviljongen mot Eastern Parkway; gården med glastak inuti), *Getty Center* (rotundan med svängd trappa och balkong, dagsljussalarna) och *The Broad* (grå lobbyn och ljussalen under taknätet). 71 riktiga målningar som är fria att använda (Wikimedia Commons, se `ASSETS.md`), med namn, år och en kort text på engelska. Man köper biljett där det kostar, går nära en tavla och tittar. Rummens form följer beskrivningar och foton, men vilka tavlor som hänger var är vårt eget val.
+- **Fiskbensparkett** (`ART.fiskben` i `art.ts`): stavar med egen ton och ådring, används i museernas salar.
+- **The Broad utifrån:** det vita skalet lyfter mer i hörnet där man går in och har en ren nederkant i stället för taggar. Innan stoppade skalet den som ville in.
 
 ## Bygga om kartdata (behövs normalt inte, resultatet ligger i public/world)
 `cd tools/map; python fetch_osm.py; fetch_dem.py; fetch_sat.py; build.py; hotels.py; rail.py; extra.py stad; streets.py; airport.py; efterbygg.py; skyltar.py; lampspill.py; fjarrhus.py; horisont.py`, sedan `node tools/map/entretak.mjs` från projektets mapp (behöver duckdb, shapely, numpy, scipy, rasterio, pillow). Rådata hamnar i `data/raw` (ej i Git).

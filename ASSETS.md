@@ -60,3 +60,80 @@ Bilder av gamla målningar, hämtade från Wikimedia Commons (`commons.wikimedia
 | `blommor` | Vincent van Gogh - Irises - Google Art Project; Pierre-Auguste Renoir - Mixed Flowers in an Earthenware Pot - Google Art Project; Claude Monet - Flower Beds at Vétheuil - Google Art Project; Claude Monet - Peony Garden - Google Art Project |
 | `hav` | Joseph Mallord William Turner - Fishermen at Sea - Google Art Project; Joseph Mallord William Turner (British - Van Tromp, Going About to Please His Masters - Google Art Project; Winslow Homer - Breezing Up (A Fair Wind) - Google Art Project; Hovhannes Aivazovsky - The Ninth Wave - Google Art Project |
 | `tak_venedig2` | Tiepolo - Virtue and Nobility, Palazzo Gallarati Scotti |
+
+## Målningar i konstmuseerna
+Foton av verken i museerna (`src/world/museum.ts`), samma källa och samma fria status som ovan. Beskärs av `tools/assets/museum.py`, ligger i `public/tex/museum`, texterna är egna (`src/data/tavlor.ts`).
+
+| Bild | Filnamn på Commons |
+|---|---|
+| `vintage` | Lawrence Alma-Tadema - The vintage festival - Google Art Project |
+| `sappho` | Sir Lawrence Alma-Tadema, R.A., O.M. - Sappho and Alcaeus - Google Art Project |
+| `fiskmarknad` | Albert Bierstadt - Roman Fish Market. Arch of Octavius - Google Art Project |
+| `ateljen` | Lawrence Alma-Tadema - A Roman studio (1874) |
+| `roddarna` | Pierre-Auguste Renoir - Luncheon of the Boating Party - Google Art Project |
+| `galette` | Auguste Renoir - Dance at Le Moulin de la Galette - Google Art Project |
+| `pontneuf` | Auguste Renoir - Pont Neuf, Paris - Google Art Project |
+| `boulevard` | Pierre-Auguste Renoir, French - The Grands Boulevards - Google Art Project |
+| `nackros` | Claude Monet - Water Lilies - Google Art Project |
+| `bron` | Claude Monet - Water Lilies and Japanese Bridge - Google Art Project |
+| `kairo` | David Roberts (1796-1864) - A Street in Cairo, Egypt - THC0064 - Royal Holloway, University of London |
+| `kairo2` | David Roberts (1796-1864) - A View in Cairo - RCIN 403602 - Royal Collection |
+| `komombo` | David Roberts (1796-1864) - Ruins of the Temple, Kom Ombos, Upper Nile, Egypt - 52 - Touchstones Rochdale |
+| `kolosser` | David Roberts - Colossi, Thebes, Egypt - 1953P309 - Birmingham Museums Trust |
+| `sierra` | Albert Bierstadt - Among the Sierra Nevada, California - Google Art Project |
+| `storm` | Albert Bierstadt - A Storm in the Rocky Mountains, Mt. Rosalie - Google Art Project |
+| `emigranter` | Albert Bierstadt - Emigrants Crossing the Plains (1867) |
+| `lander` | Albert Bierstadt - Rocky Mountains, Lander's Peak (1863) |
+| `vagen` | Katsushika Hokusai - Thirty-Six Views of Mount Fuji- The Great Wave Off the Coast of Kanagawa - Google Art Project |
+| `rodafuji` | Katsushika Hokusai - Fine Wind, Clear Morning (Gaifū kaisei) - Google Art Project |
+| `regnfuji` | Katsushika Hokusai - Shower Below the Summit (Sanka hakuu), from the series Thirty-six Views of Mount Fuji (Fugaku sanju |
+| `komp7` | Composition VII - Wassily Kandinsky, GAC |
+| `gulrodbla` | Gelb-Rot-Blau, by Wassily Kandinsky |
+| `kvarnen` | Franz Marc - The Bewitched Mill - Google Art Project |
+| `ravarna` | Franz Marc - The Foxes - Google Art Project |
+| `bagen` | Childe Hassam - Washington Arch, Spring - Google Art Project |
+| `vinter` | Frederick Childe Hassam - Late Afternoon, New York, Winter - Google Art Project |
+| `regnboston` | Childe Hassam - Rainy Day, Boston - Google Art Project |
+| `fara` | Edmund Blair Leighton - In Time of Peril - Google Art Project |
+| `shalott` | John William Waterhouse - The Lady of Shalott - Google Art Project |
+| `alnwick` | J.M.W. Turner - Alnwick Castle - Google Art Project |
+| `herde` | Frederic Remington - The Herd Boy - Google Art Project |
+| `roundup` | Charles M. Russell 'Round-Up on the Musselshell, 1919 |
+| `carson` | Russell - carson-s-men-1913 |
+| `gorilla` | Henri Rousseau - Tropical Landscape, American Indian Struggling with a Gorilla Google Art Project |
+| `zigenerska` | Henri Rousseau - La Bohémienne endormie - Google Art Project |
+| `vattenfall` | Henri Rousseau - The Waterfall - Google Art Project |
+| `karneval` | Henri-Julien-Félix Rousseau, French - Carnival Evening - Google Art Project |
+| `forum` | David Roberts (1796-1864) - Ruins of the Roman Forum - OP212 - Wolverhampton Art Gallery |
+| `forum2` | David Roberts (1796-1864) - The Forum, Rome, Italy - 719 - Guildhall Art Gallery |
+| `panini` | 1735 Panini Fantasielandschaft mit römischen Monumenten Gemäldegalerie Berlin anagoria |
+| `petersk` | David Roberts (1796-1864) - Rome, St Peter's and Castel St Angelo - LEEAG.PA.1939.0012.0002 - Temple Newsam |
+| `himmelsfard` | Venice The Basin of San Marco on Ascension Day |
+| `cannaregio` | Canaletto (1697-1768) (studio of) - Venice, Entrance to the Cannaregio - NG1058 - National Gallery |
+| `sanmarco` | Pierre Auguste Renoir - The Piazza San Marco, Venice - Google Art Project |
+| `kanalen` | Claude Monet - Grand Canal, Venise (1908) - Fine Arts Museums of San Francisco |
+| `vallmo` | Claude Monet - Poppy Field - Google Art Project |
+| `lunchen` | Claude Monet - The Luncheon - Google Art Project |
+| `segel` | Claude Monet - Regattas at Argenteuil - Google Art Project |
+| `jatte` | Georges Seurat - A Sunday on La Grande Jatte -- 1884 - Google Art Project |
+| `improv` | Improvisation 14 - Wassily Kandinsky, GAC |
+| `flacken` | Black Spot - Wassily Kandinsky |
+| `attersee` | Gustav Klimt - Attersee - Google Art Project |
+| `mandel` | Vincent van Gogh - Almond blossom - Google Art Project |
+| `plommon` | Vincent van Gogh - Bloeiende pruimenboomgaard- naar Hiroshige - Google Art Project |
+| `bronregn` | Vincent van Gogh - Brug in de regen- naar Hiroshige - Google Art Project |
+| `blaregn` | Claude Monet - Wisteria - Google Art Project |
+| `barnard` | Joseph Mallord William Turner - Barnard Castle - Google Art Project |
+| `crichton` | Joseph Mallord William Turner - Crichton Castle (Mountainous Landscape with a Rainbow) - Google Art Project |
+| `edinburgh` | David Roberts (1796-1864) - Edinburgh Castle from the Grassmarket - TWCMS , B8114 - Laing Art Gallery |
+| `regatta` | Canal, Giovanni Antonio - Venice- A Regatta on the Grand Canal - NG |
+| `castello` | Canaletto (1697-1768) (studio of) - Venice, S. Pietro in Castello - NG1059 - National Gallery |
+| `simeone` | Canaletto - The Grand Canal with S. Simeone Piccolo - National Gallery (2) |
+| `irisar` | Vincent van Gogh - Irises - Google Art Project |
+| `bukett` | Pierre-Auguste Renoir - Mixed Flowers in an Earthenware Pot - Google Art Project |
+| `vetheuil` | Claude Monet - Flower Beds at Vétheuil - Google Art Project |
+| `pioner` | Claude Monet - Peony Garden - Google Art Project |
+| `fiskare` | Joseph Mallord William Turner - Fishermen at Sea - Google Art Project |
+| `vantromp` | Joseph Mallord William Turner (British - Van Tromp, Going About to Please His Masters - Google Art Project |
+| `brisen` | Winslow Homer - Breezing Up (A Fair Wind) - Google Art Project |
+| `vagen9` | Hovhannes Aivazovsky - The Ninth Wave - Google Art Project |

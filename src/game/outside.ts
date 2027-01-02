@@ -66,7 +66,7 @@ export class Outside {
   /** Saker att göra i kväll: väljer man en läggs vägen dit ut på kartan. */
   private tonight(): void {
     const g = this.g, v = g.player.pos, all = g.allPlaces(), pick = (f: (n: { name: string; cat: string; sub?: string }) => boolean) => all.filter(f).sort((a, b) => near(a.x, a.z, v.x, v.z) - near(b.x, b.z, v.x, v.z))[0]; const kind = (k: string) => { const s = g.city.shops.filter(q => q.kind === k).sort((a, b) => near(a.door[0], a.door[1], v.x, v.z) - near(b.door[0], b.door[1], v.x, v.z))[0]; return s && pick(q => q.name === s.name); };
-    const L = ([['The circus', kind('cirkus')], ['A movie', kind('bio')], ['Dancing', kind('klubb')], ['The arcade', kind('arkad')], ['A wedding', kind('kapell')], ['The shooting range', kind('vapen')], [TAL ? 'The city from the air' : 'The Strip from the air', pick(q => q.name === 'Helicopter tour')], ['A ride on the monorail', pick(q => q.name.startsWith('Monorail'))]] as const).filter(q => q[1]);
+    const L = ([['The circus', kind('cirkus')], ['A movie', kind('bio')], ['An art museum', kind('museum')], ['Dancing', kind('klubb')], ['The arcade', kind('arkad')], ['A wedding', kind('kapell')], ['The shooting range', kind('vapen')], [TAL ? 'The city from the air' : 'The Strip from the air', pick(q => q.name === 'Helicopter tour')], ['A ride on the monorail', pick(q => q.name.startsWith('Monorail'))]] as const).filter(q => q[1]);
     g.panel.show({ title: 'What\'s on tonight', sub: 'Pick something and follow the route', list: L.map(([t, q]) => ({ label: t, info: q!.name, right: `${(near(q!.x, q!.z, v.x, v.z) / 1000).toFixed(1)} km`, run: () => { g.panel.close(); g.gps.set({ x: q!.x, z: q!.z, name: q!.name }, v.x, v.z); g.hud.say(`Route set to ${q!.name}.`, 3); } })) });
   }
 }
